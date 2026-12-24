@@ -123,3 +123,17 @@
 - Pull Request: #3 — https://github.com/thevloger2024/JARVIS/pull/3.
 - PR state at this timestamp: OPEN / NOT MERGED. Base main remained at `82943e109043e0703b52d3f6b1da809fdea25bbe`.
 - The prior AUDIT-0010 file ledger is unchanged; this entry adds the exact commit/PR traceability.
+
+## AUDIT-0010 — A-07 Coding Agent / Language Pack / Learning requirements
+- Timestamp: 2026-12-24T23:06:13+05:30 (Asia/Kolkata).
+- Repository: `thevloger2024/JARVIS`; isolated branch: `feature/coding-language-packs-learning-2026-12-24`; base main commit: `82943e109043e0703b52d3f6b1da809fdea25bbe`.
+- Owner request: create a coding agent with broad language packs, tutor/curriculum and verified coding experience growth.
+- Design: A-07 Coding Agent; Language Pack Manager; code sandbox; Tutor; per-language/version experience ledger; language support levels L0–L5.
+- New documents: `docs/CODING/CODING_AGENT_AND_LEARNING_PLAN.md`; `LANGUAGE_PACK_CATALOG.md`; `LANGUAGE_PACK_SPEC_TEMPLATE.md`; `CODING_EXPERIENCE_LEDGER_TEMPLATE.md`; `docs/TREES/CODING_AGENT_TREE.md`; `CODING_LANGUAGE_PACK_TREE.md`; `CODING_EXPERIENCE_TREE.md`.
+- Requirement IDs added: JREQ-051–JREQ-064. Canonical coverage matrix now has 64 requirement rows; dedicated tree index now has 27 subsystem trees.
+- A-07 is updated in agent registry/tree; code workflow added to tasks/services/tests; coding actions and Code Studio added to page/navigation/component/UI plans.
+- Research: SRC-015–SRC-020 opened and recorded. Cumulative recorded research: 24 queries; 15 opened URLs; 9 unique domains; 5 search-result-only URLs; no downloads/installations/approvals.
+- Safety: no other MARK repository was inspected or modified; no external project code/data was copied. JARVIS repo automation remains JARVIS-only.
+- Implementation truth: language entries remain L0 / CATALOG_ONLY. No coding model, parser, LSP server, compiler, interpreter, test runner or sandbox is approved or installed. Android app build/tests NOT RUN.
+- Tests planned: documentation/link/crosswalk checks after commit; no app tests are applicable.
+- Rollback: revert this documentation-only branch commit or close its PR; do not force-push/reset main.

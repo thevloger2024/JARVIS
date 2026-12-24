@@ -9,3 +9,13 @@ No application dependency is approved or installed.
 | TOOL-004 | Maya2 inference engine | TTS evaluation | Not fully pinned | SRC-006/007 | NOT_SUITABLE_FOR_PHONE_BASELINE |
 
 For every dependency: exact version/commit, maintainer, license, transitive dependencies, API/ABI, native libs, APK size, security advisories, telemetry/network, permissions, privacy, resources/battery, alternatives, owner approval and upgrade policy.
+
+| TOOL-005 | Code-capable local model/runtime | Offline code reasoning and generation | No | No verified phone-compatible model selected | RESEARCH_REQUIRED |
+| TOOL-006 | LSP server adapters | Diagnostics, completion, symbol navigation | No | SRC-015; per-language server selection pending | RESEARCH_ONLY |
+| TOOL-007 | Tree-sitter and per-language grammars | Parsing and syntax trees | No | SRC-016; each grammar/license must be checked | RESEARCH_ONLY |
+| TOOL-008 | GitHub Linguist | File/repository language detection | No | SRC-019; runtime/dependency review pending | RESEARCH_ONLY |
+| TOOL-009 | Semgrep CE | Static pattern/best-effort analysis | No | SRC-017; supported language and analysis depth vary | RESEARCH_ONLY |
+| TOOL-010 | CodeQL CLI | Static semantic analysis for supported languages | No | SRC-018; supported language/compiler matrix is finite | RESEARCH_ONLY |
+| TOOL-011 | OpenRewrite | Java/Kotlin/Groovy transformations and selected data/build formats | No | SRC-020; license and recipe compatibility review required | RESEARCH_ONLY |
+
+No candidate above is approved, pinned, downloaded or installed.

@@ -71,3 +71,15 @@ The repository bootstrap and core documentation commits have been completed. A d
 - A canonical AI-agent reading route, document authority hierarchy and task-based navigation guide is maintained at `docs/AI_AGENT_START_HERE.md`.
 - The baseline has 25 dedicated subsystem trees and 51 recorded owner requirements after adding JREQ-051 for A-07 coding-language packs and validated, auditable learning.
 - This is a documentation/planning expansion only. No coding runtime, compiler, language pack, model training, self-modifying code or Android feature is implemented or approved.
+## Coding Agent and Language Learning — 2026-12-24T23:01:18+05:30
+
+A-07 Coding / Development is expanded into a first-class coding agent with an extensible Language Pack Manager, isolated code execution, verification workflow, Tutor mode and evidence-backed experience ledger. See:
+- [Coding Agent and Learning Plan](CODING/CODING_AGENT_AND_LEARNING_PLAN.md)
+- [Language Pack Catalog](CODING/LANGUAGE_PACK_CATALOG.md)
+- [Language Pack Specification](CODING/LANGUAGE_PACK_SPEC_TEMPLATE.md)
+- [Coding Experience Ledger](CODING/CODING_EXPERIENCE_LEDGER_TEMPLATE.md)
+- [A-07 Coding Agent Tree](TREES/CODING_AGENT_TREE.md)
+- [Language Pack Manager Tree](TREES/CODING_LANGUAGE_PACK_TREE.md)
+- [Coding Experience and Tutor Tree](TREES/CODING_EXPERIENCE_TREE.md)
+
+The system starts with 64 owner requirements and 27 subsystem trees. Every catalog entry is L0 / CATALOG_ONLY. No code model, parser, language server, compiler, interpreter, formatter, linter, test runner or sandbox is selected/installed. The code-capable local model remains a research prerequisite; hosted inference and silent cloud fallback remain prohibited.

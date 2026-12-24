@@ -16,3 +16,12 @@ Status: PLANNED; sequence may change only through a logged owner-approved decisi
 13. Windows companion planning and implementation only after Android stability.
 
 No phase is complete solely because its document exists. Advancement requires evidence in TESTING_HISTORY.md and owner acceptance where required.
+
+
+## Coding agent and language learning expansion — 2026-12-24
+
+- Added A-07 Coding Agent, three coding subsystem trees and the Language Pack Manager specification.
+- Added the extensible language inventory and pack template; all entries remain L0 / catalog-only.
+- Added tutor mode, curriculum and a verified-experience ledger; no coding experience is claimed yet.
+- Next: research a suitable local coding model and sandbox/toolchain feasibility; then evaluate the P0 language packs without installing unapproved dependencies.
+- Coding subsystem implementation is not started; Android-first resource and privacy constraints remain mandatory.

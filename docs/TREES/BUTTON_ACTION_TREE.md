@@ -39,3 +39,22 @@ For every rendered control, record: stable ID, exact label, purpose, screen, imp
 
 ## Prohibited behavior
 Never infer success from a tap, bypass OS permission UI, invoke an action absent from Android/source app, silently perform destructive work, expose vault secrets in logs, or report a planned action as implemented.
+
+
+## Coding / Tutor actions — PLANNED (A-07)
+
+| Action ID | Area | Action | Preconditions / boundary | Risk / audit |
+|---|---|---|---|---|
+| ACT-CODE-001 | Code Studio | Open coding workspace | Screen and local state available | Low |
+| ACT-CODE-002 | Code Studio | Analyze selected JARVIS workspace | Explicit path scope; JARVIS repository boundary | Medium |
+| ACT-CODE-003 | Language Packs | View/select language pack | Pack manifest and support level visible | Low |
+| ACT-CODE-004 | Coding Agent | Explain selected source | Owner-authorized file scope; redact secrets | Low |
+| ACT-CODE-005 | Coding Agent | Generate code draft | Language/version selected; label unverified output | Medium |
+| ACT-CODE-006 | Coding Agent | Prepare file patch | Isolated branch/worktree and approved paths | Medium |
+| ACT-CODE-007 | Verification | Run approved code checks | Approved sandbox/toolchain; quotas and network policy active | Medium |
+| ACT-CODE-008 | Review | Accept/reject patch | Full diff and actual test results visible; high-risk changes require approval | High |
+| ACT-CODE-009 | Tutor | Start lesson/exercise | Selected language and learner level | Low |
+| ACT-CODE-010 | Experience | View/export/delete coding profile | Owner control; explicit deletion/export scope | Medium |
+| ACT-CODE-011 | Language Packs | Request new language/toolchain evaluation | Research and license review before installation | Low |
+
+These IDs are design references only. No actions are implemented.

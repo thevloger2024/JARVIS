@@ -27,3 +27,25 @@ Capture timestamp: 2026-12-24T16:55:02+05:30 (Asia/Kolkata). Reconstructed sessi
 | SRC-014 | https://developer.android.com/training/permissions/requesting-special | Android special permissions | Snippet only; page open failed |
 
 Unique domains counted: udgamlabs.com, github.com, developer.android.com, huggingface.co. Search snippets are not opened pages; page opens are not downloads or tests. Individual open times not exposed; session capture timestamp is used.
+
+
+## Coding-language research session — 2026-12-24T23:01:18+05:30
+
+### Successfully opened sources
+
+| ID | Exact URL | Title/publisher | Date/version observed | Evidence |
+|---|---|---|---|---|
+| SRC-015 | https://microsoft.github.io/language-server-protocol/ | Language Server Protocol — Microsoft | Specification 3.18 observed; individual server versions not pinned | Opened |
+| SRC-016 | https://tree-sitter.github.io/tree-sitter/ | Tree-sitter Introduction — Tree-sitter project | Current documentation viewed 2026-12-24; parser/grammar versions not pinned | Opened |
+| SRC-017 | https://docs.semgrep.dev/semgrep-ce-languages | Supported languages for Semgrep CE — Semgrep | Current support page viewed 2026-12-24; CLI version not pinned | Opened |
+| SRC-018 | https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/ | Supported languages and frameworks — GitHub CodeQL | Current support matrix viewed 2026-12-24; bundle version not pinned | Opened |
+| SRC-019 | https://github.com/github-linguist/linguist | Linguist — GitHub Linguist | Repository main page viewed 2026-12-24; commit/version not pinned | Opened |
+| SRC-020 | https://docs.openrewrite.org/reference/supported-languages | Supported languages — OpenRewrite | Page states language support as of June 2026 | Opened |
+
+### Session totals and cumulative evidence
+
+RS-20261224-004: 6 search queries; 6 distinct URLs successfully opened; no new search-only URLs retained; 5 newly observed domains (GitHub is a domain already present in the previous research record); 0 downloads; 0 code executions; 0 dependency installations/approvals; 0 model downloads/approvals; 0 Android builds/device benchmarks.
+
+Across the two recorded research groups on 2026-12-24: 24 search queries, 15 distinct opened URLs, 9 unique domains, 5 additional search-result-only URLs, 0 downloaded artifacts and 0 installed/approved dependencies or models. Older raw navigation not captured before these reconstructed sessions remains UNKNOWN_NOT_RECOVERABLE.
+
+Source evidence supports modular tool design, not universal language support. Exact versions, grammar/rule sub-licenses, runtime compatibility and device performance remain pending.

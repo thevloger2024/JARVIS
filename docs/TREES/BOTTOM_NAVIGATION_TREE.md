@@ -22,6 +22,7 @@ PRIMARY NAVIGATION — FIVE DESTINATIONS
     ├── Power & Background
     ├── Diagnostics & Recovery
     ├── Repository & Change History
+    ├── Code Studio & Learning (A-07)
     ├── Private Vault
     └── Settings / Help
 ~~~

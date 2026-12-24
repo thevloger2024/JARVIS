@@ -55,3 +55,18 @@ Capture time: 2026-12-24T16:55:02+05:30 (Asia/Kolkata). Some original chat times
 | JREQ-050 | Complete traceability from beginning | Requirement→research→source→decision→file→test→commit |
 
 | JREQ-051 | A-07 Coding / Development agent: extensible programming-language packs; safe isolated code authoring, build/lint/test and debugging; retain only verified, auditable coding lessons so capability improves with successful work. No unreviewed model-weight updates, self-modifying executable code or cross-repository learning/import. | Language-pack registry/contract, sandbox policy, reproducible build/test evidence, reviewed learning records and regression tests |
+
+| JREQ-051 | A-07 Coding Agent: explain, generate, refactor, debug, test and review code | Coding task tests, diff review and acceptance criteria |
+| JREQ-052 | Extensible catalog covering programming, scripting, markup, query, config and build DSLs | Catalog, pack IDs and extension workflow |
+| JREQ-053 | Every language pack has a complete versioned manifest and tool/license provenance | Pack template completeness and source/license review |
+| JREQ-054 | Detect project language, version, dialect, framework and build system | Mixed-language project fixture tests |
+| JREQ-055 | Use approved parsers/LSP/toolchains/formatters/linters/tests/debuggers in a sandbox | Exact toolchain commands and reproducible results |
+| JREQ-056 | Tutor mode explains and teaches code in Hindi, English and Hinglish | Lesson correctness and owner feedback |
+| JREQ-057 | Structured beginner-to-advanced curriculum and exercises | Curriculum completion and exercise test suite |
+| JREQ-058 | Coding experience grows only through verified task evidence | Per-language/version ledger and repeatable checks |
+| JREQ-059 | Store only approved/licensed/redacted learning; no automatic training on private code | Memory provenance, consent, export/delete and privacy tests |
+| JREQ-060 | Use a local code-capable model; no hosted inference or silent cloud fallback | Model provenance and network-blocked tests |
+| JREQ-061 | Run code in least-privilege isolated sandbox with resource/time/path/network caps | Sandbox escape, quota and network-denial tests |
+| JREQ-062 | Keep all other MARK repositories untouched | Repository scope and Git diff audit |
+| JREQ-063 | Maintain exact language/tool/grammar/rule/model source, version, license and checksum records | Reproducible pack provenance and license checks |
+| JREQ-064 | Report language/tool support with evidence-backed L0–L5 levels; no universal mastery claim | Version-scoped capability level and verification history |

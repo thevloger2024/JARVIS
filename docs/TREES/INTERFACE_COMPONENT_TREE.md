@@ -40,3 +40,15 @@ JARVIS UI ROOT
 ~~~
 
 Every component needs ownership, state contract, accessibility labels, test coverage and design tokens. Glass effects are never allowed to reduce contrast or obscure content. No futuristic or decorative-only component.
+
+
+## Coding and Tutor components (PLANNED)
+- Code task composer with explicit workspace selector and repository boundary.
+- Language/version/dialect selector with L0–L5 capability and unavailable reason.
+- Project language map and dependency/build overview.
+- Read-only source explanation and patch preview/diff viewer.
+- Sandboxed command/test runner with live bounded status and cancellation.
+- Compiler/lint/test/security result panel with exact command and exit code.
+- Tutor lesson card, code example, exercise, hint, solution and recap.
+- Experience profile chart/table with task evidence, version scope and export/delete controls.
+- Blocked/unsupported/toolchain-missing states; never fabricate a compiler or green test badge.

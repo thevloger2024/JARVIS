@@ -87,3 +87,15 @@ JARVIS ANDROID APP
 ~~~
 
 Every screen also needs loading, empty, error, offline, permission-required, limited and success states where applicable. See UI_INFORMATION_ARCHITECTURE.md.
+
+
+## 15. Code Studio & Learning (A-07) — PLANNED
+- Coding dashboard: task intake, workspace boundary, selected language/version and truthful agent state.
+- Project overview: detected languages, frameworks, build systems, dependency manifests and available tests.
+- Language Pack Catalog: search/filter by language family, dialect, version and verified capability level L0–L5.
+- Code workspace: explanation, draft generation, patch preview, changed-file list and safe apply/rollback path.
+- Verification: formatter, linter, type-check, compiler/build, test and security results with exact command/exit status.
+- Tutor: beginner/intermediate/advanced lessons, Hindi/English/Hinglish explanation, examples, exercises, hints and solutions.
+- Experience: per-language/version skill profile, verified task evidence, known limitations and owner-controlled export/delete.
+
+No screen can show a pack as installed or VERIFIED unless its actual manifest, toolchain and tests support that state.

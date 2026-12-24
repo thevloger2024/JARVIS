@@ -34,3 +34,23 @@ This file is the mandatory entry point for every AI agent working in MARK 37 —
 20. Trace every feature: owner request → requirement → research/source → decision → page/action → agent/service/model/tool → files → tests → change → commit/PR/release.
 21. When documents conflict, follow the conflict-resolution order in `docs/AI_AGENT_START_HERE.md`; do not guess. Record a dated correction rather than rewriting append-only history.
 22. The proposed Android source/file tree is not an instruction to create empty directories or select unapproved frameworks. Read the coding plan and tool research before selecting any runtime.
+13. Android behavior respects OS/OEM restrictions and permissions.
+14. Measure CPU/RAM/battery/wake/network costs.
+15. If blocked, document exact limitation and fallback; never fake functionality.
+16. Record every research query/session/source/tool version (or VERSION_UNAVAILABLE).
+17. Count opened URLs, search-only URLs and domains separately.
+18. Never backdate reconstructed records; use UNKNOWN_NOT_RECOVERABLE for missing historical times.
+19. Research does not equal approval or installation.
+20. Trace every feature: requirement → research → source → decision → files → tests → commit/PR.
+
+
+## A-07 Coding Agent and Language Pack rules
+
+21. Treat the coding subsystem as PLANNED until source code, local model, sandbox and toolchains are actually implemented and verified.
+22. Use the canonical catalog and pack manifest; every claim is scoped to language/version/dialect/toolchain and L0–L5 evidence level.
+23. Separate code generation from execution. Missing compiler/test runner means UNVERIFIED, never PASS.
+24. Run commands only through approved, least-privilege sandbox adapters; no arbitrary host shell, credential/Vault access, workspace escape or silent network.
+25. Do not install/download code models, parsers, language servers, compilers, packages or examples without exact license/version/resource review and owner approval.
+26. Coding memory may contain only source-linked, licensed, owner-authorized and privacy-redacted learning records; no automatic fine-tuning on private code.
+27. JARVIS may manage only its own repository. Do not inspect, modify, copy from or use another MARK repository as an implementation source.
+28. Tutor explanations must be accurate, language/version scoped and distinguish examples from tested code.
