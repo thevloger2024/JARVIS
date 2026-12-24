@@ -95,3 +95,15 @@ Current documentation-completion sync is recorded after the commit SHA is known 
 - Compatibility documentation commit: `e5ded7084234ddba2fd119b02cd787ecfebcd011`, followed by a documentation/log-alignment commit (see branch head).
 - Scope: Android API21–37 matrix, POCO M6 5G first-device audit, local AI device gate, JREQ-066 and aligned docs/registries/logs.
 - Pull request to be recorded after PR creation. Main remains untouched; no force push, reset or destructive operation.
+
+
+## 2026-12-25 — Pull Request #5: POCO M6 5G / Android API compatibility
+
+- PR: https://github.com/thevloger2024/JARVIS/pull/5
+- Title: docs: add Android compatibility with POCO M6 5G priority
+- State at creation: OPEN / NOT MERGED; base branch main.
+- Base SHA: `e76ea52c3835f7bcab88f6cac1624f60426fcc39`.
+- Branch: `research/google-ai-studio-android-deep-dive-2026-12-24`; head SHA at PR creation: `32d27a0afdddbac9a4688bf43c0783127321364d`.
+- PR at creation: 20 changed files; 360 additions / 34 deletions; 2 documentation commits.
+- Main ref remained at the above base SHA during verification. No main write, force-push or reset.
+- Only JARVIS was changed; no other MARK repository was accessed.
