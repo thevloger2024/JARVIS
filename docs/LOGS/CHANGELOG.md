@@ -38,3 +38,8 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Main documentation commit: 51f2538f75e6024dfea4fbebe13fe5a27475c0b2.
 - Verification: recursive tree 91 file blobs / 17 directory entries (not truncated); 24 subsystem trees; 50 requirement rows; all new paths present; relative Markdown links resolve to existing files or directories.
 - Scope: documentation/governance only. No Android source/build/APK/models/dependencies added; app tests were not run.
+
+
+## 2026-12-24T19:19:11.888+05:30 — Master checklist/status correction
+- Updated the combined specification's stale repository/tree bootstrap status and checkboxes to reflect verified main-branch facts.
+- Explicitly kept automated documentation validation, owner UI review, Android source/build and app tests incomplete.

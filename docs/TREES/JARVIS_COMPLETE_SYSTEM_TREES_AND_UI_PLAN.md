@@ -1091,19 +1091,19 @@ The detailed tree is the minimum documentation baseline; add a new document when
 
 # 21. Repository Bootstrap Acceptance Checklist
 
-- [ ] New independent JARVIS repository created with owner-selected name and visibility.
+- [x] New independent JARVIS repository created with owner-selected name and visibility; main branch and commits verified.
 - [ ] No other repository was modified or used as a code/data source.
-- [ ] All owner-approved requirements from the JARVIS planning conversation captured.
+- [x] All owner-approved requirements captured to date; JREQ-001 through JREQ-050 are recorded and cross-referenced. Future approved requirements must be appended.
 - [ ] Original Master Blueprint and current system tree plan indexed as project planning sources.
 - [ ] Exact source catalog and research register initialized.
 - [ ] Tool/framework/SDK evaluation register initialized.
 - [ ] Feature, agent, model, dependency, permission, API/network and data-lineage registries initialized.
-- [ ] UI page/button/component trees and all system trees committed.
+- [x] Dedicated system trees and the requirement crosswalk committed on main: 24 subsystem trees plus the index and crosswalk; screen-by-screen owner review remains open.
 - [ ] Initial baseline, decision, session, change, testing and version logs initialized.
 - [ ] Initial empty model inventory explicitly recorded if no model is approved yet.
 - [ ] Protected branch, review requirements and secret scanning configured after researching the exact platform settings.
-- [ ] Documentation validation/checklist created and run.
-- [ ] Initial commit SHA and timestamp recorded.
+- [~] Manual tree/path/link/crosswalk validation run; executable documentation validator remains NOT IMPLEMENTED.
+- [x] Initial bootstrap commit SHA and timestamp recorded in the repository logs.
 
 **Important:** This specification and starter pack are planning assets only. They do not prove a JARVIS repository exists or that application code/features have been implemented.
 
@@ -1112,3 +1112,15 @@ The detailed tree is the minimum documentation baseline; add a new document when
 This correction supersedes only the bootstrap-status statements above that were true when the specification was originally authored. The independent repository now exists at https://github.com/thevloger2024/JARVIS, and this specification is committed on its main branch. The repository documentation baseline and dedicated tree documents are being completed as a documentation-only step.
 
 The Android application source tree, AndroidManifest, Gradle build, APK, runtime services, UI implementation, approved/installed model weights and app tests remain NOT STARTED. The proposed source tree above is still a plan, not an existing directory layout. Do not interpret a committed tree document as implemented software.
+
+
+## 23. Tree coverage and repository checklist correction — 2026-12-24T19:19:11.888+05:30
+
+This section supersedes the older 13-tree inventory and unchecked repository/tree-bootstrap boxes in Sections 20–21 where they conflict with the current repository state.
+
+- The JARVIS repository exists at https://github.com/thevloger2024/JARVIS; the current main branch is verified.
+- The documentation baseline now contains 24 dedicated subsystem tree documents, a canonical tree index and a crosswalk for all 50 recorded owner requirements (JREQ-001–JREQ-050).
+- The dedicated trees cover UI/navigation/actions/components, agents, proposed source layout, runtime/services, permissions, models/data, notifications, power, recovery, tests, tasks, phone/device capabilities, security/privacy, voice/audio/languages, memory/knowledge, network/MCP/tools, database/storage lifecycle, observability/error/audit, build/release, compatibility/accessibility and project isolation/governance.
+- Manual repository-tree, required-path, requirement-row and relative-link checks were performed after the tree commit. An automated documentation validator has NOT been implemented.
+- This remains a documentation-only milestone. Android source, manifest, build files, APK, runtime, model downloads/installs and app tests are still NOT STARTED.
+- The owner must still review the screen hierarchy and UI screen by screen before UI implementation; device/toolchain research and implementation approvals remain open.

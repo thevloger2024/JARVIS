@@ -74,3 +74,13 @@
 - App build/lint/unit/integration/device tests: NOT RUN — no Android app source/build files exist.
 - Safety: no other MARK repository read or modified; no source, data, model, asset, dependency or workflow copied from another project.
 - Rollback: revert the documentation commit(s) only; never reset or force-push main.
+
+
+## AUDIT-0008 — Master specification bootstrap checklist correction
+- Timestamp: 2026-12-24T19:19:11.888+05:30 (Asia/Kolkata).
+- Before: the master specification header and development sequence had been corrected, but its original bootstrap checklist still showed repository creation, tree commitment and initial commit as unchecked.
+- After: verified bootstrap/tree items checked; manual validation recorded separately from the still-unimplemented automated validator; owner UI review and Android implementation remain open.
+- File changed: docs/TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md plus changelog, testing, session and Git sync logs.
+- Branch: main; parent commit: 21f9ff60848dc4ddc46fe3751e65f8c11d713834.
+- Scope: JARVIS docs only; no application code or other MARK repository touched.
+- App tests: NOT RUN — no Android source/build exists.

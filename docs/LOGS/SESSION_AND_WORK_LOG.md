@@ -29,3 +29,10 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Post-commit verification: 91 blobs / 17 directories; tree not truncated; 24 subsystem trees; 50 requirement rows; no missing new paths; all reviewed relative links resolve to files or directories.
 - Application status: still planning only; no Android source, build, APK, model install or app tests.
 - Scope: JARVIS only; no other MARK repository modified; no external project code/data/assets/workflows copied.
+
+
+## SESSION-2026-12-24-004 — final specification consistency review
+- Captured at: 2026-12-24T19:19:11.888+05:30.
+- Reviewed master specification after tree expansion; corrected remaining stale bootstrap checkboxes and appended a superseding coverage/status note.
+- App implementation and automated docs validator remain NOT STARTED; UI owner review remains open.
+- Main branch parent before correction: 21f9ff60848dc4ddc46fe3751e65f8c11d713834. This is a documentation-only follow-up.
