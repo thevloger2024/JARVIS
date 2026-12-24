@@ -47,3 +47,16 @@ Result: documentation baseline only; implementation unstarted.
 - Master specification status header: PASS; committed documentation vs unimplemented Android app is distinguished.
 - Repository/tree bootstrap checklist: PASS; completed repository/tree items are checked; automated validator and owner visual review remain explicitly open.
 - Documentation coverage and app status: no change; 24 trees / 50 requirements; no Android app build/tests claimed.
+
+
+## DOC-VERIFY-2026-12-24-005 — Full repository content audit (2026-12-24T19:41:20+05:30)
+- Snapshot: main commit `3eef105a10a06646dc0298198cbd0804e5464733`; recursive tree: PASS, 91 file blobs / 17 directories / not truncated.
+- File content review: PASS; all 91 baseline file blobs were fetched and inspected.
+- Canonical tree index: PASS; 24 dedicated subsystem rows.
+- Requirement crosswalk: PASS; 50 unique IDs (JREQ-001–JREQ-050), no missing IDs.
+- Key Markdown link sweep: PASS; README.md, docs/INDEX.md, TREES/00_TREE_INDEX.md, combined specification, FILE_TREE.md, BUG_HISTORY.md, CHANGELOG.md, CHANGE_AUDIT.md, TESTING_HISTORY.md, GIT_SYNC_HISTORY.md and ROADMAP.md each had zero unresolved local targets.
+- Status consistency: FOUND AND CORRECTED ON AUDIT BRANCH; master spec's duplicate file tree, legacy tree list and bootstrap checklist were aligned to current evidence.
+- Defect history: DOC-001–DOC-003 resolution evidence appended; DOC-004 records the additional specification consistency issue and its branch fix.
+- Branch protection / CI: NOT PASS; main reported `protected: false`, no push workflow runs or status checks returned. These controls remain open.
+- Android build/lint/unit/integration/instrumentation/real-device tests: NOT RUN — no Android application source/build files exist. This is not an app test pass.
+- Branch: `audit/repository-content-review-2026-12-24`; merge pending owner review.
