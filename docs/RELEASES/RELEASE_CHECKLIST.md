@@ -17,3 +17,15 @@ Status: NOT RELEASE-READY; there is no Android application or release artifact.
 - [ ] Owner explicitly approves release and distribution channel.
 
 Do not create a release, APK, tag or production deployment before the gates are met.
+
+
+## Google AI Studio source and Android app checks
+- [ ] The project was created with the explicit native Android app option and is Kotlin/Jetpack Compose, not a web app/WebView.
+- [ ] The generated source tree and every generated dependency/manifest/configuration change were reviewed.
+- [ ] AI Studio two-way sync/export used a JARVIS-only feature branch. ZIP fallback was reviewed locally if safe branch selection was unavailable.
+- [ ] No direct-to-main sync, unknown-file overwrite, destructive reset or other-MARK repository operation occurred.
+- [ ] No Firebase AI Logic, Gemini API call, Firestore, Auth, Cloud Run, telemetry or silent cloud fallback was added to the baseline.
+- [ ] Package/application ID, SDK, Kotlin, AGP, Gradle wrapper, dependencies and licenses are pinned and approved.
+- [ ] Clean Android build and lint/unit/UI/integration evidence is recorded from the exported/synced source.
+- [ ] AI Studio emulator evidence is separated from actual target-device evidence.
+- [ ] Signing keys and Play publishing credentials remain outside Git; no public release without owner approval.

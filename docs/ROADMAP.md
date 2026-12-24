@@ -1,27 +1,38 @@
 # JARVIS Roadmap
-Status: PLANNED; sequence may change only through a logged owner-approved decision.
 
-1. Documentation and governance baseline — 25 subsystem trees and the JREQ-001–051 crosswalk were verified on 2026-12-24; keep these documents current. Owner review remains open.
-2. Target-device audit and Android toolchain research — no build selected yet.
-3. Screen-by-screen wireframes and owner review — before app-wide UI coding.
-4. Minimal Android shell, navigation, local data and audit foundation.
-5. Permission Center, lifecycle, power modes and diagnostics foundation.
-6. Offline multilingual text/voice and main assistant/orchestrator.
-7. Mobius (A-01) and specialist agent contracts incrementally.
-8. A-07 Coding / Development: build the approved language-pack registry and sandboxed authoring/build/lint/test workflow only after toolchain, license, security and device-fit research; retain verified coding lessons with review and regression evidence.
-9. Notifications, tasks, memory, model manager and supported phone adapters.
-10. Secure vault, recovery, controlled self-repair and own-repository sync.
-11. Regression, security, privacy, battery, language and real-device verification.
-12. First Android release after owner acceptance.
-13. Windows companion planning and implementation only after Android stability.
+**Status:** PLANNED; no Android application has been generated or built.  
+**Canonical implementation plan:** [Google AI Studio Android App Master Plan](ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md).  
+**Copy-paste starter:** [Google AI Studio Master Build Prompt](ANDROID/GOOGLE_AI_STUDIO_MASTER_BUILD_PROMPT.md).  
+**Acceptance gates:** [Android Implementation Acceptance Matrix](ANDROID/ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md).
 
-No phase is complete solely because its document exists. Advancement requires evidence in TESTING_HISTORY.md and owner acceptance where required.
+## Phase sequence
 
+1. **P0 — Plan, device and toolchain gate:** owner review; current phone/API/OEM audit; inspect Google AI Studio Build mode options; select/pin package, SDK, Kotlin, AGP, Gradle and approved dependencies only after evidence.
+2. **P1 — Native shell:** Kotlin/Jetpack Compose entry point, restrained Liquid Glass design system, onboarding, language preference, Home, Settings, navigation and honest unavailable states. No microphone, model or cloud inference.
+3. **P2 — Local data:** repository interfaces, local persistence, preferences, migrations, task IDs and privacy/audit boundaries. No remote sync.
+4. **P3 — Permission Center:** explain/request/recheck/revoke/denied fallback for actual implemented features. Just-in-time permission requests only.
+5. **P4 — Assistant foundation:** typed input, language/script normalization, deterministic intent and policy flow, tasks, approval gates and result/error states.
+6. **P5 — Local AI:** candidate review, runtime/model adapter, manifests, checksums, lazy load/unload, resource governor and blocked-network proof. No hosted inference.
+7. **P6 — Voice:** visible push-to-talk, local ASR/TTS, interruption and Hindi/English/Hinglish acceptance. Wake word remains a later opt-in research item.
+8. **P7 — Agents and A-07:** Agent Manager, Mobius (A-01), specialist contracts, A-07 language packs and verified coding lessons; all toolchains must be separately approved and sandboxed.
+9. **P8 — Phone/device/notification/memory:** only supported device adapters, user-enabled Notification Listener, exposed source actions and user-controlled local memory.
+10. **P9 — Power, Vault and recovery:** five power modes, Android Keystore/secure storage boundary, diagnostics and JARVIS-only safe recovery/self-repair.
+11. **P10 — Hardening and release:** accessibility, regression, security, network-block, SBOM/licenses, privacy, battery and actual-device checks; release only after explicit owner approval.
+12. **Windows companion:** separate future plan after Android stability and owner acceptance.
 
-## Coding agent and language learning expansion — 2026-12-24
+## Google AI Studio workflow gates
 
-- Added A-07 Coding Agent, three coding subsystem trees and the Language Pack Manager specification.
-- Added the extensible language inventory and pack template; all entries remain L0 / catalog-only.
-- Added tutor mode, curriculum and a verified-experience ledger; no coding experience is claimed yet.
-- Next: research a suitable local coding model and sandbox/toolchain feasibility; then evaluate the P0 language packs without installing unapproved dependencies.
-- Coding subsystem implementation is not started; Android-first resource and privacy constraints remain mandatory.
+- Every phase starts with a limited prompt and defined exit tests; do not ask the generator to implement all phases at once.
+- Use the explicit native Android option, inspect every generated file and dependency, and review the complete diff.
+- GitHub sync targets a dedicated JARVIS feature branch only; ZIP export/local Git review is the fallback.
+- AI Studio emulator preview is not proof of physical-device behavior. Exported source must pass reproducible build and test gates.
+- Do not enable Firebase AI Logic, hosted Gemini inference, Firestore/Auth, Cloud Run, analytics or silent telemetry in the baseline.
+
+## Project documentation coverage
+
+- Dedicated subsystem trees: 28 (rows 01–28 in `TREES/00_TREE_INDEX.md`).
+- Owner requirements: 65 unique IDs (JREQ-001–JREQ-065).
+- The 25–27 tree rows are the three focused A-07 coding maps; row 28 is Android implementation / AI Studio delivery.
+- A document, prompt, generated screenshot or AI Studio “success” message does not complete a phase. Evidence belongs in TESTING_HISTORY.md and the feature registry.
+
+All work remains PLANNED until code, tests and target-device evidence support a state change.

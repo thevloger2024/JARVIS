@@ -49,3 +49,28 @@ RS-20261224-004: 6 search queries; 6 distinct URLs successfully opened; no new s
 Across the two recorded research groups on 2026-12-24: 24 search queries, 15 distinct opened URLs, 9 unique domains, 5 additional search-result-only URLs, 0 downloaded artifacts and 0 installed/approved dependencies or models. Older raw navigation not captured before these reconstructed sessions remains UNKNOWN_NOT_RECOVERABLE.
 
 Source evidence supports modular tool design, not universal language support. Exact versions, grammar/rule sub-licenses, runtime compatibility and device performance remain pending.
+
+## Google AI Studio Android application planning — 2026-12-24T23:40:09+05:30
+
+### Successfully opened sources (5)
+
+| ID | Exact URL | Title/publisher | Date/version observed | Evidence |
+|---|---|---|---|---|
+| SRC-021 | https://aistudio.google.com/docs/aistudio-build-mode | Build mode — Google AI Studio | Current documentation viewed 2026-12-24 | Opened; native Android/Kotlin/Compose workflow, emulator/device, GitHub sync and ZIP export |
+| SRC-022 | https://firebase.google.com/docs/ai-assistance/ai-studio-integration | Firebase integration for AI Studio Android apps — Firebase | Current documentation viewed 2026-12-24 | Opened; documents optional AI Logic/App Check/Firestore/Auth integration; not approved for JARVIS baseline |
+| SRC-023 | https://codelabs.developers.google.com/build-with-ai/build-and-publish-android-app-with-ai-studio?hl=en | Build and publish an Android app with AI Studio — Google Codelabs | Current codelab viewed 2026-12-24 | Opened; Build an Android app option, emulator and device flow |
+| SRC-024 | https://developers.googleblog.com/build-full-stack-android-apps-with-gemini-in-google-ai-studio/?linkId=64453150 | Build full-stack Android apps with Gemini in Google AI Studio — Google Developers Blog | Published 2026-11-17 | Opened; current feature context |
+| SRC-025 | https://docs.cloud.google.com/gemini/platform/models/start/api-keys?hl=en | Gemini API keys — Google Cloud | Current documentation viewed 2026-12-24 | Opened; API key safety; reinforces no API secrets in a distributed app |
+
+### Search-result-only Android platform sources (6; page opens not completed)
+
+| ID | Exact URL | Title / publisher | Evidence |
+|---|---|---|---|
+| SRC-026 | https://android-developers.googleblog.com/2026/05/build-android-apps-google-ai-studio.html | Build Android apps with Google AI Studio — Android Developers Blog | Search result only; not counted as an opened page |
+| SRC-027 | https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start | Foreground service background-start restrictions — Android Developers | Search snippet only; page open failed |
+| SRC-028 | https://developer.android.com/training/monitoring-device-state/doze-standby | Doze and App Standby — Android Developers | Search snippet only; page open failed |
+| SRC-029 | https://developer.android.com/reference/android/service/notification/NotificationListenerService | NotificationListenerService — Android Developers | Search snippet only in this research session; exact API reference separately appears as opened SRC-010 in earlier session |
+| SRC-030 | https://developer.android.com/develop/ui/compose/notifications/notification-permission | Notification runtime permission — Android Developers | Search snippet only; page open failed |
+| SRC-031 | https://developer.android.com/develop/background-work/services/fgs/changes | Foreground service changes — Android Developers | Search snippet only; page open failed |
+
+These sources inform the proposed development workflow and Android constraints only. They do not establish a selected package ID, SDK/Gradle/Kotlin version, dependency, model, permission, build, or release.

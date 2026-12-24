@@ -43,3 +43,10 @@ Before coding: confirm device/OS audit; choose package and build toolchain; appr
 ## Coding Agent architecture extension (A-07) — PLANNED
 
 A-07 sits above modular Language Pack and tool adapters. It uses project discovery, language/version detection, code planning, local code-model inference (model not selected), parser/LSP navigation, approved compiler/interpreter/test tools, an isolated code sandbox, diff review and an evidence-backed tutor/experience service. Code generation and code execution are separate trust boundaries. The toolchain is deny-by-default for network access and has no access to Vault/credentials. See the three coding trees and docs/CODING. No coding implementation, model or toolchain is installed.
+
+## Native Android / Google AI Studio development architecture — PLANNED
+- The app is a native Kotlin + Jetpack Compose Android product. Google AI Studio Build mode is a development-time authoring, generation and preview tool; it is not a runtime service inside the installed APK.
+- Source flow: owner-approved phase → AI Studio Android generation → full source/manifest/Gradle/dependency review → emulator preview → reviewed GitHub sync to a dedicated JARVIS branch or ZIP export/local Git import → clean Android Studio/Gradle build and tests → PR review.
+- The app uses local-first repositories, project-owned orchestration and on-device model adapters. Hosted Gemini inference, Firebase AI Logic, cloud Auth/Firestore, Cloud Run, analytics and silent telemetry are not part of the initial architecture.
+- Code-generation and execution remain separate trust boundaries. AI Studio must not receive permission to sync directly to main or silently install unreviewed dependencies.
+- The detailed stage gates are in [Google AI Studio Android App Master Plan](ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md) and the [acceptance matrix](ANDROID/ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md).

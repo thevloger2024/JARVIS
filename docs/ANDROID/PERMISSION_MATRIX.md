@@ -17,3 +17,11 @@
 | Full device reboot | No general ordinary-app permission | Not promised | JARVIS-only recovery |
 
 JARVIS cannot create or force-grant Android permissions. It may explain, request via system UI, deep-link, recheck and offer fallback. Use least privilege and just-in-time requests.
+
+
+## API-version / lifecycle notes for implementation review
+- Android 12 / API 31+: background foreground-service starts are restricted with documented exemptions; design foreground/user-visible work first.
+- Android 13 / API 33+: POST_NOTIFICATIONS is a runtime permission for ordinary notifications. It is distinct from notification-listener special access.
+- Android 14 / API 34+: foreground-service types and their applicable permissions/while-in-use checks must be declared and satisfied. A microphone FGS is not a bypass for background microphone restrictions.
+- NotificationListenerService: user must grant notification access in Settings. The source notification must expose the specific action before JARVIS can invoke open/dismiss/reply.
+- Recheck exact current targetSdk, target device and official Android policy before implementation; no current API level or permission is selected by this planning document.

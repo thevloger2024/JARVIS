@@ -96,3 +96,27 @@ Result: documentation baseline only; implementation unstarted.
 - Research: SRC-015–SRC-020 added; cumulative recorded research 24 queries / 15 opened URLs / 9 domains / 5 search-only URLs.
 - App implementation tests: NOT RUN — no Android app source/build exists. No compilers, code models, language servers, parsers or sandbox were installed.
 - Final recursive tree/link/JREQ validation is pending after the branch commit; no PASS is recorded in advance.
+
+
+## DOC-VERIFY-2026-12-24-008 — Google AI Studio Android planning pre-commit checks (2026-12-24T23:44:04+05:30)
+- Research provenance: PASS; SRC-021–SRC-025 are opened official Google sources, SRC-026–SRC-031 are explicitly marked search-result-only snippets; RS-20261224-005 distinguishes opened sources from snippets.
+- Scope boundary: PASS; AI Studio is development-time only; Firebase AI Logic/hosted Gemini inference and silent fallback remain prohibited in the app baseline.
+- Android implementation plan: PRESENT; P0–P10 phases, native Kotlin/Compose target, local-first architecture, staged GitHub/ZIP workflow, OS permissions, power, voice, security, test and release gates recorded.
+- Starter prompt: PRESENT; P1 only, no unreviewed runtime/model/permission/cloud integration.
+- Acceptance matrix: PRESENT; emulator/physical device, screen, permission, OS/OEM, network, security and release checks.
+- Requirement/tree/index alignment: pending until complete recursive-tree and unique-ID validation after atomic branch commit.
+- Link/index audit: pending post-commit.
+- Android source/build/APK/AAB/emulator/physical-device tests: NOT RUN — this work is documentation/research only. Not an app test pass.
+
+
+## DOC-VERIFY-2026-12-24-009 — Final Google AI Studio Android plan audit (2026-12-24T23:47:27+05:30)
+- Recursive tree: PASS; 106 file blobs / 18 directory entries; truncated=false.
+- New plan files: PASS; master plan, P1 starter prompt, acceptance matrix and Android implementation tree all exist.
+- Tree count and uniqueness: PASS; 28 rows, IDs 01–28, no duplicates.
+- Requirement count and uniqueness: PASS; owner register and system matrix both contain 65 unique IDs, JREQ-001–JREQ-065, no duplicates.
+- Docs index coverage: PASS; 99 tracked docs files (excluding the index itself), zero missing files, zero stale targets.
+- Relative Markdown links across the 40 changed files: PASS; zero unresolved targets.
+- Network policy cross-check: PASS; hosted AI inference remains PROHIBITED; Firebase AI Logic/Gemini inference are excluded from baseline.
+- Research evidence: PASS; 5 opened official Google/Cloud sources plus 6 Android source snippets explicitly marked search-only; no snippet is counted as an opened page.
+- Pull Request #4: PASS; open/unmerged, based on current main; main SHA unchanged.
+- Android build/lint/unit/UI/integration/emulator/physical-device tests: NOT RUN — no application source/build was created. Documentation validation is not an app test.

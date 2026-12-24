@@ -4,13 +4,12 @@ All documents are planning, research, governance or operational records unless t
 
 ## Onboarding and authority
 - [AI-agent start guide — canonical reading order, file ownership and conflict rules](AI_AGENT_START_HERE.md)
-- [Master plan](MASTER_PLAN.md) is the project vision; use specialized plans and trees for detail.
-- [Root AI instructions](../AGENTS.md) and [project hard rules](../PROJECT_RULES.md) apply before every task.
-
-## Core
-- [Coding-agent language packs and verified-learning plan](CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md)
+- [Root AI instructions](../AGENTS.md)
+- [Project hard rules](../PROJECT_RULES.md)
 - [Master plan](MASTER_PLAN.md)
-- [Requirements](REQUIREMENTS.md)
+
+## Core project documents
+- [Requirements summary](REQUIREMENTS.md)
 - [Architecture](ARCHITECTURE.md)
 - [UI information architecture](UI_INFORMATION_ARCHITECTURE.md)
 - [Roadmap](ROADMAP.md)
@@ -19,18 +18,28 @@ All documents are planning, research, governance or operational records unless t
 - [Version history](VERSION_HISTORY.md)
 - [Licenses and attributions](../LICENSES_AND_ATTRIBUTIONS.md)
 
+## Google AI Studio / Android implementation
+- [Google AI Studio Android app master plan](ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md)
+- [Google AI Studio master build prompt — P1 only](ANDROID/GOOGLE_AI_STUDIO_MASTER_BUILD_PROMPT.md)
+- [Android implementation acceptance matrix](ANDROID/ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md)
+- [Android implementation / AI Studio delivery tree](TREES/ANDROID_IMPLEMENTATION_TREE.md)
+- [Device compatibility](ANDROID/DEVICE_COMPATIBILITY.md)
+- [Device audit template](ANDROID/DEVICE_AUDIT_TEMPLATE.md)
+- [Permission matrix](ANDROID/PERMISSION_MATRIX.md)
+- [Android lifecycle/background plan](ANDROID/ANDROID_LIFECYCLE_AND_BACKGROUND_PLAN.md)
+
 ## Coding agent and language packs
 - [A-07 Coding Agent and Learning Plan](CODING/CODING_AGENT_AND_LEARNING_PLAN.md)
-- [Extensible Language Pack Catalog](CODING/LANGUAGE_PACK_CATALOG.md)
+- [Coding language packs and verified-learning plan](CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md)
+- [Language Pack Catalog](CODING/LANGUAGE_PACK_CATALOG.md)
 - [Language Pack Specification Template](CODING/LANGUAGE_PACK_SPEC_TEMPLATE.md)
 - [Coding Experience Ledger Template](CODING/CODING_EXPERIENCE_LEDGER_TEMPLATE.md)
+- [Combined A-07 coding overview](TREES/CODING_AGENT_LANGUAGE_PACK_TREE.md)
 
 ## Trees and coverage
-- [Tree index — canonical map of all 25 subsystem trees](TREES/00_TREE_INDEX.md)
-- [System coverage matrix — JREQ-001 through JREQ-051](TREES/SYSTEM_COVERAGE_MATRIX.md)
-- [Tree index — canonical map of all 27 subsystem trees](TREES/00_TREE_INDEX.md)
-- [System coverage matrix — JREQ-001 through JREQ-064](TREES/SYSTEM_COVERAGE_MATRIX.md)
-- [Combined complete system/UI specification](TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
+- [Tree index — 28 subsystem trees](TREES/00_TREE_INDEX.md)
+- [Requirement coverage matrix — JREQ-001 through JREQ-065](TREES/SYSTEM_COVERAGE_MATRIX.md)
+- [Combined system/UI specification](TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
 - [Page tree](TREES/PAGE_TREE.md)
 - [Bottom navigation tree](TREES/BOTTOM_NAVIGATION_TREE.md)
 - [Button/action tree](TREES/BUTTON_ACTION_TREE.md)
@@ -51,17 +60,17 @@ All documents are planning, research, governance or operational records unless t
 - [Power/sleep tree](TREES/POWER_TREE.md)
 - [Observability/error/audit tree](TREES/OBSERVABILITY_ERROR_AUDIT_TREE.md)
 - [Recovery/self-repair tree](TREES/RECOVERY_TREE.md)
-- [Build/CI/release tree](TREES/BUILD_RELEASE_DELIVERY_TREE.md)
+- [Build/CI/release/delivery tree](TREES/BUILD_RELEASE_DELIVERY_TREE.md)
 - [Compatibility/accessibility tree](TREES/COMPATIBILITY_ACCESSIBILITY_TREE.md)
 - [Governance/repository isolation tree](TREES/PROJECT_GOVERNANCE_ISOLATION_TREE.md)
-- [Test/quality tree](TREES/TEST_TREE.md)
-- [Coding-agent language-pack tree](TREES/CODING_AGENT_LANGUAGE_PACK_TREE.md)
-- [Coding agent tree](TREES/CODING_AGENT_TREE.md)
+- [A-07 coding agent tree](TREES/CODING_AGENT_TREE.md)
 - [Language pack manager tree](TREES/CODING_LANGUAGE_PACK_TREE.md)
 - [Coding experience/tutor tree](TREES/CODING_EXPERIENCE_TREE.md)
+- [Test/quality tree](TREES/TEST_TREE.md)
+- [Android implementation / AI Studio delivery tree](TREES/ANDROID_IMPLEMENTATION_TREE.md)
 
 ## Registries
-- [Owner requirements](REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md)
+- [Owner requirements — canonical](REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md)
 - [Decision log](LOGS/DECISION_LOG.md)
 - [Feature registry](REGISTRIES/FEATURE_REGISTRY.md)
 - [Agent registry](REGISTRIES/AGENT_REGISTRY.md)
@@ -87,15 +96,11 @@ All documents are planning, research, governance or operational records unless t
 - [Research artifact index](RESEARCH/RESEARCH_ARTIFACT_INDEX.md)
 - [Research backlog](RESEARCH/RESEARCH_BACKLOG.md)
 
-## Android, data and feature plans
-- [Device compatibility](ANDROID/DEVICE_COMPATIBILITY.md)
-- [Device audit template](ANDROID/DEVICE_AUDIT_TEMPLATE.md)
-- [Permission matrix](ANDROID/PERMISSION_MATRIX.md)
-- [Lifecycle/background plan](ANDROID/ANDROID_LIFECYCLE_AND_BACKGROUND_PLAN.md)
-- [Database schema plan](DATA/DATABASE_SCHEMA.md)
-- [Voice/language](VOICE/VOICE_AND_LANGUAGE_PLAN.md)
+## Android and feature plans
+- [Database schema](DATA/DATABASE_SCHEMA.md)
+- [Voice and language](VOICE/VOICE_AND_LANGUAGE_PLAN.md)
 - [Notifications](NOTIFICATIONS/NOTIFICATION_PLAN.md)
-- [Power](POWER/POWER_MANAGEMENT_PLAN.md)
+- [Power management](POWER/POWER_MANAGEMENT_PLAN.md)
 - [Security](SECURITY/SECURITY_PLAN.md)
 - [Recovery/reboot](RECOVERY/RECOVERY_AND_REBOOT_PLAN.md)
 - [Self-repair](SELF_REPAIR/SELF_REPAIR_PLAN.md)
@@ -106,7 +111,7 @@ All documents are planning, research, governance or operational records unless t
 - [JARVIS Git and branch policy](REPOSITORY/GIT_POLICY.md)
 
 ## Logs
-- [Full repository file/blob audit manifest](LOGS/REPOSITORY_AUDIT.md)
+- [Repository file/blob audit manifest](LOGS/REPOSITORY_AUDIT.md)
 - [Initial baseline](LOGS/INITIAL_BASELINE.md)
 - [Session/work log](LOGS/SESSION_AND_WORK_LOG.md)
 - [Changelog](LOGS/CHANGELOG.md)
@@ -117,4 +122,4 @@ All documents are planning, research, governance or operational records unless t
 - [Recovery history](LOGS/RECOVERY_HISTORY.md)
 - [Git sync history](LOGS/GIT_SYNC_HISTORY.md)
 - [Release history](LOGS/RELEASE_HISTORY.md)
-- [Version history index](LOGS/VERSION_HISTORY.md)
+- [Version history pointer](LOGS/VERSION_HISTORY.md)

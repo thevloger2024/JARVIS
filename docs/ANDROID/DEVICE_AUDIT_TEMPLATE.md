@@ -14,3 +14,13 @@ Capture:
 - Reproducible commands/screenshots, local time, tool versions and owner consent.
 
 Never claim compatibility from a guessed device profile. Keep personal identifiers out of public logs.
+
+
+## Google AI Studio / source workflow evidence (when P1 begins)
+- AI Studio Build mode selected: exact option/version/date (if exposed).
+- Native Android option visible and selected; Kotlin/Compose output verified.
+- Browser emulator/device model and Android/API version.
+- USB/device install eligibility, if used, with owner consent.
+- GitHub connected repository and exact target branch; otherwise record ZIP export and local import commit.
+- Full generated file list, Gradle wrapper/JDK/Kotlin/AGP/SDK versions, manifest permission diff and dependency/license changes.
+- AI Studio preview/build result separately from independent Android Studio/Gradle result.
