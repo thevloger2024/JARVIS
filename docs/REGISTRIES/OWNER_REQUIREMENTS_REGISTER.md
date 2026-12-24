@@ -71,3 +71,6 @@ Capture time: 2026-12-24T16:55:02+05:30 (Asia/Kolkata). Some original chat times
 | JREQ-064 | Report language/tool support with evidence-backed L0–L5 levels; no universal mastery claim | Version-scoped capability level and verification history |
 
 | JREQ-065 | Build MARK 37 as a native Android app using Google AI Studio Build mode for Kotlin/Jetpack Compose generation, with phased GitHub branch delivery, local-first/no-hosted-inference runtime, OS-compliant permissions and evidence-based release gates. | Reviewed AI Studio source changes, clean Android build, lint/unit/UI/integration tests, network-block test, physical-device evidence, full diff/registry/log audit and owner release approval |
+
+
+| JREQ-066 | Keep JARVIS compatible across a broad range of Android releases and OEMs, with POCO M6 5G (India) as the first physical-device priority; detect OS/API, ABI, RAM, storage, accelerator/model support, permissions and OEM background capabilities at runtime; provide feature-level fallbacks; never claim untested compatibility or silently fall back to hosted AI. | API version matrix, POCO audit, API emulator tests, POCO physical-device results, multi-OEM regression and network-blocked local-AI tests |

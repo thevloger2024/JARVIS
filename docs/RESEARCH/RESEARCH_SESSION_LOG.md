@@ -60,3 +60,14 @@ Across the two recorded research groups (RS-20261224-001–003 and RS-20261224-0
 - Tool/version: ChatGPT Web Search/Open interface; exact product build/version VERSION_UNAVAILABLE. AI Studio product page/version was not pinned.
 - Downloads: 0. Code executions: 0. Dependencies/models approved or installed: 0. AI Studio Android app generations: 0. Android builds/emulator runs/device benchmarks: 0.
 - Outcome: added a staged Android master plan, P1-only AI Studio prompt, acceptance matrix and Android implementation tree to a JARVIS-only planning branch. This is not application implementation.
+
+
+## RS-20261225-006 — Android API compatibility and POCO M6 5G
+
+- Date: 2026-12-25 (Asia/Kolkata); exact query timestamps unavailable.
+- Searches: 21; opened URLs: SRC-032–SRC-040 (9); search-only records: SRC-041–SRC-044 (4).
+- Findings: Android17/API37 is stable; AndroidX default minSdk is API24; API21–23 are a legacy lane; POCO M6 5G is the first physical-device target and its exact RAM/storage/installed build remain unaudited.
+- ML Kit GenAI's reviewed custom-generation/agent list does not include POCO M6 5G. Android14/API34 alone does not establish Gemini Nano eligibility.
+- NNAPI deprecation, OEM background behavior, capability detection and physical resource measurements must be addressed.
+- Downloads/installations/code runs: 0. Android builds/emulator tests/POCO ADB audits/device benchmarks: 0. Models/dependencies approved or installed: 0.
+- Outcome: compatibility matrix, device audit, acceptance criteria and JREQ-066 added to a JARVIS-only branch. No other MARK repository accessed or modified.
