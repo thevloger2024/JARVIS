@@ -9,3 +9,6 @@ Append-only. Scope is only the independent JARVIS repository.
 | GIT-BASE-004 | 2026-12-24T16:59:08+05:30 | main | Repository index/governance docs | Commit 848e8c2cf43c5be0c88a62557bbfa3e22fa69063 |
 
 Current documentation-completion sync is recorded after the commit SHA is known in a follow-up append-only update. No force-push or other-repository sync is authorized by this log.
+
+
+| GIT-005 | 2026-12-24T17:08:41+05:30 | main | Atomic documentation/tree expansion pushed and verified | ba9d9a46ca675be9b2c75ad15a55926d14ba0c38; recursive tree and links verified |

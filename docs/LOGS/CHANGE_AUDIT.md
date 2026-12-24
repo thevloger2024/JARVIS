@@ -45,3 +45,18 @@
 - Safety: only the independent JARVIS repository is in scope. No other MARK repository touched. No source code or dependencies imported.
 - Tests: recursive Git tree and required-path/link audit will be performed after commit. Android build/lint/unit/device tests are NOT APPLICABLE because no Android source exists.
 - Rollback: revert the documentation-only commit; do not reset or force-push main.
+
+
+## AUDIT-0006 — Post-commit tree and documentation link verification
+- Timestamp: 2026-12-24T17:08:41+05:30 (Asia/Kolkata).
+- Actor: GitHub-connected repository operation.
+- Verified documentation expansion commit: ba9d9a46ca675be9b2c75ad15a55926d14ba0c38 on main.
+- Recursive Git tree: 79 file blobs, 17 directory entries, 96 total entries; truncated=false.
+- Dedicated tree documents: 14 (00_TREE_INDEX plus 13 subsystem trees).
+- Required path audit: 0 missing paths.
+- README relative-link audit: 0 missing links.
+- docs/INDEX relative-link audit: 0 missing links.
+- Main branch head matched the documentation expansion commit at the time of verification.
+- App build/lint/unit/integration/device tests: NOT RUN / NOT APPLICABLE because no Android source/build files exist.
+- Scope confirmed: JARVIS repository only; no other MARK repository modified.
+- Rollback: revert ba9d9a46ca675be9b2c75ad15a55926d14ba0c38; do not force-push.
