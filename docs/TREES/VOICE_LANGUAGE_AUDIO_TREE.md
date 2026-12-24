@@ -1,0 +1,44 @@
+# Voice / Language / Audio Pipeline Tree
+Status: PLANNED — no ASR, VAD, wake-word, TTS or audio engine is installed.
+
+```text
+VOICE SESSION CONTROLLER
+├── Session entry
+│   ├── Push-to-talk baseline
+│   ├── Explicit microphone permission and session indicator
+│   ├── Audio focus / route / device selection
+│   └── Stop, cancel and privacy clear
+├── Input processing
+│   ├── Audio capture and bounded buffer
+│   ├── Voice activity detection (VAD)
+│   ├── Optional low-power wake-word adapter (hardware study first)
+│   ├── Local ASR adapter
+│   └── Confidence, partial/final transcript and error state
+├── Multilingual understanding
+│   ├── Auto / Hindi / English / Hinglish mode
+│   ├── Devanagari, Roman Hindi and mixed-script detection
+│   ├── Sentence-level code-switch detection
+│   ├── Transliteration / normalization without losing original text
+│   ├── Names, numbers, dates, times and technical terms
+│   ├── Context-aware correction and user transcript editing
+│   └── Language confidence and explicit clarification path
+├── Assistant response
+│   ├── Response language selection / code-switch policy
+│   ├── Text response as the canonical result
+│   ├── Local TTS adapter and voice registry
+│   ├── Speech chunking, pronunciation dictionary and prosody
+│   ├── Playback focus, pause, stop and barge-in interruption
+│   └── Text fallback when speech is unavailable
+└── Audio governance
+    ├── Local-only inference; no hosted AI/ASR/TTS fallback
+    ├── No raw audio in generic logs or public Git
+    ├── Explicit retention/delete policy for recordings/transcripts
+    ├── Model license, size, checksum and provenance
+    ├── CPU/RAM/latency/thermal/battery telemetry
+    └── Hindi / English / Roman + Devanagari Hinglish test corpus
+```
+
+## Acceptance dimensions
+Recognition accuracy by language/script; code-switch accuracy; proper names/numbers/dates; noise/accent robustness; first-token and end-to-end latency; TTS intelligibility; interruption latency; audio focus correctness; RAM/storage/thermal/battery impact; offline/network-blocked behavior; process-death and permission-revoke behavior.
+
+Always-on microphone is NOT a baseline promise. It requires a proven low-power hardware/OS path and measured battery evidence; otherwise push-to-talk remains the supported mode. Related: [Voice plan](../VOICE/VOICE_AND_LANGUAGE_PLAN.md), [Power tree](POWER_TREE.md), [Test tree](TEST_TREE.md).

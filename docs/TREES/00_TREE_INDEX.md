@@ -1,25 +1,44 @@
 # JARVIS System Tree Index
-Status: PLANNED baseline; all trees describe intended scope, not existing source code.
-The large combined specification remains at JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md. Dedicated views below make each subsystem independently reviewable.
+Status: PLANNED design baseline; tree documents describe intended scope, not existing Android source code.
+Canonical combined specification: [JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md](JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md).
+Requirement crosswalk: [SYSTEM_COVERAGE_MATRIX.md](SYSTEM_COVERAGE_MATRIX.md).
 
-| Tree | Dedicated document | Covers |
-|---|---|---|
-| UI pages | PAGE_TREE.md | 15 top-level page areas and sub-screens |
-| Navigation | BOTTOM_NAVIGATION_TREE.md | Five primary destinations and More menu |
-| Actions | BUTTON_ACTION_TREE.md | User actions, contracts, permissions, risk and outcomes |
-| Components | INTERFACE_COMPONENT_TREE.md | UI primitives and reusable feature components |
-| Agents | AGENT_TREE.md | Main JARVIS, supervisory roles and 22 specialists |
-| Source/file layout | FILE_TREE.md | Proposed Android project, tests, tooling, models and docs |
-| Runtime/services | SERVICE_RUNTIME_TREE.md | App lifecycle, orchestration, local AI, voice, background services |
-| Permissions | PERMISSION_CAPABILITY_TREE.md | Android permission classes, capabilities and fallbacks |
-| Data/models | MODEL_DATA_TREE.md | Local records, model registry, provenance and storage boundaries |
-| Notifications | NOTIFICATION_TREE.md | Incoming phone notifications and outgoing JARVIS alerts |
-| Power | POWER_TREE.md | Five modes, wake sources and resource governors |
-| Recovery | RECOVERY_TREE.md | Diagnostics, checkpoints, safe recovery and self-repair gates |
-| Tests | TEST_TREE.md | Unit, UI, integration, device, language, security and release gates |
+## Dedicated tree map
+
+| # | Tree | Dedicated document | Coverage |
+|---:|---|---|---|
+| 01 | UI pages/screens | [PAGE_TREE.md](PAGE_TREE.md) | First run and all 15 page areas/subscreens |
+| 02 | Primary navigation | [BOTTOM_NAVIGATION_TREE.md](BOTTOM_NAVIGATION_TREE.md) | Five destinations, More menu and global entries |
+| 03 | Buttons/actions | [BUTTON_ACTION_TREE.md](BUTTON_ACTION_TREE.md) | Action IDs, preconditions, risk, success/failure |
+| 04 | Interface components | [INTERFACE_COMPONENT_TREE.md](INTERFACE_COMPONENT_TREE.md) | App shell, controls, states and accessible components |
+| 05 | Agents/supervisors | [AGENT_TREE.md](AGENT_TREE.md) | Main JARVIS, Agent Manager, MCP Supervisor and 22 roles |
+| 06 | Proposed source/file layout | [FILE_TREE.md](FILE_TREE.md) | Android source, tests, tools, models, docs and CI |
+| 07 | Runtime/services | [SERVICE_RUNTIME_TREE.md](SERVICE_RUNTIME_TREE.md) | Lifecycle, orchestration, local AI, voice and background |
+| 08 | Permissions/capabilities | [PERMISSION_CAPABILITY_TREE.md](PERMISSION_CAPABILITY_TREE.md) | Runtime, special access, user grants and fallbacks |
+| 09 | Local data/models | [MODEL_DATA_TREE.md](MODEL_DATA_TREE.md) | Data classes, model manifest, provenance and privacy |
+| 10 | Notifications | [NOTIFICATION_TREE.md](NOTIFICATION_TREE.md) | Incoming phone notifications and outgoing JARVIS alerts |
+| 11 | Power/sleep | [POWER_TREE.md](POWER_TREE.md) | Deep Sleep, Watch, Active, Task and Recovery modes |
+| 12 | Recovery/self-repair | [RECOVERY_TREE.md](RECOVERY_TREE.md) | Diagnostics, checkpoints, least-destructive repair and approval |
+| 13 | Testing/quality | [TEST_TREE.md](TEST_TREE.md) | Unit, UI, integration, device, language, security and release |
+| 14 | Task orchestration | [TASK_ORCHESTRATION_TREE.md](TASK_ORCHESTRATION_TREE.md) | Planner, approval, scheduler, states, execution and checkpoints |
+| 15 | Device/phone capabilities | [DEVICE_CAPABILITY_TREE.md](DEVICE_CAPABILITY_TREE.md) | Health, location, calls, messages, camera, files and screen |
+| 16 | Security/privacy/trust | [SECURITY_PRIVACY_TREE.md](SECURITY_PRIVACY_TREE.md) | Identity, authorization, data boundaries, threat and response |
+| 17 | Voice/language/audio | [VOICE_LANGUAGE_AUDIO_TREE.md](VOICE_LANGUAGE_AUDIO_TREE.md) | VAD, ASR, code-switching, TTS, interruption and audio power |
+| 18 | Memory/knowledge/context | [MEMORY_KNOWLEDGE_TREE.md](MEMORY_KNOWLEDGE_TREE.md) | Ingestion, provenance, retrieval, context and owner controls |
+| 19 | Network/MCP/tools | [NETWORK_MCP_TOOL_TREE.md](NETWORK_MCP_TOOL_TREE.md) | Deny-by-default network, Mobius research and MCP policy |
+| 20 | Database/storage lifecycle | [DATABASE_STORAGE_LIFECYCLE_TREE.md](DATABASE_STORAGE_LIFECYCLE_TREE.md) | Entities, files, integrity, backups, export and deletion |
+| 21 | Observability/error/audit | [OBSERVABILITY_ERROR_AUDIT_TREE.md](OBSERVABILITY_ERROR_AUDIT_TREE.md) | Logs, metrics, error intelligence and append-only history |
+| 22 | Build/CI/release/delivery | [BUILD_RELEASE_DELIVERY_TREE.md](BUILD_RELEASE_DELIVERY_TREE.md) | Build gates, SBOM, review, signing, release and rollback |
+| 23 | Compatibility/accessibility | [COMPATIBILITY_ACCESSIBILITY_TREE.md](COMPATIBILITY_ACCESSIBILITY_TREE.md) | Android/OEM/ABI, power, TalkBack and Hindi/Hinglish layout |
+| 24 | Governance/repository isolation | [PROJECT_GOVERNANCE_ISOLATION_TREE.md](PROJECT_GOVERNANCE_ISOLATION_TREE.md) | JARVIS-only scope, approvals, branch and audit rules |
+
+## Coverage and status
+The matrix maps all current JREQ-001 through JREQ-050 requirements to a canonical tree or evidence document. It is a living crosswalk, not a claim that every possible future feature has already been discovered. Newly approved requirements must be added rather than silently assumed covered.
+
+Current dedicated tree count: **24 subsystem trees**, plus this index, the combined master specification and the requirement crosswalk.
 
 ## Change rule
-Any addition/removal/rename to a screen, action, service, agent, permission, data entity, model, notification class, power mode, recovery state or test suite must update the relevant dedicated tree, this index if its scope changes, the combined specification, relevant registries, changelog, change audit and test history in the same change set.
+Any added/removed/renamed screen, action, service, agent, permission, data entity, model, tool, network route, notification, power mode, recovery state, test, build gate or repository rule must update the relevant tree, this index if scope changes, SYSTEM_COVERAGE_MATRIX.md, combined specification where relevant, registries, changelog, audit and testing history in the same change set.
 
-## Tree validation
-The repository documentation validator must check that every linked file exists, every named agent/feature appears in its registry, every visible button has an action ID, and all feature states are truthful. Until an executable validator exists, these checks are manual and are NOT claimed as automated.
+## Validation rules
+A documentation validator should check: linked tree files exist; every JREQ is represented; every named agent/feature has a registry entry; every visible action has an action ID; file-tree paths match architecture decisions; feature states are truthful; and README/docs index links resolve. Until automated validation exists, mark these checks MANUAL. Do not call a documentation review an Android app test.

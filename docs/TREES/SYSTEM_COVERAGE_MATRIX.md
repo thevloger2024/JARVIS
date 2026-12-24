@@ -1,0 +1,68 @@
+# JARVIS System Coverage / Requirement-to-Tree Crosswalk
+Status: DOCUMENTATION BASELINE — all product features remain PLANNED unless implementation and test evidence are linked.
+Scope: all 50 owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md, mapped to canonical tree/design documents.
+
+## Requirement crosswalk
+
+| Requirement | Coverage area | Canonical tree / evidence document | Current state |
+|---|---|---|---|
+| JREQ-001 | Independent JARVIS project | PROJECT_GOVERNANCE_ISOLATION_TREE.md; PROJECT_RULES.md | PLANNED / governance rule recorded |
+| JREQ-002 | Other repositories untouched | PROJECT_GOVERNANCE_ISOLATION_TREE.md; Git scope audit | PLANNED / scope rule recorded |
+| JREQ-003 | Android first, Windows later | ARCHITECTURE.md; BUILD_RELEASE_DELIVERY_TREE.md | PLANNED |
+| JREQ-004 | No hosted AI inference API | NETWORK_MCP_TOOL_TREE.md; API_AND_NETWORK_REGISTER.md | PLANNED / hosted inference prohibited |
+| JREQ-005 | Project-owned assistant/orchestration | SERVICE_RUNTIME_TREE.md; TASK_ORCHESTRATION_TREE.md; AGENT_TREE.md | PLANNED |
+| JREQ-006 | Lock-screen capability within OS rules | DEVICE_CAPABILITY_TREE.md; PERMISSION_CAPABILITY_TREE.md | PLANNED |
+| JREQ-007 | Minimized/background operation | SERVICE_RUNTIME_TREE.md; POWER_TREE.md; Android lifecycle plan | PLANNED |
+| JREQ-008 | Every visible feature/action must work | BUTTON_ACTION_TREE.md; SYSTEM_COVERAGE_MATRIX.md; TEST_TREE.md | PLANNED |
+| JREQ-009 | Permission Center | PERMISSION_CAPABILITY_TREE.md; PERMISSION_MATRIX.md | PLANNED |
+| JREQ-010 | Read permitted incoming notifications | NOTIFICATION_TREE.md; PERMISSION_CAPABILITY_TREE.md | PLANNED |
+| JREQ-011 | Only supported notification actions | NOTIFICATION_TREE.md; DEVICE_CAPABILITY_TREE.md | PLANNED |
+| JREQ-012 | Proactive JARVIS notifications | NOTIFICATION_TREE.md; NOTIFICATION_PLAN.md | PLANNED |
+| JREQ-013 | Hindi speech recognition/understanding | VOICE_LANGUAGE_AUDIO_TREE.md; VOICE_AND_LANGUAGE_PLAN.md | PLANNED |
+| JREQ-014 | English speech recognition/understanding | VOICE_LANGUAGE_AUDIO_TREE.md; VOICE_AND_LANGUAGE_PLAN.md | PLANNED |
+| JREQ-015 | Roman/Devanagari Hinglish and code-switching | VOICE_LANGUAGE_AUDIO_TREE.md; COMPATIBILITY_ACCESSIBILITY_TREE.md | PLANNED |
+| JREQ-016 | Hindi/English/Hinglish speech output | VOICE_LANGUAGE_AUDIO_TREE.md; VOICE_AND_LANGUAGE_PLAN.md | PLANNED |
+| JREQ-017 | Language detection and context switching | VOICE_LANGUAGE_AUDIO_TREE.md; MEMORY_KNOWLEDGE_TREE.md | PLANNED |
+| JREQ-018 | Offline AI and voice | NETWORK_MCP_TOOL_TREE.md; SERVICE_RUNTIME_TREE.md; TEST_TREE.md | PLANNED |
+| JREQ-019 | Power conservation first | POWER_TREE.md; POWER_MANAGEMENT_PLAN.md | PLANNED |
+| JREQ-020 | Five power modes | POWER_TREE.md; SERVICE_RUNTIME_TREE.md | PLANNED |
+| JREQ-021 | 22 specialists; A-01 Mobius | AGENT_TREE.md; AGENT_REGISTRY.md | PLANNED |
+| JREQ-022 | Complete research archive | RESEARCH/ and REGISTRIES/ indexes; SOURCE_CATALOG.md | PLANNED |
+| JREQ-023 | Research every tool/dependency | NETWORK_MCP_TOOL_TREE.md; TOOL_REGISTRY.md; DEPENDENCY_SBOM.md | PLANNED |
+| JREQ-024 | Initial model baseline | MODEL_DATA_TREE.md; AI_MODEL_REGISTRY.md; INITIAL_AI_BASELINE.md | PLANNED |
+| JREQ-025 | All model version/provenance changes | MODEL_DATA_TREE.md; DATA_LINEAGE_REGISTER.md | PLANNED |
+| JREQ-026 | Audit every small change | OBSERVABILITY_ERROR_AUDIT_TREE.md; CHANGE_AUDIT.md | PLANNED |
+| JREQ-027 | Keep plans/registries/logs current | PROJECT_GOVERNANCE_ISOLATION_TREE.md; 00_TREE_INDEX.md | PLANNED |
+| JREQ-028 | Exact Asia/Kolkata timestamps | OBSERVABILITY_ERROR_AUDIT_TREE.md; SESSION_AND_WORK_LOG.md | PLANNED |
+| JREQ-029 | Self-diagnostics | OBSERVABILITY_ERROR_AUDIT_TREE.md; SERVICE_RUNTIME_TREE.md | PLANNED |
+| JREQ-030 | Controlled self-repair | RECOVERY_TREE.md; PROJECT_GOVERNANCE_ISOLATION_TREE.md | PLANNED |
+| JREQ-031 | Push tested fixes to JARVIS repo | BUILD_RELEASE_DELIVERY_TREE.md; GIT_POLICY.md | PLANNED |
+| JREQ-032 | Safe own-repo fetch/pull | BUILD_RELEASE_DELIVERY_TREE.md; GIT_POLICY.md | PLANNED |
+| JREQ-033 | Intelligent JARVIS reboot/recovery | RECOVERY_TREE.md; SERVICE_RUNTIME_TREE.md | PLANNED |
+| JREQ-034 | No wipe/reset/mass-update on reboot | RECOVERY_TREE.md; RECOVERY_AND_REBOOT_PLAN.md | PLANNED |
+| JREQ-035 | Complete system trees | 00_TREE_INDEX.md; all dedicated trees | PLANNED / documentation mapped |
+| JREQ-036 | Restrained Liquid Glass | INTERFACE_COMPONENT_TREE.md; COMPATIBILITY_ACCESSIBILITY_TREE.md | PLANNED |
+| JREQ-037 | No futuristic UI | INTERFACE_COMPONENT_TREE.md; UI_INFORMATION_ARCHITECTURE.md | PLANNED |
+| JREQ-038 | Preserve workflows | TEST_TREE.md; TEST_STRATEGY.md | PLANNED |
+| JREQ-039 | No known Critical/High release defects | BUILD_RELEASE_DELIVERY_TREE.md; RELEASE_CHECKLIST.md | PLANNED |
+| JREQ-040 | Complete project history from scratch | OBSERVABILITY_ERROR_AUDIT_TREE.md; LOGS/ | PLANNED |
+| JREQ-041 | Supported incoming notification actions | NOTIFICATION_TREE.md; DEVICE_CAPABILITY_TREE.md | PLANNED |
+| JREQ-042 | Smart sleep/wake | POWER_TREE.md; SERVICE_RUNTIME_TREE.md | PLANNED |
+| JREQ-043 | Useful outbound notifications | NOTIFICATION_TREE.md; NOTIFICATION_PLAN.md | PLANNED |
+| JREQ-044 | Natural multilingual speech | VOICE_LANGUAGE_AUDIO_TREE.md; TEST_TREE.md | PLANNED |
+| JREQ-045 | Recovery/checkpoint/restore | RECOVERY_TREE.md; DATABASE_STORAGE_LIFECYCLE_TREE.md | PLANNED |
+| JREQ-046 | Self-repair and own Git sync | RECOVERY_TREE.md; BUILD_RELEASE_DELIVERY_TREE.md | PLANNED |
+| JREQ-047 | Inspect all trees before UI design | 00_TREE_INDEX.md; PAGE_TREE.md; UI_INFORMATION_ARCHITECTURE.md | PLANNED / review gate defined |
+| JREQ-048 | Research and source counts | RESEARCH_SESSION_LOG.md; SOURCE_CATALOG.md | PLANNED |
+| JREQ-049 | No secrets/private biometrics in public Git | SECURITY_PRIVACY_TREE.md; SECURITY_PLAN.md; LICENSES_AND_ATTRIBUTIONS.md | PLANNED |
+| JREQ-050 | Full feature-to-evidence traceability | SYSTEM_COVERAGE_MATRIX.md; FEATURE_REGISTRY.md; TEST_TREE.md | PLANNED |
+
+## Coverage domains beyond the requirement IDs
+The trees also explicitly cover device/capability adapters, contact/call/message boundaries, camera/media/files, tasks and state transitions, voice/audio, memory/knowledge, MCP/external tools, database/backup/delete lifecycle, security/trust boundaries, error intelligence, CI/release/signing, accessibility/localization and project isolation.
+
+## Truth and gap controls
+- A mapped document means the topic has a design location; it does NOT mean the feature is implemented.
+- Every feature must trace: owner requirement → source/research → decision → page/action → agent/service/model/tool → data class → code file → test → change → commit/PR/release.
+- Open research, API limits, hardware limits, unresolved design choices and owner approvals remain explicit backlog items.
+- No code, dependency, model, asset, workflow or history is imported from another MARK repository.
+- Cross-check the matrix whenever a requirement, tree, feature, tool, permission, model or test is added/removed.

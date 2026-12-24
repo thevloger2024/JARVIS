@@ -5,7 +5,7 @@
 **Created:** 2026-12-24T16:31:55+05:30  
 **Timezone:** Asia/Kolkata  
 **Project Priority:** Android First  
-**Status:** PLANNED — not yet implemented or committed to a JARVIS repository  
+**Status:** PLANNED — this master specification is committed to the independent JARVIS repository; Android application implementation has not started  
 
 ---
 
@@ -954,7 +954,6 @@ No fake feature-complete labels. No UI-only placeholder presented as working fun
 
 ### Not yet implemented / verified
 
-- JARVIS repository creation and initial commit.
 - Android project skeleton and package identifier.
 - Actual page designs and Compose implementation.
 - Final screen-by-screen visual review.

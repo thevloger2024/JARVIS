@@ -1,12 +1,13 @@
-# Proposed Android Source / File Tree
-Status: PROPOSED — no application source tree currently exists. Package ID, language/plugin versions and module boundaries are NOT SELECTED.
+# Proposed Android Source / Repository File Tree
+Status: PROPOSED — no Android application source tree, package ID, build system or module boundary has been created/approved.
+This is a logical target layout, not a request to create empty directories.
 
-~~~text
+```text
 JARVIS/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   ├── PULL_REQUEST_TEMPLATE.md
-│   └── workflows/                 # only verified project-owned CI
+│   └── workflows/                 # JARVIS-owned verified CI only
 ├── app/
 │   ├── build.gradle.kts
 │   └── src/
@@ -16,41 +17,59 @@ JARVIS/
 │       │   │   ├── MainActivity.kt
 │       │   │   ├── JarvisApplication.kt
 │       │   │   ├── navigation/
-│       │   │   ├── ui/{theme,components,screens,state}/
-│       │   │   ├── core/{lifecycle,orchestrator,permissions,power,diagnostics}/
-│       │   │   ├── domain/{model,usecase,repository,policy}/
-│       │   │   ├── data/{database,datastore,local,audit,backup}/
-│       │   │   ├── ai/{runtime,models,inference,memory,language}/
-│       │   │   ├── voice/{audio,wakeword,asr,tts,language}/
-│       │   │   ├── agents/{manager,contracts,specialists}/
-│       │   │   ├── notifications/
-│       │   │   ├── tasks/
-│       │   │   ├── device/
-│       │   │   ├── location/
-│       │   │   ├── vault/
-│       │   │   ├── recovery/
-│       │   │   ├── selfrepair/
-│       │   │   ├── repository/
-│       │   │   └── observability/
-│       │   └── res/
+│       │   │   ├── ui/{theme,components,screens,state,accessibility}/
+│       │   │   ├── core/{lifecycle,orchestrator,policy,approval,permissions}/
+│       │   │   ├── domain/{model,usecase,repository,contract,state}/
+│       │   │   ├── data/{database,datastore,files,backup,migrations}/
+│       │   │   ├── security/{identity,authorization,keystore,vault,redaction}/
+│       │   │   ├── ai/{runtime,models,inference,scheduler,language}/
+│       │   │   ├── voice/{audio,focus,vad,wakeword,asr,tts,normalization}/
+│       │   │   ├── agents/{manager,contracts,supervisors,specialists}/
+│       │   │   ├── tasks/{planner,scheduler,execution,checkpoint}/
+│       │   │   ├── tools/{registry,policy,adapters,mcp,web,git}/
+│       │   │   ├── memory/{ingestion,index,retrieval,retention}/
+│       │   │   ├── notifications/{incoming,outgoing,rules,privacy}/
+│       │   │   ├── device/{health,capabilities,camera,media,contacts,calls,messages}/
+│       │   │   ├── location/{provider,geofence,routing}/
+│       │   │   ├── power/{governor,modes,telemetry}/
+│       │   │   ├── recovery/{diagnostics,checkpoint,restore}/
+│       │   │   ├── selfrepair/{sandbox,patch,verification}/
+│       │   │   ├── repository/{git,preflight,changes,approval}/
+│       │   │   └── observability/{events,logs,metrics,errors,audit}/
+│       │   └── res/{drawable, mipmap, values, values-hi, xml}/
 │       ├── test/                  # local JVM unit tests
-│       └── androidTest/           # instrumented tests
-├── build-logic/                   # only if justified by actual build
-├── gradle/                        # wrapper and version catalog
+│       └── androidTest/           # instrumented / UI / device tests
+├── build-logic/                   # only if justified by selected build system
+├── gradle/                        # wrapper and pinned version catalog
 ├── tools/
-│   ├── model-manifest-validation/
 │   ├── documentation-validation/
+│   ├── model-manifest-validation/
 │   ├── privacy-secret-checks/
+│   ├── dependency-sbom-license/
 │   └── release-checks/
 ├── models/
 │   ├── MODEL_MANIFEST.md
-│   └── checksums/                 # weights outside Git unless approved
-├── docs/                          # governed project documentation
+│   └── checksums/                 # large weights outside Git unless approved
+├── docs/
+│   ├── TREES/                     # 24 trees + crosswalk + combined specification
+│   ├── ANDROID/ DATA/ SECURITY/ VOICE/ POWER/ RECOVERY/
+│   ├── NOTIFICATIONS/ SELF_REPAIR/ TESTING/ RELEASES/
+│   ├── RESEARCH/ REGISTRIES/ LOGS/ REPOSITORY/
+│   ├── MASTER_PLAN.md
+│   ├── REQUIREMENTS.md
+│   ├── ARCHITECTURE.md
+│   └── INDEX.md
 ├── settings.gradle.kts
 ├── build.gradle.kts
 ├── gradle.properties
-├── gradle/libs.versions.toml      # only after versions are selected
 └── README.md
-~~~
+```
 
-Names are architectural placeholders, not approved package/module choices. Do not create empty directories or scaffold modules merely to make this diagram look complete. First complete device/build-toolchain research and obtain owner review. Large model files must have license, owner approval, checksum, storage plan and artifact-hosting decision.
+## File/module rules
+- Package ID, Kotlin/Java, UI toolkit, Gradle/AGP/SDK versions and module split remain TBD until toolchain/device research and owner review.
+- Proposed names do not authorize empty directories, dependency installs or framework decisions.
+- UI, domain, data and platform adapters must not bypass policy, permissions or security boundaries.
+- Model weights, private voice samples, Vault content, credentials and tokens do not belong in ordinary Git.
+- Keep unit, instrumented, integration, documentation and release validation separate.
+- Windows companion source is a later, separately planned platform tree after Android acceptance; no Windows implementation is implied here.
+Related: [Architecture](../ARCHITECTURE.md), [Build/release tree](BUILD_RELEASE_DELIVERY_TREE.md), [Governance/isolation tree](PROJECT_GOVERNANCE_ISOLATION_TREE.md).
