@@ -684,130 +684,9 @@ REPOSITORY SYNC
 
 ## 13. Proposed Android Source / File Tree
 
-This is a planned structure, not an existing repository. Exact package identifiers and build modules must be finalized after the new project skeleton and target device audit.
+The single canonical proposed Android source/repository layout is maintained in [`FILE_TREE.md`](FILE_TREE.md). This master specification intentionally does not repeat a second, divergent copy of the source tree.
 
-```text
-JARVIS/
-├── README.md
-├── AGENTS.md
-├── PROJECT_RULES.md
-├── LICENSES_AND_ATTRIBUTIONS.md
-├── .gitignore
-├── gradle/
-├── settings.gradle.kts
-├── build.gradle.kts
-├── gradle.properties
-├── app/
-│   ├── build.gradle.kts
-│   └── src/
-│       ├── main/
-│       │   ├── AndroidManifest.xml
-│       │   ├── kotlin/<approved-package>/
-│       │   │   ├── MainActivity.kt
-│       │   │   ├── JarvisApplication.kt
-│       │   │   ├── navigation/
-│       │   │   ├── ui/
-│       │   │   │   ├── theme/
-│       │   │   │   ├── components/
-│       │   │   │   ├── screens/
-│       │   │   │   └── state/
-│       │   │   ├── core/
-│       │   │   │   ├── orchestrator/
-│       │   │   │   ├── lifecycle/
-│       │   │   │   ├── permissions/
-│       │   │   │   ├── power/
-│       │   │   │   └── diagnostics/
-│       │   │   ├── domain/
-│       │   │   │   ├── model/
-│       │   │   │   ├── usecase/
-│       │   │   │   ├── repository/
-│       │   │   │   └── policy/
-│       │   │   ├── data/
-│       │   │   │   ├── database/
-│       │   │   │   ├── datastore/
-│       │   │   │   ├── local/
-│       │   │   │   └── audit/
-│       │   │   ├── ai/
-│       │   │   │   ├── runtime/
-│       │   │   │   ├── models/
-│       │   │   │   ├── inference/
-│       │   │   │   ├── memory/
-│       │   │   │   └── language/
-│       │   │   ├── voice/
-│       │   │   │   ├── audio/
-│       │   │   │   ├── wakeword/
-│       │   │   │   ├── asr/
-│       │   │   │   ├── tts/
-│       │   │   │   └── language/
-│       │   │   ├── agents/
-│       │   │   │   ├── manager/
-│       │   │   │   ├── contracts/
-│       │   │   │   └── specialists/
-│       │   │   ├── notifications/
-│       │   │   ├── tasks/
-│       │   │   ├── device/
-│       │   │   ├── location/
-│       │   │   ├── vault/
-│       │   │   ├── recovery/
-│       │   │   ├── selfrepair/
-│       │   │   ├── repository/
-│       │   │   └── observability/
-│       │   └── res/
-│       ├── test/
-│       └── androidTest/
-│
-├── tools/
-│   ├── model-manifest-validation/
-│   ├── documentation-validation/
-│   └── release-checks/
-│
-├── models/
-│   ├── MODEL_MANIFEST.md
-│   └── checksums/
-│   # Large model weights are stored only through an approved artifact method
-│   # (for example approved Git LFS/release artifacts or controlled local install),
-│   # not silently committed as oversized or unlicensed files.
-│
-├── docs/
-│   ├── MASTER_PLAN.md
-│   ├── REQUIREMENTS.md
-│   ├── ARCHITECTURE.md
-│   ├── UI_INFORMATION_ARCHITECTURE.md
-│   ├── PAGE_TREE.md
-│   ├── NAVIGATION_TREE.md
-│   ├── BUTTON_ACTION_TREE.md
-│   ├── INTERFACE_COMPONENT_TREE.md
-│   ├── AGENT_TREE.md
-│   ├── FILE_TREE.md
-│   ├── SERVICE_TREE.md
-│   ├── PERMISSION_MATRIX.md
-│   ├── FEATURE_REGISTRY.md
-│   ├── AI_MODEL_REGISTRY.md
-│   ├── INITIAL_AI_BASELINE.md
-│   ├── VOICE_AND_LANGUAGE_PLAN.md
-│   ├── NOTIFICATION_PLAN.md
-│   ├── POWER_MANAGEMENT_PLAN.md
-│   ├── RECOVERY_AND_REBOOT_PLAN.md
-│   ├── SELF_REPAIR_PLAN.md
-│   ├── SECURITY_PLAN.md
-│   ├── DATABASE_SCHEMA.md
-│   ├── DEVICE_COMPATIBILITY.md
-│   ├── ACCESSIBILITY_PLAN.md
-│   ├── TEST_STRATEGY.md
-│   ├── TESTING_HISTORY.md
-│   ├── DECISION_LOG.md
-│   ├── CHANGELOG.md
-│   ├── CHANGE_AUDIT.md
-│   ├── VERSION_HISTORY.md
-│   ├── ROADMAP.md
-│   ├── KNOWN_LIMITATIONS.md
-│   └── licenses/
-│
-└── .github/
-    ├── ISSUE_TEMPLATE/
-    ├── PULL_REQUEST_TEMPLATE.md
-    └── workflows/  # Only project-owned, verified workflows
-```
+The dedicated file tree is a logical target layout only. No Android package ID, source directory, manifest, Gradle build, app module or Windows companion source has been created or approved. Follow the canonical file tree and its explicit TBD boundaries; do not create empty placeholder directories or infer a framework decision from a proposed name.
 
 ## 14. Data / Model / Registry Tree
 
@@ -1028,82 +907,66 @@ Research may inspect public technical documentation and official third-party pro
 
 # 20. Required Repository Documentation Tree — Complete Audit Layer
 
+The complete file-level documentation inventory and navigation map has one canonical home: [`docs/INDEX.md`](../INDEX.md). The dedicated subsystem design map is [`00_TREE_INDEX.md`](00_TREE_INDEX.md), which links the 24 subsystem trees, the combined specification and the 50-row requirement crosswalk.
+
+Current documentation directory structure:
+
 ```text
 docs/
-├── MASTER_PLAN.md
-├── REQUIREMENTS.md
-├── ARCHITECTURE.md
-├── TREES/
-│   ├── PAGE_TREE.md
-│   ├── BOTTOM_NAVIGATION_TREE.md
-│   ├── BUTTON_ACTION_TREE.md
-│   ├── INTERFACE_COMPONENT_TREE.md
-│   ├── AGENT_TREE.md
-│   ├── FILE_TREE.md
-│   ├── SERVICE_RUNTIME_TREE.md
-│   ├── PERMISSION_CAPABILITY_TREE.md
-│   ├── MODEL_DATA_TREE.md
-│   ├── NOTIFICATION_TREE.md
-│   ├── POWER_TREE.md
-│   ├── RECOVERY_TREE.md
-│   └── TEST_TREE.md
-├── RESEARCH/
-│   ├── RESEARCH_REGISTER.md
-│   ├── SOURCE_CATALOG.md
-│   ├── TOOL_RESEARCH_REGISTER.md
-│   ├── RESEARCH_SESSION_LOG.md
-│   ├── ACCEPTED_FINDINGS.md
-│   ├── REJECTED_OPTIONS.md
-│   └── RESEARCH_ARTIFACT_INDEX.md
-├── REGISTRIES/
-│   ├── FEATURE_REGISTRY.md
-│   ├── AI_MODEL_REGISTRY.md
-│   ├── DEPENDENCY_SBOM.md
-│   ├── TOOL_REGISTRY.md
-│   ├── AGENT_REGISTRY.md
-│   ├── PERMISSION_REGISTRY.md
-│   ├── API_AND_NETWORK_REGISTER.md
-│   ├── DATA_LINEAGE_REGISTER.md
-│   └── ASSET_LICENSE_REGISTER.md
-├── LOGS/
-│   ├── INITIAL_BASELINE.md
-│   ├── SESSION_AND_WORK_LOG.md
-│   ├── DECISION_LOG.md
-│   ├── CHANGE_AUDIT.md
-│   ├── CHANGELOG.md
-│   ├── TESTING_HISTORY.md
-│   ├── BUG_HISTORY.md
-│   ├── REPAIR_HISTORY.md
-│   ├── RECOVERY_HISTORY.md
-│   ├── GIT_SYNC_HISTORY.md
-│   ├── VERSION_HISTORY.md
-│   └── RELEASE_HISTORY.md
+├── top-level plans and indexes
+│   ├── INDEX.md
+│   ├── MASTER_PLAN.md
+│   ├── REQUIREMENTS.md
+│   ├── ARCHITECTURE.md
+│   ├── UI_INFORMATION_ARCHITECTURE.md
+│   ├── ACCESSIBILITY_PLAN.md
+│   ├── ROADMAP.md
+│   ├── KNOWN_LIMITATIONS.md
+│   └── VERSION_HISTORY.md
 ├── ANDROID/
-├── SECURITY/
+├── DATA/
+├── LOGS/
+├── NOTIFICATIONS/
 ├── POWER/
 ├── RECOVERY/
-├── VOICE/
-├── NOTIFICATIONS/
-└── RELEASES/
+├── REGISTRIES/
+├── RELEASES/
+├── REPOSITORY/
+├── RESEARCH/
+├── SECURITY/
+├── SELF_REPAIR/
+├── TESTING/
+├── TREES/       # canonical index, 24 dedicated trees, coverage matrix and combined specification
+└── VOICE/
 ```
 
-The detailed tree is the minimum documentation baseline; add a new document whenever a new subsystem needs a clear contract. Do not create empty documentation as a substitute for research: mark it `NOT STARTED` until populated.
+The root-level README links to the documentation index and major entry points. Do not maintain another hand-written list of every document here; add, rename or remove document links in [`docs/INDEX.md`](../INDEX.md) and update the relevant tree/index in the same change.
+
+The complete 91-file baseline snapshot for this audit is recorded in [`REPOSITORY_AUDIT.md`](../LOGS/REPOSITORY_AUDIT.md), including every tracked path, blob SHA and byte size. This manifest describes the parent snapshot before the audit branch changes; it is not a list of files introduced by this audit branch.
 
 # 21. Repository Bootstrap Acceptance Checklist
 
-- [x] New independent JARVIS repository created with owner-selected name and visibility; main branch and commits verified.
-- [ ] No other repository was modified or used as a code/data source.
-- [x] All owner-approved requirements captured to date; JREQ-001 through JREQ-050 are recorded and cross-referenced. Future approved requirements must be appended.
-- [ ] Original Master Blueprint and current system tree plan indexed as project planning sources.
-- [ ] Exact source catalog and research register initialized.
-- [ ] Tool/framework/SDK evaluation register initialized.
-- [ ] Feature, agent, model, dependency, permission, API/network and data-lineage registries initialized.
-- [x] Dedicated system trees and the requirement crosswalk committed on main: 24 subsystem trees plus the index and crosswalk; screen-by-screen owner review remains open.
-- [ ] Initial baseline, decision, session, change, testing and version logs initialized.
-- [ ] Initial empty model inventory explicitly recorded if no model is approved yet.
-- [ ] Protected branch, review requirements and secret scanning configured after researching the exact platform settings.
-- [~] Manual tree/path/link/crosswalk validation run; executable documentation validator remains NOT IMPLEMENTED.
+- [x] Independent JARVIS repository created with the owner-selected name and visibility; the `main` branch and bootstrap history were verified.
+- [x] No other MARK repository was modified or used as a code/data source; JARVIS remains independent.
+- [x] All owner-approved requirements captured to date; JREQ-001 through JREQ-050 are recorded and cross-referenced. New approved requirements must be appended.
+- [x] Owner-provided Master Blueprint identity and planning instructions are indexed in the asset register; the current system/UI specification is maintained in this repository. The original owner bundle is not copied into public Git.
+- [x] Source catalog, research register and research session log initialized; opened-page and search-snippet evidence are distinguished.
+- [x] Tool/framework/SDK evaluation registers initialized; candidates remain unapproved until exact version, license, security, device-fit and owner approval are recorded.
+- [x] Feature, agent, model, dependency/SBOM, permission, API/network, asset/license and data-lineage registries initialized.
+- [x] Dedicated system/UI trees and the 50-requirement crosswalk committed: 24 subsystem trees plus the tree index and crosswalk. Screen-by-screen owner review remains open.
+- [x] Initial baseline, decision, session/work, changelog, audit, testing, bug, repair, recovery, Git sync, release and version logs initialized.
+- [x] Initial model inventory recorded explicitly: zero approved and zero installed models.
+- [ ] Protected `main` branch, required PR reviews/status checks, CI workflows and repository secret scanning configured and verified. The audited GitHub branch response reports `protected: false`; no push workflow runs or commit status checks were returned.
+- [~] Manual repository tree, required-path, key relative-link, requirement-row and content consistency checks performed. An executable documentation validator and repository-wide automated secret scan are NOT IMPLEMENTED.
 - [x] Initial bootstrap commit SHA and timestamp recorded in the repository logs.
+
+### Still open before application implementation
+
+- Owner screen-by-screen review of the complete UI/page/action/component trees.
+- Current target-device audit and Android toolchain/SDK selection.
+- Automated documentation validation, CI, secret scanning and protected-branch policy.
+- Security/threat-model review and approval of model/dependency choices.
+- Android source, build, permission lifecycle, application features and real-device verification.
 
 **Important:** This specification and starter pack are planning assets only. They do not prove a JARVIS repository exists or that application code/features have been implemented.
 
@@ -1124,3 +987,17 @@ This section supersedes the older 13-tree inventory and unchecked repository/tre
 - Manual repository-tree, required-path, requirement-row and relative-link checks were performed after the tree commit. An automated documentation validator has NOT been implemented.
 - This remains a documentation-only milestone. Android source, manifest, build files, APK, runtime, model downloads/installs and app tests are still NOT STARTED.
 - The owner must still review the screen hierarchy and UI screen by screen before UI implementation; device/toolchain research and implementation approvals remain open.
+
+
+## 24. Repository Content Audit — 2026-12-24T19:41:20+05:30
+
+The full content review was performed against the `main` snapshot at `3eef105a10a06646dc0298198cbd0804e5464733` before the audit branch was created.
+
+- All 91 tracked file blobs were fetched and inspected; the recursive Git tree contained 17 directory entries and was not truncated.
+- The canonical tree index contains 24 dedicated subsystem rows; the coverage matrix contains JREQ-001–JREQ-050 with no missing requirement IDs.
+- Relative links were checked in README, docs index, tree index, combined specification, proposed file tree, key operational logs and roadmap; no unresolved local targets were found in those checked documents.
+- The review identified and corrected a duplicated/obsolete source-tree description, a legacy 13-tree inventory and bootstrap checklist items that remained unchecked despite recorded evidence.
+- DOC-001 through DOC-003 have appended resolution evidence in BUG_HISTORY.md; DOC-004 records the additional specification consistency issue.
+- Corrections are on `audit/repository-content-review-2026-12-24`; they are not merged into `main`.
+- GitHub reports the `main` branch as unprotected; no push workflow runs or commit status checks were returned. These controls remain open.
+- Android source, manifest, Gradle files, APK, model installations and app tests remain NOT STARTED / NOT RUN. This documentation audit is not an application test.

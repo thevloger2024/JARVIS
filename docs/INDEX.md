@@ -84,6 +84,7 @@ All documents are planning, research, governance or operational records unless t
 - [Release checklist](RELEASES/RELEASE_CHECKLIST.md)
 
 ## Logs
+- [Full repository file/blob audit manifest](LOGS/REPOSITORY_AUDIT.md)
 - [Initial baseline](LOGS/INITIAL_BASELINE.md)
 - [Session/work log](LOGS/SESSION_AND_WORK_LOG.md)
 - [Changelog](LOGS/CHANGELOG.md)
