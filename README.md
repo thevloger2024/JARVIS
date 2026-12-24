@@ -2,40 +2,42 @@
 
 Repository: https://github.com/thevloger2024/JARVIS  
 MARK: 37  
-Documentation capture: 2026-12-24T16:55:02+05:30 (Asia/Kolkata)  
-Priority: Android first; Windows later.
+Documentation baseline: 2026-12-24T16:59:08+05:30 (Asia/Kolkata)  
+Development order: Android first; Windows later.
 
-## Current status
-The repository was empty before the first bootstrap commit. This commit establishes the planning and research baseline, not a working application. No Android app, AI engine, model, agent runtime, ASR/TTS, wake word, background service, notification listener, reboot, self-repair or phone feature is claimed implemented.
+## Current truth
+This repository now contains the independent project identity, planning, system trees, owner requirements, research/source catalog, registries, operational plans and audit policies. It is **not yet a working Android application**. No AI runtime, model, Agent, wake word, ASR/TTS, permission service, phone integration, background service, reboot or self-repair implementation is claimed.
 
 ## Permanent rules
-- JARVIS is fully independent. Never copy/import code, data, files, assets, models, configurations, credentials, workflows or history from another repository or MARK project.
-- Existing repositories remain untouched.
+- JARVIS is independent. Never copy/import code, data, files, assets, models, configs, credentials, workflows or history from another repository or MARK project.
+- Keep every other repository untouched.
 - No external hosted AI inference API and no silent cloud fallback.
-- Hindi, English and Hinglish are mandatory for speech and text, including code-switching.
-- Locked/background operation only within Android/OEM limits and user-granted permissions.
-- Power efficiency is a primary requirement.
-- Restrained Liquid Glass material only; no futuristic, sci-fi, cyberpunk, neon, HUD, hologram, glowing orb or spaceship style.
-- Every small change is documented and tested with real timestamps and evidence.
+- Hindi, English and Hinglish input, understanding and speech, including code-switching.
+- Locked/background operation only within Android/OEM limits and actual user permissions.
+- Power saving is first-class.
+- Restrained Liquid Glass only; absolutely no futuristic/sci-fi/cyberpunk/neon/HUD/hologram/glowing-orb/spaceship design.
+- Every small change gets plan, registry, changelog, audit, test record and real timestamp.
 
-## Documentation index
-- docs/MASTER_PLAN.md
-- docs/TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md
-- docs/REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md
-- docs/REGISTRIES/AGENT_REGISTRY.md
-- docs/REGISTRIES/AI_MODEL_REGISTRY.md
-- docs/REGISTRIES/TOOL_DEPENDENCY_REGISTRY.md
-- docs/RESEARCH/RESEARCH_REGISTER.md
-- docs/RESEARCH/SOURCE_CATALOG.md
-- docs/RESEARCH/RESEARCH_SESSION_LOG.md
-- docs/RESEARCH/RESEARCH_FINDINGS.md
+## Documentation map
+- Master: `docs/MASTER_PLAN.md`
+- Complete UI/system trees: `docs/TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md`
+- Owner requirements: `docs/REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md`
+- Agents: `docs/REGISTRIES/AGENT_REGISTRY.md`
+- Features: `docs/REGISTRIES/FEATURE_REGISTRY.md`
+- Models: `docs/REGISTRIES/AI_MODEL_REGISTRY.md`
+- Tools/dependencies: `docs/REGISTRIES/TOOL_DEPENDENCY_REGISTRY.md`
+- Research register: `docs/RESEARCH/RESEARCH_REGISTER.md`
+- Source catalog: `docs/RESEARCH/SOURCE_CATALOG.md`
+- Research session log: `docs/RESEARCH/RESEARCH_SESSION_LOG.md`
+- Research findings/backlog: `docs/RESEARCH/RESEARCH_FINDINGS.md`, `docs/RESEARCH/RESEARCH_BACKLOG.md`
+- Permissions/device: `docs/ANDROID/`
+- Voice/language: `docs/VOICE/VOICE_AND_LANGUAGE_PLAN.md`
+- Power: `docs/POWER/POWER_MANAGEMENT_PLAN.md`
+- Notifications: `docs/NOTIFICATIONS/NOTIFICATION_PLAN.md`
+- Recovery/self-repair: `docs/RECOVERY/`, `docs/SELF_REPAIR/`
+- Security/Git/testing: `docs/SECURITY/`, `docs/REPOSITORY/`, `docs/TESTING/`
+- Logs: `docs/LOGS/CHANGELOG.md`, `docs/LOGS/CHANGE_AUDIT.md`, `docs/LOGS/TESTING_HISTORY.md`
+- Limits/version/licenses: `docs/KNOWN_LIMITATIONS.md`, `docs/VERSION_HISTORY.md`, `LICENSES_AND_ATTRIBUTIONS.md`
 
-## Reconstructed research-session count (2026-12-24 only)
-- 4 unique domains with successfully opened pages: udgamlabs.com, github.com, developer.android.com, huggingface.co.
-- 9 distinct source URLs successfully opened.
-- 5 additional unique URLs reviewed as search-result snippets only (not counted as opened).
-- 18 fast-search queries across three batches.
-- 0 downloads, 0 model/dependency approvals, 0 Android builds/device benchmarks.
-- Older raw navigation logs are unavailable; older visit totals are UNKNOWN_NOT_RECOVERABLE.
-
-Truth labels: PROPOSED, RESEARCHING, APPROVED, IMPLEMENTED, TESTED, VERIFIED, BLOCKED, REJECTED, DEPRECATED, REMOVED.
+## Research count (reconstructed session 2026-12-24 only)
+4 unique domains, 9 distinct URLs successfully opened, 5 additional unique search-result-only URLs, 18 search queries. 0 artifacts downloaded, 0 models/dependencies approved or installed, 0 Android builds/device tests. Older raw navigation logs are unavailable; older visit total is UNKNOWN_NOT_RECOVERABLE.

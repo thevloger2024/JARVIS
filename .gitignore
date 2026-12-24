@@ -1,0 +1,34 @@
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+secrets/
+private/
+# Private audio/biometric material
+*.wav
+*.ogg
+*.opus
+*.m4a
+*.mp3
+# Large model artifacts require dedicated license/size approval
+*.onnx
+*.tflite
+*.safetensors
+*.gguf
+*.pt
+*.pth
+models/artifacts/
+# Build/editor files
+.gradle/
+build/
+**/build/
+.idea/
+.DS_Store
+Thumbs.db
