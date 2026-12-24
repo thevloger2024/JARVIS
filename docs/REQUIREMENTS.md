@@ -22,6 +22,7 @@ Owner baseline: JARVIS Master Blueprint v1.0 (2026-12-23) plus owner-approved co
 | JREQ-051–064 | A-07 coding agent, extensible language packs, project detection, toolchain validation, tutor/curriculum, evidence-backed experience, local learning, offline code model, sandbox, repo isolation, provenance and truthful support levels | Per-language pack, sandbox, code-quality, privacy and tutoring evidence |
 
 ## Cross-reference
+The detailed 51-row owner register remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Each implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
 The detailed 64-row owner register remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Each implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
 
 ## Current truth

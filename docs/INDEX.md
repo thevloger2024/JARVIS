@@ -2,7 +2,13 @@
 
 All documents are planning, research, governance or operational records unless their status explicitly says otherwise. A document does not prove implementation.
 
+## Onboarding and authority
+- [AI-agent start guide — canonical reading order, file ownership and conflict rules](AI_AGENT_START_HERE.md)
+- [Master plan](MASTER_PLAN.md) is the project vision; use specialized plans and trees for detail.
+- [Root AI instructions](../AGENTS.md) and [project hard rules](../PROJECT_RULES.md) apply before every task.
+
 ## Core
+- [Coding-agent language packs and verified-learning plan](CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md)
 - [Master plan](MASTER_PLAN.md)
 - [Requirements](REQUIREMENTS.md)
 - [Architecture](ARCHITECTURE.md)
@@ -20,6 +26,8 @@ All documents are planning, research, governance or operational records unless t
 - [Coding Experience Ledger Template](CODING/CODING_EXPERIENCE_LEDGER_TEMPLATE.md)
 
 ## Trees and coverage
+- [Tree index — canonical map of all 25 subsystem trees](TREES/00_TREE_INDEX.md)
+- [System coverage matrix — JREQ-001 through JREQ-051](TREES/SYSTEM_COVERAGE_MATRIX.md)
 - [Tree index — canonical map of all 27 subsystem trees](TREES/00_TREE_INDEX.md)
 - [System coverage matrix — JREQ-001 through JREQ-064](TREES/SYSTEM_COVERAGE_MATRIX.md)
 - [Combined complete system/UI specification](TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
@@ -47,12 +55,14 @@ All documents are planning, research, governance or operational records unless t
 - [Compatibility/accessibility tree](TREES/COMPATIBILITY_ACCESSIBILITY_TREE.md)
 - [Governance/repository isolation tree](TREES/PROJECT_GOVERNANCE_ISOLATION_TREE.md)
 - [Test/quality tree](TREES/TEST_TREE.md)
+- [Coding-agent language-pack tree](TREES/CODING_AGENT_LANGUAGE_PACK_TREE.md)
 - [Coding agent tree](TREES/CODING_AGENT_TREE.md)
 - [Language pack manager tree](TREES/CODING_LANGUAGE_PACK_TREE.md)
 - [Coding experience/tutor tree](TREES/CODING_EXPERIENCE_TREE.md)
 
 ## Registries
 - [Owner requirements](REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md)
+- [Decision log](LOGS/DECISION_LOG.md)
 - [Feature registry](REGISTRIES/FEATURE_REGISTRY.md)
 - [Agent registry](REGISTRIES/AGENT_REGISTRY.md)
 - [AI model registry](REGISTRIES/AI_MODEL_REGISTRY.md)
@@ -91,6 +101,9 @@ All documents are planning, research, governance or operational records unless t
 - [Self-repair](SELF_REPAIR/SELF_REPAIR_PLAN.md)
 - [Testing strategy](TESTING/TEST_STRATEGY.md)
 - [Release checklist](RELEASES/RELEASE_CHECKLIST.md)
+
+## Repository policy
+- [JARVIS Git and branch policy](REPOSITORY/GIT_POLICY.md)
 
 ## Logs
 - [Full repository file/blob audit manifest](LOGS/REPOSITORY_AUDIT.md)

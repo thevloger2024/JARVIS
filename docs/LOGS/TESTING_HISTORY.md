@@ -61,6 +61,31 @@ Result: documentation baseline only; implementation unstarted.
 - Android build/lint/unit/integration/instrumentation/real-device tests: NOT RUN — no Android application source/build files exist. This is not an app test pass.
 - Branch: `audit/repository-content-review-2026-12-24`; merge pending owner review.
 
+## DOC-VERIFY-2026-12-24-006 — Pre-alignment complete repository scan (2026-12-24T23:07:40+05:30)
+- Recursive GitHub tree: PASS; 92 file blobs / 17 directory entries; not truncated.
+- Content retrieval: PASS; all 92 tracked file blobs were fetched for inspection/structural checks.
+- Internal Markdown-link scan: PASS; zero unresolved relative targets across the scanned tracked files.
+- Documentation index coverage: FOUND TWO OMISSIONS — `docs/LOGS/DECISION_LOG.md` and `docs/REPOSITORY/GIT_POLICY.md` were not linked from `docs/INDEX.md`; both are included in the alignment patch.
+- Duplicate-reference review: PASS; `docs/RESEARCH/TOOL_RESEARCH_REGISTER.md` is explicitly a pointer to the canonical registry, and `docs/LOGS/VERSION_HISTORY.md` is explicitly a pointer to `docs/VERSION_HISTORY.md`.
+- Current state review: PASS; PR #1 is merged into main; the older “merge pending” records are historical and require an append-only superseding note. The existing coding-language feature branch had no unique commit relative to main at the time checked.
+- After-alignment tree/link/requirement checks: PENDING until the branch commit is written and re-fetched.
+- Android build/lint/unit/integration/device tests: NOT RUN — no Android source/build exists. This is not an app test pass.
+
+
+## DOC-VERIFY-2026-12-24-007 — Post-commit alignment checks (2026-12-24T23:09:59+05:30)
+- Branch: `docs/ai-agent-reading-route-and-project-alignment-2026-12-24`; PR #3 open.
+- Recursive Git tree: PASS; 95 file blobs / 18 directory entries; not truncated.
+- Required new docs: PASS; AI-agent route, A-07 coding-language tree and coding-language plan all present.
+- Dedicated tree index: PASS; 25 unique, consecutive rows (01–25).
+- Owner requirement register: PASS; 51 unique, consecutive IDs (JREQ-001–JREQ-051).
+- System coverage matrix: PASS; 51 unique, consecutive IDs (JREQ-001–JREQ-051).
+- Documentation index: PASS; every tracked `docs/` file except the index itself is cataloged; no missing or stale targets.
+- Updated/new documents: PASS; relative Markdown link scan found zero unresolved targets.
+- `DECISION_LOG.md` and `GIT_POLICY.md`: PASS; now have explicit entries in the documentation index.
+- PR #1 history: PASS; append-only Git Sync History note records its merge into main and supersedes the older pending text.
+- Main ref: PASS; unchanged at `82943e109043e0703b52d3f6b1da809fdea25bbe`.
+- Android build/lint/unit/integration/instrumentation/real-device tests: NOT RUN — no Android application source/build files exist. This is not an app test pass.
+- GitHub main branch protection/CI: NOT VERIFIED as enabled; latest checked branch response reported unprotected main.
 ## DOC-VERIFY-2026-12-24-007 — Coding subsystem documentation validation (2026-12-24T23:06:13+05:30)
 - Coding specifications and templates: added to the isolated feature branch; content review performed.
 - Tree design: three dedicated coding trees added; expected total 27 subsystem trees.

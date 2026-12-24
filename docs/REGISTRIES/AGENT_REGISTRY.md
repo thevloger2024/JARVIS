@@ -9,6 +9,7 @@ Source: owner-provided JARVIS Master Blueprint v1.0 dated 2026-12-23. Role inven
 | A-04 | Hardware / Device Health | Unassigned | CPU, RAM, battery, storage, sensors |
 | A-05 | Routing / Travel & ETA | Unassigned | Route, travel, ETA |
 | A-06 | Notifications & Reminders | Unassigned | Notification interpretation and alerts |
+| A-07 | Coding / Development | Unassigned | Language-pack selection, code authoring, debugging, compiler/runtime integration, lint/build/test workflows and validated coding knowledge capture; see JREQ-051 and the A-07 plan. |
 | A-07 | Coding / Development | Unassigned | Code generation, project discovery, multi-language packs, debugging, refactoring, code review, tutor and evidence-backed skill growth |
 | A-08 | Carrier Call Control | Unassigned | Supported call features |
 | A-09 | Messaging / WhatsApp | Unassigned | Supported messaging handoff |

@@ -38,6 +38,23 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Main branch parent before correction: 21f9ff60848dc4ddc46fe3751e65f8c11d713834. This is a documentation-only follow-up.
 
 
+## SESSION-2026-12-24-005 — Full documentation alignment and AI-agent route
+- Captured at: 2026-12-24T23:07:40+05:30.
+- Repository/base: `thevloger2024/JARVIS`, main head `82943e109043e0703b52d3f6b1da809fdea25bbe`.
+- Scope: inspect all tracked paths and file contents; cross-check document links/index coverage, owner requirements, subsystem trees, agent and feature registries, current Git state and chronology; add one canonical AI onboarding route; capture the A-07 coding-language-pack and verified-learning requirement in plans/trees.
+- Branch: `docs/ai-agent-reading-route-and-project-alignment-2026-12-24`.
+- No application code, compiler/runtime, model, dependency, APK or device permission was installed/changed.
+- No other MARK repository was accessed or modified.
+
+
+## SESSION-2026-12-24-005 — PR and verification completion checkpoint (2026-12-24T23:09:59+05:30)
+- PR #3 opened: https://github.com/thevloger2024/JARVIS/pull/3.
+- PR state: OPEN / NOT MERGED; main was not changed.
+- Head branch: `docs/ai-agent-reading-route-and-project-alignment-2026-12-24`; head at PR creation `f4dc77600b4544fbbd7a18e52ac8535a952602ce`.
+- PR change set: 24 files; documentation-only; 25 trees and 51 requirements.
+- Post-commit structural, coverage, index and modified-document link checks are recorded in TESTING_HISTORY.md.
+- Android app build and feature tests remain NOT RUN because no app source/build exists.
+- Scope remained limited to the JARVIS repository; no other MARK project was modified.
 ## SESSION-2026-12-24-006 — Coding Agent and Language Pack architecture
 - Captured at: 2026-12-24T23:06:13+05:30 (Asia/Kolkata).
 - Repository: `thevloger2024/JARVIS`; branch: `feature/coding-language-packs-learning-2026-12-24`; base main: `82943e109043e0703b52d3f6b1da809fdea25bbe`.

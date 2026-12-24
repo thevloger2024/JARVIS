@@ -1002,6 +1002,32 @@ The full content review was performed against the `main` snapshot at `3eef105a10
 - GitHub reports the `main` branch as unprotected; no push workflow runs or commit status checks were returned. These controls remain open.
 - Android source, manifest, Gradle files, APK, model installations and app tests remain NOT STARTED / NOT RUN. This documentation audit is not an application test.
 
+---
+
+# 25. AI-Agent Navigation, Coding Agent and Documentation Alignment — 2026-12-24T23:02:21+05:30
+
+This section is the latest documentation-alignment checkpoint and supersedes earlier tree/requirement counts and branch-status statements in Sections 20–24 wherever they differ.
+
+## 25.1 Canonical reading route
+Every new AI agent must start with root `AGENTS.md`, `PROJECT_RULES.md`, `MARK_PROJECT_REGISTRY.md`, `README.md` and [`docs/AI_AGENT_START_HERE.md`](../AI_AGENT_START_HERE.md). That guide defines the mandatory reading order, file ownership, authority hierarchy, task routes, conflict handling and current evidence limits. `docs/INDEX.md` is the complete documentation catalog; `docs/TREES/00_TREE_INDEX.md` is the canonical subsystem-tree catalog.
+
+## 25.2 Coding / Development agent A-07
+The owner-requested A-07 scope now has a dedicated plan and tree. It covers an extensible programming-language pack contract, an isolated project-owned coding workspace, version-aware compiler/runtime adapters, formatting/lint/build/test/debug loops, provenance/license tracking and a project-local learning record that stores only validated and reviewable coding lessons.
+
+Learning means retaining reproducible lessons, successful patterns, test outcomes and reviewed fixes. It does not mean self-modifying executable code, automatically changing model weights, unrestricted tool execution, silent dependency downloads or copying knowledge/code from other MARK repositories. A-14 Memory / Knowledge and A-19 History / Audit remain separate collaborating roles.
+
+The initial language list is a planning/candidate inventory, not a promise that every language or toolchain already works. Exact versions, licenses, runtime choices, downloads and installation require separate research, security review, device/resource testing and owner approval.
+
+## 25.3 Current aligned coverage
+- Dedicated subsystem trees: 25 (including A-07 coding-language packs).
+- Recorded owner requirements: JREQ-001 through JREQ-051.
+- Documentation catalog: `docs/INDEX.md`.
+- Mandatory AI-agent route and precedence rules: `docs/AI_AGENT_START_HERE.md`.
+- Full current Git branch/PR evidence: [`docs/LOGS/GIT_SYNC_HISTORY.md`](../LOGS/GIT_SYNC_HISTORY.md); append-only status corrections supersede earlier pending-state notes.
+- Android application implementation remains NOT STARTED. No Android source, manifest, Gradle build, APK, installed model, compiler pack, coding runtime, model-weight training or app-test evidence is claimed.
+
+## 25.4 Alignment rule
+Any future requirement or feature change must update its owner requirement, grouped requirements, coverage matrix, relevant tree, specialized plan, agent/feature/tool/model registries and documentation index where applicable. Add the timestamped changelog, audit, session and testing records in the same PR. New agents must not infer implementation from a diagram or branch name.
 ## 25. Coding Agent, Language Packs and Verified Learning — 2026-12-24
 
 A-07 Coding / Development is expanded as a dedicated local-first coding and tutoring subsystem. It consists of:

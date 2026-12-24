@@ -54,6 +54,13 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Branch: `audit/repository-content-review-2026-12-24`; based on main commit `3eef105a10a06646dc0298198cbd0804e5464733`; merge is pending owner review.
 - No Android source/build/APK/model/dependency was added; no application tests were run.
 
+## 2026-12-24T23:02:21+05:30 — Project-wide documentation alignment and A-07 scope capture
+- Added the canonical AI-agent reading route and document-authority/conflict rules; wired it into `AGENTS.md`, `README.md` and `docs/INDEX.md`.
+- Reconciled the documentation catalog to include the previously omitted Decision Log and JARVIS Git Policy.
+- Captured JREQ-051 for the owner-requested A-07 coding-language packs and validated-learning scope; added a dedicated plan and subsystem tree.
+- Updated the owner requirement register, grouped requirements, coverage matrix, tree index, agent/feature registries, proposed docs file tree, master plan and roadmap to 25 trees / 51 requirements.
+- This change is documentation-only. No language pack, compiler/runtime, model, Android source or feature was installed or implemented.
+- Git-history corrections and verification evidence are appended to the operational logs; no old history entries are deleted.
 ## 2026-12-24T23:06:13+05:30 — A-07 Coding Agent and Language Pack design expansion
 - Added the A-07 Coding Agent / Tutor / Experience design and three dedicated subsystem trees: coding agent, language packs and verified learning.
 - Added four coding specifications: agent/learning plan, multi-family language catalog, language-pack template and experience-ledger template.

@@ -45,7 +45,7 @@ Read permitted incoming notifications and use only exposed source-app actions. S
 Deep idle by default; wake only on approved events; lazy model load/unload; bounded CPU/RAM/network/audio/wake locks; Doze/OEM compatibility; measure battery. Always-on microphone has a power cost and requires hardware testing.
 
 ## Agents
-22 specialist roles from owner blueprint. A-01 named Mobius; A-02–A-22 personal names not yet assigned. Supervisory roles are separate.
+22 specialist roles from owner blueprint. A-01 named Mobius; A-02–A-22 personal names not yet assigned. Supervisory roles are separate. A-07 is the Coding / Development specialist; its extensible language-pack and validated-learning design is specified in `docs/CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md` and `docs/TREES/CODING_AGENT_LANGUAGE_PACK_TREE.md` (PLANNED only).
 
 ## Recovery and self-repair
 Reboot means JARVIS component/engine/service recovery, not device factory reset or data wipe. Snapshot/checkpoint, diagnostics, least-destructive restart, verify and resume safe work. Repair in isolated branch/worktree; test, document, rollback. Main and high-risk changes require approval.
@@ -67,6 +67,10 @@ The repository bootstrap and core documentation commits have been completed. A d
 - This is documentation coverage only. Screen-by-screen owner review, device audit, architecture/toolchain decisions and all Android implementation remain open.
 
 
+## AI-agent documentation route and coding scope checkpoint — 2026-12-24T23:02:21+05:30
+- A canonical AI-agent reading route, document authority hierarchy and task-based navigation guide is maintained at `docs/AI_AGENT_START_HERE.md`.
+- The baseline has 25 dedicated subsystem trees and 51 recorded owner requirements after adding JREQ-051 for A-07 coding-language packs and validated, auditable learning.
+- This is a documentation/planning expansion only. No coding runtime, compiler, language pack, model training, self-modifying code or Android feature is implemented or approved.
 ## Coding Agent and Language Learning — 2026-12-24T23:01:18+05:30
 
 A-07 Coding / Development is expanded into a first-class coding agent with an extensible Language Pack Manager, isolated code execution, verification workflow, Tutor mode and evidence-backed experience ledger. See:
