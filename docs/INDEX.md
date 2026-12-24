@@ -30,6 +30,7 @@ All documents are planning, research, governance or operational records unless t
 
 ## Coding agent and language packs
 - [A-07 Coding Agent and Learning Plan](CODING/CODING_AGENT_AND_LEARNING_PLAN.md)
+- [Coding language packs and verified-learning plan](CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md)
 - [Language Pack Catalog](CODING/LANGUAGE_PACK_CATALOG.md)
 - [Language Pack Specification Template](CODING/LANGUAGE_PACK_SPEC_TEMPLATE.md)
 - [Coding Experience Ledger Template](CODING/CODING_EXPERIENCE_LEDGER_TEMPLATE.md)
@@ -65,6 +66,7 @@ All documents are planning, research, governance or operational records unless t
 - [A-07 coding agent tree](TREES/CODING_AGENT_TREE.md)
 - [Language pack manager tree](TREES/CODING_LANGUAGE_PACK_TREE.md)
 - [Coding experience/tutor tree](TREES/CODING_EXPERIENCE_TREE.md)
+- [Test/quality tree](TREES/TEST_TREE.md)
 - [Android implementation / AI Studio delivery tree](TREES/ANDROID_IMPLEMENTATION_TREE.md)
 
 ## Registries
