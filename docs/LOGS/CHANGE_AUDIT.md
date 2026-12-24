@@ -101,3 +101,17 @@
 - Rollback: revert the audit branch commit(s) or close the PR; do not reset or force-push main.
 - Exact paths created: `docs/AI_AGENT_START_HERE.md`; `docs/TREES/CODING_AGENT_LANGUAGE_PACK_TREE.md`; `docs/CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md`.
 - Exact paths updated: `AGENTS.md`; `README.md`; `docs/INDEX.md`; `docs/MASTER_PLAN.md`; `docs/REQUIREMENTS.md`; `docs/REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md`; `docs/REGISTRIES/FEATURE_REGISTRY.md`; `docs/REGISTRIES/AGENT_REGISTRY.md`; `docs/TREES/00_TREE_INDEX.md`; `docs/TREES/SYSTEM_COVERAGE_MATRIX.md`; `docs/TREES/AGENT_TREE.md`; `docs/TREES/FILE_TREE.md`; `docs/ROADMAP.md`; `docs/TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md`; `docs/LOGS/DECISION_LOG.md`; `docs/LOGS/CHANGELOG.md`; `docs/LOGS/CHANGE_AUDIT.md`; `docs/LOGS/TESTING_HISTORY.md`; `docs/LOGS/SESSION_AND_WORK_LOG.md`; `docs/LOGS/GIT_SYNC_HISTORY.md`; `docs/LOGS/BUG_HISTORY.md`.
+
+
+## AUDIT-0010 — Project-wide documentation alignment and AI-agent route
+- Timestamp: 2026-12-24T23:07:40+05:30 (Asia/Kolkata).
+- Repository: `thevloger2024/JARVIS` only.
+- Base: main `82943e109043e0703b52d3f6b1da809fdea25bbe`; working branch: `docs/ai-agent-reading-route-and-project-alignment-2026-12-24`.
+- Before: 92 tracked file blobs / 17 directories; 24 dedicated trees / 50 requirement IDs. The scanned relative Markdown links resolved, but `docs/INDEX.md` omitted `docs/LOGS/DECISION_LOG.md` and `docs/REPOSITORY/GIT_POLICY.md`; no single mandatory AI-agent reading route or document-authority hierarchy existed. A-07 coding-language packs and validated-learning scope was not represented by a dedicated requirement, tree or plan.
+- After: add `docs/AI_AGENT_START_HERE.md`, `docs/TREES/CODING_AGENT_LANGUAGE_PACK_TREE.md` and `docs/CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md`; add JREQ-051; align the owner register, grouped requirements, coverage matrix, 25-tree index, agent/feature registries, proposed file tree, roadmap, README, AGENTS and docs index; add both omitted index entries; append historical corrections.
+- Exact created paths: `docs/AI_AGENT_START_HERE.md`; `docs/TREES/CODING_AGENT_LANGUAGE_PACK_TREE.md`; `docs/CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md`.
+- Exact updated paths: `AGENTS.md`; `README.md`; `docs/INDEX.md`; `docs/MASTER_PLAN.md`; `docs/REQUIREMENTS.md`; `docs/REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md`; `docs/REGISTRIES/FEATURE_REGISTRY.md`; `docs/REGISTRIES/AGENT_REGISTRY.md`; `docs/TREES/00_TREE_INDEX.md`; `docs/TREES/SYSTEM_COVERAGE_MATRIX.md`; `docs/TREES/AGENT_TREE.md`; `docs/TREES/FILE_TREE.md`; `docs/ROADMAP.md`; `docs/TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md`; `docs/LOGS/DECISION_LOG.md`; `docs/LOGS/CHANGELOG.md`; `docs/LOGS/CHANGE_AUDIT.md`; `docs/LOGS/TESTING_HISTORY.md`; `docs/LOGS/SESSION_AND_WORK_LOG.md`; `docs/LOGS/GIT_SYNC_HISTORY.md`; `docs/LOGS/BUG_HISTORY.md`.
+- Initial branch documentation commit: `3a183a0865815f24b995e706a51bbc7452a7362d` (the audit-history completion is a follow-up commit in the same PR).
+- Scope: documentation/navigation/planning only. No app code, compiler, language runtime, dependency, model or APK added/installed.
+- Safety: no other MARK repository read or modified; no foreign project code/data/assets/workflows reused; no main-branch write, force-push or reset.
+- Rollback: revert the documentation commit(s) in this PR or close the PR; never reset or force-push main.
