@@ -1,7 +1,7 @@
 # JARVIS Roadmap
 Status: PLANNED; sequence may change only through a logged owner-approved decision.
 
-1. Documentation and governance baseline — current phase; verify tree coverage and requirements.
+1. Documentation and governance baseline — 24 subsystem trees and the JREQ-001–050 crosswalk were verified on 2026-12-24; keep these documents current. Owner review remains open.
 2. Target-device audit and Android toolchain research — no build selected yet.
 3. Screen-by-screen wireframes and owner review — before app-wide UI coding.
 4. Minimal Android shell, navigation, local data and audit foundation.

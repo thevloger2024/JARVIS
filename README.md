@@ -25,7 +25,8 @@ This is an independent JARVIS repository containing the owner requirements, syst
 - [Requirements](docs/REQUIREMENTS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Complete system and UI specification](docs/TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
-- [Dedicated tree index](docs/TREES/00_TREE_INDEX.md)
+- [Dedicated tree index — 24 subsystem trees](docs/TREES/00_TREE_INDEX.md)
+- [System coverage matrix — all 50 recorded owner requirements](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
 - [UI information architecture](docs/UI_INFORMATION_ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
 
