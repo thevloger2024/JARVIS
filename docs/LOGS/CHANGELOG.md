@@ -90,3 +90,13 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Branch head at PR creation: `0cc7d89b8aa02f1d8103415435f01b5249273832`.
 - 40 changed files; 4 new Android-plan documents; 36 existing files updated; 2 commits; 1,085 additions / 218 deletions at capture.
 - Main remains unchanged. Owner review is required before merge; no release or publication performed.
+
+
+## 2026-12-25 — Android API 21–37 and POCO M6 5G compatibility plan
+
+- Added the API-by-API compatibility matrix for Android 5.0/API21 through Android 17/API37; API24 is the proposed first-release baseline, with API21–23 retained as a legacy evaluation tier.
+- Prioritized POCO M6 5G India as the first physical-device target. Exact RAM/storage SKU and installed OS/build remain unaudited.
+- Added device profile, HyperOS lifecycle/performance checks, local-AI capability gates, no-hosted-fallback policy, multi-OEM coverage and emulator/physical testing plan.
+- Recorded that the reviewed ML Kit GenAI custom-generation/agent list does not name POCO M6 5G; Gemini Nano must not be assumed available.
+- Added JREQ-066, SRC-032–SRC-044 and RS-20261225-006; linked the canonical matrix from requirements, Android master plan, device docs, acceptance matrix and tree/index.
+- Planning/research only: no APK, Android source, dependency, local model/runtime, ADB audit, emulator run, POCO installation or benchmark was made.

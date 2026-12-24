@@ -86,3 +86,12 @@ Current documentation-completion sync is recorded after the commit SHA is known 
 - 40 changed files, 2 commits; 1,085 additions / 218 deletions.
 - Verification: 106 file blobs / 18 directories; 28 unique tree rows; 65 unique requirement IDs; all 99 docs files cataloged; zero broken relative Markdown links across the 40 changed files.
 - Main remained unchanged; no force push, reset or destructive action.
+
+
+## 2026-12-25 — POCO M6 5G / Android API compatibility branch
+
+- Branch: `research/google-ai-studio-android-deep-dive-2026-12-24`.
+- Base main SHA: `e76ea52c3835f7bcab88f6cac1624f60426fcc39`.
+- Compatibility documentation commit: `e5ded7084234ddba2fd119b02cd787ecfebcd011`, followed by a documentation/log-alignment commit (see branch head).
+- Scope: Android API21–37 matrix, POCO M6 5G first-device audit, local AI device gate, JREQ-066 and aligned docs/registries/logs.
+- Pull request to be recorded after PR creation. Main remains untouched; no force push, reset or destructive operation.

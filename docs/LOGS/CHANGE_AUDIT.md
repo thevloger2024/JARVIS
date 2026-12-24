@@ -179,3 +179,16 @@
 - All 40 changed files scanned for relative Markdown links: zero unresolved targets.
 - Scope: documentation/research only; no Android source, Gradle build, APK/AAB, model/dependency installation or app test run.
 - Other MARK repositories untouched; no main write, force push or destructive reset.
+
+
+## AUDIT-0012 — Android version and POCO M6 5G compatibility research (2026-12-25)
+
+- Branch: `research/google-ai-studio-android-deep-dive-2026-12-24`; base main: `e76ea52c3835f7bcab88f6cac1624f60426fcc39`.
+- New: `docs/ANDROID/ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md`.
+- Updated Android device compatibility/audit, Android app master plan, acceptance matrix, implementation tree/index, coverage matrix, docs index, owner register, requirements summary, source catalog, research session, tool research register and append-only project logs.
+- Research decision: propose API24 as first-release minSdk based on AndroidX default minSdk guidance; API21–23 remain legacy evaluation only; map API21–37 and future-version lane.
+- POCO M6 5G is the first owner-priority physical target. Exact handset SKU and installed OS/build are not yet audited.
+- Official ML Kit GenAI device list reviewed: POCO M6 5G not named in custom-generation/agent supported-device list. No Gemini Nano capability claim.
+- Research: SRC-032–SRC-044; session RS-20261225-006; requirement JREQ-066.
+- No Android source/build/model/runtime/dependency was added; no device was connected and no app tests were run.
+- Only JARVIS was in scope. No other MARK repository was accessed or modified. No main write/force push/reset.

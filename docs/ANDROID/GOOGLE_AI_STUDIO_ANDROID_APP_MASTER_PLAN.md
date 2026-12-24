@@ -79,7 +79,7 @@ The existing PAGE_TREE, navigation tree and BUTTON_ACTION_TREE remain the detail
 
 ## 4. Target device and compatibility gate
 
-The repository records a historical reference device of vivo T1x V2143 / Android 13 / 4 GB RAM / 128 GB storage. This is **not a current device audit** and must be re-confirmed with the owner before compatibility is locked.
+The owner has identified **POCO M6 5G (India)** as the first physical validation device. The exact RAM/storage variant and installed Android/API, HyperOS build, security patch, fingerprint and ABI have not yet been read from the physical phone. The earlier vivo T1x V2143 / Android 13 / 4 GB RAM / 128 GB storage record is historical only.
 
 Before selecting model/runtime, SDK, ABI, dependency or memory budgets, measure:
 
@@ -95,7 +95,7 @@ Do not assume the historical device profile is current. Do not choose a large mo
 
 ## 5. Proposed technical architecture
 
-Use one Android application module initially with strict internal package boundaries. Split into multiple Gradle modules only when measured build complexity or isolation benefits justify it. Exact package ID, Kotlin/AGP/Gradle/SDK versions and dependency versions remain TBD until current AI Studio output, official documentation, toolchain research and the target-device audit are reviewed.
+Use one Android application module initially with strict internal package boundaries. Split into multiple Gradle modules only when measured build complexity or isolation benefits justify it. Exact package ID, Kotlin/AGP/Gradle versions and dependencies remain TBD. Proposed SDK baseline: minSdk API 24, compileSdk API 37 and targetSdk API 37, all pending dependency, behavior-change, build and Play policy checks. See the API/device matrix.
 
 ### 5.1 Layers
 
@@ -291,3 +291,15 @@ See SOURCE_CATALOG.md and RESEARCH_SESSION_LOG.md for exact URLs, source type an
 ## 17. Current truth
 
 This is a complete planning baseline for building the JARVIS Android app through Google AI Studio. It does not mean AI Studio has generated the app. No AndroidManifest, Gradle project, APK/AAB, runtime, local model, language pack, Firebase project, permission grant or physical-device test has been created/approved by adding this plan.
+
+
+## 4A. Android API and POCO M6 5G compatibility update — 2026-12-25
+
+The canonical compatibility contract is [Android Version and POCO M6 5G Compatibility Matrix](ANDROID/ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md) (JREQ-066).
+
+- **Priority device:** POCO M6 5G India. Actual model/SKU, RAM/storage, installed Android/API, HyperOS build, patch level and ABI still require a read-only audit from the handset.
+- **Proposed API baseline:** minSdk API 24 (Android 7.0), based on current AndroidX default minSdk guidance. API 21–23 (Android 5–6) remain a legacy evaluation lane, not a promised first-release support tier.
+- **Latest stable API researched:** Android 17 / API 37. compileSdk and targetSdk API 37 remain candidates, not locked values. Recheck Play target API policy before any submission.
+- **Coverage:** Android API 21–37 is mapped, with automated API-image smoke coverage, selected transition-API full regression and later OEM/device expansion: Pixel/AOSP, Xiaomi/POCO, Samsung, vivo, OPPO/realme, Motorola, tablets and foldables.
+- **On-device AI:** current ML Kit GenAI custom-generation/agent support table does not list POCO M6 5G. Do not assume Gemini Nano eligibility from Android version alone. The app must run core typed/local workflows without a GenAI model; a CPU-first local model is only a candidate until license, memory, latency, thermal and battery tests pass. No hosted inference fallback.
+- **Truth state:** no handset was connected; no ADB audit, APK install, emulator run, model benchmark or physical-device test was performed for this planning change.

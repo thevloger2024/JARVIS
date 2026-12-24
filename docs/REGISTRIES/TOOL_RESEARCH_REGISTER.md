@@ -22,3 +22,6 @@ Every tool research must capture exact queries, URLs, publication/release/versio
 | TR-014 | Language-specific compiler/build/test toolchains | Exact P0 language versions, supported ABI, package managers, reproducibility and offline behavior | NOT_STARTED |
 | TR-015 | Google AI Studio Build mode — native Android app generation | Android option, Kotlin/Compose output, emulator, physical-device install, GitHub sync, ZIP export, generated service/dependency changes, privacy and terms | RESEARCHED_FOR_PLAN_ONLY; SRC-021–SRC-025; not a production app dependency |
 | TR-016 | Android foreground services / background policy / Doze / notifications | API 31+ background starts, API 34+ service types and while-in-use checks, Doze/App Standby and user-granted notification access | SOURCE_SNIPPETS_ONLY; SRC-026–SRC-031; recheck official pages at implementation |
+
+
+| TR-017 | Android API 21–37 compatibility and POCO M6 5G local-AI device profile | min/target/compile API, AndroidX minSdk, OS behavior changes, ABI/CPU/GPU/NPU support, official ML Kit GenAI device list, RAM, thermal/battery, OEM background policy and emulator/physical evidence | RESEARCHED_FOR_PLAN_ONLY; SRC-032–SRC-044; physical audit and app implementation NOT RUN |

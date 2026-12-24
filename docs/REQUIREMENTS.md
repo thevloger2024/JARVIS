@@ -20,10 +20,11 @@ Owner baseline: JARVIS Master Blueprint v1.0 (2026-12-23) plus owner-approved co
 | JREQ-038–039 | Preserve workflows; no known unresolved Critical/High issues at release | Regression evidence and release gate |
 | JREQ-049 | No secrets, private biometric/voice samples or sensitive owner data in public Git | Secret/privacy scan and repository review |
 | JREQ-051–064 | A-07 coding agent, extensible language packs, project detection, toolchain validation, tutor/curriculum, evidence-backed experience, local learning, offline code model, sandbox, repo isolation, provenance and truthful support levels | Per-language pack, sandbox, code-quality, privacy and tutoring evidence |
-| JREQ-065 | Native Android app planned and delivered through Google AI Studio Build mode with Kotlin/Jetpack Compose, staged GitHub branch workflow, local-first architecture and evidence-based release | AI Studio source/version evidence, branch/diff review, clean Android build, tests, actual-device evidence and owner release approval |
+| JREQ-065 | Native Android app planned and delivered through a staged, reviewed Android development workflow with Kotlin/Jetpack Compose, local-first architecture and evidence-based release | Reviewed source, branch/diff, clean Android build, tests, actual-device evidence and owner release approval |
+| JREQ-066 | Broad Android API 21–37 compatibility and future-version handling, with POCO M6 5G as the first physical target and capability-gated local AI/OEM behavior | API emulator matrix, POCO audit and physical tests, multi-OEM regression, runtime capability checks and network-blocked local AI tests |
 
 ## Cross-reference
-The detailed 65-row owner register remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Every implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
+The detailed 66-row owner register remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Every implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
 
 ## Current truth
 All requirements remain PLANNED unless the registries and test evidence explicitly show otherwise. A document, diagram, mockup or button label does not count as implementation.
