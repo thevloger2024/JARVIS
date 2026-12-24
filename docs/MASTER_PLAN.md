@@ -1,0 +1,57 @@
+# JARVIS Master Plan
+
+MARK 37 — JARVIS Independent Personal AI System  
+Repository: https://github.com/thevloger2024/JARVIS  
+Captured: 2026-12-24T16:55:02+05:30 (Asia/Kolkata)  
+Priority: Android first; Windows later. Status: PLANNING.
+
+## Vision
+Build a standalone Android-first personal AI with project-owned orchestration, agent contracts, memory, local AI integration, multilingual voice, phone tools, notification manager, power manager, diagnostics, safe reboot, controlled self-repair and complete repository traceability.
+
+## Hard boundaries
+- Never import or modify other MARK repositories.
+- No external hosted AI inference API or silent cloud fallback.
+- Respect Android/OEM restrictions and user-granted permissions.
+- Power saving is a top-level requirement.
+- Restrained Liquid Glass only; no futuristic/sci-fi/cyberpunk/neon/HUD/hologram visuals.
+- No dummy buttons or false feature statuses.
+
+## Android-first sequence
+1. Requirements, governance and source baseline.
+2. Research and target phone audit.
+3. Finalize page/navigation/button/component/agent/service/permission/file/data/model/notification/power/recovery/test trees.
+4. Review UI before coding.
+5. Android shell, local data, permissions, lifecycle, diagnostics and power.
+6. Offline multilingual voice and main assistant.
+7. Mobius and specialist agents incrementally.
+8. Notifications, tasks, memory, model manager and phone integrations.
+9. Recovery, self-repair and own-repository sync.
+10. Full regression and actual phone verification.
+11. Windows companion only after Android is stable.
+
+## AI/API
+No hosted AI inference API. First build project-owned assistant/orchestration and local model adapters. Large foundation-model training on a phone is not assumed feasible; separate compute/data research is required. All model/runtime candidates need source, license, resource, privacy, offline and device testing.
+
+## Voice
+Hindi, English, Hinglish (Roman and Devanagari) for speaking, understanding, writing and context; sentence-level code-switching; language detection; interruption; transcript correction; pronunciation and number/date handling.
+
+## Background and permissions
+Maximum useful screen-locked/minimized/background behavior supported by Android/OEM and user grants. No lock bypass or self-granted permissions. Permission Center explains, requests via Android UI, rechecks and offers fallbacks.
+
+## Notifications
+Read permitted incoming notifications and use only exposed source-app actions. Send proactive task/failure/approval/security/reminder/device notifications with privacy, priority, batching and quiet hours.
+
+## Power
+Deep idle by default; wake only on approved events; lazy model load/unload; bounded CPU/RAM/network/audio/wake locks; Doze/OEM compatibility; measure battery. Always-on microphone has a power cost and requires hardware testing.
+
+## Agents
+22 specialist roles from owner blueprint. A-01 named Mobius; A-02–A-22 personal names not yet assigned. Supervisory roles are separate.
+
+## Recovery and self-repair
+Reboot means JARVIS component/engine/service recovery, not device factory reset or data wipe. Snapshot/checkpoint, diagnostics, least-destructive restart, verify and resume safe work. Repair in isolated branch/worktree; test, document, rollback. Main and high-risk changes require approval.
+
+## Research and change history
+Record query, source, publisher, exact URL, publication/version date, access timestamp, tool/version, findings, uncertainty, license and rationale. Keep opened pages separate from search-only snippets. Every change gets before/after, exact files, reason, actor/tool, real timestamp, tests, commit/PR and rollback. Missing historical time remains unknown.
+
+## Release gates
+No known unresolved Critical/High defects; required tests pass; real target-device evidence; language/voice tests; no prohibited network fallback; permission/background limits documented; licenses/hashes checked; power measured; docs and rollback verified.

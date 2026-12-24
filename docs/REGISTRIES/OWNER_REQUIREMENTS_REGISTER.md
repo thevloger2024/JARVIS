@@ -1,0 +1,56 @@
+# Owner Requirements Register
+Capture time: 2026-12-24T16:55:02+05:30 (Asia/Kolkata). Some original chat timestamps cannot be recovered; this timestamp is not their original creation time. All statuses PLANNED.
+
+| ID | Requirement | Verification |
+|---|---|---|
+| JREQ-001 | JARVIS independent; no imported project data | Scope and diff audit |
+| JREQ-002 | Existing repos untouched | Only JARVIS repo modified |
+| JREQ-003 | Android first, Windows later | Android baseline approved |
+| JREQ-004 | No external hosted AI inference API | Offline/network inspection |
+| JREQ-005 | Own AI orchestration/agent architecture | New implementation |
+| JREQ-006 | Locked-screen capability | Real device, no lock bypass |
+| JREQ-007 | Minimized/background operation | Lifecycle/FGS/OEM tests |
+| JREQ-008 | Every feature truly works | Button-to-implementation trace |
+| JREQ-009 | Permission Center | Explain/request/recheck/deny fallback |
+| JREQ-010 | Read permitted notifications | User-enabled notification access |
+| JREQ-011 | Notification actions | Only exposed open/dismiss/reply actions |
+| JREQ-012 | Outgoing proactive notifications | Meaningful alerts, quiet hours, dedupe |
+| JREQ-013 | Hindi speech recognition/understanding | Device test |
+| JREQ-014 | English speech recognition/understanding | Indian-accent test |
+| JREQ-015 | Hinglish/code-switch recognition | Roman/Devanagari mixed test |
+| JREQ-016 | Hindi/English/Hinglish speech output | Natural TTS test |
+| JREQ-017 | Language auto-detection/context switching | Mixed-dialogue test |
+| JREQ-018 | Offline AI and voice | Network-blocked no-fallback test |
+| JREQ-019 | Aggressive power saving | Idle/active power metrics |
+| JREQ-020 | Five power modes | Deep Sleep/Watch/Active/Task/Recovery |
+| JREQ-021 | 22 Agents; A-01 Mobius | Agent registry and tests |
+| JREQ-022 | Complete research archive | Query/source/tool/findings |
+| JREQ-023 | Research every tool/dependency | Version/license/privacy/compatibility |
+| JREQ-024 | Initial model baseline | Explicit empty or verified models |
+| JREQ-025 | All model versions and changes | Hash/license/size/date/tests |
+| JREQ-026 | Audit every tiny change | Per-file before/after |
+| JREQ-027 | Update plans continuously | Plan/registry/changelog/audit/test |
+| JREQ-028 | Exact dates and times | Real Asia/Kolkata timestamp |
+| JREQ-029 | Self-diagnostics | Component/engine/service health |
+| JREQ-030 | Controlled self-repair | Isolated branch, tests, rollback |
+| JREQ-031 | Push tested fixes to own repo | Branch/commit/PR |
+| JREQ-032 | Safe own-repo fetch/pull | Preview/conflict/no destructive reset |
+| JREQ-033 | Intelligent reboot | Snapshot/check/recover/verify |
+| JREQ-034 | Reboot must not wipe or mass-update | No implicit reset/reinstall/update |
+| JREQ-035 | Full system trees | Pages/nav/buttons/UI/agents/files/services/data/tests |
+| JREQ-036 | Restrained Liquid Glass UI | Readable/accessibility verified |
+| JREQ-037 | No futuristic UI | No neon/HUD/sci-fi/holograms |
+| JREQ-038 | Preserve workflows | Before/after workflow regression |
+| JREQ-039 | No known Critical/High bugs at release | Release quality gate |
+| JREQ-040 | Complete history from scratch | Baseline/source/worklog/audit |
+| JREQ-041 | Read/action on incoming notifications | Permission and source-app support |
+| JREQ-042 | Smart sleep/wake | Event-driven and power measured |
+| JREQ-043 | JARVIS sends useful notifications | Delivery/action tests |
+| JREQ-044 | Natural multilingual speaking | Hindi/English/Hinglish TTS |
+| JREQ-045 | Intelligent reboot and recovery | Checkpoint/restore/tests |
+| JREQ-046 | Self-repair and own Git sync | Controlled branches and tests |
+| JREQ-047 | Inspect all trees before UI design | Owner screen-by-screen review |
+| JREQ-048 | Research sites/source/tools counted | Source catalog and session log |
+| JREQ-049 | No secrets/private biometric data in public repo | Secret scan/privacy review |
+| JREQ-050 | Complete traceability from beginning | Requirement→research→source→decision→file→test→commit |
+
