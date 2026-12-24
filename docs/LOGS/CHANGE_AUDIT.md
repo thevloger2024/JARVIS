@@ -35,3 +35,13 @@
 - This audit entry is included in the same commit; its immutable SHA is available from the Git commit history (a Git commit cannot contain its own SHA inside its tree).
 - Tests: Verify GitHub tree and commit; no Android build/tests because product source does not yet exist.
 - Rollback: Revert this docs-only commit.
+
+
+## AUDIT-0005 — Dedicated system trees and documentation completeness
+- Timestamp: 2026-12-24T17:07:12+05:30 (Asia/Kolkata).
+- Actor: GitHub-connected repository operation at owner's request.
+- Before: main at 848e8c2cf43c5be0c88a62557bbfa3e22fa69063; one combined tree document existed, but its dedicated tree files and several referenced documentation files were absent.
+- After: added dedicated page/navigation/action/component/agent/file/runtime/permission/data/model/notification/power/recovery/test trees; requirements and architecture; supporting registries; research backlog/findings; data, accessibility, Android lifecycle, roadmap, release and operational history documents; README and index alignment.
+- Safety: only the independent JARVIS repository is in scope. No other MARK repository touched. No source code or dependencies imported.
+- Tests: recursive Git tree and required-path/link audit will be performed after commit. Android build/lint/unit/device tests are NOT APPLICABLE because no Android source exists.
+- Rollback: revert the documentation-only commit; do not reset or force-push main.

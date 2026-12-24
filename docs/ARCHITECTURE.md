@@ -1,0 +1,40 @@
+# JARVIS Architecture Baseline
+Status: PLANNED — architecture boundary, not implementation proof.
+Priority: Android first; Windows is a later companion target.
+
+## High-level layers
+1. Presentation: familiar Android navigation, screens, accessible components and explicit UI state.
+2. Application: command handling, task lifecycle, orchestration, agent routing, approval gate and result validation.
+3. Domain: permission policy, task contracts, memory policy, notification policy, power states, recovery states and audit rules.
+4. Platform adapters: Android lifecycle, notification listener, foreground work where legally/OS supported, audio, location, files, camera, contacts and supported phone capabilities.
+5. Local intelligence: model registry, model adapters, inference scheduler, local memory/retrieval, ASR, VAD, wake-word and TTS adapters.
+6. Data: encrypted/appropriate local storage, preferences, task checkpoints, user-controlled memory, event/audit store and model metadata.
+7. Operations: diagnostics, telemetry with privacy redaction, backups/checkpoints, self-repair sandbox and own-repository Git manager.
+
+## Main command path
+Owner input → input normalization/language detection → intent and policy check → permission/capability check → task plan → approved agent/tool selection → bounded execution → result validation → text/speech response → audit event.
+
+No agent may bypass policy or permissions. High-risk actions require owner approval. Tools expose narrow typed contracts and timeouts; model output is untrusted input and must be validated before action.
+
+## Voice path
+Audio session (explicitly enabled) → VAD → local ASR → transcript normalization → language/code-switch detection → assistant/agent routing → local TTS → audio focus/interruption handling. Push-to-talk is the baseline fallback. Continuous listening is not promised; hardware, OS and battery testing decide availability.
+
+## Trust and data boundaries
+- Private voice, conversation, vault and location data stay local by default.
+- No hosted AI inference endpoint and no silent cloud fallback.
+- Network access is deny-by-default for assistant inference; any future non-inference network tool must have a documented purpose, permission, destination, data classification and owner-approved policy.
+- Secrets live in OS-protected storage or a secure local vault, never in source control or logs.
+- Notification content is sensitive; generic logs contain IDs/status, not message bodies or OTPs.
+- Model weights, runtime code, datasets and licenses have separate provenance records.
+
+## Lifecycle and power
+Deep Sleep is the default idle state. Work wakes on a permitted event or bounded user-requested task. Components are loaded lazily and unloaded when safe. Android Doze, background-start limits, OEM task management, audio constraints and user permission choices are authoritative. No permanent polling or unjustified wake locks.
+
+## Failure and recovery
+Failures move to explicit states: unavailable, permission-required, resource-limited, offline, degraded, failed or recovering. Recovery snapshots safe state, restarts the smallest affected JARVIS component, verifies health and reports. It never performs factory reset, database wipe, blind pull or mass update.
+
+## Android / Windows boundary
+Android owns the first product experience, local data contract and permission-aware device adapters. Windows is a separately planned companion implementation after Android stabilization; shared interfaces may be specified later, but no Windows code is in this baseline.
+
+## Architecture decision gates
+Before coding: confirm device/OS audit; choose package and build toolchain; approve database and encryption approach; pin dependency versions/licenses; validate UI tree; define no-cloud network tests; get owner review of first screens. No unapproved candidate is an installed dependency.

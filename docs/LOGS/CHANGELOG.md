@@ -13,3 +13,12 @@ Adds README documentation index, license/attribution policy, secret/model ignore
 
 ### Not implemented
 No Android application source, model weights, AI runtime, APK, permissions service, Agent code or phone integration has been implemented in these commits.
+
+
+## 2026-12-24T17:07:12+05:30 — Documentation and tree coverage expansion
+- Added 13 dedicated subsystem trees plus a tree index, requirements, architecture and UI information architecture.
+- Added model/data, permission, dependency/SBOM, tool, API/network, asset/license and research registers.
+- Added database, accessibility, Android lifecycle, roadmap, release checklist and research backlog.
+- Added baseline, session/work, bug, repair, recovery, Git sync and release logs.
+- Corrected README navigation and superseded outdated repository-status statements in the combined tree specification.
+- Scope: documentation and repository metadata only. No app source, dependencies, models, APK or Android tests.

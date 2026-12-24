@@ -697,7 +697,7 @@ JARVIS/
 ├── settings.gradle.kts
 ├── build.gradle.kts
 ├── gradle.properties
-│├── app/
+├── app/
 │   ├── build.gradle.kts
 │   └── src/
 │       ├── main/
@@ -1107,3 +1107,9 @@ The detailed tree is the minimum documentation baseline; add a new document when
 - [ ] Initial commit SHA and timestamp recorded.
 
 **Important:** This specification and starter pack are planning assets only. They do not prove a JARVIS repository exists or that application code/features have been implemented.
+
+## 22. Repository Status Correction — 2026-12-24T17:07:12+05:30
+
+This correction supersedes only the bootstrap-status statements above that were true when the specification was originally authored. The independent repository now exists at https://github.com/thevloger2024/JARVIS, and this specification is committed on its main branch. The repository documentation baseline and dedicated tree documents are being completed as a documentation-only step.
+
+The Android application source tree, AndroidManifest, Gradle build, APK, runtime services, UI implementation, approved/installed model weights and app tests remain NOT STARTED. The proposed source tree above is still a plan, not an existing directory layout. Do not interpret a committed tree document as implemented software.

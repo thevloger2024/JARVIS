@@ -1,0 +1,57 @@
+# Test Tree
+Status: PLANNED; no application test suite exists. A documentation-only review is not an app test.
+
+~~~text
+QUALITY / TEST SYSTEM
+├── Documentation integrity
+│   ├── Required files and links exist
+│   ├── IDs/registries/tree links are consistent
+│   └── PLANNED vs IMPLEMENTED vs TESTED vs VERIFIED truthful
+├── Unit tests
+│   ├── Intent, command parsing and language/code-switch detection
+│   ├── Permission and capability policy
+│   ├── Agent contracts, routing and timeouts
+│   ├── Task state, cancellation and checkpoints
+│   ├── Notification rules and privacy filters
+│   ├── Power mode decisions and wake policy
+│   ├── Model manifest, checksum and license metadata
+│   └── Recovery decisions and audit writer
+├── UI / accessibility tests
+│   ├── Navigation and every visible action
+│   ├── Loading, empty, error, offline, blocked and success states
+│   ├── Hindi/English/Devanagari text layout
+│   ├── TalkBack, focus order, touch targets and font scaling
+│   └── Light/dark and reduced motion
+├── Integration tests
+│   ├── ASR → intent → policy → agent/tool → result → TTS
+│   ├── Notification listener and exposed actions
+│   ├── Model load/unload and memory pressure
+│   ├── Background work lifecycle and cancellation
+│   ├── Local storage, encryption and migrations
+│   └── Git preflight, self-repair sandbox and rollback
+├── Real-device tests
+│   ├── Target Android version and OEM background behavior
+│   ├── Open/minimized/background/screen-off/locked boundaries
+│   ├── Process death, app/service restart and checkpoint restore
+│   ├── Doze, Battery Saver, low RAM/storage and thermal conditions
+│   └── Offline mode and measured battery drain
+├── Language/audio tests
+│   ├── Hindi and English; Roman and Devanagari Hinglish
+│   ├── Sentence-level code-switching, names, dates and numbers
+│   ├── Accent/noise, latency, interruption and pronunciation
+│   └── Speech output intelligibility and audio focus
+├── Security/privacy tests
+│   ├── No secret/OTP/message content in logs
+│   ├── No cloud AI inference or silent fallback
+│   ├── Vault authentication and lock-screen privacy
+│   ├── Minimum permission and revoke behavior
+│   └── Token and repository security
+└── Release gates
+    ├── No unresolved Critical/High defects
+    ├── Required CI and real-device tests pass
+    ├── Battery/resource limits and licenses verified
+    ├── Docs, audit, SBOM and rollback are current
+    └── Owner acceptance and release approval
+~~~
+
+Each test needs stable ID, requirement, environment/device/build, exact command or manual steps, expected/actual result, evidence, timestamp, status and defect link. No PASS without evidence.

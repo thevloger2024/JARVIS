@@ -1,0 +1,27 @@
+# JARVIS Requirements Baseline
+Status: PLANNED; this document is a normalized index, not evidence of implementation.
+Owner baseline: JARVIS Master Blueprint v1.0 (2026-12-23) plus owner-approved conversation decisions captured on 2026-12-24. Unknown original message times remain UNKNOWN_NOT_RECOVERABLE.
+
+## Requirement groups
+| IDs | Requirement set | Owner acceptance evidence |
+|---|---|---|
+| JREQ-001–002 | Independent project; every other repository untouched | Scope and Git diff audit |
+| JREQ-003 | Android first; Windows later | Android release baseline precedes Windows work |
+| JREQ-004–005, 018 | Own assistant/orchestration; local inference; no hosted AI inference API or silent cloud fallback | Network-blocked end-to-end test; source and model provenance |
+| JREQ-006–012, 041–043 | Lock/minimized/background behavior within Android/OEM limits; permission center; incoming/outgoing notifications and only supported actions | Actual device lifecycle, permission and notification tests |
+| JREQ-013–017, 044 | Hindi, English and Roman/Devanagari Hinglish understanding, context, text and speech; code-switching | Native-speaker task suite, accuracy/latency and speech tests |
+| JREQ-019–020, 042 | Power first; Deep Sleep, Watch, Active, Task, Recovery; event-driven wake | Idle/active battery, CPU, RAM, wake and Doze measurements |
+| JREQ-021 | 22 agents; only A-01 has approved personal name Mobius; supervisors outside the 22 | Agent contracts, permission checks and tests |
+| JREQ-022–025, 048 | Source, tool, model, dataset and version provenance; empty model baseline explicit | Reproducible source catalog, hashes, licenses and test records |
+| JREQ-026–028, 040, 050 | Every change audited; exact local timestamps; append-only history and traceability | File-level before/after ledger and evidence chain |
+| JREQ-029–034, 045–046 | Diagnostics, controlled repair, own-repo Git sync and safe JARVIS recovery; never wipe/reset device | Fault injection, sandbox, rollback and recovery tests |
+| JREQ-035, 047 | Complete UI, file, service, permission, data, model, notification, power, recovery and test trees; review before UI coding | All dedicated tree documents reviewed and signed off |
+| JREQ-036–037 | Restrained Liquid Glass only; no futuristic/sci-fi/cyberpunk/neon/HUD design | Screen-by-screen owner review and accessibility tests |
+| JREQ-038–039 | Preserve workflows; no known unresolved Critical/High issues at release | Regression evidence and release gate |
+| JREQ-049 | No secrets, private biometric/voice samples or sensitive owner data in public Git | Secret/privacy scan and repository review |
+
+## Cross-reference
+The detailed 50-row owner register remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Each implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
+
+## Current truth
+All requirements remain PLANNED unless the registries and test evidence explicitly show otherwise. A document, diagram, mockup or button label does not count as implementation.

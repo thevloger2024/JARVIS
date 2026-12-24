@@ -2,42 +2,64 @@
 
 Repository: https://github.com/thevloger2024/JARVIS  
 MARK: 37  
-Documentation baseline: 2026-12-24T16:59:08+05:30 (Asia/Kolkata)  
-Development order: Android first; Windows later.
+Priority: Android first; Windows later.  
+Project state: PLANNING / DOCUMENTATION BASELINE.
 
 ## Current truth
-This repository now contains the independent project identity, planning, system trees, owner requirements, research/source catalog, registries, operational plans and audit policies. It is **not yet a working Android application**. No AI runtime, model, Agent, wake word, ASR/TTS, permission service, phone integration, background service, reboot or self-repair implementation is claimed.
+This is an independent JARVIS repository containing the owner requirements, system/UI trees, architecture, research records, registries and operational governance. It is **not yet an Android application**. No Android source, build, APK, local AI runtime, installed model, live agent, wake-word service, notification integration, self-repair or reboot implementation is claimed.
 
-## Permanent rules
-- JARVIS is independent. Never copy/import code, data, files, assets, models, configs, credentials, workflows or history from another repository or MARK project.
+## Non-negotiable rules
+- JARVIS is independent. Never copy/import code, data, files, assets, models, credentials, workflows or history from another repository or MARK project.
 - Keep every other repository untouched.
-- No external hosted AI inference API and no silent cloud fallback.
-- Hindi, English and Hinglish input, understanding and speech, including code-switching.
-- Locked/background operation only within Android/OEM limits and actual user permissions.
-- Power saving is first-class.
-- Restrained Liquid Glass only; absolutely no futuristic/sci-fi/cyberpunk/neon/HUD/hologram/glowing-orb/spaceship design.
-- Every small change gets plan, registry, changelog, audit, test record and real timestamp.
+- No hosted AI inference API and no silent cloud fallback.
+- Hindi, English and Hinglish input, understanding, context, text and speech.
+- Background/lock-screen behavior only within Android/OEM limits and real user permissions.
+- Power conservation is the top architecture priority.
+- Restrained Liquid Glass surfaces only; no futuristic/sci-fi/cyberpunk/neon/HUD/hologram/glowing-orb/spaceship design.
+- Every small change updates relevant plans/registries, changelog, audit and test history.
+- No fake buttons, fake statuses, invented research or tests.
 
-## Documentation map
-- Master: `docs/MASTER_PLAN.md`
-- Complete UI/system trees: `docs/TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md`
-- Owner requirements: `docs/REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md`
-- Agents: `docs/REGISTRIES/AGENT_REGISTRY.md`
-- Features: `docs/REGISTRIES/FEATURE_REGISTRY.md`
-- Models: `docs/REGISTRIES/AI_MODEL_REGISTRY.md`
-- Tools/dependencies: `docs/REGISTRIES/TOOL_DEPENDENCY_REGISTRY.md`
-- Research register: `docs/RESEARCH/RESEARCH_REGISTER.md`
-- Source catalog: `docs/RESEARCH/SOURCE_CATALOG.md`
-- Research session log: `docs/RESEARCH/RESEARCH_SESSION_LOG.md`
-- Research findings/backlog: `docs/RESEARCH/RESEARCH_FINDINGS.md`, `docs/RESEARCH/RESEARCH_BACKLOG.md`
-- Permissions/device: `docs/ANDROID/`
-- Voice/language: `docs/VOICE/VOICE_AND_LANGUAGE_PLAN.md`
-- Power: `docs/POWER/POWER_MANAGEMENT_PLAN.md`
-- Notifications: `docs/NOTIFICATIONS/NOTIFICATION_PLAN.md`
-- Recovery/self-repair: `docs/RECOVERY/`, `docs/SELF_REPAIR/`
-- Security/Git/testing: `docs/SECURITY/`, `docs/REPOSITORY/`, `docs/TESTING/`
-- Logs: `docs/LOGS/CHANGELOG.md`, `docs/LOGS/CHANGE_AUDIT.md`, `docs/LOGS/TESTING_HISTORY.md`
-- Limits/version/licenses: `docs/KNOWN_LIMITATIONS.md`, `docs/VERSION_HISTORY.md`, `LICENSES_AND_ATTRIBUTIONS.md`
+## Start here
+- [Documentation index](docs/INDEX.md)
+- [Master plan](docs/MASTER_PLAN.md)
+- [Requirements](docs/REQUIREMENTS.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Complete system and UI specification](docs/TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
+- [Dedicated tree index](docs/TREES/00_TREE_INDEX.md)
+- [UI information architecture](docs/UI_INFORMATION_ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
 
-## Research count (reconstructed session 2026-12-24 only)
-4 unique domains, 9 distinct URLs successfully opened, 5 additional unique search-result-only URLs, 18 search queries. 0 artifacts downloaded, 0 models/dependencies approved or installed, 0 Android builds/device tests. Older raw navigation logs are unavailable; older visit total is UNKNOWN_NOT_RECOVERABLE.
+## Dedicated trees
+- Pages, navigation, button/action contracts and UI components: [Tree index](docs/TREES/00_TREE_INDEX.md)
+- 22 agents, proposed source/file layout, runtime/services and permission capabilities: [Tree index](docs/TREES/00_TREE_INDEX.md)
+- Model/data, notifications, power, recovery and test strategy: [Tree index](docs/TREES/00_TREE_INDEX.md)
+
+## Key registries and evidence
+- Owner requirements: [OWNER_REQUIREMENTS_REGISTER](docs/REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md)
+- Features: [FEATURE_REGISTRY](docs/REGISTRIES/FEATURE_REGISTRY.md)
+- Agents: [AGENT_REGISTRY](docs/REGISTRIES/AGENT_REGISTRY.md)
+- AI models and baseline: [AI_MODEL_REGISTRY](docs/REGISTRIES/AI_MODEL_REGISTRY.md) · [INITIAL_AI_BASELINE](docs/REGISTRIES/INITIAL_AI_BASELINE.md)
+- Dependencies/SBOM: [DEPENDENCY_SBOM](docs/REGISTRIES/DEPENDENCY_SBOM.md)
+- Permissions, API/network, data lineage and asset licenses: [Registries](docs/INDEX.md)
+- Research: [Research backlog](docs/RESEARCH/RESEARCH_BACKLOG.md) · [Source catalog](docs/RESEARCH/SOURCE_CATALOG.md) · [Research log](docs/RESEARCH/RESEARCH_SESSION_LOG.md)
+
+## Android planning
+- [Device compatibility](docs/ANDROID/DEVICE_COMPATIBILITY.md)
+- [Device audit template](docs/ANDROID/DEVICE_AUDIT_TEMPLATE.md)
+- [Permission matrix](docs/ANDROID/PERMISSION_MATRIX.md)
+- [Lifecycle/background plan](docs/ANDROID/ANDROID_LIFECYCLE_AND_BACKGROUND_PLAN.md)
+- [Database schema plan](docs/DATA/DATABASE_SCHEMA.md)
+- [Accessibility plan](docs/ACCESSIBILITY_PLAN.md)
+
+## Operational controls
+- [Security](docs/SECURITY/SECURITY_PLAN.md)
+- [Power](docs/POWER/POWER_MANAGEMENT_PLAN.md)
+- [Notifications](docs/NOTIFICATIONS/NOTIFICATION_PLAN.md)
+- [Recovery](docs/RECOVERY/RECOVERY_AND_REBOOT_PLAN.md)
+- [Self-repair](docs/SELF_REPAIR/SELF_REPAIR_PLAN.md)
+- [Testing strategy](docs/TESTING/TEST_STRATEGY.md)
+- [Release checklist](docs/RELEASES/RELEASE_CHECKLIST.md)
+- [Append-only logs](docs/LOGS/)
+
+## Current evidence limits
+No model/dependency downloads, installations or approvals; no Android build, lint, JVM/unit, integration or target-device tests. Research counts and evidence type are recorded in the research session log. All planned capabilities remain PLANNED until implementation and test evidence support a state change.
