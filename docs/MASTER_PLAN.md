@@ -65,3 +65,17 @@ The repository bootstrap and core documentation commits have been completed. A d
 - Verified 24 dedicated subsystem tree documents and a requirement crosswalk covering JREQ-001 through JREQ-050.
 - The repository's documentation index and proposed file tree were aligned with the expanded tree set.
 - This is documentation coverage only. Screen-by-screen owner review, device audit, architecture/toolchain decisions and all Android implementation remain open.
+
+
+## Coding Agent and Language Learning — 2026-12-24T23:01:18+05:30
+
+A-07 Coding / Development is expanded into a first-class coding agent with an extensible Language Pack Manager, isolated code execution, verification workflow, Tutor mode and evidence-backed experience ledger. See:
+- [Coding Agent and Learning Plan](CODING/CODING_AGENT_AND_LEARNING_PLAN.md)
+- [Language Pack Catalog](CODING/LANGUAGE_PACK_CATALOG.md)
+- [Language Pack Specification](CODING/LANGUAGE_PACK_SPEC_TEMPLATE.md)
+- [Coding Experience Ledger](CODING/CODING_EXPERIENCE_LEDGER_TEMPLATE.md)
+- [A-07 Coding Agent Tree](TREES/CODING_AGENT_TREE.md)
+- [Language Pack Manager Tree](TREES/CODING_LANGUAGE_PACK_TREE.md)
+- [Coding Experience and Tutor Tree](TREES/CODING_EXPERIENCE_TREE.md)
+
+The system starts with 64 owner requirements and 27 subsystem trees. Every catalog entry is L0 / CATALOG_ONLY. No code model, parser, language server, compiler, interpreter, formatter, linter, test runner or sandbox is selected/installed. The code-capable local model remains a research prerequisite; hosted inference and silent cloud fallback remain prohibited.

@@ -38,3 +38,8 @@ Android owns the first product experience, local data contract and permission-aw
 
 ## Architecture decision gates
 Before coding: confirm device/OS audit; choose package and build toolchain; approve database and encryption approach; pin dependency versions/licenses; validate UI tree; define no-cloud network tests; get owner review of first screens. No unapproved candidate is an installed dependency.
+
+
+## Coding Agent architecture extension (A-07) — PLANNED
+
+A-07 sits above modular Language Pack and tool adapters. It uses project discovery, language/version detection, code planning, local code-model inference (model not selected), parser/LSP navigation, approved compiler/interpreter/test tools, an isolated code sandbox, diff review and an evidence-backed tutor/experience service. Code generation and code execution are separate trust boundaries. The toolchain is deny-by-default for network access and has no access to Vault/credentials. See the three coding trees and docs/CODING. No coding implementation, model or toolchain is installed.

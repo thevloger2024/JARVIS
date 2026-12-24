@@ -69,3 +69,22 @@ Each task record needs: stable task ID, owner/request origin, normalized goal, c
 - Task state transitions require unit, integration, process-death and recovery tests.
 
 Related: [Agent tree](AGENT_TREE.md), [Button/action tree](BUTTON_ACTION_TREE.md), [Service/runtime tree](SERVICE_RUNTIME_TREE.md), [Recovery tree](RECOVERY_TREE.md), [Test tree](TEST_TREE.md), [Database schema](../DATA/DATABASE_SCHEMA.md).
+
+
+## Coding / learning task branch (A-07)
+
+```text
+CODING REQUEST
+├── Classify: explain / teach / generate / edit / debug / refactor / test
+├── Confirm workspace and JARVIS-only repository boundary
+├── Discover languages, versions, frameworks, build tools and tests
+├── Resolve approved Language Pack and exact installed toolchain
+├── Create bounded plan, file list, acceptance criteria and rollback
+├── Execute minimal patch in isolated sandbox
+├── Run available formatter / lint / type-check / compiler / tests
+├── Review complete diff, security and dependency impact
+├── Record evidence in Coding Experience Ledger
+└── Report changed files, tests actually run, gaps and next lesson
+```
+
+A code task becomes BLOCKED when required toolchains are missing or unsupported. A generated draft may be returned as UNVERIFIED, but cannot be reported as compiled/tested. Skill growth requires reproducible evidence and is scoped to the exact language/version/toolchain. See [Coding Agent Plan](../CODING/CODING_AGENT_AND_LEARNING_PLAN.md).

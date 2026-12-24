@@ -20,3 +20,15 @@
 18. Never backdate reconstructed records; use UNKNOWN_NOT_RECOVERABLE for missing historical times.
 19. Research does not equal approval or installation.
 20. Trace every feature: requirement → research → source → decision → files → tests → commit/PR.
+
+
+## A-07 Coding Agent and Language Pack rules
+
+21. Treat the coding subsystem as PLANNED until source code, local model, sandbox and toolchains are actually implemented and verified.
+22. Use the canonical catalog and pack manifest; every claim is scoped to language/version/dialect/toolchain and L0–L5 evidence level.
+23. Separate code generation from execution. Missing compiler/test runner means UNVERIFIED, never PASS.
+24. Run commands only through approved, least-privilege sandbox adapters; no arbitrary host shell, credential/Vault access, workspace escape or silent network.
+25. Do not install/download code models, parsers, language servers, compilers, packages or examples without exact license/version/resource review and owner approval.
+26. Coding memory may contain only source-linked, licensed, owner-authorized and privacy-redacted learning records; no automatic fine-tuning on private code.
+27. JARVIS may manage only its own repository. Do not inspect, modify, copy from or use another MARK repository as an implementation source.
+28. Tutor explanations must be accurate, language/version scoped and distinguish examples from tested code.

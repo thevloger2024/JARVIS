@@ -25,10 +25,17 @@ This is an independent JARVIS repository containing the owner requirements, syst
 - [Requirements](docs/REQUIREMENTS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Complete system and UI specification](docs/TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
-- [Dedicated tree index — 24 subsystem trees](docs/TREES/00_TREE_INDEX.md)
-- [System coverage matrix — all 50 recorded owner requirements](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
+- [Dedicated tree index — 27 subsystem trees](docs/TREES/00_TREE_INDEX.md)
+- [System coverage matrix — all 64 recorded owner requirements](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
 - [UI information architecture](docs/UI_INFORMATION_ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
+
+## Coding and learning system
+- [A-07 Coding Agent and Learning Plan](docs/CODING/CODING_AGENT_AND_LEARNING_PLAN.md)
+- [Language Pack Catalog](docs/CODING/LANGUAGE_PACK_CATALOG.md)
+- [Language Pack Specification Template](docs/CODING/LANGUAGE_PACK_SPEC_TEMPLATE.md)
+- [Coding Experience Ledger Template](docs/CODING/CODING_EXPERIENCE_LEDGER_TEMPLATE.md)
+- Coding subsystem trees: [A-07 Agent](docs/TREES/CODING_AGENT_TREE.md), [Language Packs](docs/TREES/CODING_LANGUAGE_PACK_TREE.md), [Experience and Tutor](docs/TREES/CODING_EXPERIENCE_TREE.md)
 
 ## Dedicated trees
 - Pages, navigation, button/action contracts and UI components: [Tree index](docs/TREES/00_TREE_INDEX.md)
@@ -63,4 +70,4 @@ This is an independent JARVIS repository containing the owner requirements, syst
 - [Append-only logs](docs/LOGS/)
 
 ## Current evidence limits
-No model/dependency downloads, installations or approvals; no Android build, lint, JVM/unit, integration or target-device tests. Research counts and evidence type are recorded in the research session log. All planned capabilities remain PLANNED until implementation and test evidence support a state change.
+No model/dependency downloads, installations or approvals; no Android build, lint, JVM/unit, integration or target-device tests. Coding language entries are catalog-only; no coding model, compiler, language server or sandbox is installed. Research counts and evidence type are recorded in the research session log. All planned capabilities remain PLANNED until implementation and test evidence support a state change.

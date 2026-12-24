@@ -55,3 +55,19 @@ QUALITY / TEST SYSTEM
 ~~~
 
 Each test needs stable ID, requirement, environment/device/build, exact command or manual steps, expected/actual result, evidence, timestamp, status and defect link. No PASS without evidence.
+
+
+## Coding Agent / Language Pack test branch (PLANNED)
+
+- Language detection: mixed-language repositories, misleading extensions, generated/vendor files, lockfiles and explicit user overrides.
+- Version/dialect: project manifests vs file syntax, conflicting versions, unavailable toolchain and unsupported feature detection.
+- Pack integrity: source URL, exact release, checksum, code/grammar/rule/model licenses, dependencies, update and rollback.
+- Parser/LSP: syntax errors, incomplete files, symbol/reference navigation and malformed protocol responses.
+- Toolchain: compile success/failure, formatter/linter/type-check, package manager, offline execution and reproducible command logs.
+- Sandbox: path escape, symlink traversal, command allowlist, network denial, timeout, memory/CPU/disk caps, process cleanup and secret isolation.
+- Code changes: minimal diff, no unrelated files, generated file handling, regression and rollback.
+- Learning: correct per-language/version profile, no proficiency increase without evidence, failed tests retained, no private-code training or cross-repository transfer.
+- Tutor: Hindi/English/Hinglish explanation correctness, lesson progression, exercise feedback, accessible examples and source attribution.
+- Android constraints: memory pressure, storage, thermal/battery impact, background stop and process-death recovery.
+
+Every test record must include exact language/version, pack ID, toolchain, environment, command, exit code, evidence, timestamp and result. No PASS is claimed until the future implementation runs the test.

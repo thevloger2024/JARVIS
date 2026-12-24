@@ -19,9 +19,10 @@ Owner baseline: JARVIS Master Blueprint v1.0 (2026-12-23) plus owner-approved co
 | JREQ-036–037 | Restrained Liquid Glass only; no futuristic/sci-fi/cyberpunk/neon/HUD design | Screen-by-screen owner review and accessibility tests |
 | JREQ-038–039 | Preserve workflows; no known unresolved Critical/High issues at release | Regression evidence and release gate |
 | JREQ-049 | No secrets, private biometric/voice samples or sensitive owner data in public Git | Secret/privacy scan and repository review |
+| JREQ-051–064 | A-07 coding agent, extensible language packs, project detection, toolchain validation, tutor/curriculum, evidence-backed experience, local learning, offline code model, sandbox, repo isolation, provenance and truthful support levels | Per-language pack, sandbox, code-quality, privacy and tutoring evidence |
 
 ## Cross-reference
-The detailed 50-row owner register remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Each implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
+The detailed 64-row owner register remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Each implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
 
 ## Current truth
 All requirements remain PLANNED unless the registries and test evidence explicitly show otherwise. A document, diagram, mockup or button label does not count as implementation.

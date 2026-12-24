@@ -15,3 +15,9 @@ Status: OPEN; priority Android-first.
 | RQ-010 | Define offline web research/Mobius network policy | Research needs online sources without cloud inference | Explicit host/data policy and offline behavior |
 | RQ-011 | Choose CI, documentation validation, SBOM and secret scanning | Repeatable quality gates | Pinned tools, workflow and evidence |
 | RQ-012 | Review Android app distribution and permission policy | Avoid incompatible distribution model | Policy decision with source references |
+
+| RQ-013 | Research and benchmark a suitable offline code-capable model for Android-first JARVIS | Coding quality and resource footprint depend on model/runtime/device | Exact model card, license, quantization, offline tests, memory/latency/battery benchmark and owner approval |
+| RQ-014 | Design a least-privilege Android code execution sandbox | Arbitrary code must not reach owner files, credentials or unrestricted network | Threat model, sandbox prototype, escape/quota/network-denial tests |
+| RQ-015 | Evaluate exact P0 language toolchains (Kotlin, Java, Python, JS/TS, HTML/CSS, SQL, shell/config) | Catalog entries alone cannot compile/test code | Version-pinned compiler/formatter/linter/test matrix, source/license and resource evidence |
+| RQ-016 | Evaluate LSP, Tree-sitter, language detection and static analysis for P0 packs | Tools have different language coverage and capabilities | Per-language adapters, licenses, versions and measured functionality |
+| RQ-017 | Define local coding-experience memory, retention and evaluation corpus | Experience growth must be evidence-based and privacy-safe | Data schema, consent/retention policy, held-out tests, export/delete and no-auto-training verification

@@ -20,3 +20,7 @@ Use calm familiar mobile patterns, readable Hindi/English typography, neutral su
 3. Review buttons and destructive/high-risk confirmation.
 4. Review light/dark, font scaling, Devanagari rendering, TalkBack and keyboard paths.
 5. Obtain owner screen-by-screen approval before app-wide UI implementation.
+
+
+## Code Studio & Learning
+Add Code Studio & Learning under More. It contains the A-07 coding dashboard, project/language discovery, Language Pack Catalog, patch preview, sandbox verification, Tutor and evidence-based experience profile. Every action must use the action IDs in BUTTON_ACTION_TREE.md, show its capability/permission boundary and report exact test results. All packs start as catalog-only; screen-by-screen owner approval remains required before implementation.

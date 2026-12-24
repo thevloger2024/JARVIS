@@ -19,3 +19,13 @@ Every research/tool/source/model/decision/change/test/release is recorded. Every
 
 ## Truthfulness
 Distinguish search snippets, opened pages, downloaded artifacts and executed tests. Do not invent source dates, versions, checksums, timestamps, tests, permissions or completion.
+
+
+## Coding agent and language-pack boundary
+- A-07 is the only specialist coding agent; the personal name remains unassigned.
+- Code tools, language packs, models and sandboxes are separate components. Each requires exact version, provenance, license, resource and owner-approval records.
+- Language support uses evidence-backed levels L0–L5 per language/version/dialect; a catalog entry is not working support.
+- Code execution must be sandboxed, network-denied by default, path-limited, resource-bounded and unable to access credentials or the Vault.
+- Only verified outcomes update the local coding experience ledger. No automatic model-weight training on private owner code.
+- Tutor mode must support Hindi, English and Hinglish.
+- The JARVIS coding agent may not inspect, modify, copy from or manage any other MARK repository.

@@ -51,7 +51,8 @@ JARVIS/
 │   ├── MODEL_MANIFEST.md
 │   └── checksums/                 # large weights outside Git unless approved
 ├── docs/
-│   ├── TREES/                     # 24 trees + crosswalk + combined specification
+│   ├── TREES/                     # 27 trees + crosswalk + combined specification
+│   ├── CODING/                    # A-07 plan, language catalog, pack and experience templates
 │   ├── ANDROID/ DATA/ SECURITY/ VOICE/ POWER/ RECOVERY/
 │   ├── NOTIFICATIONS/ SELF_REPAIR/ TESTING/ RELEASES/
 │   ├── RESEARCH/ REGISTRIES/ LOGS/ REPOSITORY/

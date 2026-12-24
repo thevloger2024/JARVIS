@@ -10,3 +10,7 @@ Initial installed/verified model count: **0**. This repository is planning-only.
 | MODEL-CAND-004 | Indic-Transcribe-Flex | Unknown | No verified source | Unknown | Unknown | UNVERIFIED; DO NOT USE |
 
 Every future entry needs exact name/version/commit, URL, author, file/checksum, params/quantization/size, weights/code/data licenses separately, task/languages, runtime, Android API/ABI, CPU/GPU/NPU, RAM/storage, latency/battery, offline/network/telemetry/privacy, dates, owner approval, tests, old/new version and rollback.
+
+| MODEL-CAND-005 | Local code-capable model | Code generation, explanation and repair | Not selected | Unknown | Unknown | RESEARCH_REQUIRED; NOT APPROVED |
+
+MODEL-CAND-005 is a research placeholder, not a named model or recommendation. Must be evaluated for offline behavior, Android ABI/runtime, quantization, license, context, tool use, code quality, RAM/storage/latency/battery, privacy, security and target-device evidence before any approval.
