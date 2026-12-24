@@ -54,3 +54,4 @@ Capture time: 2026-12-24T16:55:02+05:30 (Asia/Kolkata). Some original chat times
 | JREQ-049 | No secrets/private biometric data in public repo | Secret scan/privacy review |
 | JREQ-050 | Complete traceability from beginning | Requirement→research→source→decision→file→test→commit |
 
+| JREQ-051 | A-07 Coding / Development agent: extensible programming-language packs; safe isolated code authoring, build/lint/test and debugging; retain only verified, auditable coding lessons so capability improves with successful work. No unreviewed model-weight updates, self-modifying executable code or cross-repository learning/import. | Language-pack registry/contract, sandbox policy, reproducible build/test evidence, reviewed learning records and regression tests |

@@ -19,3 +19,4 @@ All capabilities are PLANNED until code and tests prove otherwise.
 | Self-repair | Isolated patch and rollback | Sandbox and regression tests |
 | Git manager | Own repo fetch/pull/push/PR | Git integrity/security tests |
 | UI | Full trees, Liquid Glass, no futuristic style | Owner screen review/accessibility/button tests |
+| Coding / Development (A-07) | Extensible language packs, isolated code workspace, compiler/runtime adapters, lint/build/test/debug loops and validated project-local learning memory | Pack contract tests, sandbox/security checks, reproducible language-specific builds/tests and owner-reviewed learning records |

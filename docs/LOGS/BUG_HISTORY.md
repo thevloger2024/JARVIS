@@ -22,3 +22,21 @@ The original defect rows above are preserved as append-only history. The followi
 | DOC-004 | FIXED / VERIFIED IN AUDIT BRANCH; MERGE PENDING | Replaced the duplicate obsolete source-tree description and legacy 13-tree inventory with canonical references, and reconciled the bootstrap checklist with verified evidence. |
 
 The audit branch is based on main commit `3eef105a10a06646dc0298198cbd0804e5464733`. These corrections become the main-branch state only after the pull request is reviewed and merged.
+
+## DOC-005 — Documentation catalog omissions
+- Found: `docs/INDEX.md` omitted links to `docs/LOGS/DECISION_LOG.md` and `docs/REPOSITORY/GIT_POLICY.md`.
+- Impact: a new AI agent could miss approved decisions and the repository safety/branch policy when following the catalog.
+- Correction: add both entries to the canonical documentation index and include their authority in the AI-agent start guide.
+- Status: FIXED IN ALIGNMENT BRANCH; awaits PR review/merge.
+
+## DOC-006 — No single mandatory AI-agent reading route
+- Found: root `AGENTS.md` gave broad instructions but no ordered onboarding route, file-ownership map or explicit conflict-resolution hierarchy.
+- Impact: different agents could choose different starting documents or treat summaries, candidate registries and historical notes as equally authoritative.
+- Correction: add `docs/AI_AGENT_START_HERE.md`, wire it into `AGENTS.md`, README and docs index, and document current evidence limits.
+- Status: FIXED IN ALIGNMENT BRANCH; awaits PR review/merge.
+
+## DOC-007 — A-07 coding scope not mapped as a requirement/tree/plan
+- Found: the A-07 role existed, but the owner-requested language-pack and experience-through-verified-work scope lacked a dedicated requirement, design tree and specialized plan.
+- Impact: future agents could miss the coding-language request or overstate an implementation that does not exist.
+- Correction: add JREQ-051, a dedicated A-07 tree and a PLANNED coding-language-pack/verified-learning plan, with explicit no-self-modification and no-cross-repo-learning boundaries.
+- Status: FIXED IN ALIGNMENT BRANCH; awaits PR review/merge.

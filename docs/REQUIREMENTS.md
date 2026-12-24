@@ -21,7 +21,7 @@ Owner baseline: JARVIS Master Blueprint v1.0 (2026-12-23) plus owner-approved co
 | JREQ-049 | No secrets, private biometric/voice samples or sensitive owner data in public Git | Secret/privacy scan and repository review |
 
 ## Cross-reference
-The detailed 50-row owner register remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Each implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
+The detailed 51-row owner register remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Each implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
 
 ## Current truth
 All requirements remain PLANNED unless the registries and test evidence explicitly show otherwise. A document, diagram, mockup or button label does not count as implementation.

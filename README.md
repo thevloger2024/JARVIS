@@ -20,15 +20,20 @@ This is an independent JARVIS repository containing the owner requirements, syst
 - No fake buttons, fake statuses, invented research or tests.
 
 ## Start here
-- [Documentation index](docs/INDEX.md)
+- [AI-agent start guide — canonical reading order and document authority](docs/AI_AGENT_START_HERE.md)
+- [Documentation index — complete file catalog](docs/INDEX.md)
 - [Master plan](docs/MASTER_PLAN.md)
 - [Requirements](docs/REQUIREMENTS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Complete system and UI specification](docs/TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
-- [Dedicated tree index — 24 subsystem trees](docs/TREES/00_TREE_INDEX.md)
-- [System coverage matrix — all 50 recorded owner requirements](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
+- [Dedicated tree index — 25 subsystem trees](docs/TREES/00_TREE_INDEX.md)
+- [System coverage matrix — all 51 recorded owner requirements](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
 - [UI information architecture](docs/UI_INFORMATION_ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
+
+## Coding / Development agent
+- [A-07 coding-agent language packs and verified-learning plan](docs/CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md)
+- [Coding-agent language-pack tree](docs/TREES/CODING_AGENT_LANGUAGE_PACK_TREE.md)
 
 ## Dedicated trees
 - Pages, navigation, button/action contracts and UI components: [Tree index](docs/TREES/00_TREE_INDEX.md)

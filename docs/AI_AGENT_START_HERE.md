@@ -1,0 +1,157 @@
+# MARK 37 — JARVIS AI-Agent Start Here
+
+**Purpose:** The canonical onboarding, reading-order, document-authority and conflict-resolution guide for any AI agent entering this repository.  
+**Project:** MARK 37 — JARVIS Independent Personal AI System  
+**Repository:** https://github.com/thevloger2024/JARVIS  
+**Timezone for records:** Asia/Kolkata (+05:30)  
+**Status:** Documentation/navigation policy; not application implementation.
+
+> Read this guide after the root `AGENTS.md`, `PROJECT_RULES.md`, `MARK_PROJECT_REGISTRY.md` and `README.md`. Do not begin a code change using only chat memory, a branch name or one convenient plan file.
+
+## 1. The mandatory entry route
+
+Use this order. It is designed to orient a new agent without forcing it to read every historical log or every screen specification before understanding the project.
+
+| Order | File | Why it is read |
+|---:|---|---|
+| 1 | `AGENTS.md` | Mandatory AI operating instructions and safety checks |
+| 2 | `PROJECT_RULES.md` | Hard project boundaries, isolation, privacy, power and truthfulness |
+| 3 | `MARK_PROJECT_REGISTRY.md` | Confirms project identity as MARK 37 — JARVIS |
+| 4 | `README.md` | Human-readable project overview and links |
+| 5 | This file — `docs/AI_AGENT_START_HERE.md` | Reading order, document ownership, authority and task routing |
+| 6 | `docs/MASTER_PLAN.md` | Product vision, sequence and global constraints |
+| 7 | `docs/REQUIREMENTS.md` | Compact requirement-group index |
+| 8 | `docs/REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md` | Canonical detailed owner requirement IDs and acceptance evidence |
+| 9 | `docs/ARCHITECTURE.md` | High-level architecture and boundaries |
+| 10 | `docs/TREES/00_TREE_INDEX.md` and `docs/TREES/SYSTEM_COVERAGE_MATRIX.md` | Complete subsystem map and requirement-to-document crosswalk |
+| 11 | Relevant dedicated trees and specialized plans | Exact design for the task being performed |
+| 12 | Relevant registries, research and source evidence | Current inventory and why a tool/model/approach is or is not accepted |
+| 13 | Current Git state and operational logs | Recent changes, decisions, bugs, tests, branches and PRs |
+
+For a substantial or cross-cutting change, read all relevant trees and plans, not just the first matching file. The combined system/UI specification is a deep reference; it is not a substitute for the dedicated tree index or the specialized plan.
+
+## 2. Source-of-truth and document ownership
+
+| Concern | Canonical source | Supporting/summary sources |
+|---|---|---|
+| Project identity and isolation | `MARK_PROJECT_REGISTRY.md`, `PROJECT_RULES.md` | `README.md`, `docs/MASTER_PLAN.md` |
+| AI agent instructions | `AGENTS.md` | This guide |
+| Product vision and major sequence | `docs/MASTER_PLAN.md` | `docs/ROADMAP.md` |
+| Owner requirement wording and IDs | `docs/REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md` | `docs/REQUIREMENTS.md` (grouped summary only) |
+| Approved project decisions | `docs/LOGS/DECISION_LOG.md` | Timestamped superseding notes in the relevant plan/audit |
+| Architecture boundaries | `docs/ARCHITECTURE.md` | Relevant dedicated trees |
+| UI/page/navigation/action design | `docs/TREES/PAGE_TREE.md`, `BOTTOM_NAVIGATION_TREE.md`, `BUTTON_ACTION_TREE.md`, `INTERFACE_COMPONENT_TREE.md` | `docs/UI_INFORMATION_ARCHITECTURE.md`, combined specification |
+| All subsystem trees | `docs/TREES/00_TREE_INDEX.md` | `docs/TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md` |
+| Requirement-to-tree coverage | `docs/TREES/SYSTEM_COVERAGE_MATRIX.md` | Owner requirement register |
+| Current agents and their names | `docs/REGISTRIES/AGENT_REGISTRY.md` | `docs/TREES/AGENT_TREE.md` |
+| Current feature status | `docs/REGISTRIES/FEATURE_REGISTRY.md` plus evidence in `docs/LOGS/TESTING_HISTORY.md` | Feature plans and tree maps |
+| AI models and actual install state | `docs/REGISTRIES/AI_MODEL_REGISTRY.md`, `INITIAL_AI_BASELINE.md` | Model/data tree |
+| Tool/framework research | `docs/REGISTRIES/TOOL_RESEARCH_REGISTER.md` | `docs/RESEARCH/TOOL_RESEARCH_REGISTER.md` is a pointer to the canonical register |
+| Tool/dependency inventory and licenses | `docs/REGISTRIES/TOOL_REGISTRY.md`, `TOOL_DEPENDENCY_REGISTRY.md`, `DEPENDENCY_SBOM.md`, `ASSET_LICENSE_REGISTER.md` | `LICENSES_AND_ATTRIBUTIONS.md` |
+| Permission and network state | `docs/REGISTRIES/PERMISSION_REGISTRY.md`, `API_AND_NETWORK_REGISTER.md` | Android permission matrix and permission/network trees |
+| Research sources and findings | `docs/RESEARCH/SOURCE_CATALOG.md`, `RESEARCH_REGISTER.md`, `RESEARCH_SESSION_LOG.md` | Findings, accepted/rejected options and backlog |
+| Current version history | `docs/VERSION_HISTORY.md` | `docs/LOGS/VERSION_HISTORY.md` is only a pointer |
+| Complete document catalog | `docs/INDEX.md` | README overview |
+| Historical changes and evidence | Append-only files in `docs/LOGS/` | Git commits and PRs are external corroborating evidence |
+
+A summary document must not silently redefine a canonical register. When a plan references a registry, use the registry for current entries and the plan for design intent.
+
+## 3. Document authority and conflict resolution
+
+Apply this order when two files appear to disagree:
+
+1. **Hard safety, privacy and repository-isolation rules** in `PROJECT_RULES.md` and applicable security policy remain mandatory. Do not weaken them silently.
+2. **The latest explicit owner instruction** controls product intent when it does not violate a hard boundary. Capture any durable new request in the owner requirement register and coverage matrix.
+3. **Approved entries in `DECISION_LOG.md`** govern previously settled project decisions. A proposed idea or candidate note is not an approved decision.
+4. **The owner requirement register** is authoritative for requirement IDs and acceptance evidence; `REQUIREMENTS.md` is a grouped summary.
+5. **The specialized plan and dedicated tree for a domain** govern its design details. The master plan provides global intent, not every low-level decision.
+6. **Registries** govern current agent, feature, model, tool, dependency, permission, network and asset inventory.
+7. **Testing history** governs what has actually been tested. A plan, tree, code label, screenshot or branch name is not test evidence.
+8. **Append-only logs** preserve history. The newest timestamped correction supersedes older status text; old entries are not deleted or silently rewritten.
+9. If the conflict remains unresolved, stop that part of the task, record both file paths and the exact conflict, and request a decision. Do not invent a reconciliation.
+
+## 4. Task-based reading routes
+
+| Task | Read before making a change |
+|---|---|
+| Any repository task | Root files; this guide; Master Plan; requirements; owner register; Decision Log; relevant Change Audit, Session Log and Testing History |
+| UI / page / layout | Page Tree; Bottom Navigation Tree; Button/Action Tree; Interface/Component Tree; UI Information Architecture; Compatibility/Accessibility Tree; combined specification |
+| Android platform / background | Architecture; Android Lifecycle Plan; Device Compatibility; Device Audit Template; Permission Matrix; Permission/Capability Tree; Service/Runtime Tree; Power Tree |
+| AI / local models | Model/Data Tree; AI Model Registry; Initial AI Baseline; Network/MCP/Tool Tree; API and Network Register; Tool Research Register; Dependency SBOM; license register |
+| Voice / language | Voice/Language/Audio Tree; Voice and Language Plan; Compatibility/Accessibility Tree; model/tool/source records; language test strategy |
+| A-07 coding agent / language packs | Agent Registry; Agent Tree; [Coding-Agent Language-Pack Tree](TREES/CODING_AGENT_LANGUAGE_PACK_TREE.md); [Coding and Verified-Learning Plan](CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md); Tool Research Register; Dependency SBOM; Security and Test Trees |
+| Notifications | Notification Tree; Notification Plan; Permission Matrix; Permission Registry; Device Capability Tree |
+| Memory / tasks / data | Memory/Knowledge Tree; Task Orchestration Tree; Database/Storage Lifecycle Tree; Data Lineage Register; Security/Privacy Tree |
+| Power / recovery / repair | Power Tree and Power Plan; Recovery Tree and Recovery/Reboot Plan; Self-Repair Plan; Security Tree; Test Tree; Git Policy |
+| Research / dependencies | Research Backlog; Research Register; Source Catalog; Research Session Log; accepted/rejected findings; Tool Research and Dependency Registries |
+| Release / Git changes | Repository Git Policy; Build/Release/Delivery Tree; Release Checklist; Changelog; Change Audit; Testing History; current branch/PR/commit status |
+
+## 5. Required evidence chain for every feature
+
+Every feature must be traceable through:
+
+`Owner request → JREQ ID → research/source IDs → approved decision → page/action ID → agent/service/model/tool → data boundary → exact code/config files → test IDs and results → change audit → commit/PR/release`
+
+If a link in this chain is missing, mark the feature PLANNED, IMPLEMENTED or BLOCKED as appropriate; never mark it VERIFIED.
+
+### Feature-state definitions
+
+- **PLANNED:** documented idea/design; no working implementation claim.
+- **IMPLEMENTED:** code exists; required testing is not complete.
+- **TESTED:** required automated tests passed with recorded commands and evidence.
+- **VERIFIED:** required tests plus actual target-device/acceptance evidence passed.
+- **BLOCKED:** a named OS/OEM/hardware/permission/tooling constraint prevents the intended behavior; the limitation and fallback are documented.
+- **CANDIDATE / RESEARCH_REQUIRED:** a tool, model, language runtime or dependency is under investigation; it is not approved or installed.
+
+## 6. Mandatory change procedure
+
+Before editing:
+
+1. Verify repository is `thevloger2024/JARVIS`; inspect current branch, base SHA, working state, open PRs and recent commit history.
+2. Read the affected requirements, decisions, plan/tree, registries and current test/bug history.
+3. Identify every exact file that needs changing. Preserve unrelated work and existing workflows.
+4. Check whether the request changes a requirement, decision, permission, network route, model, dependency, data schema or user-visible action. Update the canonical records if so.
+
+After editing:
+
+1. Update the specialized plan/tree and cross-reference matrix.
+2. Update `docs/INDEX.md` for every new, moved or renamed document; keep README's entry links and proposed FILE_TREE in sync.
+3. Update the affected registries and requirement summary.
+4. Append timestamped entries to `CHANGELOG.md`, `CHANGE_AUDIT.md`, `SESSION_AND_WORK_LOG.md` and `TESTING_HISTORY.md`; update bug/repair/recovery/Git logs when applicable.
+5. Verify every local Markdown link, document-catalog entry, requirement ID, tree row, agent/feature registry reference and current status.
+6. Run relevant tests; report documentation checks separately from app tests. Do not claim a build when no build files exist.
+7. Commit on a dedicated JARVIS branch, open one coherent PR, record the exact SHA/PR, and do not merge main/release without owner approval.
+
+## 7. Current verified repository baseline
+
+Snapshot checked: **2026-12-24**, Asia/Kolkata. The GitHub repository was public, default branch `main`, and the verified main head at the beginning of the alignment work was `82943e109043e0703b52d3f6b1da809fdea25bbe`.
+
+- The repository inventory contained 92 file blobs and 17 directory entries; the recursive tree was not truncated.
+- The pre-alignment index contained links to most documentation but omitted `docs/LOGS/DECISION_LOG.md` and `docs/REPOSITORY/GIT_POLICY.md`; these are now required catalog entries.
+- The previous tree baseline contained 24 dedicated subsystem trees and 50 requirement IDs. JREQ-051 and the 25th coding-agent tree are added in the alignment change set.
+- Pull Request #1 (content audit) is merged into main at `82943e109043e0703b52d3f6b1da809fdea25bbe`. Older log text saying it was still pending is historical and is superseded by the newer Git Sync History entry.
+- Branch `feature/coding-language-packs-learning-2026-12-24` existed at the same SHA as main in this snapshot; it contained no unique implementation commit. A branch name alone is not evidence that language packs exist.
+- GitHub reported main as **unprotected** in the checked branch response. CI/required checks, automated documentation validation and automated repository-wide secret scanning remain open controls.
+- No Android application source, AndroidManifest, Gradle build, APK, installed model, compiler/runtime pack or working agent implementation was present. Android build/lint/unit/integration/device tests were not run.
+
+## 8. Non-negotiable product boundaries
+
+- JARVIS is independent. Never inspect another MARK project for code/data reuse; never modify any other repository.
+- Android first; Windows later, only after Android stability and owner acceptance.
+- No hosted AI inference API and no silent cloud fallback.
+- Hindi, English and Hinglish are mandatory product-language goals.
+- Background and lock-screen features must obey Android/OEM limits and actual permissions.
+- Power conservation is a top-level design goal; measure it instead of making claims.
+- Use restrained Liquid Glass surfaces only, not sci-fi/futuristic visual styling.
+- Recovery means safe JARVIS component recovery, never device factory reset, data wipe or blind mass update.
+- No secrets, private voice samples or biometric content in public Git.
+
+## 9. Coding-agent learning boundary
+
+A-07 may build an auditable project-local memory of validated coding lessons: reproducible fixes, compiler/test errors, root causes, accepted patterns and the tests that verified them. This is **not** automatic training of model weights or permission for the agent to rewrite its own executable source. A lesson is reusable only when its source, language/tool version, test evidence, confidence and review state are recorded. No learning/code is imported from another MARK repository.
+
+For the complete A-07 plan and testable pack contract, see [the Coding-Agent Language-Pack Plan](CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md).
+
+## 10. Keep this guide current
+
+When the project adds or renames a requirement, tree, agent, feature, plan, registry or workflow, update the relevant row in this guide's source-of-truth tables and task routes along with `docs/INDEX.md`, `docs/TREES/00_TREE_INDEX.md` and the relevant registries. This guide should remain the first route a newly connected AI agent follows.

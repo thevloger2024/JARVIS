@@ -36,3 +36,12 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Reviewed master specification after tree expansion; corrected remaining stale bootstrap checkboxes and appended a superseding coverage/status note.
 - App implementation and automated docs validator remain NOT STARTED; UI owner review remains open.
 - Main branch parent before correction: 21f9ff60848dc4ddc46fe3751e65f8c11d713834. This is a documentation-only follow-up.
+
+
+## SESSION-2026-12-24-005 — Full documentation alignment and AI-agent route
+- Captured at: 2026-12-24T23:07:40+05:30.
+- Repository/base: `thevloger2024/JARVIS`, main head `82943e109043e0703b52d3f6b1da809fdea25bbe`.
+- Scope: inspect all tracked paths and file contents; cross-check document links/index coverage, owner requirements, subsystem trees, agent and feature registries, current Git state and chronology; add one canonical AI onboarding route; capture the A-07 coding-language-pack and verified-learning requirement in plans/trees.
+- Branch: `docs/ai-agent-reading-route-and-project-alignment-2026-12-24`.
+- No application code, compiler/runtime, model, dependency, APK or device permission was installed/changed.
+- No other MARK repository was accessed or modified.

@@ -15,7 +15,7 @@ MAIN JARVIS AI — top-level assistant
 ├── A-04 Hardware / Device Health
 ├── A-05 Routing / Travel & ETA
 ├── A-06 Notifications & Reminders
-├── A-07 Coding / Development
+├── A-07 Coding / Development — language-pack manager, isolated code workspace, build/test/debug and verified learning
 ├── A-08 Carrier Call Control
 ├── A-09 Messaging / WhatsApp
 ├── A-10 File & Document Workspace
@@ -35,4 +35,4 @@ MAIN JARVIS AI — top-level assistant
 MCP Supervisor — separate supervisory role
 ~~~
 
-Only A-01 has the owner-approved personal name Mobius. A-02–A-22 stay unassigned until the owner provides names. Each role requires ID, responsibility, typed inputs/outputs, allowed tools, denied actions, permissions, model/runtime, resource budget, timeout, retries, cancellation, audit fields and tests. Agent output is untrusted and cannot grant itself permissions.
+A-07's detailed design is in [CODING_AGENT_LANGUAGE_PACK_TREE.md](CODING_AGENT_LANGUAGE_PACK_TREE.md) and [the coding-language plan](../CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md). Its language packs and learning store are PLANNED only; no compiler/runtime or model-training workflow is approved or installed. Only A-01 has the owner-approved personal name Mobius. A-02–A-22 stay unassigned until the owner provides names. Each role requires ID, responsibility, typed inputs/outputs, allowed tools, denied actions, permissions, model/runtime, resource budget, timeout, retries, cancellation, audit fields and tests. Agent output is untrusted and cannot grant itself permissions.

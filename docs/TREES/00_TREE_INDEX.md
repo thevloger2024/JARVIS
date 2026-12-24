@@ -2,6 +2,7 @@
 Status: PLANNED design baseline; tree documents describe intended scope, not existing Android source code.
 Canonical combined specification: [JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md](JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md).
 Requirement crosswalk: [SYSTEM_COVERAGE_MATRIX.md](SYSTEM_COVERAGE_MATRIX.md).
+AI-agent entry route: [AI_AGENT_START_HERE.md](../AI_AGENT_START_HERE.md).
 
 ## Dedicated tree map
 
@@ -31,14 +32,15 @@ Requirement crosswalk: [SYSTEM_COVERAGE_MATRIX.md](SYSTEM_COVERAGE_MATRIX.md).
 | 22 | Build/CI/release/delivery | [BUILD_RELEASE_DELIVERY_TREE.md](BUILD_RELEASE_DELIVERY_TREE.md) | Build gates, SBOM, review, signing, release and rollback |
 | 23 | Compatibility/accessibility | [COMPATIBILITY_ACCESSIBILITY_TREE.md](COMPATIBILITY_ACCESSIBILITY_TREE.md) | Android/OEM/ABI, power, TalkBack and Hindi/Hinglish layout |
 | 24 | Governance/repository isolation | [PROJECT_GOVERNANCE_ISOLATION_TREE.md](PROJECT_GOVERNANCE_ISOLATION_TREE.md) | JARVIS-only scope, approvals, branch and audit rules |
+| 25 | Coding agent / language packs / validated learning | [CODING_AGENT_LANGUAGE_PACK_TREE.md](CODING_AGENT_LANGUAGE_PACK_TREE.md) | A-07, extensible language/runtime packs, isolated coding, tests and auditable project-local lessons |
 
 ## Coverage and status
-The matrix maps all current JREQ-001 through JREQ-050 requirements to a canonical tree or evidence document. It is a living crosswalk, not a claim that every possible future feature has already been discovered. Newly approved requirements must be added rather than silently assumed covered.
+The matrix maps all current JREQ-001 through JREQ-051 requirements to a canonical tree or evidence document. It is a living crosswalk, not a claim that every possible future feature has already been discovered. Newly approved requirements must be added rather than silently assumed covered.
 
-Current dedicated tree count: **24 subsystem trees**, plus this index, the combined master specification and the requirement crosswalk.
+Current dedicated tree count: **25 subsystem trees**, plus this index, the combined master specification and the requirement crosswalk.
 
 ## Change rule
-Any added/removed/renamed screen, action, service, agent, permission, data entity, model, tool, network route, notification, power mode, recovery state, test, build gate or repository rule must update the relevant tree, this index if scope changes, SYSTEM_COVERAGE_MATRIX.md, combined specification where relevant, registries, changelog, audit and testing history in the same change set.
+Any added/removed/renamed screen, action, service, agent, coding language pack, permission, data entity, model, tool, network route, notification, power mode, recovery state, test, build gate or repository rule must update the relevant tree, this index if scope changes, SYSTEM_COVERAGE_MATRIX.md, combined specification where relevant, registries, changelog, audit and testing history in the same change set.
 
 ## Validation rules
 A documentation validator should check: linked tree files exist; every JREQ is represented; every named agent/feature has a registry entry; every visible action has an action ID; file-tree paths match architecture decisions; feature states are truthful; and README/docs index links resolve. Until automated validation exists, mark these checks MANUAL. Do not call a documentation review an Android app test.
