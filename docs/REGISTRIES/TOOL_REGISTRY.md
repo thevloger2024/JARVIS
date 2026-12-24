@@ -10,3 +10,12 @@ Status: planning and repository bootstrap only; no Android build/test toolchain 
 | T-005 | Secret/SBOM/documentation validators | Future CI checks | Not selected or run | NOT_STARTED |
 
 For every future tool record exact product/version, official source, purpose, commands, permissions, network/telemetry, account/API/cost, input/output data, license/terms, security posture, Android/API/ABI compatibility, alternatives, approval, last use and result. Research tools must be recorded as well as build tools.
+
+| T-006 | Language Server Protocol (LSP) ecosystem | Future multi-language code navigation/diagnostics adapter | Specification 3.18 observed; individual server versions not pinned | RESEARCH_ONLY |
+| T-007 | Tree-sitter | Future incremental parser/syntax-tree adapter | Official docs reviewed; grammar versions/licenses vary | RESEARCH_ONLY |
+| T-008 | GitHub Linguist | Future project/file language detection candidate | Repository documentation reviewed; exact release not pinned | RESEARCH_ONLY |
+| T-009 | Semgrep Community Edition | Future local static-analysis candidate | Supported-language documentation reviewed; CE limitations apply | RESEARCH_ONLY |
+| T-010 | CodeQL CLI | Future static-analysis candidate | Supported-language/compiler matrix reviewed; exact bundle not pinned | RESEARCH_ONLY |
+| T-011 | OpenRewrite | Future source transformation/migration candidate | Open-source language support includes Java/Kotlin/Groovy and selected formats; not universal | RESEARCH_ONLY |
+
+These are public research references, not selected or installed dependencies.

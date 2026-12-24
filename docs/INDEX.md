@@ -13,9 +13,15 @@ All documents are planning, research, governance or operational records unless t
 - [Version history](VERSION_HISTORY.md)
 - [Licenses and attributions](../LICENSES_AND_ATTRIBUTIONS.md)
 
+## Coding agent and language packs
+- [A-07 Coding Agent and Learning Plan](CODING/CODING_AGENT_AND_LEARNING_PLAN.md)
+- [Extensible Language Pack Catalog](CODING/LANGUAGE_PACK_CATALOG.md)
+- [Language Pack Specification Template](CODING/LANGUAGE_PACK_SPEC_TEMPLATE.md)
+- [Coding Experience Ledger Template](CODING/CODING_EXPERIENCE_LEDGER_TEMPLATE.md)
+
 ## Trees and coverage
-- [Tree index — canonical map of all 24 subsystem trees](TREES/00_TREE_INDEX.md)
-- [System coverage matrix — JREQ-001 through JREQ-050](TREES/SYSTEM_COVERAGE_MATRIX.md)
+- [Tree index — canonical map of all 27 subsystem trees](TREES/00_TREE_INDEX.md)
+- [System coverage matrix — JREQ-001 through JREQ-064](TREES/SYSTEM_COVERAGE_MATRIX.md)
 - [Combined complete system/UI specification](TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
 - [Page tree](TREES/PAGE_TREE.md)
 - [Bottom navigation tree](TREES/BOTTOM_NAVIGATION_TREE.md)
@@ -41,6 +47,9 @@ All documents are planning, research, governance or operational records unless t
 - [Compatibility/accessibility tree](TREES/COMPATIBILITY_ACCESSIBILITY_TREE.md)
 - [Governance/repository isolation tree](TREES/PROJECT_GOVERNANCE_ISOLATION_TREE.md)
 - [Test/quality tree](TREES/TEST_TREE.md)
+- [Coding agent tree](TREES/CODING_AGENT_TREE.md)
+- [Language pack manager tree](TREES/CODING_LANGUAGE_PACK_TREE.md)
+- [Coding experience/tutor tree](TREES/CODING_EXPERIENCE_TREE.md)
 
 ## Registries
 - [Owner requirements](REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md)

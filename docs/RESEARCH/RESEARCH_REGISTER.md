@@ -18,3 +18,5 @@
 | R-014 | Secure Git client on Android | Pending | NOT_STARTED |
 | R-015 | Sandboxed self-repair/rollback | Pending | NOT_STARTED |
 | R-016 | Liquid Glass Compose/accessibility | Pending | NOT_STARTED |
+
+| R-017 | Multi-language coding architecture, parsers, language servers, static analysis and language detection | SRC-015–SRC-020 | PARTIAL; modular pack design justified, no tool/model approved |

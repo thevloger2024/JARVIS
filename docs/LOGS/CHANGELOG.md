@@ -53,3 +53,13 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Appended resolution evidence for DOC-001–DOC-004 and added a per-file repository audit manifest.
 - Branch: `audit/repository-content-review-2026-12-24`; based on main commit `3eef105a10a06646dc0298198cbd0804e5464733`; merge is pending owner review.
 - No Android source/build/APK/model/dependency was added; no application tests were run.
+
+## 2026-12-24T23:06:13+05:30 — A-07 Coding Agent and Language Pack design expansion
+- Added the A-07 Coding Agent / Tutor / Experience design and three dedicated subsystem trees: coding agent, language packs and verified learning.
+- Added four coding specifications: agent/learning plan, multi-family language catalog, language-pack template and experience-ledger template.
+- Cataloged programming, systems, mobile, backend, scripting, data/scientific, functional, legacy, query, markup, configuration and build-DSL families. Every entry starts at L0 / CATALOG_ONLY.
+- Added owner requirements JREQ-051–JREQ-064; current matrix scope is JREQ-001–JREQ-064 and 27 dedicated subsystem trees.
+- Connected A-07 to the agent, task, runtime, test, tool, feature, UI, source-file, requirements and release documentation.
+- Added six official research sources SRC-015–SRC-020. Recorded cumulative research: 24 queries, 15 opened URLs, 9 domains, 5 search-only URLs, 0 downloads and 0 installed/approved models or dependencies.
+- Scope: documentation and governance only. No code model, compiler, interpreter, parser, LSP server, formatter, linter, debugger, sandbox or Android application was installed or implemented.
+- Branch: `feature/coding-language-packs-learning-2026-12-24`; base main commit `82943e109043e0703b52d3f6b1da809fdea25bbe`; merge pending review.

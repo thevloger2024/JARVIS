@@ -31,11 +31,14 @@ Requirement crosswalk: [SYSTEM_COVERAGE_MATRIX.md](SYSTEM_COVERAGE_MATRIX.md).
 | 22 | Build/CI/release/delivery | [BUILD_RELEASE_DELIVERY_TREE.md](BUILD_RELEASE_DELIVERY_TREE.md) | Build gates, SBOM, review, signing, release and rollback |
 | 23 | Compatibility/accessibility | [COMPATIBILITY_ACCESSIBILITY_TREE.md](COMPATIBILITY_ACCESSIBILITY_TREE.md) | Android/OEM/ABI, power, TalkBack and Hindi/Hinglish layout |
 | 24 | Governance/repository isolation | [PROJECT_GOVERNANCE_ISOLATION_TREE.md](PROJECT_GOVERNANCE_ISOLATION_TREE.md) | JARVIS-only scope, approvals, branch and audit rules |
+| 25 | Coding agent | [CODING_AGENT_TREE.md](CODING_AGENT_TREE.md) | A-07 coding, project discovery, sandbox and review |
+| 26 | Language pack manager | [CODING_LANGUAGE_PACK_TREE.md](CODING_LANGUAGE_PACK_TREE.md) | Extensible language/version packs and toolchain lifecycle |
+| 27 | Coding experience and tutor | [CODING_EXPERIENCE_TREE.md](CODING_EXPERIENCE_TREE.md) | Curriculum, verified skill growth and Hindi/English/Hinglish tutor |
 
 ## Coverage and status
-The matrix maps all current JREQ-001 through JREQ-050 requirements to a canonical tree or evidence document. It is a living crosswalk, not a claim that every possible future feature has already been discovered. Newly approved requirements must be added rather than silently assumed covered.
+The matrix maps all current JREQ-001 through JREQ-064 requirements to a canonical tree or evidence document. It is a living crosswalk, not a claim that every possible future feature has already been discovered. Newly approved requirements must be added rather than silently assumed covered.
 
-Current dedicated tree count: **24 subsystem trees**, plus this index, the combined master specification and the requirement crosswalk.
+Current dedicated tree count: **27 subsystem trees**, plus this index, the combined master specification and the requirement crosswalk.
 
 ## Change rule
 Any added/removed/renamed screen, action, service, agent, permission, data entity, model, tool, network route, notification, power mode, recovery state, test, build gate or repository rule must update the relevant tree, this index if scope changes, SYSTEM_COVERAGE_MATRIX.md, combined specification where relevant, registries, changelog, audit and testing history in the same change set.

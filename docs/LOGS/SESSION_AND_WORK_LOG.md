@@ -36,3 +36,14 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Reviewed master specification after tree expansion; corrected remaining stale bootstrap checkboxes and appended a superseding coverage/status note.
 - App implementation and automated docs validator remain NOT STARTED; UI owner review remains open.
 - Main branch parent before correction: 21f9ff60848dc4ddc46fe3751e65f8c11d713834. This is a documentation-only follow-up.
+
+
+## SESSION-2026-12-24-006 — Coding Agent and Language Pack architecture
+- Captured at: 2026-12-24T23:06:13+05:30 (Asia/Kolkata).
+- Repository: `thevloger2024/JARVIS`; branch: `feature/coding-language-packs-learning-2026-12-24`; base main: `82943e109043e0703b52d3f6b1da809fdea25bbe`.
+- Owner request: teach JARVIS to code across a broad set of languages and improve its coding capability through work.
+- Work: added A-07 Coding Agent / Tutor / Experience specifications, a broad extensible language catalog, language pack contract and learning ledger; created three coding subsystem trees; linked coding into UI, agent, task, runtime, test and registry trees.
+- Requirements added: JREQ-051–JREQ-064.
+- Research: 6 queries, 6 sources opened; SRC-015–SRC-020; cumulative recorded research 24 queries, 15 opened URLs, 9 domains and 5 search-only URLs.
+- Status: docs-only. No coding model/toolchain/sandbox or Android source installed/implemented. No app tests run.
+- Privacy/isolation: no code/data/assets copied from any other MARK repository; other MARK repos remain untouched.

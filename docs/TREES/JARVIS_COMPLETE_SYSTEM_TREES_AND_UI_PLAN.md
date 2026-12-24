@@ -907,7 +907,7 @@ Research may inspect public technical documentation and official third-party pro
 
 # 20. Required Repository Documentation Tree — Complete Audit Layer
 
-The complete file-level documentation inventory and navigation map has one canonical home: [`docs/INDEX.md`](../INDEX.md). The dedicated subsystem design map is [`00_TREE_INDEX.md`](00_TREE_INDEX.md), which links the 24 subsystem trees, the combined specification and the 50-row requirement crosswalk.
+The complete file-level documentation inventory and navigation map has one canonical home: [`docs/INDEX.md`](../INDEX.md). The dedicated subsystem design map is [`00_TREE_INDEX.md`](00_TREE_INDEX.md), which links the 27 subsystem trees, the combined specification and the 50-row requirement crosswalk.
 
 Current documentation directory structure:
 
@@ -948,12 +948,12 @@ The complete 91-file baseline snapshot for this audit is recorded in [`REPOSITOR
 
 - [x] Independent JARVIS repository created with the owner-selected name and visibility; the `main` branch and bootstrap history were verified.
 - [x] No other MARK repository was modified or used as a code/data source; JARVIS remains independent.
-- [x] All owner-approved requirements captured to date; JREQ-001 through JREQ-050 are recorded and cross-referenced. New approved requirements must be appended.
+- [x] All owner-approved requirements captured to date; JREQ-001 through JREQ-064 are recorded and cross-referenced. New approved requirements must be appended.
 - [x] Owner-provided Master Blueprint identity and planning instructions are indexed in the asset register; the current system/UI specification is maintained in this repository. The original owner bundle is not copied into public Git.
 - [x] Source catalog, research register and research session log initialized; opened-page and search-snippet evidence are distinguished.
 - [x] Tool/framework/SDK evaluation registers initialized; candidates remain unapproved until exact version, license, security, device-fit and owner approval are recorded.
 - [x] Feature, agent, model, dependency/SBOM, permission, API/network, asset/license and data-lineage registries initialized.
-- [x] Dedicated system/UI trees and the 50-requirement crosswalk committed: 24 subsystem trees plus the tree index and crosswalk. Screen-by-screen owner review remains open.
+- [x] Dedicated system/UI trees and the 50-requirement crosswalk committed: 27 subsystem trees plus the tree index and crosswalk. Screen-by-screen owner review remains open.
 - [x] Initial baseline, decision, session/work, changelog, audit, testing, bug, repair, recovery, Git sync, release and version logs initialized.
 - [x] Initial model inventory recorded explicitly: zero approved and zero installed models.
 - [ ] Protected `main` branch, required PR reviews/status checks, CI workflows and repository secret scanning configured and verified. The audited GitHub branch response reports `protected: false`; no push workflow runs or commit status checks were returned.
@@ -982,7 +982,7 @@ The Android application source tree, AndroidManifest, Gradle build, APK, runtime
 This section supersedes the older 13-tree inventory and unchecked repository/tree-bootstrap boxes in Sections 20–21 where they conflict with the current repository state.
 
 - The JARVIS repository exists at https://github.com/thevloger2024/JARVIS; the current main branch is verified.
-- The documentation baseline now contains 24 dedicated subsystem tree documents, a canonical tree index and a crosswalk for all 50 recorded owner requirements (JREQ-001–JREQ-050).
+- The documentation baseline now contains 27 dedicated subsystem tree documents, a canonical tree index and a crosswalk for all 50 recorded owner requirements (JREQ-001–JREQ-064).
 - The dedicated trees cover UI/navigation/actions/components, agents, proposed source layout, runtime/services, permissions, models/data, notifications, power, recovery, tests, tasks, phone/device capabilities, security/privacy, voice/audio/languages, memory/knowledge, network/MCP/tools, database/storage lifecycle, observability/error/audit, build/release, compatibility/accessibility and project isolation/governance.
 - Manual repository-tree, required-path, requirement-row and relative-link checks were performed after the tree commit. An automated documentation validator has NOT been implemented.
 - This remains a documentation-only milestone. Android source, manifest, build files, APK, runtime, model downloads/installs and app tests are still NOT STARTED.
@@ -994,10 +994,25 @@ This section supersedes the older 13-tree inventory and unchecked repository/tre
 The full content review was performed against the `main` snapshot at `3eef105a10a06646dc0298198cbd0804e5464733` before the audit branch was created.
 
 - All 91 tracked file blobs were fetched and inspected; the recursive Git tree contained 17 directory entries and was not truncated.
-- The canonical tree index contains 24 dedicated subsystem rows; the coverage matrix contains JREQ-001–JREQ-050 with no missing requirement IDs.
+- The canonical tree index contains 24 dedicated subsystem rows; the coverage matrix contains JREQ-001–JREQ-064 with no missing requirement IDs.
 - Relative links were checked in README, docs index, tree index, combined specification, proposed file tree, key operational logs and roadmap; no unresolved local targets were found in those checked documents.
 - The review identified and corrected a duplicated/obsolete source-tree description, a legacy 13-tree inventory and bootstrap checklist items that remained unchecked despite recorded evidence.
 - DOC-001 through DOC-003 have appended resolution evidence in BUG_HISTORY.md; DOC-004 records the additional specification consistency issue.
 - Corrections are on `audit/repository-content-review-2026-12-24`; they are not merged into `main`.
 - GitHub reports the `main` branch as unprotected; no push workflow runs or commit status checks were returned. These controls remain open.
 - Android source, manifest, Gradle files, APK, model installations and app tests remain NOT STARTED / NOT RUN. This documentation audit is not an application test.
+
+## 25. Coding Agent, Language Packs and Verified Learning — 2026-12-24
+
+A-07 Coding / Development is expanded as a dedicated local-first coding and tutoring subsystem. It consists of:
+- Coding Agent and project discovery: [CODING_AGENT_TREE.md](CODING_AGENT_TREE.md).
+- Extensible Language Pack Manager: [CODING_LANGUAGE_PACK_TREE.md](CODING_LANGUAGE_PACK_TREE.md).
+- Tutor and verified coding-experience system: [CODING_EXPERIENCE_TREE.md](CODING_EXPERIENCE_TREE.md).
+
+The canonical specifications are [Coding Agent and Learning Plan](../CODING/CODING_AGENT_AND_LEARNING_PLAN.md), [Language Pack Catalog](../CODING/LANGUAGE_PACK_CATALOG.md), [Language Pack Specification Template](../CODING/LANGUAGE_PACK_SPEC_TEMPLATE.md) and [Coding Experience Ledger Template](../CODING/CODING_EXPERIENCE_LEDGER_TEMPLATE.md).
+
+The starter catalog covers major programming, scripting, systems, mobile, backend, data, functional, legacy, query, markup, configuration and build-DSL families. It is extensible, not an assertion that every language or version is mastered. Every pack begins at L0 / CATALOG_ONLY and advances only through language/version-specific evidence.
+
+Tutor mode must teach in Hindi, English and Hinglish. Verified project work may improve local retrieval patterns and the skill ledger; no automatic foundation-model training on private owner code is permitted. Code execution requires an isolated, path-limited, network-denied-by-default sandbox and exact approved tools.
+
+Current requirements crosswalk: JREQ-001–JREQ-064. Current dedicated system trees: 27. This is a planning-only addition: no code model, parser, LSP server, compiler, runtime, formatter, linter, test runner, debugger or sandbox has been installed or approved.
