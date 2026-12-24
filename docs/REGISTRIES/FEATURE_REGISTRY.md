@@ -25,3 +25,6 @@ All capabilities are PLANNED until code and tests prove otherwise.
 | Language Packs | Extensible language/version/dialect catalog with parsers, LSP, toolchains and test adapters | Exact pack provenance, tool versions, sandbox and language-specific verification |
 | Coding Tutor | Hindi/English/Hinglish lessons, examples, exercises, hints and project walkthroughs | Lesson correctness, exercise tests and owner feedback |
 | Coding Experience | Local per-language/version evidence ledger and approved retrieval learning | Repeated verified tasks, source provenance, privacy and no unapproved model training |
+
+
+| Android app / AI Studio workflow | Native Kotlin/Jetpack Compose app, phased AI Studio generation, local-first data/AI, permission-aware services and reviewed GitHub branch delivery | Clean build, source/diff review, no-cloud network test, P1–P10 acceptance matrix and actual-device evidence |

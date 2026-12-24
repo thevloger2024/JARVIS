@@ -54,9 +54,8 @@ Capture time: 2026-12-24T16:55:02+05:30 (Asia/Kolkata). Some original chat times
 | JREQ-049 | No secrets/private biometric data in public repo | Secret scan/privacy review |
 | JREQ-050 | Complete traceability from beginning | Requirement→research→source→decision→file→test→commit |
 
-| JREQ-051 | A-07 Coding / Development agent: extensible programming-language packs; safe isolated code authoring, build/lint/test and debugging; retain only verified, auditable coding lessons so capability improves with successful work. No unreviewed model-weight updates, self-modifying executable code or cross-repository learning/import. | Language-pack registry/contract, sandbox policy, reproducible build/test evidence, reviewed learning records and regression tests |
+| JREQ-051 | A-07 Coding / Development agent: explain, generate, refactor, debug, test and review code across extensible programming-language packs; use safe isolated authoring/build/lint/test workflows and retain only verified, auditable, version-scoped coding lessons. No unreviewed model-weight updates, self-modifying executable code or cross-repository learning/import. | Language-pack registry/contract, sandbox policy, reproducible build/test evidence, reviewed learning records and regression tests |
 
-| JREQ-051 | A-07 Coding Agent: explain, generate, refactor, debug, test and review code | Coding task tests, diff review and acceptance criteria |
 | JREQ-052 | Extensible catalog covering programming, scripting, markup, query, config and build DSLs | Catalog, pack IDs and extension workflow |
 | JREQ-053 | Every language pack has a complete versioned manifest and tool/license provenance | Pack template completeness and source/license review |
 | JREQ-054 | Detect project language, version, dialect, framework and build system | Mixed-language project fixture tests |
@@ -70,3 +69,5 @@ Capture time: 2026-12-24T16:55:02+05:30 (Asia/Kolkata). Some original chat times
 | JREQ-062 | Keep all other MARK repositories untouched | Repository scope and Git diff audit |
 | JREQ-063 | Maintain exact language/tool/grammar/rule/model source, version, license and checksum records | Reproducible pack provenance and license checks |
 | JREQ-064 | Report language/tool support with evidence-backed L0–L5 levels; no universal mastery claim | Version-scoped capability level and verification history |
+
+| JREQ-065 | Build MARK 37 as a native Android app using Google AI Studio Build mode for Kotlin/Jetpack Compose generation, with phased GitHub branch delivery, local-first/no-hosted-inference runtime, OS-compliant permissions and evidence-based release gates. | Reviewed AI Studio source changes, clean Android build, lint/unit/UI/integration tests, network-block test, physical-device evidence, full diff/registry/log audit and owner release approval |

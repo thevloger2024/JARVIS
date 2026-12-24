@@ -19,3 +19,4 @@ For every future tool record exact product/version, official source, purpose, co
 | T-011 | OpenRewrite | Future source transformation/migration candidate | Open-source language support includes Java/Kotlin/Groovy and selected formats; not universal | RESEARCH_ONLY |
 
 These are public research references, not selected or installed dependencies.
+| T-012 | Google AI Studio Build mode | Future development-time native Android code generation, emulator preview, GitHub branch sync or ZIP export | Official docs and codelab reviewed 2026-12-24; no JARVIS app generated in this task | RESEARCHED_FOR_PLAN_ONLY |

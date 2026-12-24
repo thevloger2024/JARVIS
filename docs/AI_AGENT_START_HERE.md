@@ -79,7 +79,8 @@ Apply this order when two files appear to disagree:
 | Android platform / background | Architecture; Android Lifecycle Plan; Device Compatibility; Device Audit Template; Permission Matrix; Permission/Capability Tree; Service/Runtime Tree; Power Tree |
 | AI / local models | Model/Data Tree; AI Model Registry; Initial AI Baseline; Network/MCP/Tool Tree; API and Network Register; Tool Research Register; Dependency SBOM; license register |
 | Voice / language | Voice/Language/Audio Tree; Voice and Language Plan; Compatibility/Accessibility Tree; model/tool/source records; language test strategy |
-| A-07 coding agent / language packs | Agent Registry; Agent Tree; [Coding-Agent Language-Pack Tree](TREES/CODING_AGENT_LANGUAGE_PACK_TREE.md); [Coding and Verified-Learning Plan](CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md); Tool Research Register; Dependency SBOM; Security and Test Trees |
+| A-07 coding agent / language packs | Agent Registry; the three coding trees; A-07 plan; Language Pack Catalog; Tool Research Register; Dependency SBOM; Security and Test Trees |
+| Google AI Studio Android app | [Android master plan](ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md); [starter prompt](ANDROID/GOOGLE_AI_STUDIO_MASTER_BUILD_PROMPT.md); [acceptance matrix](ANDROID/ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md); [Android implementation tree](TREES/ANDROID_IMPLEMENTATION_TREE.md); Android SDK/permission/lifecycle plans; current AI Studio source records |
 | Notifications | Notification Tree; Notification Plan; Permission Matrix; Permission Registry; Device Capability Tree |
 | Memory / tasks / data | Memory/Knowledge Tree; Task Orchestration Tree; Database/Storage Lifecycle Tree; Data Lineage Register; Security/Privacy Tree |
 | Power / recovery / repair | Power Tree and Power Plan; Recovery Tree and Recovery/Reboot Plan; Self-Repair Plan; Security Tree; Test Tree; Git Policy |
@@ -124,15 +125,14 @@ After editing:
 
 ## 7. Current verified repository baseline
 
-Snapshot checked: **2026-12-24**, Asia/Kolkata. The GitHub repository was public, default branch `main`, and the verified main head at the beginning of the alignment work was `82943e109043e0703b52d3f6b1da809fdea25bbe`.
+Snapshot checked: 2026-12-24, Asia/Kolkata. Main head before this Android planning branch: 8980cab243ee072bc99c91bf50b6db1595557a58. Recursive tree: 102 file blobs / 18 directory entries; not truncated.
 
-- The repository inventory contained 92 file blobs and 17 directory entries; the recursive tree was not truncated.
-- The pre-alignment index contained links to most documentation but omitted `docs/LOGS/DECISION_LOG.md` and `docs/REPOSITORY/GIT_POLICY.md`; these are now required catalog entries.
-- The previous tree baseline contained 24 dedicated subsystem trees and 50 requirement IDs. JREQ-051 and the 25th coding-agent tree are added in the alignment change set.
-- Pull Request #1 (content audit) is merged into main at `82943e109043e0703b52d3f6b1da809fdea25bbe`. Older log text saying it was still pending is historical and is superseded by the newer Git Sync History entry.
-- Branch `feature/coding-language-packs-learning-2026-12-24` existed at the same SHA as main in this snapshot; it contained no unique implementation commit. A branch name alone is not evidence that language packs exist.
-- GitHub reported main as **unprotected** in the checked branch response. CI/required checks, automated documentation validation and automated repository-wide secret scanning remain open controls.
-- No Android application source, AndroidManifest, Gradle build, APK, installed model, compiler/runtime pack or working agent implementation was present. Android build/lint/unit/integration/device tests were not run.
+- The latest coding-agent expansion provides 27 subsystem trees and JREQ-001–JREQ-064, but its index contains an old 25-tree block, a repeated tree row and a duplicate JREQ-051 wording. This alignment patch consolidates the duplicate coding-agent requirement and establishes JREQ-065 for the Android app delivery plan.
+- After this documentation plan, the expected catalog is 28 unique subsystem trees and 65 unique requirement IDs.
+- The Android app does not exist yet: no AndroidManifest, Gradle build, Kotlin/Compose app source, APK/AAB, installed local AI model or working permission/service integration.
+- The Google AI Studio product/docs were researched for this plan. AI Studio has not generated JARVIS app source in this change.
+- The historical reference device is vivo T1x V2143 / Android 13 / 4 GB RAM / 128 GB storage; it is not a current verified device audit.
+- GitHub main is the only source baseline. All app planning changes are on a dedicated JARVIS branch; main remains unchanged until review/merge.
 
 ## 8. Non-negotiable product boundaries
 
@@ -150,7 +150,7 @@ Snapshot checked: **2026-12-24**, Asia/Kolkata. The GitHub repository was public
 
 A-07 may build an auditable project-local memory of validated coding lessons: reproducible fixes, compiler/test errors, root causes, accepted patterns and the tests that verified them. This is **not** automatic training of model weights or permission for the agent to rewrite its own executable source. A lesson is reusable only when its source, language/tool version, test evidence, confidence and review state are recorded. No learning/code is imported from another MARK repository.
 
-For the complete A-07 plan and testable pack contract, see [the Coding-Agent Language-Pack Plan](CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md).
+For the complete A-07 plan, see [the Coding Agent and Learning Plan](CODING/CODING_AGENT_AND_LEARNING_PLAN.md). For the native Android implementation route, use the Google AI Studio plans linked in docs/INDEX.md.
 
 ## 10. Keep this guide current
 

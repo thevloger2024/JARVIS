@@ -47,3 +47,16 @@ Opened SRC-010; SRC-009/SRC-011/SRC-014 snippets only.
 
 ## Cumulative recorded totals as of 2026-12-24
 Across the two recorded research groups (RS-20261224-001–003 and RS-20261224-004): 24 search queries; 15 distinct URLs opened; 9 unique domains; 5 additional search-result-only URLs; 0 downloads; 0 code executions; 0 Android builds/device benchmarks; 0 models/dependencies approved or installed. These are recorded-session totals, not a claim about earlier unlogged browsing.
+
+
+## RS-20261224-005 — Google AI Studio native Android workflow and platform constraints
+- Captured at: 2026-12-24T23:40:09+05:30 (Asia/Kolkata).
+- Search queries: 10.
+- Successfully opened: SRC-021–SRC-025 (5 distinct URLs; Google AI Studio Build mode, Firebase AI Studio integration, Android app codelab, Google Developers Blog, Google Cloud Gemini API key guidance).
+- Search-result-only: SRC-026–SRC-031 (6 URL records; Android background-start/foreground-service restrictions, Doze/App Standby, NotificationListenerService, POST_NOTIFICATIONS and foreground-service changes). These are snippets, not opened pages.
+- Newly observed domains: aistudio.google.com, firebase.google.com, codelabs.developers.google.com, developers.googleblog.com, docs.cloud.google.com. developer.android.com was already present in earlier records.
+- Findings: Build mode provides a native Kotlin/Jetpack Compose Android generation path, emulator preview, optional physical-device install, GitHub two-way sync and ZIP export. AI Studio can offer Firebase services and Firebase AI Logic; those optional services are deliberately excluded from JARVIS because hosted inference violates its hard local-first/no-cloud-inference rule.
+- Android platform notes: API 31+ background foreground-service starts are restricted; API 34+ requires applicable service types and while-in-use checks for sensitive FGS categories. Doze/App Standby defer background work; notification access requires user-granted special access and POST_NOTIFICATIONS is a separate runtime permission where applicable. Detailed current verification remains open for the exact target SDK.
+- Tool/version: ChatGPT Web Search/Open interface; exact product build/version VERSION_UNAVAILABLE. AI Studio product page/version was not pinned.
+- Downloads: 0. Code executions: 0. Dependencies/models approved or installed: 0. AI Studio Android app generations: 0. Android builds/emulator runs/device benchmarks: 0.
+- Outcome: added a staged Android master plan, P1-only AI Studio prompt, acceptance matrix and Android implementation tree to a JARVIS-only planning branch. This is not application implementation.

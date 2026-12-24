@@ -71,3 +71,15 @@ Each test needs stable ID, requirement, environment/device/build, exact command 
 - Android constraints: memory pressure, storage, thermal/battery impact, background stop and process-death recovery.
 
 Every test record must include exact language/version, pack ID, toolchain, environment, command, exit code, evidence, timestamp and result. No PASS is claimed until the future implementation runs the test.
+
+## Google AI Studio / Android build acceptance (PLANNED — JREQ-065)
+- Confirm that Build mode generated a native Kotlin/Jetpack Compose Android app, not React, WebView or a website.
+- Verify the active generation stage and stop at its defined phase boundary.
+- Inspect all generated files, Gradle scripts, manifest permissions, SDK/tool versions, dependencies, service integrations and Firebase configuration.
+- Reject Firebase AI Logic, Gemini inference endpoints, Firebase Auth/Firestore/Cloud Run, analytics or network telemetry for the baseline JARVIS app.
+- Build exported/synced source independently; record exact Gradle wrapper command, JDK, SDK, Kotlin/AGP versions and output.
+- Validate emulator UI separately from actual-device behavior. Do not infer target-device compatibility from browser emulator.
+- Review GitHub branch and full diff before accepting AI Studio two-way sync. Verify the source branch is a JARVIS-only feature branch and never sync directly to main.
+- Test ZIP export fallback with clean local Git status before applying files; preserve unknown local changes.
+- Verify that AI Studio generation itself did not add an API key, OAuth client, google-services.json, hidden remote inference call or telemetry service.
+- Mark NOT RUN when build/emulator/device tools are not used; a prompt or plan is never a test result.

@@ -40,3 +40,16 @@ The audit branch is based on main commit `3eef105a10a06646dc0298198cbd0804e54647
 - Impact: future agents could miss the coding-language request or overstate an implementation that does not exist.
 - Correction: add JREQ-051, a dedicated A-07 tree and a PLANNED coding-language-pack/verified-learning plan, with explicit no-self-modification and no-cross-repo-learning boundaries.
 - Status: FIXED IN ALIGNMENT BRANCH; awaits PR review/merge.
+
+
+## DOC-008 — Duplicate JREQ-051 and stale project coverage counts
+- Found: the A-07 Coding Agent had two separate JREQ-051 rows; the system matrix repeated the same ID and scope line; the tree index carried an older 25-tree block plus a duplicated row 25; README/docs index contained repeated coding sections and obsolete counts.
+- Impact: AI agents could misread requirements as duplicates or miss the current project tree.
+- Correction: merge A-07 wording into one JREQ-051, retain JREQ-052–064, add JREQ-065 for Android app delivery, normalize the dedicated tree index to 28 rows and the unique owner/matrix requirements to 65 IDs, and rewrite the key catalog/summary files.
+- Status: FIX INCLUDED IN ALIGNMENT BRANCH; awaiting structural/link verification.
+
+## DOC-009 — No complete Google AI Studio Android delivery plan
+- Found: Android first was a global goal, but no complete native Android + Google AI Studio generation/export/branch workflow, milestone acceptance matrix or phase-limited starter prompt existed.
+- Impact: a development agent could generate the wrong project type, enable remote Firebase/Gemini integration, sync to main, or skip emulator/device and independent build tests.
+- Correction: add four dedicated Android plan/tree files and link them to permissions, background lifecycle, local AI/network, voice, power, architecture, testing, source control and release.
+- Status: FIX INCLUDED IN ALIGNMENT BRANCH; awaiting structural/link verification.

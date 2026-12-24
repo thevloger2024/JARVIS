@@ -1042,3 +1042,37 @@ The starter catalog covers major programming, scripting, systems, mobile, backen
 Tutor mode must teach in Hindi, English and Hinglish. Verified project work may improve local retrieval patterns and the skill ledger; no automatic foundation-model training on private owner code is permitted. Code execution requires an isolated, path-limited, network-denied-by-default sandbox and exact approved tools.
 
 Current requirements crosswalk: JREQ-001–JREQ-064. Current dedicated system trees: 27. This is a planning-only addition: no code model, parser, LSP server, compiler, runtime, formatter, linter, test runner, debugger or sandbox has been installed or approved.
+
+
+---
+
+# 26. Google AI Studio Native Android Application Plan — 2026-12-24T23:40:09+05:30
+
+This is the latest Android implementation-planning checkpoint. It supersedes older statements that only said “Android toolchain not selected” where the new AI Studio development workflow is concerned; it does not claim an app exists.
+
+## 26.1 Canonical documents
+- [Google AI Studio Android App Master Plan](../ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md) — full scope, architecture, boundaries, phases and release gates.
+- [Google AI Studio Master Build Prompt](../ANDROID/GOOGLE_AI_STUDIO_MASTER_BUILD_PROMPT.md) — copy-paste starter prompt, strictly P1 shell only.
+- [Android Implementation Acceptance Matrix](../ANDROID/ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md) — P0–P10, screen, OS/OEM, security and release gates.
+- [Android Implementation Tree](ANDROID_IMPLEMENTATION_TREE.md) — native app, development loop, repository and release flow.
+- Canonical documentation links are maintained in [docs/INDEX.md](../INDEX.md).
+
+## 26.2 Architecture decision
+Use native Kotlin + Jetpack Compose. Use Google AI Studio Build mode only for development-time generation, emulator preview, optional test-device install and reviewed source sync/export. The installed app uses local-first data and approved on-device model adapters.
+
+Do not enable Firebase AI Logic, hosted Gemini inference, Firebase Authentication, Firestore, Cloud Run, cloud memory, analytics or silent telemetry in the initial JARVIS baseline. These optional integrations are not equivalent to offline AI and conflict with the existing no-hosted-inference rule.
+
+## 26.3 Delivery sequence
+P0 plan/toolchain/device audit → P1 native shell → P2 local data → P3 Permission Center → P4 typed assistant/policy/task core → P5 approved local inference → P6 local voice → P7 agents/A-07 → P8 notifications/device/local memory → P9 power/Vault/recovery → P10 security/accessibility/regression/release.
+
+AI Studio output must be inspected and delivered to a dedicated JARVIS branch. If a safe branch target cannot be selected, export ZIP and review/import it locally. No direct-to-main sync, destructive overwrite or auto-merge is permitted. Main/release requires owner approval.
+
+## 26.4 Requirement and tree alignment
+- Android app planning requirement: JREQ-065.
+- Unique owner requirements: JREQ-001–JREQ-065 (65).
+- Dedicated subsystem trees: 28 (rows 01–28 in the tree index).
+- A-07 occupies the three focused coding trees rows 25–27; this new Android implementation tree is row 28.
+- All new documents remain PLANNED until source, build, test and device evidence support a state transition.
+
+## 26.5 Current truth
+No Android source, AndroidManifest, Gradle wrapper/build, package ID, APK/AAB, app model, Firebase project integration, installed dependency, permission integration, emulator test or actual-device test was generated or executed in this planning task. The historical vivo T1x Android 13 reference remains unverified for current JARVIS. Owner device audit, package/toolchain approval and screen review remain open.

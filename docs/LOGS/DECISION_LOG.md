@@ -13,3 +13,8 @@
 - DEC-007 (2026-12-24T23:03:35+05:30): A-07 Coding/Development expands into a local-first Coding Agent, modular Language Pack Manager, Tutor mode and evidence-backed experience ledger. APPROVED AS REQUIREMENT / DESIGN; implementation pending.
 - DEC-008 (2026-12-24T23:03:35+05:30): Coding experience may improve through verified, provenance-linked local retrieval records; no automatic model-weight training on private code and no hosted code-inference fallback. APPROVED.
 - DEC-009 (2026-12-24T23:03:35+05:30): Other MARK repositories remain outside JARVIS coding/repository scope and must stay untouched. APPROVED.
+
+- DEC-010 (2026-12-24T23:40:09+05:30): Google AI Studio Build mode may be used as a development-time native Android code-generation, emulator-preview and reviewed source-export/sync workflow. It is not the shipped JARVIS inference engine. APPROVED AS DEVELOPMENT PLAN.
+- DEC-011 (2026-12-24T23:40:09+05:30): The initial JARVIS Android app must not enable Firebase AI Logic, hosted Gemini inference, Firebase Auth, Firestore, Cloud Run, cloud memory, analytics or silent telemetry. Offline/no-hosted-inference and no-silent-fallback rules remain unchanged. APPROVED.
+- REQCAP-002 (2026-12-24T23:40:09+05:30): Capture the owner's request for a complete Google AI Studio-assisted native Android application plan and staged repository delivery as JREQ-065. PLANNED; no Android application code was generated in this task.
+- REQCAP-003 (2026-12-24T23:40:09+05:30): Consolidate duplicate A-07 JREQ-051 wording while retaining JREQ-052–064, then add JREQ-065 for Android app delivery. This is an ID integrity correction; historical log entries remain append-only.

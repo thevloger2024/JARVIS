@@ -1,7 +1,6 @@
 # JARVIS System Coverage / Requirement-to-Tree Crosswalk
 Status: DOCUMENTATION BASELINE — all product features remain PLANNED unless implementation and test evidence are linked.
-Scope: all 51 owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md, mapped to canonical tree/design documents.
-Scope: all 64 owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md, mapped to canonical tree/design documents.
+Scope: all 65 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md, mapped to canonical tree/design documents.
 
 ## Requirement crosswalk
 
@@ -57,8 +56,7 @@ Scope: all 64 owner requirements currently recorded in OWNER_REQUIREMENTS_REGIST
 | JREQ-048 | Research and source counts | RESEARCH_SESSION_LOG.md; SOURCE_CATALOG.md | PLANNED |
 | JREQ-049 | No secrets/private biometrics in public Git | SECURITY_PRIVACY_TREE.md; SECURITY_PLAN.md; LICENSES_AND_ATTRIBUTIONS.md | PLANNED |
 | JREQ-050 | Full feature-to-evidence traceability | SYSTEM_COVERAGE_MATRIX.md; FEATURE_REGISTRY.md; TEST_TREE.md | PLANNED |
-| JREQ-051 | A-07 coding language packs, isolated coding workflow and validated/auditable learning | CODING_AGENT_LANGUAGE_PACK_TREE.md; docs/CODING/CODING_AGENT_LANGUAGE_PACKS_AND_LEARNING_PLAN.md; AGENT_REGISTRY.md; FEATURE_REGISTRY.md | PLANNED |
-| JREQ-051 | A-07 coding agent | CODING_AGENT_TREE.md; CODING_AGENT_AND_LEARNING_PLAN.md; AGENT_REGISTRY.md | PLANNED |
+| JREQ-051 | A-07 Coding/Development agent, extensible language packs, safe authoring/build/test/debug, tutor and verified auditable learning | CODING_AGENT_TREE.md; CODING_LANGUAGE_PACK_TREE.md; CODING_EXPERIENCE_TREE.md; CODING_AGENT_AND_LEARNING_PLAN.md; AGENT_REGISTRY.md; FEATURE_REGISTRY.md | PLANNED |
 | JREQ-052 | Extensible broad language catalog | CODING_LANGUAGE_PACK_TREE.md; LANGUAGE_PACK_CATALOG.md | PLANNED / catalog only |
 | JREQ-053 | Full per-language pack contract | LANGUAGE_PACK_SPEC_TEMPLATE.md; CODING_LANGUAGE_PACK_TREE.md | PLANNED |
 | JREQ-054 | Project language/version/dialect detection | CODING_LANGUAGE_PACK_TREE.md; CODING_AGENT_AND_LEARNING_PLAN.md | PLANNED |
@@ -72,6 +70,7 @@ Scope: all 64 owner requirements currently recorded in OWNER_REQUIREMENTS_REGIST
 | JREQ-062 | Preserve all other MARK repositories untouched | PROJECT_GOVERNANCE_ISOLATION_TREE.md; PROJECT_RULES.md; CODING_AGENT_TREE.md | PLANNED / hard boundary |
 | JREQ-063 | Language pack source/version/license provenance | CODING_LANGUAGE_PACK_TREE.md; LANGUAGE_PACK_SPEC_TEMPLATE.md; SOURCE_CATALOG.md; ASSET_LICENSE_REGISTER.md | PLANNED |
 | JREQ-064 | Truthful language support levels L0–L5 | CODING_LANGUAGE_PACK_TREE.md; LANGUAGE_PACK_CATALOG.md; CODING_EXPERIENCE_TREE.md | PLANNED |
+| JREQ-065 | Google AI Studio-assisted native Android implementation, staged Kotlin/Compose build and reviewed GitHub delivery while preserving offline/no-hosted-inference product rules | ANDROID_IMPLEMENTATION_TREE.md; GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md; GOOGLE_AI_STUDIO_MASTER_BUILD_PROMPT.md; ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md; API_AND_NETWORK_REGISTER.md; RELEASE_CHECKLIST.md | PLANNED |
 
 ## Coverage domains beyond the requirement IDs
 The trees also explicitly cover device/capability adapters, contact/call/message boundaries, camera/media/files, tasks and state transitions, voice/audio, memory/knowledge, MCP/external tools, database/backup/delete lifecycle, security/trust boundaries, error intelligence, CI/release/signing, accessibility/localization, coding-language packs/learning and project isolation.

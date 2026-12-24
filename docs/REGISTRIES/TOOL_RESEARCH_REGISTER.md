@@ -20,3 +20,5 @@ Every tool research must capture exact queries, URLs, publication/release/versio
 | TR-012 | OpenRewrite | Supported language/data formats, recipe license, exact version, migration correctness and tests | RESEARCH_ONLY; SRC-020 |
 | TR-013 | Local code execution sandbox | Android isolation, path/network/credential boundaries, CPU/RAM/disk/time limits and cleanup | NOT_STARTED |
 | TR-014 | Language-specific compiler/build/test toolchains | Exact P0 language versions, supported ABI, package managers, reproducibility and offline behavior | NOT_STARTED |
+| TR-015 | Google AI Studio Build mode — native Android app generation | Android option, Kotlin/Compose output, emulator, physical-device install, GitHub sync, ZIP export, generated service/dependency changes, privacy and terms | RESEARCHED_FOR_PLAN_ONLY; SRC-021–SRC-025; not a production app dependency |
+| TR-016 | Android foreground services / background policy / Doze / notifications | API 31+ background starts, API 34+ service types and while-in-use checks, Doze/App Standby and user-granted notification access | SOURCE_SNIPPETS_ONLY; SRC-026–SRC-031; recheck official pages at implementation |

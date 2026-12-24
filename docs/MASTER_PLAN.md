@@ -83,3 +83,13 @@ A-07 Coding / Development is expanded into a first-class coding agent with an ex
 - [Coding Experience and Tutor Tree](TREES/CODING_EXPERIENCE_TREE.md)
 
 The system starts with 64 owner requirements and 27 subsystem trees. Every catalog entry is L0 / CATALOG_ONLY. No code model, parser, language server, compiler, interpreter, formatter, linter, test runner or sandbox is selected/installed. The code-capable local model remains a research prerequisite; hosted inference and silent cloud fallback remain prohibited.
+
+
+## Google AI Studio Android implementation checkpoint — 2026-12-24T23:40:09+05:30
+This section supersedes the older Android tree/requirement count statements above wherever they differ. Current unique documentation scope is 28 dedicated subsystem trees and JREQ-001–JREQ-065. The previous duplicate A-07 JREQ-051 wording has been consolidated; JREQ-065 captures the native Android / Google AI Studio-assisted delivery plan.
+
+Google AI Studio Build mode is the proposed development-time code-generation and emulator/preview workflow. JARVIS itself must remain a native Kotlin/Jetpack Compose Android app with local-first data and on-device inference adapters. No hosted Gemini inference, Firebase AI Logic, Firestore, Firebase Auth, Cloud Run, cloud memory, analytics or silent telemetry is approved in the initial app.
+
+Implementation is staged P0–P10. The P1-only copy-paste starter prompt, full master plan, acceptance matrix and Android implementation tree are linked in docs/INDEX.md. Only one phase is generated and verified at a time. AI Studio source sync must target a dedicated JARVIS branch; use ZIP/local Git review when safe branch targeting is unclear. No direct-to-main sync or release without owner approval.
+
+This is planning and tool research only: no Android app source, manifest, Gradle build, APK/AAB, model/runtime installation, Firebase integration, emulator run or device test was created/executed in this task.

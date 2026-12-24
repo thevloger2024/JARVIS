@@ -54,3 +54,36 @@ All operations target only [the independent JARVIS repository](https://github.co
 
 ## Platform sequence
 Android is the first product and release target. Windows is a separate future platform plan after Android acceptance; it must not delay or contaminate Android scope. Related: [File tree](FILE_TREE.md), [Governance/isolation tree](PROJECT_GOVERNANCE_ISOLATION_TREE.md), [Release checklist](../RELEASES/RELEASE_CHECKLIST.md), [Test tree](TEST_TREE.md).
+
+
+## Google AI Studio authoring / source-control path (PLANNED)
+
+```text
+Owner-approved milestone scope
+  ↓
+Google AI Studio Build mode — explicit Android app option
+  ↓
+Kotlin / Jetpack Compose generation
+  ↓
+Full source, manifest, Gradle and dependency inspection
+  ↓
+AI Studio Android emulator preview / phase tests
+  ↓
+GitHub two-way sync to dedicated JARVIS feature branch
+       OR reviewed ZIP export → local Git worktree
+  ↓
+Independent clean build + lint + unit/UI/integration tests
+  ↓
+Full diff / permissions / secrets / network / licenses / SBOM review
+  ↓
+Single coherent PR → owner review → merge approval
+  ↓
+Actual target-phone verification → owner release approval
+```
+
+Rules:
+- AI Studio is a development-time authoring/preview service, not a shipped AI inference dependency.
+- Never sync directly to main. If branch targeting is ambiguous, export ZIP and apply it only after a clean local Git/diff review.
+- Reject remote inference, Firebase AI Logic, Firebase Auth/Firestore, telemetry and unexpected network routes in the initial local-first app.
+- No phase is complete because a generation message or emulator preview says success; exported source must build and tests must pass.
+- Record the AI Studio session, generated source state, changed files, tool versions where available, exact branch/commit, tests, remaining limitations and rollback.
