@@ -109,3 +109,8 @@ All 30 dedicated subsystem trees and all 78 owner requirements (`JREQ-001`–`JR
 
 - **Contract/library implementation status (`TESTED — contract scope only, 67/67 PASS`):** `brain/jarvis_brain/` covers Phase 1 contracts mapped to `AI_BRAIN_ENGINE_STORAGE_TREE.md` (`JREQ-068`–`JREQ-070`, `JREQ-076`, `JREQ-077`), `TASK_ORCHESTRATION_TREE.md`, `SECURITY_PRIVACY_TREE.md`, `MEMORY_KNOWLEDGE_TREE.md`, `OBSERVABILITY_ERROR_AUDIT_TREE.md`, and text-layer `VOICE_LANGUAGE_AUDIO_TREE.md`.
 - **Not yet VERIFIED:** Real model weights, native Android bridge, SD-card SAF archive, Keystore UUID, speaker profile, A-07 runtimes, and physical POCO M6 5G testing remain `PLANNED` / `BLOCKED` / `NOT RUN`.
+
+## Native inference prototype evidence note — 2026-12-25
+
+- JREQ-070 remains PLANNED / NOT VERIFIED. A JARVIS-owned, isolated llama.cpp CPU/JNI source prototype now exists for GGUF load, prompt evaluation, token sampling, cancellation and unload.
+- The prototype is outside `app/` and is not a selected/approved production runtime. API24 cross-compilation has not passed; no model weights, Python embedding, chat-template bridge or physical-device inference result exists.
