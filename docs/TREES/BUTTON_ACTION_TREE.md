@@ -76,3 +76,14 @@ These IDs are design references only. No actions are implemented.
 | ACT-CODE-022 | Experience | Approve verified skill evidence | Reproducible result, source provenance and owner review | Medium |
 
 No Run, Install or Update action is enabled merely because a row exists in the language catalog.
+
+
+## Developer Environment actions — JREQ-081 (PLANNED)
+
+| Action ID | Area | Action | Precondition / boundary | Risk / audit |
+|---|---|---|---|---|
+| ACT-CODE-023 | Developer Environment | Open/close terminal console | Workspace selected; capability state known | Low; session audit |
+| ACT-CODE-024 | Developer Environment | Submit typed allowlisted command | Command schema, workspace scope and quotas valid | Medium; command/action audit |
+| ACT-CODE-025 | Developer Environment | Cancel terminal job | Active cancellable job; verify cleanup | Medium; cancellation audit |
+
+Reuse existing ACT-GIT-001 (status/fetch preview/diff), ACT-GIT-002 (branch/commit/push/PR) and ACT-GIT-003 (pull/conflict) rather than duplicating Git action IDs. All remain PLANNED.

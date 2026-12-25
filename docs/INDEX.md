@@ -52,8 +52,8 @@ All documents are planning, research, governance or operational records unless t
 - [Toolchain source and bundle registry](../toolchains/README.md)
 
 ## Trees and coverage
-- [Tree index — 30 subsystem trees](TREES/00_TREE_INDEX.md)
-- [Requirement coverage matrix — JREQ-001 through JREQ-078](TREES/SYSTEM_COVERAGE_MATRIX.md)
+- [Tree index — 31 subsystem trees](TREES/00_TREE_INDEX.md)
+- [Requirement coverage matrix — JREQ-001 through JREQ-081](TREES/SYSTEM_COVERAGE_MATRIX.md)
 - [Combined system/UI specification](TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
 - [Page tree](TREES/PAGE_TREE.md)
 - [Bottom navigation tree](TREES/BOTTOM_NAVIGATION_TREE.md)
@@ -183,3 +183,8 @@ These are tool-neutral instructions, not Google AI Studio prompts. Google AI Stu
 ## Phase 1 native inference implementation prototype
 - [Native inference JNI bridge contract — GGUF load, generation, cancellation and lifecycle](PHASE_1/NATIVE_INFERENCE_BRIDGE.md)
 - [Native llama.cpp PoC source and pinned build recipe](../native/llama_cpp_poc/README.md)
+
+
+## Developer Environment and Git sync
+- [Termux-Inspired Developer Environment and Safe Git Plan](CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md)
+- [Developer Environment and Git Sync Tree](TREES/DEVELOPER_ENVIRONMENT_GIT_TREE.md)

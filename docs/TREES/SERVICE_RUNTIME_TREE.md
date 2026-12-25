@@ -84,3 +84,17 @@ Do not execute user source in the main app process. android:isolatedProcess=true
 - Voice Profile Service: explicit one-time enrollment, encrypted speaker template, local identification, manual fallback and deletion/re-enrollment controls.
 - Learning Service: owner-approved memory and reproducible experience records; model-weight training is separate and never automatic.
 - All items remain PLANNED; exact runtime/model/voice versions and physical-device tests are outstanding.
+
+
+## Developer Environment and Git services — JREQ-081 (PLANNED)
+
+- DeveloperEnvironmentFacade: terminal session, command history, progress, cancellation and truthful capability states.
+- WorkspaceRepository: app-private project root, .git storage, canonical path checks, disk quotas and checkpoints.
+- TerminalCommandParser / CommandRegistry: exact typed command grammar; no arbitrary shell evaluation or chaining.
+- GitWorkflowCoordinator: read-only status/diff, branch/stage/commit, fetch, pull preview/integration, push and PR state machine.
+- GitAdapter: JGit candidate first; native Git secondary; each needs exact provenance, license, API/ABI, size and compatibility evidence.
+- GitCredentialBroker: narrow short-lived auth, isolated from code execution and terminal history.
+- TerminalExecutionWorker: isolated-process candidate; bounded timeout, CPU/RAM/output/storage/network and cancellation tests required.
+- TerminalAuditWriter: sanitized action metadata, approval, branch, path, SHA and outcome; no token/source dump.
+
+All listed services are PLANNED. No shell or Git implementation is added by this tree update.

@@ -89,3 +89,8 @@ The Phase 1 pure Python 3.11 stdlib brain (`brain/jarvis_brain/`) implements the
 `RawRequest` → `InputParser` → `LanguageRouter` (+ `entities.py`, `route_with_context`) → `ContextBuilder` / `ContextStore` (`PrivacyClass`, `redact_bundle`) → `IntentRouter` / `TaskPlanner` → `PolicyEvaluator` (`PolicyAuditRecord`, escalation denial) → `ModelRuntimeManager` (`UnavailableModelAdapter` default / `FakeContractModelAdapter` test-only) → `ToolBroker` (timeout, cancellation, output schema, `ToolAuditRecord`) → `MemoryStore` / `KnowledgeStore` / `ExperienceLedger` → `OutputFormatter` + `DiagnosticsService` (`ResourceMetrics`, corrupt-model recovery).
 
 **Truth Status:** `IMPLEMENTED` / `TESTED (contract scope only — 67/67 PASS)`. Native Android bridge (Phase 2), real inference weights, and hardware verification remain `PLANNED` / `BLOCKED`.
+
+
+## Termux-inspired Developer Environment and safe Git service — JREQ-081 (PLANNED)
+
+Code Studio may host a JARVIS-owned terminal-like typed command console and persistent app-private project workspace. The console is not a general shell: exact command IDs route to WorkspaceFileAdapter or GitAdapter through ToolPolicyBroker and a bounded worker. No `sh -c`, arbitrary executable, root, package manager, runtime download, Vault or credential access is exposed to model/user code. Git remote operations are a separate GitWorkflowCoordinator + GitCredentialBroker path and are restricted to the canonical JARVIS repository. The first Git engine candidate is JGit; native Git is secondary; neither is approved/installed. See [the dedicated plan](CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md) and [tree](TREES/DEVELOPER_ENVIRONMENT_GIT_TREE.md).

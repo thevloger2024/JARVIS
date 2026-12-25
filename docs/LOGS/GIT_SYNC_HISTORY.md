@@ -257,3 +257,12 @@ Current documentation-completion sync is recorded after the commit SHA is known 
 - Compare at opening: 17 commits ahead / 0 behind, 13 changed files; documentation/evidence only.
 - No app/brain implementation, Gradle/manifest/minSdk/permission change, model weights, voice key/audio, or other MARK repository change.
 - PR status at opening: OPEN / DRAFT / NOT MERGED. Do not infer merge until GitHub metadata confirms it.
+
+
+## 2026-12-25 — JREQ-081 Developer Environment planning branch
+
+- Repository: `thevloger2024/JARVIS` only.
+- Branch: `research/termux-style-git-environment-2026-12-25`, based on main `a11f6bd4b902d993fde172bce9d62116332dd6b8`.
+- Documentation commits recorded on the branch: `5bf2515bb43dc58ed58e1b09b9678946823324be` (17 files: plan/tree/requirements/architecture/Code Studio/Git/security/research alignment) and `fcd8c2ee2f950bb02df86e7c46d56c95e1c40aca` (14 files: subsystem tree, research and audit alignment).
+- PR has not yet been opened at the time of this entry. Branch will be verified and presented for review; main remains unchanged.
+- No app source, build configuration, Android manifest, INTERNET permission, dependencies, model assets or other MARK repositories changed. No force-push/reset/direct-main write.

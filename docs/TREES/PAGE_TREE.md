@@ -112,3 +112,15 @@ No screen can show a pack as installed or VERIFIED unless its actual manifest, t
 - **Toolchain/License Center:** build versions, updates, CVEs, licenses, dependency inventory and integrity.
 
 Execution-related controls remain unavailable until the selected pack is installed and its sandbox profile is VERIFIED. The editor and source-explanation areas must still work in no-runtime mode.
+
+
+## Developer Environment / Terminal Console — JREQ-081 (PLANNED)
+
+Add a native Code Studio area reachable from the Code Studio screen:
+- **Workspace header:** canonical repository identity, selected project root, branch and workspace storage status.
+- **Terminal Console:** command input restricted to typed allowlisted commands; command history, progress, output cap and Cancel action.
+- **Git Changes:** staged/unstaged/untracked file list, selected diff, branch selector and ahead/behind status.
+- **Git Sync:** fetch preview, pull impact/conflict preview, feature-branch push and PR state. Remote write actions require explicit confirmation.
+- **Security state:** permission, auth expiry, offline/blocked state, sandbox and toolchain verification; never show a fake connected/success state.
+
+This is a sub-area of Code Studio, not a new top-level app phase or unrestricted shell screen.

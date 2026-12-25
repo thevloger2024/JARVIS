@@ -133,3 +133,17 @@ Across the two recorded research groups (RS-20261224-001–003 and RS-20261224-0
 - Confirmed NDK r30 / CMake 3.22.1 installation, CMake configure for Android API24 / arm64-v8a, 80/80 Ninja actions, llama.cpp + JNI shared-library link and llvm-readelf Class ELF64 / Machine AArch64 checks.
 - Recorded shared library SHA-256 9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386 and temporary artifact ID 17834188810.
 - G2 compile/link proof is PASS. G1 remains PARTIAL because transitive license/SBOM review is incomplete. No Android app/phone/model inference benchmark was executed; no production runtime or model was approved.
+
+
+
+## RS-20261225-005 — Termux-inspired Developer Environment and Git workflow research
+
+- **Access time:** 2026-12-25T14:35:18+05:30 (Asia/Kolkata).
+- **Repository:** `thevloger2024/JARVIS` only. Inspected `main` at `a11f6bd4b902d993fde172bce9d62116332dd6b8`; current Android app is native Kotlin/Compose, has an existing Code Studio plan and Git policy, and the manifest intentionally omits INTERNET. No other MARK repository was accessed.
+- **Research questions:** whether a Termux-like Android environment improves local Git/developer workflows; Termux's Bionic/proot and filesystem model; Android SAF and isolated service constraints; JGit vs native Git tradeoffs; GitHub authentication/token expiry; safe Git pull/push semantics.
+- **Queries:** `Termux execution environment Android Bionic proot filesystem layout`; `Android Storage Access Framework persistable URI permissions`; `Android Service isolatedProcess permissions`; `JGit fetch push limitations Android pure Java`; `GitHub Apps OAuth expiring tokens January 5 2027`; `GitHub Git authentication HTTPS SSH`; `git pull fetch merge git push remote refs`.
+- **Tool/version evidence:** web research via ChatGPT web search/open (exact underlying search engine version: VERSION_UNAVAILABLE); connected GitHub repository reads; GitHub repo API metadata. No external code executed, no dependencies downloaded and no device test run.
+- **Opened/inspected source IDs:** SRC-080–SRC-089; URLs and evidence class are recorded in SOURCE_CATALOG.md.
+- **Findings:** a durable private workspace and real Git adapter improve local status/diff/branch and controlled remote workflows; terminal text alone does not confer auth or write access. Termux's userland is not an unrestricted/root Linux VM. JGit is a plausible first pure-Java candidate with fidelity/performance gaps; native Git is a fallback candidate. SAF is suited to user-mediated import/export, not guaranteed live Git execution. Android isolatedProcess is a candidate boundary, not proof of sandbox safety. Pull is a fetch plus integration and can modify files/conflict; preview and approval are mandatory.
+- **Disposition:** recommend a JARVIS-owned typed-command developer environment in Code Studio; do not embed full Termux distribution/package manager/root. Git remote scope remains only JARVIS. Add JREQ-081 and a 36-case NOT RUN test plan.
+- **Open gates:** pinned JGit/native Git version and license/SBOM; API/ABI/AGP compatibility; repository-size benchmarks; GitHub App grant and token lifecycle; INTERNET manifest review; isolated-worker adversarial tests; POCO/API/OEM tests.

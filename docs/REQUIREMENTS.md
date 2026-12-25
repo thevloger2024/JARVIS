@@ -41,7 +41,7 @@ All requirements remain PLANNED unless the registries and test evidence explicit
 | JREQ-077 | At least 50 distinct test cases per phase plus repeat/stress runs for critical flows | Three separately evidenced test reports; NOT RUN never counts as PASS |
 | JREQ-078 | 4 GB MediaTek target measurement and capability-based multi-Android compatibility | Physical audit, API/OEM/ABI tests and RAM/thermal/battery evidence |
 
-The canonical owner register contains 78 unique requirements, JREQ-001 through JREQ-078. The canonical tree crosswalk is SYSTEM_COVERAGE_MATRIX.md. All newly added items remain PLANNED until implementation and test evidence exist.
+The canonical owner register contains 81 unique requirements, JREQ-001 through JREQ-081. The canonical tree crosswalk is SYSTEM_COVERAGE_MATRIX.md. All newly added items remain PLANNED until implementation and test evidence exist.
 
 ---
 
@@ -54,3 +54,8 @@ No requirement is marked `VERIFIED` yet because real local LLM weights, native r
 ## JREQ-080 — Reusable AI Voice Kit
 
 Provide a language-neutral provider API plus Python and Kotlin SDKs so compatible AI applications can send generated response text to the selected ASSET-007 local voice provider. Provider identity, readiness, offline-only operation and reviewed speaker permission are mandatory; no system, cloud or alternate voice fallback is allowed. Acceptance requires contract tests, real synthesis and target-device verification. See [Reusable AI Voice Module](VOICE/UNIVERSAL_VOICE_MODULE.md).
+
+
+| JREQ-081 | Termux-inspired, JARVIS-owned Developer Environment in Code Studio with a persistent scoped workspace, typed command console and safe JARVIS-only Git workflows. | Allowlist/sandbox and path tests; Git engine/transport provenance; auth and Git-only network review; safe fetch/pull/conflict and approved feature-branch push tests; POCO/API/OEM evidence |
+
+The canonical owner register now contains 81 unique requirements (JREQ-001 through JREQ-081). This additional requirement is a design request only; terminal and Git remote sync remain PLANNED.

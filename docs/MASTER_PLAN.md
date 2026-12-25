@@ -131,3 +131,12 @@ Google AI Studio remains ON HOLD under existing SRC-053 eligibility rules. No AI
 - **Test Evidence:** `P1-T01`–`P1-T50` plus 17 extended contract/adversarial/security tests → **`67/67 PASS`** (`0.369s`). A-07 probe fixture untouched (`1/1 PASS`).
 - **Reading Coverage:** `126/126` baseline files `FULLY_READ` ([ledger](PHASE_1/REPOSITORY_READING_LEDGER.md)).
 - **Exit Gate:** **INCOMPLETE** — approved local LLM weights, native engine (`LiteRT-LM` vs `llama.cpp`), POCO M6 5G / 4 GB MediaTek measurements, and Git branch/PR review remain `BLOCKED` / `NOT RUN`. Phase 2 has NOT started.
+
+
+## Termux-inspired Developer Environment and Git sync — 2026-12-25T14:35:56+05:30
+
+The owner requested a Termux-like environment to improve coding and JARVIS repository Git workflows. Captured as **JREQ-081** with a dedicated native Code Studio plan and developer/Git system tree:
+- [Developer Environment + Safe Git Plan](CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md)
+- [Developer Environment / Git Tree](TREES/DEVELOPER_ENVIRONMENT_GIT_TREE.md)
+
+The selected direction is a JARVIS-owned typed-command workspace, not an unrestricted Termux clone. The Git worktree is planned for app-private storage; SAF is for import/export; JGit is the first candidate to evaluate and native Git is secondary. Remote sync remains PLANNED pending GitHub App permissions, short-lived auth, a reviewed Git-only network route and INTERNET manifest approval. No Android source, runtime, token, dependency or network permission was added. The feature is mapped into the existing three phases and does not introduce a fourth phase.

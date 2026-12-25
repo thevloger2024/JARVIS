@@ -46,3 +46,6 @@
 - G2 is now **PASS for the isolated Android API-24 / arm64-v8a compile/link proof**. GitHub Actions run 51749129194 built the pinned llama.cpp source and JNI probe; ELF64/AArch64 verification succeeded. See docs/PHASE_1/LLAMA_CPP_API24_POC.md.
 - G1 remains PARTIAL: exact source/toolchain pins and upstream root MIT license are recorded, but the full transitive/vendor notice and SBOM audit is not complete.
 - The runtime remains candidate-only and is not integrated into the production Android app. Physical runtime loading/inference/device measurements remain NOT RUN.
+
+
+| R-012 | Termux-inspired Android developer environment and safe Git operations | SRC-080–SRC-089 | PARTIAL / architecture review completed; no JGit/native Git dependency approved and no Android device tests run |

@@ -40,8 +40,8 @@ JARVIS is an independent Android-first personal AI project. This repository reta
 5. [Master plan](docs/MASTER_PLAN.md)
 6. [Requirements](docs/REQUIREMENTS.md)
 7. [Architecture](docs/ARCHITECTURE.md)
-8. [System tree index — 30 subsystem trees](docs/TREES/00_TREE_INDEX.md)
-9. [Coverage matrix — JREQ-001 through JREQ-078](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
+8. [System tree index — 31 subsystem trees](docs/TREES/00_TREE_INDEX.md)
+9. [Coverage matrix — JREQ-001 through JREQ-081](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
 
 ## Native Android implementation (Google AI Studio on hold)
 
@@ -90,7 +90,7 @@ JARVIS is an independent Android-first personal AI project. This repository reta
 
 ## Current evidence limits
 
-The 30 subsystem trees and 78 prior owner requirements remain the planning/coverage baseline. A native Android source baseline exists. No local LLM or local TTS synthesis model is installed, no ASSET-007 synthesis backend is verified, and no target-device voice test result is claimed. Google AI Studio remains ON HOLD under SRC-053. Features remain PLANNED/BLOCKED until code and evidence establish a higher state.
+The 31 subsystem trees and 78 prior owner requirements remain the planning/coverage baseline. A native Android source baseline exists. No local LLM or local TTS synthesis model is installed, no ASSET-007 synthesis backend is verified, and no target-device voice test result is claimed. Google AI Studio remains ON HOLD under SRC-053. Features remain PLANNED/BLOCKED until code and evidence establish a higher state.
 
 
 ## Exactly three development phases
@@ -121,3 +121,10 @@ These are not Google AI Studio prompts and do not change the ON HOLD decision un
 - **Reading Coverage:** `126 / 126` baseline files `FULLY_READ` — see [`docs/PHASE_1/REPOSITORY_READING_LEDGER.md`](docs/PHASE_1/REPOSITORY_READING_LEDGER.md).
 - **Evidence & Export:** [`docs/PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md`](docs/PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md) and [`docs/PHASE_1/GIT_EXPORT_AND_PR_CHECKLIST.md`](docs/PHASE_1/GIT_EXPORT_AND_PR_CHECKLIST.md) (`.git` absent in this workspace — Git branch/PR `BLOCKED`).
 - **Still Open / BLOCKED:** Real local LLM weights, native runtime binding (`LiteRT-LM` / `llama.cpp`), physical 4 GB MediaTek / POCO M6 5G benchmarks, and GitHub PR review. Do not start Phase 2.
+
+
+## Termux-inspired Developer Environment and Git
+
+- [Developer Environment + Safe Git Plan](docs/CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md)
+- [Developer Environment / Git system tree](docs/TREES/DEVELOPER_ENVIRONMENT_GIT_TREE.md)
+- New owner requirement: JREQ-081. This is a PLANNED design only. JARVIS does not yet contain an unrestricted terminal, embedded Termux distribution, installed Git runtime, GitHub credential flow or remote Git sync. Any later implementation must use typed allowlisted actions, an app-private worktree, the JARVIS-only remote, short-lived least-privilege credentials, explicit pull/push approvals and the existing sandbox/security rules. The Android INTERNET permission remains absent until a separate reviewed change.

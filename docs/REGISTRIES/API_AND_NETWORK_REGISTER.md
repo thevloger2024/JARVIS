@@ -27,3 +27,12 @@ The initial Android app baseline must not contain Firebase AI Logic, Gemini API 
 - User-authored scripts are explicit, local, bounded interpreter jobs only after the execution sandbox is proven. They receive no ambient Android permissions, private Vault access, credentials or unrestricted network.
 - NDK/CMake builds are developer/build-host operations. Do not download or compile arbitrary native libraries in the shipped app.
 - Google AI Studio is an age-gated development service (18+); it is not an app route and is not a runtime dependency. The current implementation contract remains tool-neutral.
+
+
+## Proposed route — JREQ-081 (NOT APPROVED / NOT IMPLEMENTED)
+
+| Route | Purpose | Data allowed | Permission / auth | State |
+|---|---|---|---|---|
+| GitHub Git transport for `thevloger2024/JARVIS` only | Owner-triggered fetch/pull/push and PR metadata | Git objects/refs and explicitly approved PR metadata for JARVIS only; never chat, Vault, audio, memory or unrelated files | Future INTERNET manifest permission; TLS/SSH verification; least-privilege GitHub App token; owner approval | PLANNED; no route or permission added |
+
+This is not a hosted AI inference endpoint. Do not activate the route until exact host/method/schema, token lifecycle, repository grant, quotas, redaction, offline behavior, SBOM and tests are approved. The app manifest currently continues to omit INTERNET.

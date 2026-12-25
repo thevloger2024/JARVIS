@@ -150,3 +150,8 @@ See SRC-045–SRC-053 in docs/RESEARCH/SOURCE_CATALOG.md, TR-018–TR-025 in doc
 ## 13. Machine-readable pack index
 
 The structured 65-entry catalog used by the future Language Pack Manager is stored at toolchains/catalog/language-packs.json. It mirrors the human-readable toolchain matrix and sets runtimeInstalled=false, verified=false and ownerApproval=PENDING for every entry. The application may use this JSON to display pack metadata, but must never treat catalog presence as installation permission or execution capability.
+
+
+## Termux-inspired Developer Environment / Git integration — JREQ-081 (PLANNED)
+
+The terminal-like console is a typed command facade for scoped workspace and Git operations, not an arbitrary shell or a new language runtime. Keep the Git worktree and object database in app-private storage; use SAF only for user-mediated import/export. Route exact commands through a parser, CommandRegistry, ToolPolicyBroker and bounded worker. JGit is the first evaluation candidate; native Git is secondary. Remote auth must use a narrowly scoped GitHub App credential flow; no PAT in command history or environment. Git transport is the only proposed network exception and requires explicit INTERNET/endpoint policy review. Full workflows and tests are in [TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md](TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md).

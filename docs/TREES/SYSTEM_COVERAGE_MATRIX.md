@@ -115,3 +115,9 @@ All 30 dedicated subsystem trees and all 78 owner requirements (`JREQ-001`–`JR
 
 - JREQ-070 remains PLANNED / NOT VERIFIED. A JARVIS-owned, isolated llama.cpp CPU/JNI source prototype now exists for GGUF load, prompt evaluation, token sampling, cancellation and unload.
 - The prototype is outside `app/` and is not a selected/approved production runtime. API24 cross-compilation has not passed; no model weights, Python embedding, chat-template bridge or physical-device inference result exists.
+
+| JREQ-079 | ASSET-007 default voice lock | VOICE/MAIN_ASSISTANT_VOICE_MODULE.md; SECURITY_PRIVACY_TREE.md | Provider identity gate exists on branch; synthesis/device verification pending |
+| JREQ-080 | Reusable offline AI Voice Kit provider contract | VOICE/UNIVERSAL_VOICE_MODULE.md; voice-kit/PROVIDER_CONTRACT.md | SDK/contract implemented; real synthesis remains BLOCKED |
+| JREQ-081 | Termux-inspired scoped Developer Environment and safe JARVIS-only Git workflows | DEVELOPER_ENVIRONMENT_GIT_TREE.md; CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md; GIT_POLICY.md; SECURITY_PRIVACY_TREE.md | PLANNED / research completed; no terminal/Git remote implementation |
+
+The canonical coverage scope is 81 unique requirements (JREQ-001–JREQ-081). Requirement-to-feature mapping is not implementation evidence.

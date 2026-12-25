@@ -416,6 +416,13 @@ Result: documentation baseline only; implementation unstarted.
 - No new code tests were executed by this documentation sync. No new tests marked PASS by this record.
 
 
+## DOC-JREQ081-TERMUX-ENVIRONMENT-RESEARCH — 2026-12-25T14:35:56+05:30
+
+- Scope: documentation-only research and planning for JREQ-081 in `thevloger2024/JARVIS`.
+- Research/source ledger: RS-20261225-005; SRC-080–SRC-089; plan acceptance cases DEV-GIT-T01 through DEV-GIT-T36.
+- Manual structural check: feature state is PLANNED; the 36 new acceptance tests are explicitly NOT RUN.
+- Not run: Android Gradle build, Kotlin tests, Python suite, Git engine tests, GitHub auth/remote operations, sandbox adversarial tests, emulator/device/POCO tests, resource/battery benchmarks.
+- No test is marked PASS by this documentation change. Existing app/runtime state is unchanged.
 ### TEST-2026-12-25-PIPER-HINDI-MODEL-INSTALLER
 - Added an explicit downloader for `hi_IN-rohan-medium.onnx`, its JSON config and MODEL_CARD, with expected byte-count and MD5 integrity checks.
 - The script has not been executed in this environment; network download, checksum validation, ONNX load, Piper synthesis and audio listening are NOT RUN.

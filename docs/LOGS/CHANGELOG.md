@@ -312,6 +312,12 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Opened documentation-only PR #23 to sync the actor ledger, native bridge status, SBOM and append-only records. Phase 1 remains incomplete.
 
 
+
+## 2026-12-25T14:35:18+05:30 — Termux-inspired Developer Environment / JREQ-081 planning
+
+- Added a Termux-inspired, JARVIS-owned Developer Environment + safe Git plan and dedicated system tree; updated requirement, architecture, Code Studio, Git policy, security, network, coverage and research references.
+- Design covers an app-private workspace, typed allowlisted command console, JGit-first/native-Git-secondary evaluation, protected GitHub App auth, Git-only network review and safe fetch/pull/push/PR workflow.
+- No terminal implementation, Git engine, GitHub token, package manager, Termux package, model or runtime was installed. Android manifest/INTERNET permission unchanged. All 36 new acceptance tests remain NOT RUN.
 ## 2026-12-25 — Hindi Piper starter model installer
 - Added an explicit, user-invoked installer for the official Piper `hi_IN-rohan-medium` Hindi voice (approximately 63 MB), matching JSON config and MODEL_CARD.
 - Installer verifies published file sizes and MD5 integrity values before atomically placing files in local model storage; no model weights are stored in Git and no automatic download occurs during synthesis.
