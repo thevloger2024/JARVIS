@@ -156,3 +156,11 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Later GitHub verification confirmed PR #7 was merged at `2026-12-25T04:46:33Z`; the API records `thevloger2024` as the merging account and merge commit `a090fbaa29e4d4ad1631780588bfdfdd9f341168`.
 - The earlier recovery note saying PR #7 remained open reflected the preceding inspection and became stale during the concurrent merge. This entry supersedes that status.
 - The README correction and associated append-only recovery/audit/testing entries were committed after the PR head that was merged, so they were not part of PR #7. They are being proposed separately against the new main head.
+
+
+## 2026-12-25 — Follow-up documentation PR #8 opened
+
+- Opened https://github.com/thevloger2024/JARVIS/pull/8 from `docs/network-recovery-readme-audit-2026-12-25` against main base `a090fbaa29e4d4ad1631780588bfdfdd9f341168`.
+- PR head at opening: `3193a4c912efa458dc0444fd76b8e935e48d8782`; six documentation/log files changed; no application source or dependencies changed.
+- Initial PR metadata: OPEN / NOT MERGED / mergeable-clean. GitHub returned zero check runs and zero status contexts; no automated CI pass is claimed.
+- Owner review is required before merge.

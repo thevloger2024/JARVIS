@@ -178,3 +178,12 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - GitHub reports merge time `2026-12-25T04:46:33Z` and merging account `thevloger2024`. No merge command was issued in this session.
 - The README and log correction commit `c941fd74a840e035f26acfe6b0565f91ebd8ba9b` was created after the merge and is not on main; a new branch from the actual current main head carries the correction for separate review.
 - No implementation state changed: JARVIS remains documentation/planning only; no app build, runtime/model install, voice asset, APK or phase test was produced.
+
+
+## SESSION-2026-12-25-006 — Open follow-up PR #8 for recovery correction
+
+- Opened PR #8: https://github.com/thevloger2024/JARVIS/pull/8.
+- Source branch: `docs/network-recovery-readme-audit-2026-12-25`; base main SHA: `a090fbaa29e4d4ad1631780588bfdfdd9f341168`; opening head SHA: `3193a4c912efa458dc0444fd76b8e935e48d8782`.
+- Scope: README evidence-count/device-audit clarification plus append-only recovery, audit, test, session and Git-sync records.
+- PR is OPEN / NOT MERGED; initial mergeability state reported clean. No checks are configured/returned and no CI pass is claimed.
+- No app implementation, model/runtime, APK, voice asset or other MARK repository was touched.

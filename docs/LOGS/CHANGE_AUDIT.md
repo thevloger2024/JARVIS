@@ -288,3 +288,13 @@
 - This follow-up uses a fresh branch from the current main head `a090fbaa...`; it carries only README count/device-audit corrections and append-only logs. No direct main write or merge is performed.
 - The earlier statement that PR #7 remained open is superseded by this verified merge record. This agent did not invoke a merge action; GitHub records the merging account shown above.
 - Owner review is required for the follow-up PR. No force push, reset or destructive operation.
+
+
+## CHANGE-AUDIT-2026-12-25-020 — Follow-up PR #8 opened
+
+- PR: https://github.com/thevloger2024/JARVIS/pull/8.
+- Branch: `docs/network-recovery-readme-audit-2026-12-25`; base main SHA: `a090fbaa29e4d4ad1631780588bfdfdd9f341168`.
+- Branch HEAD at PR creation: `3193a4c912efa458dc0444fd76b8e935e48d8782`; six files changed (README plus five operational logs).
+- PR state at opening: OPEN / NOT MERGED; mergeable state reported clean. No merge was attempted.
+- Checks: zero GitHub check runs and zero status contexts were returned. No CI/test success is claimed.
+- The six-file correction remains documentation-only. Owner review is required.
