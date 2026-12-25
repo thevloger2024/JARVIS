@@ -1,0 +1,29 @@
+name: JARVIS reusable Voice Kit tests
+
+on:
+  pull_request:
+    paths:
+      - "voice-kit/**"
+      - "app/src/main/java/com/example/voice/sdk/**"
+      - ".github/workflows/jarvis-voice-kit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout JARVIS
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile SDK and tests
+        run: python -m compileall -q voice-kit/python/jarvis_voice voice-kit/python/tests
+      - name: Run provider contract tests
+        env:
+          PYTHONPATH: voice-kit/python
+        run: python -m unittest discover -s voice-kit/python/tests -v
