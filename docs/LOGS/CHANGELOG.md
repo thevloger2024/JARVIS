@@ -317,3 +317,10 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Installer verifies published file sizes and MD5 integrity values before atomically placing files in local model storage; no model weights are stored in Git and no automatic download occurs during synthesis.
 - Documented the model repository's MIT label and the separate IndicTTS dataset license reference in its model card. Intended-use review is still required before enabling the rights gate.
 - Source: `rhasspy/piper-voices`, Hindi Rohan medium model card and files. Generic voice only; not ASSET-007.
+
+## 2026-12-25 — Local Piper TTS backend adapter
+- Added `PiperCliBackend` to the reusable Python Voice Kit for owner-installed local Piper executable + ONNX voice model/config.
+- Supports one model per instance for Hindi (`hi-IN`) or Indian English (`en-IN`), WAV output, local subprocess execution, timeout/stop, file/audio metadata checks and no network/model-download fallback.
+- Added package export, four fail-closed adapter tests, and setup/limitations documentation.
+- No ONNX weights, Piper binary, private recording or license assertion was committed. `rights_verified` must remain false until the owner reviews model provenance/license and speaker permissions.
+- This generic Piper voice does not reproduce ASSET-007. No Android Piper runtime, actual audio synthesis or device test is claimed.
