@@ -20,3 +20,12 @@
 | R-016 | Liquid Glass Compose/accessibility | Pending | NOT_STARTED |
 
 | R-017 | Multi-language coding architecture, parsers, language servers, static analysis and language detection | SRC-015–SRC-020 | PARTIAL; modular pack design justified, no tool/model approved |
+
+| R-018 | Native on-device LLM runtime for Android (LiteRT-LM vs llama.cpp) | SRC-056–SRC-058 | PARTIAL; candidates researched, target-device benchmarks not run |
+| R-019 | SD card / SAF portable archive and crash-safe restore | SRC-054/055 | PARTIAL; platform restrictions researched; OEM/card tests pending |
+| R-020 | JARVIS installation identity without hardware IDs | SRC-061/062 | PARTIAL; resettable app UUID + Keystore key design; physical implementation pending |
+| R-021 | Offline speaker identification / one-time voice enrollment | SRC-060 | PARTIAL; runtime capability researched; exact model/license and owner asset IDs pending |
+| R-022 | Owner-supplied voice and two Hugging Face TTS voices | Not identified in current tracked tree | BLOCKED / asset identity not recoverable from current repository files; do not invent substitutes |
+| R-023 | Usage-based memory versus on-device training / LoRA | SRC-063/064 | PARTIAL; memory-first recommendation; no training pipeline selected |
+| R-024 | 4 GB MediaTek model/runtime resource feasibility | SRC-057/059 | PARTIAL; exact handset/SoC and SD capacity not audited; target benchmark required |
+| R-025 | Exactly three phases and ≥50 tests per phase | Owner request; THREE_PHASE_MASTER_PLAN.md | DOCUMENTED; all 150 tests NOT RUN |
