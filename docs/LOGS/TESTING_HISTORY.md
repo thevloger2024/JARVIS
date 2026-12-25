@@ -315,3 +315,10 @@ Result: documentation baseline only; implementation unstarted.
 - Compile/lint/type-check: NOT RUN.
 - GitHub Actions/CI: no workflow run has been verified for this branch.
 - Result: IMPLEMENTATION WRITTEN / TESTING NOT RUN. No PASS is claimed.
+
+
+## TEST-2026-12-25-MIND-MEMORY
+- Environment: Python 3.13, Linux x86_64 (not an Android device).
+- Command: `cd brain && python3 -B -m unittest discover -s tests -t .`
+- Result: 132 tests run, OK, 1 skipped. P1-T26 remains BLOCKED.
+- Model cases use a contract/fake adapter; no real model inference was tested.

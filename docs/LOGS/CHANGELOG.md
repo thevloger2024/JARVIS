@@ -253,3 +253,8 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Added versioned JSON-memory schema with v0 list migration, expiry pruning, atomic replacement and rollback on failed writes; SENSITIVE records remain rejected. This is JSON storage, not SQLite and not encryption.
 - Reworked P1 report aggregation so duplicate IDs preserve the worst outcome. P1-T36 now inspects AST imports; P1-T46 reports only the implemented memory-admission boundary; P1-T50 repeats complete deterministic contract flows.
 - Added supplementary Phase 1 regression tests. Execution status is NOT RUN in the GitHub connector environment; no PASS is claimed.
+
+
+## 2026-12-25 — JarvisMind import fix and local remember/recall
+- Re-exported the JarvisMind components so the package and its test modules import; the existing Brain API is unchanged.
+- Added `remember` / `yaad rakho` and `recall` / `yaad karo` commands (also in Devanagari) using the existing SQLite MemoryStore. Memory is in-process only unless `memory_db_path` is given.
