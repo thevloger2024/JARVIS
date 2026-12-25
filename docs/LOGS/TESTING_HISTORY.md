@@ -464,3 +464,19 @@ Result: documentation baseline only; implementation unstarted.
   4. `PYTHONPATH=voice-kit/python python3 -m unittest discover -s voice-kit/python/tests -p 'test_*.py'` → **PASS** (`Ran 18 tests in 0.019s — OK`).
 - **APK Artifact Recorded (`releases/android/`):** `JARVIS-0.1.0-alpha-debug.apk`, `19,720,596` bytes, SHA-256 `5f3f144841c377756453e7f378fa24357e7a66affee6e9048cab0d833167d4d1`, signed with `debugConfig` (`debug.keystore`).
 - **Scope & Blockers:** Android voice pipeline tests used mocked `VoiceBackend` and `MainAssistantVoiceBackend` contract doubles; real `ASSET-007` local TTS neural weights, `ASSET-007.ogg.enc.b64`, OS audio output on physical hardware, and Play release signing remain **NOT RUN / BLOCKED**.
+
+## P1-ENGINE-BRIDGE-G4 — 2026-12-25T15:16:35+05:30 (bundle labelled contributor: Gemini)
+
+- Scope: new G4 Python DTO/bridge/UTF-8/template/tool-parser/runtime modules and contract tests.
+- Environment: Linux x86_64, Python 3.13.5; stdlib-only test harness.
+- Syntax check: `python3 -m compileall -q brain/jarvis_brain/engine brain/tests/engine` → PASS.
+- Engine tests: 17/17 executed isolated unit/contract tests PASS. The 18th case (`test_integration_with_jarvis_brain_offline_only`) was NOT RUN because this environment did not contain the complete live `Brain`/`ModelManager` package; lightweight stubs were used only for importing the remaining isolated test modules. This is not production integration evidence.
+- `python -m tests.run_report` and canonical P1 test IDs: NOT RUN in this verification session.
+- Kotlin compilation, Android Gradle build, Chaquopy/Kotlin↔Python binding, JNI runtime loading, model inference and physical POCO M6 5G checks: NOT RUN.
+- Additional regression assertions cover one-at-a-time native driver access under concurrent requests and rejection of a latest chat message that exceeds the prompt budget.
+- Phase 1 Gate G4 status: PARTIAL — contract scaffold only; real inference integration remains blocked.
+
+## P1-ENGINE-BRIDGE-G4 follow-up — 2026-12-25T15:20:15+05:30
+- Change: queue producer now exits its bounded put loop when either stop or cancel is signalled; native driver lock is released before unload proceeds.
+- Regression check: concurrent generation plus unload with a paused consumer and filled queue.
+- Result after patch: compileall PASS; 17/17 executed isolated unit/contract tests PASS. One live Brain/ModelManager integration case and full P1 run_report NOT RUN.

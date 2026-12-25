@@ -126,3 +126,8 @@ The canonical coverage scope is 81 unique requirements (JREQ-001–JREQ-081). Re
 ## Current coverage-count correction — 2026-12-25
 
 The canonical owner register and this crosswalk now contain **81 unique requirements (JREQ-001–JREQ-081)**. JREQ-079 and JREQ-080 cover the ASSET-007 voice identity and reusable Voice Kit; JREQ-081 covers the planned Termux-inspired Developer Environment and JARVIS-only Git workflows. The older 78-requirement / 30-tree sentence above is a dated historical checkpoint, not the current count. The current tree index lists 31 dedicated subsystem trees. Mapping is not implementation evidence.
+
+## 2026-12-25T15:16:35+05:30 — Gate G4 bridge contract status
+
+- G4 adds Python engine DTO/bridge/template/UTF-8/parser scaffolding and Kotlin host-side DTO/interface/JSON-dispatch contracts, mapped to JREQ-004, JREQ-005, JREQ-018, JREQ-019, JREQ-024, JREQ-025, JREQ-029, JREQ-042, JREQ-069, JREQ-070, JREQ-077 and JREQ-078.
+- This is contract/scaffold evidence only. JREQ-070 remains PLANNED / NOT VERIFIED because no concrete native driver, Chaquopy bridge, approved model weights, offline inference result or physical-device evidence exists.

@@ -549,3 +549,18 @@
 - **Changed Files:** `app/src/main/java/com/example/voice/CentralVoiceConfig.kt`, `app/src/main/java/com/example/platform/VoiceService.kt`, `app/src/main/java/com/example/voice/Asset007VoiceManager.kt`, `app/src/main/java/com/example/ui/JarvisViewModel.kt`, `app/src/main/java/com/example/ui/screens/AssistantScreen.kt`, `app/src/test/java/com/example/CentralVoicePipelineTest.kt`, `releases/android/JARVIS-0.1.0-alpha-debug.apk`, `releases/android/JARVIS-0.1.0-alpha-debug.apk.sha256`, `releases/android/apk_metadata.json`, and append-only logs (`CHANGELOG.md`, `TESTING_HISTORY.md`, `CHANGE_AUDIT.md`).
 - **Untouched Security/Policy Boundaries:** `ASSET-007.ogg.enc.b64`, unlock keys, Play release keystores, `debug.keystore*`, and hosted AI/Firebase/cloud TTS remain absent/disabled. Debug APK uses `debugConfig` (`debug.keystore`) only (`JREQ-072` debug artifact).
 - **Verification:** `:app:testDebugUnitTest` (30/30 PASS), `:app:assembleDebug` (PASS), `compile_applet` (PASS). Device install & real `ASSET-007` synthesis remain NOT RUN.
+
+### Change Audit Entry — CHG-P1-ENGINE-BRIDGE-G4-20261225 (Contributor: Gemini)
+- Date: 2026-12-25 (Asia/Kolkata).
+- Repository: `thevloger2024/JARVIS` only. Branch: `feat/ai-engine-bridge-g4-gemini-2026-12-25`; base `main` SHA `27263eeea6fd777119b7e0c147722c6da86858af`.
+- Requirements: `JREQ-004`, `JREQ-005`, `JREQ-018`, `JREQ-019`, `JREQ-024`, `JREQ-025`, `JREQ-029`, `JREQ-042`, `JREQ-069`, `JREQ-070`, `JREQ-077`, `JREQ-078`.
+- Added: `brain/jarvis_brain/engine/{__init__,dto,utf8_stream,templates,tool_parser,bridge,runtime}.py`; `brain/tests/engine/{__init__,test_engine_bridge,test_engine_runtime}.py`; `app/src/main/java/com/example/engine/{EngineBridgeContracts,LocalInferenceEngine,JsonEngineBridgeDispatcher}.kt`; `docs/PHASE_1/ENGINE_BRIDGE_CONTRACT_G4.md`.
+- Updated (append-only): `docs/LOGS/CHANGELOG.md`, `docs/LOGS/CHANGE_AUDIT.md`, `docs/LOGS/TESTING_HISTORY.md`.
+- Workflow & overlap safety: Zero edits to `.github/workflows/**`, `native/llama_cpp_poc/**`, Gradle scripts, `AndroidManifest.xml`, `minSdk`, or existing Kotlin/Python application files. Five related documentation/index/status files were also aligned in this PR.
+- Verification: `cd brain && python3 -m compileall -q jarvis_brain/engine tests/engine && python3 -m unittest discover -s tests/engine -p "test_*.py" -v` → `compileall` PASS (Python 3.13.5); 17/17 isolated engine unit/contract cases PASS. The live Brain/ModelManager integration case and `tests.run_report` were NOT RUN. Android Gradle/Kotlin build and device inference NOT RUN.
+- Review note: bundle metadata referenced an older base (`39ccaec`); this branch was recreated from current main and all audit entries use the exact parent SHA above. Rollback: revert this branch/PR; existing workflows and application behavior remain untouched.
+
+### Change Audit Follow-up — 2026-12-25T15:20:15+05:30
+- Added cancellation-aware backpressure handling to the bounded stream queue. Native unload may now signal cancellation and allow a producer blocked on queue capacity to exit before the driver lock is released.
+- Added a regression assertion for unloading while a stream consumer is paused and the bounded queue has filled.
+- Revalidation: Python compileall PASS; 17/17 isolated engine unit/contract test cases PASS (Python 3.13.5). Production integration, canonical P1 runner, Kotlin/Gradle and device tests remain NOT RUN.

@@ -349,3 +349,16 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Updated `Asset007VoiceManager.kt` to support canonical `J37V1` + AAD envelopes alongside plain AES-GCM test envelopes, updated `JarvisViewModel.speakText` and `AssistantScreen` reply speech controls, and added `CentralVoicePipelineTest.kt`.
 - Verified `:app:testDebugUnitTest` (30/30 PASS), `compile_applet` (PASS), and `:app:assembleDebug` (PASS), and added the debug-signed APK copy to `releases/android/JARVIS-0.1.0-alpha-debug.apk` (`19,720,596` bytes, SHA-256 `5f3f144841c377756453e7f378fa24357e7a66affee6e9048cab0d833167d4d1`) with `.sha256` and `apk_metadata.json`.
 - Real `ASSET-007` neural voice cloning weights, `ASSET-007.ogg.enc.b64`, and physical POCO M6 5G hardware installation/playback remain UNVERIFIED / NOT RUN.
+
+## 2026-12-25 — Phase 1 Gate G4 Complete Local AI Engine & Bridge Contract (by Gemini)
+
+- Added complete isolated Python Local AI Engine stack under `brain/jarvis_brain/engine/` (`dto.py`, `utf8_stream.py`, `templates.py`, `tool_parser.py`, `bridge.py`, `runtime.py`, `__init__.py`) using Python 3.11 stdlib only.
+- Added Kotlin host-side bridge DTOs, `LocalInferenceEngine` / `UnavailableLocalInferenceEngine`, and off-main-thread `JsonEngineBridgeDispatcher` under `app/src/main/java/com/example/engine/`.
+- Added an 18-case Gate G4 test suite in `brain/tests/engine/`; 17 isolated unit/contract cases were re-run and passed, while the live `Brain`/`ModelManager` integration case and full `tests.run_report` were NOT RUN.
+- Preserved all existing GitHub Actions workflows, `native/llama_cpp_poc/`, Gradle files, `AndroidManifest.xml`, `minSdk 24`, and existing Python/Kotlin application files. No model or hosted inference route was added.
+- Added serialized native-driver access and strict prompt-budget rejection after review. No concrete native driver, Kotlin↔Python/Chaquopy binding, model weights, Android build, or device inference is included; Phase 1 exit gate remains INCOMPLETE.
+
+## 2026-12-25 — G4 queue-cancellation hardening
+
+- Follow-up review made the bounded stream producer check both its stop and cancellation events while waiting for queue capacity. This prevents unload from waiting on a native-driver lock held by a producer blocked on a full output queue.
+- Added a buffered-stream unload regression assertion to the existing concurrent-generation test. Re-run: Python compileall PASS; 17/17 executed isolated engine unit/contract tests PASS; the live Brain/ModelManager integration case and canonical P1 suite remain NOT RUN.
