@@ -36,12 +36,3 @@ The initial Android app baseline must not contain Firebase AI Logic, Gemini API 
 | GitHub Git transport for `thevloger2024/JARVIS` only | Owner-triggered fetch/pull/push and PR metadata | Git objects/refs and explicitly approved PR metadata for JARVIS only; never chat, Vault, audio, memory or unrelated files | Future INTERNET manifest permission; TLS/SSH verification; least-privilege GitHub App token; owner approval | PLANNED; no route or permission added |
 
 This is not a hosted AI inference endpoint. Do not activate the route until exact host/method/schema, token lifecycle, repository grant, quotas, redaction, offline behavior, SBOM and tests are approved. The app manifest currently continues to omit INTERNET.
-
-
-## Optional HeyGen TTS route — JREQ-082 (NOT APPROVED / DISABLED)
-
-| Route | Purpose | Data allowed if separately approved | Permission / auth | State |
-|---|---|---|---|---|
-| HTTPS POST `https://api.heygen.com/v3/models/audio/tts` | Generate speech from AI-prepared response text in the selected private voice | Explicitly selected response text, requested language tag and private voice ID; no memory/Vault/files/credentials or unrelated chat context | Server-side HeyGen API key in a secret manager; explicit cloud-TTS opt-in AND explicit external-text opt-in; TLS; user-visible notice and retention controls | IMPLEMENTED CLIENT ADAPTER / ROUTE NOT APPROVED; disabled by default; Android INTERNET permission absent |
-
-The API key and private voice ID are never stored in Git or an APK. The optional provider code does not alter the offline Main Assistant and must not be attached to the existing offline-only VoiceKit provider. No live API call was made as part of this change. Activation requires a separate owner approval of the exact text/data transmission, service terms, retention, cost and Android network/security design.
