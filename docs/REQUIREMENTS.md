@@ -50,3 +50,7 @@ The canonical owner register contains 78 unique requirements, JREQ-001 through J
 All 78 owner requirements (`JREQ-001`–`JREQ-078`) remain preserved without reduction or deletion. Phase 1 (`brain/jarvis_brain/`, 67/67 stdlib contract tests PASS) addresses contract/library foundations only for: `JREQ-001`, `JREQ-004`, `JREQ-005`, `JREQ-013`–`JREQ-018`, `JREQ-021`, `JREQ-026`, `JREQ-027`, `JREQ-029`, `JREQ-038`, `JREQ-045`, `JREQ-049`, `JREQ-050`, `JREQ-068`–`JREQ-070`, `JREQ-076`, `JREQ-077`.
 
 No requirement is marked `VERIFIED` yet because real local LLM weights, native runtime integration, and physical POCO M6 5G / 4 GB MediaTek device evidence remain `BLOCKED` / `NOT RUN`. See [`PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md`](PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md).
+
+## JREQ-080 — Reusable AI Voice Kit
+
+Provide a language-neutral provider API plus Python and Kotlin SDKs so compatible AI applications can send generated response text to the selected ASSET-007 local voice provider. Provider identity, readiness, offline-only operation and reviewed speaker permission are mandatory; no system, cloud or alternate voice fallback is allowed. Acceptance requires contract tests, real synthesis and target-device verification. See [Reusable AI Voice Module](VOICE/UNIVERSAL_VOICE_MODULE.md).
