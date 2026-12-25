@@ -22,3 +22,6 @@ class Diagnostics:
         if code in (Code.LOW_MEMORY, Code.THERMAL_DEFERRED):
             return "defer"
         return "none"
+
+# JarvisMind components (additive re-exports).
+from .service import DiagnosticsService, HealthReport  # noqa: E402,F401

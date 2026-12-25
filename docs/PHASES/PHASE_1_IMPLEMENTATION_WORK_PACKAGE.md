@@ -103,3 +103,11 @@ Record changed paths/JREQ IDs; dependency/source/license evidence; commands/envi
 - Exact CI/build details, ELF digest and limitations: [LLAMA_CPP_API24_POC.md](../PHASE_1/LLAMA_CPP_API24_POC.md).
 - G1 remains PARTIAL while transitive/vendor license and SBOM review is outstanding. G3 Chaquopy embedding and G4 typed bridge remain not started. G5 approved model and G8 physical target remain blocked.
 - This success does not mean Android app packaging, real phone loading, model inference or Phase 1 exit acceptance is complete. Do not mark P1-T01–P1-T50 as passed based on this CI workflow.
+## Native inference source checkpoint — 2026-12-25
+
+- The isolated `native/llama_cpp_poc/` target now contains JNI source for GGUF model loading, CPU context creation, prompt tokenization/evaluation, sampling/token decoding, cooperative cancellation and unload.
+- A Kotlin reference wrapper and a native bridge contract are included under `native/llama_cpp_poc/kotlin/` and `docs/PHASE_1/NATIVE_INFERENCE_BRIDGE.md`.
+- This does not start Phase 2: no app Gradle/CMake integration, Android source-set addition, manifest permission, minSdk change, Python embedding, Chaquopy dependency or APK packaging is performed.
+- Model integrity must be verified by the existing Python manifest contract before native load. No model weights are approved or present.
+- The previous CI run failed at the license-acceptance shell pipeline, before CMake configure/compile. The pipeline is corrected in this branch; the corrected workflow must still run.
+- Phase 1 remains INCOMPLETE. Native compile, model execution, streaming bridge, G3/G4 Python embedding/DTO bridge, runtime/model approval, physical-device resource tests and P1 acceptance evidence remain outstanding.

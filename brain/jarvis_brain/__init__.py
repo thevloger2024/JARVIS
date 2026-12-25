@@ -1,6 +1,8 @@
 """JARVIS Mind public API, loaded lazily to avoid package import cycles."""
 from importlib import import_module
 
+__version__ = "0.1.0-phase1"
+
 _EXPORTS = {
     "Brain": (".brain", "Brain"),
     "BrainError": (".contracts", "BrainError"),
@@ -34,6 +36,29 @@ _EXPORTS = {
     "Broker": (".tools", "Broker"),
     "Tool": (".tools", "Tool"),
     "ToolAuditRecord": (".tools", "ToolAuditRecord"),
+    # JarvisMind API (additive).
+    "ApprovalDecision": (".domain", "ApprovalDecision"),
+    "BackendKind": (".domain", "BackendKind"),
+    "ContextItem": (".domain", "ContextItem"),
+    "DeviceSnapshot": (".domain", "DeviceSnapshot"),
+    "ErrorCode": (".domain", "ErrorCode"),
+    "JarvisMind": (".mind", "JarvisMind"),
+    "LanguageTag": (".domain", "LanguageTag"),
+    "MemoryCategory": (".domain", "MemoryCategory"),
+    "MindConfig": (".domain", "MindConfig"),
+    "MindError": (".domain", "MindError"),
+    "ModelRuntimeState": (".domain", "ModelRuntimeState"),
+    "PrivacyClass": (".domain", "PrivacyClass"),
+    "RawRequest": (".domain", "RawRequest"),
+    "RecoveryClass": (".domain", "RecoveryClass"),
+    "ResourceMetrics": (".domain", "ResourceMetrics"),
+    "RetentionPolicy": (".domain", "RetentionPolicy"),
+    "ReviewStatus": (".domain", "ReviewStatus"),
+    "RiskLevel": (".domain", "RiskLevel"),
+    "ScriptType": (".domain", "ScriptType"),
+    "TaskStatus": (".domain", "TaskStatus"),
+    "ThermalState": (".domain", "ThermalState"),
+    "ToolProposal": (".domain", "ToolProposal"),
 }
 
 __all__ = list(_EXPORTS)

@@ -68,6 +68,20 @@ See [PINNED_DEPENDENCIES.md](../../native/llama_cpp_poc/PINNED_DEPENDENCIES.md) 
 - Corrective change: explicitly set the setup action's packages input to an empty string so only the command-line tools are bootstrapped; the workflow then installs the exact NDK/CMake packages itself.
 - Follow-up PR workflow run after this correction: pending. G2 remains NOT VERIFIED until the configure/build/ELF steps complete.
 
+## Native model-inference JNI source — 2026-12-25
+
+- Replaced the original version-only symbol probe with an isolated native session API: GGUF load, CPU context setup, prompt tokenization/evaluation, sampling/token decode, cancellation and unload.
+- Added `native/llama_cpp_poc/kotlin/com/example/jarvis/poc/LlamaCppEnginePoC.kt` as a reference wrapper. It is deliberately outside `app/src` and is not packaged by the Android app.
+- Added explicit UTF-16/UTF-8 conversion and native session locking so Hindi/Hinglish text is handled as UTF-8 without JNI modified-UTF-8 conversion.
+- Added build-time checks for the JNI load/generate/cancel/unload exports.
+- This remains a source-level PoC only: API24 build has not passed, no model weights are approved/downloaded, no actual model load/generation was run, and the Kotlin wrapper is not wired to the app or Python Mind.
+- The host must verify the model manifest and SHA-256 before loading, provide an absolute local GGUF path, and supply a prompt already formatted with the model chat template. Android SAF staging is not implemented here.
+
+## Corrective CI note — 2026-12-25
+
+- PR #14 run 51748711123 reached Android SDK bootstrap but failed on `yes | sdkmanager --licenses` with exit 141 after SDK Manager accepted the licenses and closed the pipe.
+- The workflow now disables `pipefail` only for the license-acceptance pipeline, then restores it before installing NDK/CMake. Corrected configure/build has not yet run.
+- The failed run did not evaluate native C++ compilation or Android API24 compatibility.
 
 ## CI SDK installation correction — 2026-12-25
 
@@ -79,6 +93,7 @@ See [PINNED_DEPENDENCIES.md](../../native/llama_cpp_poc/PINNED_DEPENDENCIES.md) 
 ## Final G2 CI evidence — 2026-12-25 (supersedes earlier pending snapshots)
 
 - PR #15 is recorded by GitHub as merged by account `thevloger2024` at 2026-12-25T07:40:49Z (13:10:49 IST); merge commit 48ad1c9131af1ecee7798fdd288d258399dddcc9.
+- PR: #15, merged into main by GitHub identity thevloger2024 at 2026-12-25T07:40:49Z (13:10:49 IST); merge commit 48ad1c9131af1ecee7798fdd288d258399dddcc9.
 - Workflow: [run 51749129194](https://github.com/thevloger2024/JARVIS/actions/runs/51749129194), head commit a31277e90bb669d3fcbba74d6a55b4317dc6cddf; completed SUCCESS at 2026-12-25T07:43:39Z (13:13:39 IST).
 - Job: 159977696303 — SUCCESS. Android SDK setup, NDK/CMake install, toolchain report, API-24 arm64 configure, JNI compile/link, ELF verification and evidence artifact upload all completed successfully.
 - Build output: JNI probe and upstream llama.cpp linked successfully; Ninja completed 80/80 build actions.

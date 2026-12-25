@@ -20,6 +20,8 @@ All documents are planning, research, governance or operational records unless t
 
 ## Main Assistant Voice
 - [Main Assistant Voice Module — ASSET-007](VOICE/MAIN_ASSISTANT_VOICE_MODULE.md)
+- [Reusable AI Voice Module — ASSET-007 SDK/provider contract](VOICE/UNIVERSAL_VOICE_MODULE.md)
+- [Voice Kit SDK and integration guide](../voice-kit/README.md)
 
 ## Native Android implementation (Google AI Studio workflow on hold)
 - [Google AI Studio Android app master plan](ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md)
@@ -178,3 +180,6 @@ These are tool-neutral instructions, not Google AI Studio prompts. Google AI Stu
 
 ## Accountability and activity history
 - [Actor activity ledger — who did what, when, commits, PRs and CI evidence](LOGS/ACTOR_ACTIVITY_LEDGER.md)
+## Phase 1 native inference implementation prototype
+- [Native inference JNI bridge contract — GGUF load, generation, cancellation and lifecycle](PHASE_1/NATIVE_INFERENCE_BRIDGE.md)
+- [Native llama.cpp PoC source and pinned build recipe](../native/llama_cpp_poc/README.md)

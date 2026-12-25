@@ -313,7 +313,7 @@ def build_default_broker(
             required_args={},
             optional_args={},
             handler=lambda _args: {
-                "commands": ["status", "help", "capabilities", "time"],
+                "commands": ["status", "help", "capabilities", "time", "remember", "recall", "forget"],
                 "offline_only": True,
             },
         )

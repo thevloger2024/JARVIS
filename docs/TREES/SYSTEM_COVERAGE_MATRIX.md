@@ -101,6 +101,7 @@ The trees also explicitly cover device/capability adapters, contact/call/message
 | JREQ-078 | 4 GB MediaTek physical audit and capability-based OEM/API support | ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md; DEVICE_AUDIT_TEMPLATE.md; AI_BRAIN_ENGINE_STORAGE_TREE.md | PLANNED |
 
 | JREQ-079 | ASSET-007 is the only default Main Assistant TTS voice; no generic/system/cloud/alternate fallback | VOICE/MAIN_ASSISTANT_VOICE_MODULE.md; VOICE_AND_LANGUAGE_PLAN.md; VOICE_LANGUAGE_AUDIO_TREE.md; ASSET_LICENSE_REGISTER.md; app/src/main/java/com/example/voice/ | IMPLEMENTED CONTRACT / ENCRYPTED ASSET AND TTS BACKEND VERIFICATION PENDING |
+| JREQ-080 | Reusable language-neutral AI Voice Kit with Python/Kotlin SDKs and pluggable local ASSET-007 provider contract | VOICE/UNIVERSAL_VOICE_MODULE.md; ../voice-kit/README.md; ../voice-kit/PROVIDER_CONTRACT.md; app/src/main/java/com/example/voice/sdk/ReusableVoiceKit.kt; voice-kit/python/ | IMPLEMENTED SDK/CONTRACT / REAL TTS BACKEND, RIGHTS AND DEVICE VERIFICATION PENDING |
 ---
 
 ## Phase 1 Coverage Update — 2026-12-25 (UTC)
@@ -109,3 +110,8 @@ All 30 dedicated subsystem trees and all 78 owner requirements (`JREQ-001`–`JR
 
 - **Contract/library implementation status (`TESTED — contract scope only, 67/67 PASS`):** `brain/jarvis_brain/` covers Phase 1 contracts mapped to `AI_BRAIN_ENGINE_STORAGE_TREE.md` (`JREQ-068`–`JREQ-070`, `JREQ-076`, `JREQ-077`), `TASK_ORCHESTRATION_TREE.md`, `SECURITY_PRIVACY_TREE.md`, `MEMORY_KNOWLEDGE_TREE.md`, `OBSERVABILITY_ERROR_AUDIT_TREE.md`, and text-layer `VOICE_LANGUAGE_AUDIO_TREE.md`.
 - **Not yet VERIFIED:** Real model weights, native Android bridge, SD-card SAF archive, Keystore UUID, speaker profile, A-07 runtimes, and physical POCO M6 5G testing remain `PLANNED` / `BLOCKED` / `NOT RUN`.
+
+## Native inference prototype evidence note — 2026-12-25
+
+- JREQ-070 remains PLANNED / NOT VERIFIED. A JARVIS-owned, isolated llama.cpp CPU/JNI source prototype now exists for GGUF load, prompt evaluation, token sampling, cancellation and unload.
+- The prototype is outside `app/` and is not a selected/approved production runtime. API24 cross-compilation has not passed; no model weights, Python embedding, chat-template bridge or physical-device inference result exists.

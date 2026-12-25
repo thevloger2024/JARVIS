@@ -32,3 +32,6 @@ class Ledger:
                 or not 0 <= lesson.confidence <= 1 or lesson.lesson_id in self.lessons):
             raise BrainError(Code.NO_EVIDENCE, lesson.lesson_id)
         self.lessons[lesson.lesson_id] = lesson
+
+# JarvisMind components (additive re-exports).
+from .ledger import ExperienceLedger  # noqa: E402,F401

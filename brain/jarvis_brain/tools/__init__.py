@@ -90,3 +90,6 @@ class Broker:
             raise BrainError(Code.TOOL_EXECUTION_FAILED, type(exc).__name__) from None
         self._record(tool_id, "success", "OK", started)
         return result
+
+# JarvisMind components (additive re-exports).
+from .broker import ToolBroker, ToolSpec, build_default_broker  # noqa: E402,F401
