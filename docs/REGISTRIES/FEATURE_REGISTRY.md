@@ -83,3 +83,14 @@ The source recording is not a TTS model. Actual synthesis remains BLOCKED until 
 | `P1-FEAT-MODEL-CONTRACT` | `brain/jarvis_brain/models/` (`ModelManifest`, `UnavailableModelAdapter`, `FakeContractModelAdapter`, `ResourceMetrics`) | `TESTED` (contract-only; real model `BLOCKED`) | `P1-T17`–`P1-T34`, `test_resource_metrics_*` |
 | `P1-FEAT-MEMORY-LEDGER` | `brain/jarvis_brain/memory/` & `learning/` (`MemoryStore` SHA-256 local JSON export/import, SQLite migration guard, `ExperienceLedger` supersession) | `TESTED` (contract scope only; encryption at rest Phase 2) | `P1-T45`–`P1-T49`, `test_local_export_import_*`, `test_legacy_sqlite_migration_*`, `test_lesson_metadata_*` |
 | `P1-FEAT-DIAGNOSTICS` | `brain/jarvis_brain/diagnostics/` (`DiagnosticsService`, redaction, `ResourceMetrics`, corrupt-model recovery request) | `TESTED` (contract scope only) | `P1-T44`, `test_resource_metrics_and_corrupt_model_diagnostics` |
+
+## Reusable AI Voice Kit — JREQ-080
+
+| Feature | Current implementation | Verification required |
+|---|---|---|
+| Provider contract | `voice-kit/PROVIDER_CONTRACT.md` defines status, request, audio, lifecycle and fail-closed rules | Cross-language conformance tests |
+| Python SDK | `voice-kit/python/jarvis_voice/` provides a dependency-free facade, bounded requests and typed unavailable state | Python CI and real-provider/audio tests |
+| Kotlin SDK | `app/src/main/java/com/example/voice/sdk/ReusableVoiceKit.kt` provides equivalent policy gates for Android/Kotlin hosts | Kotlin compile/unit/integration tests |
+| ASSET-007 synthesis | Provider plug-in boundary only; no trained model/backend bundled | Speaker-rights review, real local synthesis, language quality and target-device tests |
+
+The SDK/contract is implemented as an integration layer only. It does not include the encrypted reference file, private unlock key or trained TTS model. Actual ASSET-007 speech is not yet claimed.
