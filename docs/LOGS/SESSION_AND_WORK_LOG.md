@@ -302,3 +302,14 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - PR #16 by GitHub author identity thevloger2024 includes Python Brain hardening and regression tests; its PR body explicitly says Python test suite, compileall, lint/type checks and CI were NOT RUN. The implementation tool/model is not specified and is not guessed.
 - No production app Gradle/manifest/minSdk/permissions/ABI set, model weights or other MARK repository was modified by this PoC/evidence documentation. PR16 independently changes brain/** and testing-related docs as listed in its own PR.
 - G1 remains PARTIAL because transitive/vendor license/SBOM is incomplete; G3 Chaquopy embedding and G4 bridge remain not started. No physical device test or model inference is claimed.
+
+
+## SESSION-2026-12-25-013 — PR17–22 activity/evidence reconciliation
+
+- Repository: `thevloger2024/JARVIS` only; fresh branch based on latest main `989f30519d2cdfb1d472f0d06afda84136cf25b0` after PR #21 merge.
+- Verified GitHub metadata for PRs #17–#22, direct sync commit `fc734c49ab3351ae70912c5bc1e2779136018a5e`, native workflow run `51750341580` and Voice Kit workflow run `51750440959`.
+- PR #17 native JNI API source passed API24 / arm64-v8a compile/link and ELF64/AArch64 checks; all four JNI exports load/generate/cancel/unload were verified. Library SHA-256 `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`; artifact `17834667204`.
+- PR #18 Voice Kit Python SDK compileall + 9/9 fake-provider tests passed. Real ASSET-007 synthesis and Kotlin/Android/device audio verification remain not run.
+- PR #19 Mind exports/memory changed Python files; no CI run was found for its exact head. Repo test log records 132/135 local Python pass counts without exact commit/operator attribution; ledger records that distinction rather than assigning it.
+- Updated actor ledger, native PoC report/bridge/architecture/work-package and operational test/audit/changelog/SBOM/tool/Git-sync records. All earlier PR17–22 implementation changes are preserved.
+- No model download, no app Gradle/manifest/minSdk/INTERNET permission change, no production runtime approval and no other-MARK repository operation.
