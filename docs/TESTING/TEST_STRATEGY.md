@@ -19,3 +19,12 @@ Release: no known Critical/High issues; all required tests pass; actual-device e
 - Use only a JARVIS-owned feature branch. Review every changed path; never write directly to main or touch other MARK repositories.
 - Test on emulator and actual target device separately. Emulator evidence is not physical-device proof.
 - Google AI Studio prompt/use is ON HOLD under SRC-053. This section is tool-neutral and does not authorize prompts/access.
+
+---
+
+## Phase 1 Python Mind Test Execution Update — 2026-12-25 (UTC)
+
+- **Command:** `python3 -m compileall -q brain/jarvis_brain brain/tests && python3 -m unittest discover -s brain/tests -q`
+- **Result:** **`Ran 67 tests in 0.369s — OK`** (`P1-T01`–`P1-T50` plus 17 extended contract/security/persistence/metrics tests; **0 failed**).
+- **A-07 isolation regression check:** `PYTHONPATH=toolchains/python/src/main/python python3 -m unittest toolchains/python/tests/test_python_probe.py -v` → **`Ran 1 test in 0.003s — OK`**.
+- **Scope Caveat:** Real local LLM inference, native delegates (`CPU`/`GPU`/`NPU`), Android RSS/PSS, thermal, and battery tests on POCO M6 5G / 4 GB MediaTek hardware remain **`NOT RUN` / `BLOCKED`**. Container micro-benchmarks reflect desktop Python heap only.

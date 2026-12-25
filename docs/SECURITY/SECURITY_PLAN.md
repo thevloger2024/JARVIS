@@ -14,3 +14,20 @@ Use Android sandbox and least privilege. Android Keystore and OS authentication 
 - Verify SD archive hashes, detect tampering, reject unknown schema, preserve prior snapshots and avoid destructive recovery.
 - Do not log transcripts, raw audio, secrets, message bodies, private user memory or biometric material. Only redacted audit metadata belongs in logs.
 - See [the three-phase master plan](../PHASES/THREE_PHASE_MASTER_PLAN.md) for the exact portable structure and test gates.
+
+---
+
+## Phase 1 Python Mind Security Audit Update — 2026-12-25 (UTC)
+
+- **Controls implemented & tested (contract scope, 67/67 suite PASS):**
+  - Offline-only / no cloud fallback enforced structurally (`MindConfig.__post_init__`, `PolicyEvaluator.ensure_offline_only`, `ensure_no_cloud_fallback`); verified with `socket.socket` monkeypatched to raise.
+  - AST forbidden-import/call scan PASS (`urllib`, `http`, `socket`, `subprocess`, `shutil`, `ftplib`, `requests`, `httpx`, `eval`, `exec`, `os.system`, `os.popen`).
+  - Secret-pattern grep across `brain/` and `docs/PHASE_1/`: **zero secrets found**.
+  - Immutable `PolicyAuditRecord` and `ToolAuditRecord` ledgers; privilege/Vault/credential/network/shell escalation tool IDs denied (`PRIVILEGE_ESCALATION_DENIED`).
+  - Shell injection, path traversal, NUL byte, drive-letter, and absolute path rejection.
+  - `PrivacyClass.VAULT` excluded from `ContextBuilder` (even with `include_private=True`) and rejected by `MemoryStore.admit`.
+  - Local JSON memory export/import protected by canonical SHA-256 checksum and `local_only=true` check (`MEMORY_IMPORT_INVALID`).
+- **Open / Unresolved Security Risks:**
+  - Pure Python `ThreadPoolExecutor.shutdown(wait=False)` cannot forcibly kill a misbehaving Python thread on timeout; OS process isolation is required in Phase 2.
+  - Real encryption-at-rest (`MemoryStore` / Android Keystore) is deferred to Phase 2.
+  - Repository branch protection, CI, and automated secret scanning remain unconfigured (`.git` absent in this workspace).

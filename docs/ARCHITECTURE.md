@@ -79,3 +79,13 @@ All catalog packs remain L0 until exact tool/version/license/API/ABI, package, s
 ## Canonical Python Mind source location
 
 The core Python brain's source-of-truth package is `brain/jarvis_brain/` with tests under `brain/tests/`. The native Android host lives under `app/src/main/kotlin/<approved-package>/`; its local inference adapters belong in the app's `ai/runtime/` package. The existing `toolchains/python/` folder is for A-07 coding-language pack/runtime fixtures only and must not be confused with the core JARVIS brain. See [the canonical file tree](TREES/FILE_TREE.md) and [three-phase plan](PHASES/THREE_PHASE_MASTER_PLAN.md). No such app/brain source modules have been created yet.
+
+---
+
+## Phase 1 Implemented Architecture Layer — 2026-12-25 (UTC)
+
+The Phase 1 pure Python 3.11 stdlib brain (`brain/jarvis_brain/`) implements the documented Phase 1 pipeline independently of the frozen Turn 1 Android app (`app/`) and isolated from the A-07 coding fixture (`toolchains/python/`):
+
+`RawRequest` → `InputParser` → `LanguageRouter` (+ `entities.py`, `route_with_context`) → `ContextBuilder` / `ContextStore` (`PrivacyClass`, `redact_bundle`) → `IntentRouter` / `TaskPlanner` → `PolicyEvaluator` (`PolicyAuditRecord`, escalation denial) → `ModelRuntimeManager` (`UnavailableModelAdapter` default / `FakeContractModelAdapter` test-only) → `ToolBroker` (timeout, cancellation, output schema, `ToolAuditRecord`) → `MemoryStore` / `KnowledgeStore` / `ExperienceLedger` → `OutputFormatter` + `DiagnosticsService` (`ResourceMetrics`, corrupt-model recovery).
+
+**Truth Status:** `IMPLEMENTED` / `TESTED (contract scope only — 67/67 PASS)`. Native Android bridge (Phase 2), real inference weights, and hardware verification remain `PLANNED` / `BLOCKED`.

@@ -1,0 +1,248 @@
+"""JarvisMind — main Phase 1 local-first, offline-only brain orchestrator."""
+
+from __future__ import annotations
+
+import uuid
+from typing import Any, Callable
+
+from jarvis_brain.agents import AgentRegistry, build_default_agent_registry
+from jarvis_brain.context import ContextBuilder
+from jarvis_brain.diagnostics import DiagnosticsService, HealthReport
+from jarvis_brain.domain import (
+    ApprovalDecision,
+    BackendKind,
+    ContextItem,
+    DeviceSnapshot,
+    ErrorCode,
+    LanguageTag,
+    MindConfig,
+    MindError,
+    ModelRuntimeState,
+    RawRequest,
+    ResponsePayload,
+    Severity,
+    TaskStatus,
+    ToolProposal,
+    ToolResult,
+)
+from jarvis_brain.input import InputParser
+from jarvis_brain.knowledge import KnowledgeStore
+from jarvis_brain.language import LanguageRouter
+from jarvis_brain.learning import ExperienceLedger
+from jarvis_brain.memory import MemoryStore
+from jarvis_brain.models import (
+    GenerationRequest,
+    ModelAdapter,
+    ModelManifest,
+    ModelRuntimeManager,
+    UnavailableModelAdapter,
+)
+from jarvis_brain.output import OutputFormatter
+from jarvis_brain.planning import CancellationToken, IntentRouter, TaskNode, TaskPlanner
+from jarvis_brain.policy import PolicyEvaluator
+from jarvis_brain.tools import ToolBroker, build_default_broker
+
+
+class JarvisMind:
+    """Cohesive local orchestration pipeline keeping model, policy, tools, and memory separate."""
+
+    def __init__(
+        self,
+        *,
+        config: MindConfig | None = None,
+        model_adapter: ModelAdapter | None = None,
+        model_manifest: ModelManifest | None = None,
+        memory_db_path: str | None = None,
+        clock_provider: Callable[[], str] | None = None,
+    ) -> None:
+        self.config = config or MindConfig()
+        self.diagnostics = DiagnosticsService()
+        self.policy = PolicyEvaluator(self.config)
+        self.input_parser = InputParser(max_input_chars=self.config.max_input_chars)
+        self.language_router = LanguageRouter()
+        self.context_builder = ContextBuilder(max_context_tokens=self.config.max_context_tokens)
+        self.intent_router = IntentRouter()
+        self.planner = TaskPlanner(
+            max_steps=self.config.max_plan_steps,
+            max_retries=self.config.max_retries,
+        )
+        self.memory = MemoryStore(db_path=memory_db_path)
+        self.knowledge = KnowledgeStore()
+        self.ledger = ExperienceLedger()
+        self.output = OutputFormatter()
+        self.agents: AgentRegistry = build_default_agent_registry(self.diagnostics)
+
+        adapter = model_adapter if model_adapter is not None else UnavailableModelAdapter()
+        self.model_manager = ModelRuntimeManager(
+            adapter=adapter,
+            config=self.config,
+            manifest=model_manifest,
+        )
+        self.tools: ToolBroker = build_default_broker(
+            self.policy,
+            status_provider=self._status_snapshot,
+            clock_provider=clock_provider,
+        )
+        self.last_task_status: TaskStatus = TaskStatus.PENDING
+
+    def _status_snapshot(self) -> dict[str, Any]:
+        h = self.health()
+        return {
+            "status": h.status,
+            "offline_only": h.offline_only,
+            "model_state": h.model_state.value,
+            "actual_backend": h.actual_backend.value,
+            "warnings": list(h.warnings),
+        }
+
+    def health(self) -> HealthReport:
+        return self.diagnostics.health(
+            offline_only=self.config.offline_only,
+            model_state=self.model_manager.state,
+            actual_backend=self.model_manager.actual_backend,
+        )
+
+    def handle(
+        self,
+        raw: RawRequest | dict[str, Any],
+        *,
+        device: DeviceSnapshot | None = None,
+        context_items: tuple[ContextItem, ...] = (),
+        approval: ApprovalDecision | None = None,
+        cancel_token: CancellationToken | None = None,
+        private_values: tuple[str, ...] = (),
+    ) -> ResponsePayload:
+        """Process a single request end-to-end strictly offline with typed error handling."""
+        dev = device or DeviceSnapshot()
+        self.policy.ensure_offline_only()
+
+        # 1. Input parsing & validation
+        parsed = self.input_parser.parse(raw)
+
+        # 2. Language detection & normalization (original text preserved)
+        lang = self.language_router.analyze(parsed.bounded_text)
+        warnings: list[str] = []
+        if parsed.was_truncated:
+            warnings.append(
+                f"Input length {parsed.original_length} exceeded max_input_chars="
+                f"{self.config.max_input_chars}; bounded to {parsed.bounded_length} chars."
+            )
+
+        # Collect private values for generic log redaction
+        redact_secrets = tuple(private_values) + tuple(
+            item.content for item in context_items if item.is_private
+        )
+
+        # 3. Context assembly (generic logs never copy private context bodies)
+        bundle = self.context_builder.build(
+            context_items,
+            include_private=False,
+        )
+        self.diagnostics.record(
+            component="mind",
+            event_type="request_received",
+            summary=f"Request {parsed.request_id} routed (lang={lang.language.value})",
+            payload={
+                "request_id": parsed.request_id,
+                "source": parsed.source,
+                "was_truncated": parsed.was_truncated,
+                "context_items_count": len(bundle.items),
+                "context_dropped_count": len(bundle.dropped_item_ids),
+            },
+            private_values=redact_secrets,
+        )
+
+        # 4. Intent routing (deterministic commands do NOT lazy-load the model)
+        intent_match = self.intent_router.route(lang, force_model=parsed.require_model)
+        task_id = f"task-{uuid.uuid4().hex[:10]}"
+        graph = self.planner.build_graph(
+            task_id,
+            [TaskNode(node_id="n1", action=intent_match.intent)],
+        )
+
+        tool_results: list[ToolResult] = []
+        sources: list[str] = []
+        model_used = False
+        uncertainty: str | None = None
+        response_text = ""
+        status = "ok"
+        error_dict: dict[str, Any] | None = None
+
+        try:
+            def _run_node(_node: TaskNode) -> dict[str, Any]:
+                nonlocal tool_results, sources, model_used, uncertainty, response_text, status, error_dict
+                if intent_match.proposed_tool is not None:
+                    res = self.tools.invoke(intent_match.proposed_tool, approval=approval)
+                    tool_results.append(res)
+                    sources.append(f"tool:{res.tool_id}")
+                    response_text = f"Completed local command '{intent_match.intent}'."
+                    return res.output
+
+                if intent_match.requires_model:
+                    requested_backend = parsed.requested_backend or self.config.default_backend
+                    gen_req = GenerationRequest(
+                        prompt=lang.normalized_text,
+                        max_tokens=min(128, self.config.max_kv_cache_tokens),
+                        context_tokens=bundle.total_tokens,
+                        requested_backend=requested_backend,
+                        timeout_s=self.config.inference_timeout_s,
+                    )
+                    gen_res = self.model_manager.run_inference(gen_req, device=dev)
+                    model_used = True
+                    response_text = gen_res.text
+                    sources.append("local_model")
+                    warnings.extend(gen_res.warnings)
+                    return {"backend": gen_res.actual_backend.value, "contract_only": gen_res.contract_only}
+
+                # Unknown intent: never invent a tool, never call cloud.
+                status = "unmatched_intent"
+                uncertainty = "No deterministic local command matched and no model call was requested."
+                response_text = "No matching deterministic local command found."
+                return {"intent": "unknown"}
+
+            self.planner.execute(graph, _run_node, cancel_token=cancel_token)
+            self.last_task_status = graph.status
+        except MindError as exc:
+            self.last_task_status = (
+                TaskStatus.CANCELLED if exc.code == ErrorCode.TASK_CANCELLED else TaskStatus.FAILED
+            )
+            self.diagnostics.record_error(
+                "mind", exc, private_values=redact_secrets, task_id=task_id
+            )
+            status = "error" if exc.severity in (Severity.ERROR, Severity.CRITICAL) else "degraded"
+            error_dict = exc.to_dict()
+            response_text = exc.message
+            uncertainty = "Local execution did not complete; no cloud fallback was attempted."
+
+        return self.output.build(
+            request_id=parsed.request_id,
+            status=status,
+            text=response_text,
+            lang=lang,
+            was_truncated=parsed.was_truncated,
+            intent=intent_match.intent,
+            model_used=model_used,
+            model_state=self.model_manager.state,
+            actual_backend=self.model_manager.actual_backend,
+            contract_only=self.model_manager.adapter.contract_only,
+            tool_results=tuple(tool_results),
+            sources=tuple(sources),
+            uncertainty=uncertainty,
+            warnings=tuple(warnings),
+            error=error_dict,
+            task_id=task_id,
+        )
+
+    def invoke_tool(
+        self,
+        proposal: ToolProposal,
+        *,
+        approval: ApprovalDecision | None = None,
+    ) -> ToolResult:
+        """Direct entry point for policy-checked tool broker calls."""
+        return self.tools.invoke(proposal, approval=approval)
+
+    def close(self) -> None:
+        """Release adapter-owned resources and close local memory DB."""
+        self.model_manager.unload()
+        self.memory.close()

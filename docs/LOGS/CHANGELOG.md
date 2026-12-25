@@ -173,3 +173,29 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Each package records scope, sequence, security boundaries, acceptance gates, required evidence and links to its canonical 50-test inventory.
 - No requirement, phase count, test ID, model/runtime decision or feature scope changed. Google AI Studio remains ON HOLD under SRC-053; no prompt/access workflow for that service was added.
 - Documentation only. No code, Android app, model, runtime, APK, voice asset or test result was created.
+
+## 2026-12-25 — Phase 1 Python Mind package and contract test suite implemented
+
+- Implemented pure Python 3.11 stdlib package under `brain/jarvis_brain/` (`dependencies = []`, offline-only, no hosted LLM, no silent cloud fallback) plus `brain/pyproject.toml` and `brain/README.md`.
+- Implemented canonical `P1-T01`–`P1-T50` `unittest` suite under `brain/tests/{unit,contract,integration}/` (plus `ContextBuilder`, `A-07` isolation, and AST static security scan): **53/53 PASS** in `0.170s` (contract scope only).
+- Added `docs/PHASE_1/REPOSITORY_READING_LEDGER.md` (126 baseline files with SHA-256 digests; 39 `FULLY_READ`, 87 `METADATA_ONLY`) and `docs/PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md`.
+- Left `app/` and `toolchains/python/` untouched. Real local model weights, LiteRT-LM/llama.cpp benchmarks, POCO M6 5G hardware evidence, and GitHub PR review remain **BLOCKED / NOT RUN** (Phase 1 exit gate still incomplete).
+
+## [Phase 1 Extension] 2026-12-25 (UTC) — Complete Reading Ledger, Extended Contracts & Registry Sync
+
+- **Added:**
+  - `brain/jarvis_brain/language/entities.py` (`NumberEntity`, `DateEntity`, `extract_numbers`, `extract_dates` for Devanagari/Latin digits & EN/HI/Hinglish words/dates).
+  - `brain/tests/integration/test_extended_contracts_security.py` (14 additional contract/adversarial security/persistence/metrics tests).
+  - `docs/PHASE_1/GIT_EXPORT_AND_PR_CHECKLIST.md` (export steps & PR draft for `feature/phase-1-python-jarvis-brain` → `main`).
+- **Changed (`brain/`):**
+  - `domain.py` & `__init__.py`: Added `PrivacyClass`, `ReviewStatus`, `PolicyAuditRecord`, `ToolAuditRecord`, `ResourceMetrics`, `TOOL_TIMEOUT`, `PRIVILEGE_ESCALATION_DENIED`, `MEMORY_IMPORT_INVALID`.
+  - `language/router.py` & `__init__.py`: Added `route_with_context(...)`; excluded Devanagari digits/dandas (`0x0964`–`0x096F`) from script-letter detection so digit-only strings stay language-neutral.
+  - `context/builder.py` & `__init__.py`: Added `PrivacyClass` filtering (`VAULT` always excluded), `redact_bundle`, and `ContextStore` (source-linked delete & expiry purge).
+  - `policy/evaluator.py`: Added immutable `PolicyAuditRecord` ledger and `check_escalation`.
+  - `tools/broker.py`: Added bounded `ThreadPoolExecutor` timeout, cooperative cancellation, output schema validation, escalation checks, and immutable `ToolAuditRecord` ledger.
+  - `memory/store.py`: Added `privacy_class` column with legacy SQLite migration guard, `invalidate_index`, `rebuild_index`, and SHA-256 local-only JSON export/import (`MEMORY_IMPORT_INVALID`).
+  - `learning/ledger.py`: Extended `LessonRecord` with tool/expected/actual/review/requirement/implementation fields and added `supersede_lesson`.
+  - `diagnostics/service.py` & `models/adapters.py`: Added `ResourceMetrics` tracking and `report_corrupt_model` non-destructive recovery queueing.
+- **Documentation Sync:** Updated `REPOSITORY_READING_LEDGER.md` (`126/126 FULLY_READ`), `PHASE_1_ARCHITECTURE_AND_AUDIT.md`, `README.md`, `docs/INDEX.md`, `MASTER_PLAN.md`, `PHASE_1_IMPLEMENTATION_WORK_PACKAGE.md`, `ARCHITECTURE.md`, `REQUIREMENTS.md`, `SYSTEM_COVERAGE_MATRIX.md`, `FEATURE_REGISTRY.md`, `TOOL_REGISTRY.md`, `AI_MODEL_REGISTRY.md`, `DEPENDENCY_SBOM.md`, `SECURITY_PLAN.md`, `TEST_STRATEGY.md`, and append-only logs.
+- **Untouched:** `app/**`, `toolchains/python/**`, Gradle scripts, `metadata.json`, `debug.keystore*`.
+- **Verification:** `brain/tests` **`67/67 PASS`** (`0.369s`); `test_python_probe.py` **`1/1 PASS`** (`0.003s`). Phase 1 exit gate remains **INCOMPLETE**; Git branch/PR **BLOCKED** (`.git` absent).
