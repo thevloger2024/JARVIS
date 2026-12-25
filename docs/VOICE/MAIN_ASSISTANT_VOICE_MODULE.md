@@ -95,3 +95,8 @@ The shared Python/Kotlin Voice Kit and language-neutral provider contract are im
 ## External voice clone note — 2026-12-25 (JREQ-082)
 
 The owner later authorized creation of a private HeyGen Instant Voice Clone named **JARVIS Original Female Voice**; the selected clone returned ACTIVE in the HeyGen workspace and an exact-voice sample was generated. This external clone is tracked separately as ASSET-013. It is not a local model, does not change ASSET-007, and is not wired into the Android Main Assistant. The optional HeyGen adapter is disabled by default; no external response text may be transmitted until the route and data sharing are explicitly approved. Never commit the private voice ID, API key, raw recording or generated private audio.
+
+
+## External voice clone note — 2026-12-25 (JREQ-082)
+
+The owner later authorized creation of a private HeyGen Instant Voice Clone named **JARVIS Original Female Voice**; the selected clone returned ACTIVE in the HeyGen workspace and an exact-voice sample was generated. This external clone is tracked separately as ASSET-013. It is not a local model, does not change ASSET-007, and is not wired into the Android Main Assistant. The optional HeyGen adapter is disabled by default; no external response text may be transmitted until the route and data sharing are explicitly approved. Never commit the private voice ID, API key, raw recording or generated private audio.
