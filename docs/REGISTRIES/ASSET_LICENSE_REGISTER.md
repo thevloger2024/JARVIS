@@ -28,12 +28,3 @@ Do not use any placeholder row as permission to select a substitute asset. Prese
 
 
 ASSET-007 implementation note (2026-12-25): the raw file and unlock key are excluded from Git. An encrypted copy and separate private key are delivered to the owner. The Android vault source and manifest define the expected app asset path, SHA-256 check and Keystore storage. This is a reference asset, not a TTS model. No voice cloning has been performed.
-
-
-## External voice-clone service record — JREQ-082
-
-| Asset ID | Asset | Origin | Required evidence | Current state |
-|---|---|---|---|---|
-| ASSET-013 | JARVIS Original Female Voice — private HeyGen Instant Voice Clone derived from the owner-supplied voice recording | Owner-authorized clone in the connected HeyGen workspace; private provider voice ID is held outside this public repository | Owner permission was explicitly confirmed in the conversation; retain original ASSET-007 source privately; review current HeyGen plan/service terms, retention, permitted use, supported language engines and export/portability restrictions; never commit private clone ID, API key, raw recording or generated personal speech | ACTIVE in HeyGen workspace; external provider asset, not bundled in Git/Android; terms/retention review and JARVIS app integration pending |
-
-ASSET-013 is an external service-side clone, not an offline model and not a substitute for the ASSET-007 local reference contract. No private audio or credential is committed.
