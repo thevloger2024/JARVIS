@@ -18,3 +18,17 @@ Release: no known Critical/High issues; all required tests pass; actual-device e
 - Review GitHub two-way sync only on a dedicated JARVIS branch; verify source base, diff and changed paths before accepting pushes. Use ZIP and local review if branch selection is uncertain.
 - Test on AI Studio's browser emulator and record its version/config; separately install and test on the actual target Android/OEM device. Emulator success alone is not physical-device verification.
 - AI Studio-generated code has the same review/test requirements as human-authored code. A successful generation message is not a test result.
+
+
+## Exactly three phases and 150 required tests — 2026-12-25
+
+The [Three-Phase Master Plan](../PHASES/THREE_PHASE_MASTER_PLAN.md) is the only top-level delivery sequence:
+- Phase 1 — Python Mind + Local AI Engine: 50 distinct tests (P1-T01–P1-T50).
+- Phase 2 — Native Android + SD-Card Portability + Voice/Device Identity: 50 distinct tests (P2-T01–P2-T50).
+- Phase 3 — Full Integration + Cross-Device Verification + Release: 50 distinct tests (P3-T01–P3-T50).
+
+All tests are currently NOT RUN. A test passes only with an exact command, environment, expected result and observed evidence. In addition, repeat critical deterministic flows (model load/unload, cancellation, card journal/restore, permission revocation, audio stop and APK hash) at least 50 times where technically repeatable. Repeated tests do not replace distinct coverage.
+
+### Google AI Studio status supersession
+
+Older Google AI Studio-specific checklist items above are historical reference only. Google AI Studio prompt/use is ON HOLD under SRC-053 for this owner. Do not provide prompts or access steps. Use the tool-neutral native Android build/test contract. No direct-to-main writes or other-repository access.
