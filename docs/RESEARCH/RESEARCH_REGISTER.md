@@ -29,3 +29,6 @@
 | R-023 | Usage-based memory versus on-device training / LoRA | SRC-063/064 | PARTIAL; memory-first recommendation; no training pipeline selected |
 | R-024 | 4 GB MediaTek model/runtime resource feasibility | SRC-057/059 | PARTIAL; exact handset/SoC and SD capacity not audited; target benchmark required |
 | R-025 | Exactly three phases and ≥50 tests per phase | Owner request; THREE_PHASE_MASTER_PLAN.md | DOCUMENTED; all 150 tests NOT RUN |
+
+
+| R-026 | External memory / retrieval versus model-parametric training | SRC-065 | RESEARCHED; supports memory-first architecture; no embedding/index runtime selected |
