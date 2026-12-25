@@ -164,3 +164,12 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - PR head at opening: `3193a4c912efa458dc0444fd76b8e935e48d8782`; six documentation/log files changed; no application source or dependencies changed.
 - Initial PR metadata: OPEN / NOT MERGED / mergeable-clean. GitHub returned zero check runs and zero status contexts; no automated CI pass is claimed.
 - Owner review is required before merge.
+
+
+## 2026-12-25 — Three phase implementation work packages added
+
+- Added one tool-neutral engineering work package per existing phase: Python Mind/local engine; native Android/SD/voice/device identity; full integration/cross-device verification/release.
+- Linked from master plan, documentation index, README and proposed file tree.
+- Each package records scope, sequence, security boundaries, acceptance gates, required evidence and links to its canonical 50-test inventory.
+- No requirement, phase count, test ID, model/runtime decision or feature scope changed. Google AI Studio remains ON HOLD under SRC-053; no prompt/access workflow for that service was added.
+- Documentation only. No code, Android app, model, runtime, APK, voice asset or test result was created.
