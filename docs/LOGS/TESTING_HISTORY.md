@@ -452,3 +452,13 @@ Result: documentation baseline only; implementation unstarted.
 - **Maintainer follow-up:** current GitHub repository was readable remotely; official Chaquopy 17.2 / AGP version-range research is documented in `docs/CODING/PYTHON_ANDROID_RUNTIME_INTEGRATION.md`. No actual Gradle sync or build was executed during the maintainer review.
 - **Open gate:** choose an ABI-preserving Python target. Chaquopy Python3.13 is 64-bit only; Python3.11 supports 32-bit and 64-bit. No `abiFilters` were set.
 - **Conclusion:** G3 implementation and build remain NOT STARTED / NOT VERIFIED; the external chat's environment limitation is not a product/source-code failure. All Phase 1 acceptance tests remain NOT RUN unless separately evidenced above.
+
+
+## HEYGEN-CLOUD-ADAPTER-001 — 2026-12-25
+
+- **Environment:** CPython 3.13.5 (local package test environment).
+- **Checks:** `python -m compileall -q jarvis_voice tests` — PASS; `python -m unittest discover -s tests -v` — **8/8 PASS** for `test_heygen_cloud.py`.
+- **Covered:** disabled-by-default/no-network behavior; independent external-text consent; exact configured voice ID and requested language propagation; language mismatch rejection when provider reports a different Content-Language; HTTPS audio URL validation; invalid text/language rejection before network; HTTP 429 surfaced without automatic retry; environment config missing a consent flag remains disabled.
+- **Test transport:** fake HTTP responses only. No credentials or live provider call used.
+- **NOT RUN:** real HeyGen API synthesis, billing/quota/rate-limit behavior against service, full language support on the owner's exact private clone, generated audio quality/listening review, signed URL expiry/download, Android Kotlin integration, Gradle build/lint, INTERNET permission review, physical-device playback, battery/network/privacy retention tests.
+- **Result scope:** adapter's local unit contract only. Does not prove JARVIS Android integration or universal language support; cloud route remains unapproved and disabled by default.
