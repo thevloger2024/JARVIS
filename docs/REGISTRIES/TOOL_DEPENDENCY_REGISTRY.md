@@ -40,4 +40,4 @@ TOOL-017 PR #17 verification addendum (2026-12-25): CI run `51750341580` passed 
 
 | Tool | Source / setup | Version pin | License / review | Status |
 |---|---|---|---|---|
-| TOOL-018 | Official AI4Bharat IndicF5 Python package; upstream install route; Python 3.10 in model guide | Package dependency versions to be recorded after local install; model revision fb652a96e508091045890dae5bb99fe511facbcf | SRC-093/SRC-094; MIT model card; dependency closure, notices, SBOM and Windows install still to verify | PROTOTYPE_SOURCE_ONLY; NOT INSTALLED |
+| TOOL-018 | Official AI4Bharat IndicF5 Python package; upstream install route; Python 3.10 in model guide | IndicF5 Python source commit 13f7c4d627cc10111aea8fe9c0039462cacacdc7; model revision fb652a96e508091045890dae5bb99fe511facbcf; transformers<4.50, numpy<=1.26.4, huggingface_hub>=0.34,<1.0 | SRC-093/SRC-094; MIT model card; dependency closure, notices, SBOM and Windows install still to verify | PROTOTYPE_SOURCE_ONLY; NOT INSTALLED |

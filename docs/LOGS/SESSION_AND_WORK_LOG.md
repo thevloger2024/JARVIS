@@ -400,3 +400,11 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Model facts: official ai4bharat/IndicF5 revision fb652a96e508091045890dae5bb99fe511facbcf; weight file 1,402,789,408 bytes; full repo storage 1,405,840,389 bytes. No model weights/audio/key/transcript are pushed to Git.
 - Boundaries: pretrained reference-conditioned inference only; no training/fine-tuning; current output Hindi only. English/Hinglish, Android/Kotlin integration and physical device playback remain pending.
 - Verification boundary: code/helper tests and PR CI are tracked separately. No real model inference or voice-match claim is made by this source change.
+
+## SESSION-2026-12-25-020 — Pin IndicF5 source/dependency compatibility
+
+- Timestamp: 2026-12-25T23:52:51+05:30 (Asia/Kolkata).
+- Repository: thevloger2024/JARVIS only; branch feat/asset007-basic-local-tts-windows-2026-12-25.
+- Inspected official AI4Bharat/IndicF5 repository main commit 13f7c4d627cc10111aea8fe9c0039462cacacdc7 and its requirements/setup files.
+- Pinned the package source commit and constrained Transformers, NumPy and Hugging Face Hub to compatible ranges. Added pip check and hf.exe validation.
+- No local install/model download/inference was performed; no weights/audio/key/transcript were committed.

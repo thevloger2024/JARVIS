@@ -389,3 +389,9 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Added offline-mode flags and an atomic, validated WAV output helper. The demo uses the existing ASSET-007 backend, requires the exact reference transcript and explicit permission/model-terms acknowledgements, and has no hosted inference route or fallback.
 - Added helper tests and updated voice/model/asset/SBOM/tree/research records. Model weights, private audio, transcript, key and generated WAV remain outside Git.
 - Scope: Hindi-only reference-conditioned inference using a pretrained model; this does not train a new JARVIS checkpoint. Real model download, synthesis, voice comparison and Android/device tests remain NOT RUN.
+
+## 2026-12-25 — IndicF5 setup dependency pinning
+
+- Pinned the official AI4Bharat IndicF5 Python source to commit 13f7c4d627cc10111aea8fe9c0039462cacacdc7.
+- Aligned setup dependencies with the inspected upstream constraints: transformers<4.50 and numpy<=1.26.4; bounded huggingface_hub to >=0.34,<1.0 so the hf CLI remains available without crossing the Transformers v1.0 Hub compatibility boundary.
+- Added pip check and an explicit hf.exe existence gate. Model weights remain excluded from Git.

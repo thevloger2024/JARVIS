@@ -27,14 +27,24 @@ if (-not (Test-Path $VenvPython)) {
 & $VenvPython -m pip install --upgrade pip
 if ($LASTEXITCODE -ne 0) { throw "pip upgrade failed." }
 
-& $VenvPython -m pip install "git+https://github.com/ai4bharat/IndicF5.git"
-if ($LASTEXITCODE -ne 0) { throw "IndicF5 package installation failed. Review the pip error before retrying." }
+$IndicF5SourceRevision = "13f7c4d627cc10111aea8fe9c0039462cacacdc7"
+$IndicF5Source = "git+https://github.com/ai4bharat/IndicF5.git@" + $IndicF5SourceRevision
+& $VenvPython -m pip install $IndicF5Source
+if ($LASTEXITCODE -ne 0) { throw "Pinned IndicF5 package installation failed. Review the pip error before retrying." }
+
+# Match the upstream requirements.txt compatibility bounds and keep hf CLI available.
+& $VenvPython -m pip install "transformers<4.50" "numpy<=1.26.4" "huggingface_hub>=0.34,<1.0"
+if ($LASTEXITCODE -ne 0) { throw "IndicF5 compatible dependency installation failed." }
+
+& $VenvPython -m pip check
+if ($LASTEXITCODE -ne 0) { throw "Python dependency conflicts remain; review pip check output before continuing." }
 
 & $VenvPython -m pip install -e $ProjectRoot
 if ($LASTEXITCODE -ne 0) { throw "JARVIS Voice Kit editable install failed." }
 
-& $VenvPython -m pip install --upgrade huggingface_hub
-if ($LASTEXITCODE -ne 0) { throw "Hugging Face CLI package installation failed." }
+if (-not (Test-Path (Join-Path $VenvRoot "Scripts\hf.exe"))) {
+    throw "The hf CLI executable is missing after installing huggingface_hub. Review the pip installation output."
+}
 
 & $VenvPython -c "import numpy, soundfile, torch, torchaudio, transformers; print('IndicF5 runtime imports: OK'); print('torch', torch.__version__); print('transformers', transformers.__version__)"
 if ($LASTEXITCODE -ne 0) { throw "One or more IndicF5 runtime imports failed." }

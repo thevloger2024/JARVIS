@@ -606,3 +606,10 @@
 - Owner permission: owner attested the speaker's explicit permission on 2026-12-25; this is not independent identity verification.
 - Verification: helper tests and CI results will be recorded after they execute. Real IndicF5 inference, similarity listening test, Windows package installation, English/Hinglish, Android and physical-device playback remain NOT RUN.
 - Rollback: revert this feature branch/PR only; no force-push, hard reset, main-branch write or removal of earlier work.
+
+## AUDIT-20261225-ASSET007-DEPENDENCY-PIN
+
+- Timestamp: 2026-12-25T23:52:51+05:30 (Asia/Kolkata).
+- Branch: feat/asset007-basic-local-tts-windows-2026-12-25; base main remains a96f5ce8b0aa215553afdbc7b4741019a44613a4.
+- Pinned upstream AI4Bharat IndicF5 Python source commit 13f7c4d627cc10111aea8fe9c0039462cacacdc7; aligned transformers, numpy and huggingface_hub ranges with inspected upstream requirements and CLI compatibility.
+- Added dependency consistency and CLI-presence checks. No installed packages on the owner's laptop were changed by this repository edit. Windows installation remains NOT RUN.
