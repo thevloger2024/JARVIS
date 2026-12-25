@@ -29,7 +29,7 @@ Zero pip installs, zero wheels, zero downloaded runtimes, and zero model weights
 
 | Component | Exact version | Direct/transitive | License verified | Installed in app | Status |
 |---|---|---|---|---|---|
-| llama.cpp source fetched by native/llama_cpp_poc/CMakeLists.txt | 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009 (b13709 pre-release) | Build-time Git source; transitive/vendor notices not fully scanned | Root LICENSE: MIT; full SBOM pending | No | POC_ONLY / NOT APPROVED |
+| llama.cpp source fetched by native/llama_cpp_poc/CMakeLists.txt | 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009 (b13709 pre-release) | Build-time Git source for isolated JNI model-load/generation prototype; transitive/vendor notices not fully scanned | Root LICENSE: MIT; full SBOM pending | No | POC_SOURCE_ONLY / NOT APPROVED |
 | Android NDK | 30.0.16248370 (r30 LTS) | Build tool | Android SDK license | No | CI build input pinned |
 | Android SDK CMake | 3.22.1 | Build tool | Android SDK license | No | CI build input pinned |
 | Ninja | Runner package version reported during workflow | Build tool | Pending exact runner package provenance | No | Build tool; version output captured by CI |

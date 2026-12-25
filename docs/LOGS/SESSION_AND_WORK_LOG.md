@@ -256,6 +256,14 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - No production app integration, Gradle or manifest change, minSdk/ABI change, Python bridge, model weights, inference or other-MARK change.
 - CI native build and full G1/G2 acceptance remain pending. No tests or physical-device measurements were run. Phase 1 remains INCOMPLETE.
 
+## SESSION-2026-12-25-012 — Native llama.cpp inference source prototype
+
+- Repository: `thevloger2024/JARVIS` only. Base: `cfacca44d0712aff29f58e2f09d2bbd6bbe49608`. Branch: `feat/native-llama-inference-engine-2026-12-25`.
+- Re-read the main branch native PoC, Phase 1 work package, model/runtime constraints, AI engine tree, JREQ-070 mapping and existing GitHub Actions failure logs.
+- Research reference: exact pinned upstream `llama.h` via GitHub REST contents API at commit `4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009`; tooling: GitHub repository connector/API, version `VERSION_UNAVAILABLE`.
+- Added JNI GGUF load/generation/cancellation/unload source, a Kotlin reference wrapper outside app source sets, bridge contract documentation, JNI export checks and correction for the `sdkmanager --licenses` SIGPIPE/pipefail issue.
+- No model/runtime was added to the app; no model was downloaded. No tests/builds/device benchmarks have been run by this session. Corrected CI is pending.
+- G3 Python embedding, G4 Kotlin↔Python typed bridge, streaming DTOs, template selection, model approval, physical-device validation and Phase 1 exit gate remain open.
 
 ## SESSION-2026-12-25-PHASE1-HARDENING-RECOVERY
 - Date: 2026-12-25 (Asia/Kolkata); exact operation time unavailable from the repository connector.

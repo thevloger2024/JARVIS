@@ -239,6 +239,13 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Updated setup action configuration to skip additional default packages; the next step installs only the pinned NDK/CMake versions.
 - Native API24 compatibility remains untested until the follow-up configure/build completes.
 
+## 2026-12-25 — Native local inference engine source prototype
+
+- Replaced the version-only JNI probe with a CPU-only llama.cpp session interface for absolute GGUF model loading, context creation, prompt tokenization/evaluation, token sampling/decoding, cancellation and unload.
+- Added a Kotlin reference wrapper and an explicit host/JNI contract document. The wrapper remains outside `app/src`; no production integration is claimed.
+- Fixed the GitHub Actions license-acceptance pipeline so `yes` receiving SIGPIPE does not fail the job under `pipefail`; added JNI export checks after ELF verification.
+- No model weights, tokenizer assets, Python runtime, Gradle dependency, app integration, INTERNET permission, hosted fallback or device benchmark was added.
+- Verification remains pending: corrected API24/arm64 CMake build, native model load/generation, Python bridge and device tests have not run.
 
 ## 2026-12-25 — Native PoC CI SDK license-step correction
 

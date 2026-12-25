@@ -95,3 +95,12 @@ Record changed paths/JREQ IDs; dependency/source/license evidence; commands/envi
 - This is not application integration: app Gradle files, manifest, minSdk, ABIs, Kotlin sources and the Python brain are untouched.
 - G2 remains NOT RUN until the PR workflow provides actual configure/build/ELF evidence. G1 transitive SBOM/license review is still incomplete. G3/G4 Python embedding and bridge work must wait for G1/G2 results.
 - No model weights, tokenizer, model asset, inference call, network permission, hosted fallback or production runtime selection was added.
+
+## Native inference source checkpoint — 2026-12-25
+
+- The isolated `native/llama_cpp_poc/` target now contains JNI source for GGUF model loading, CPU context creation, prompt tokenization/evaluation, sampling/token decoding, cooperative cancellation and unload.
+- A Kotlin reference wrapper and a native bridge contract are included under `native/llama_cpp_poc/kotlin/` and `docs/PHASE_1/NATIVE_INFERENCE_BRIDGE.md`.
+- This does not start Phase 2: no app Gradle/CMake integration, Android source-set addition, manifest permission, minSdk change, Python embedding, Chaquopy dependency or APK packaging is performed.
+- Model integrity must be verified by the existing Python manifest contract before native load. No model weights are approved or present.
+- The previous CI run failed at the license-acceptance shell pipeline, before CMake configure/compile. The pipeline is corrected in this branch; the corrected workflow must still run.
+- Phase 1 remains INCOMPLETE. Native compile, model execution, streaming bridge, G3/G4 Python embedding/DTO bridge, runtime/model approval, physical-device resource tests and P1 acceptance evidence remain outstanding.
