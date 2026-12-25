@@ -145,3 +145,6 @@ Counts for this research group: 9 distinct URLs recorded; 7 opened pages; 2 sear
 | SRC-064 | Hugging Face PEFT — memory-efficient training | https://huggingface.co/docs/peft/main/developer_guides/memory_efficient_training | Official project documentation opened; current page observed 2026-12-25. | PEFT still has memory requirements; training is not automatically suitable for a 4 GB phone |
 
 Evidence rule: “Opened” means the source page was retrieved, not that a model or tool was downloaded or tested. Search-result-only rows are not treated as fully inspected specifications. No model, runtime, voice asset, APK or package was downloaded during this research.
+
+
+| SRC-065 | Lewis et al. / NeurIPS 2020 — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks | https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf | Publisher paper search record opened as search result; paper published in NeurIPS 2020. Accessed 2026-12-25 (Asia/Kolkata). | Distinguish parametric model weights from external, revisable retrieval memory; supports memory-first “learning from use” design |
