@@ -174,3 +174,7 @@ These are tool-neutral instructions, not Google AI Studio prompts. Google AI Stu
 - [llama.cpp Android API-24 native PoC — pin, G1/G2 gates and evidence](PHASE_1/LLAMA_CPP_API24_POC.md)
 - [Pinned llama.cpp source and Android native build inputs](../native/llama_cpp_poc/PINNED_DEPENDENCIES.md)
 - [Isolated native PoC build instructions](../native/llama_cpp_poc/README.md)
+
+
+## Accountability and activity history
+- [Actor activity ledger — who did what, when, commits, PRs and CI evidence](LOGS/ACTOR_ACTIVITY_LEDGER.md)
