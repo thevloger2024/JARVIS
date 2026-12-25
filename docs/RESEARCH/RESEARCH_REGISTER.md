@@ -32,3 +32,10 @@
 
 
 | R-026 | External memory / retrieval versus model-parametric training | SRC-065 | RESEARCHED; supports memory-first architecture; no embedding/index runtime selected |
+
+
+## Phase 1 G1/G2 checkpoint — 2026-12-25
+
+- R-018 remains PARTIAL: llama.cpp is still a conditional candidate. The exact b13709 pre-release commit and Android NDK r30 / CMake 3.22.1 build inputs are now pinned for an isolated proof-of-build only.
+- RQ-018 is IN_PROGRESS: the API-24 arm64 CMake/JNI build recipe and PR workflow have been added; no successful run is yet evidenced.
+- This does not approve llama.cpp for production, add it to the Android app, or change minSdk 24. Transitive dependency/license scan and CI build are still pending.
