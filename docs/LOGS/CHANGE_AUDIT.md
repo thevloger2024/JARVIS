@@ -396,3 +396,15 @@
 - Run 51748711123 passed Android SDK command-line setup but failed before NDK/CMake installation because the redundant `yes | sdkmanager --licenses` pipeline exited with Broken pipe under `pipefail` after the setup action had already accepted SDK licenses.
 - Removed the redundant license-pipe command; kept direct installation of the exact NDK r30 and CMake 3.22.1.
 - No native configure/build ran, so G2 is still NOT VERIFIED. No production app/runtime/model setting changed.
+
+
+## AUDIT-2026-12-25-PHASE1-HARDENING
+- Date: 2026-12-25 (Asia/Kolkata); exact operation time unavailable from the repository connector.
+- Actor: GitHub-connected repository operation, requested by the owner.
+- Repository: thevloger2024/JARVIS only.
+- Base: main `21165182b4cdbabb326aa4efaf6743f851f8bbf4`.
+- Branch: `fix/phase-1-hardening-regressions-2026-12-25`.
+- Changes: lazy public exports; model lifecycle lock; typed/audited tool failures; versioned and retention-aware JSON memory; duplicate-safe test reporting; AST-based network import test; strengthened P1-T50 repeat flows; supplementary regression tests.
+- Security/truth boundary: no model/runtime/dependency installed, no hosted inference, no credential or private user data added. JSON memory remains unencrypted. Worker timeouts cannot forcibly terminate non-cooperative Python code.
+- Verification: GitHub contents writes succeeded. Python test/build/lint execution NOT RUN in this connector environment. No CI result is claimed.
+- No main merge, force-push, reset, release or changes to any other MARK repository.
