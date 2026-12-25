@@ -298,3 +298,10 @@ Result: documentation baseline only; implementation unstarted.
 - Failure point was before NDK/CMake package installation; configure, compile, link and ELF inspection were skipped. This does not evaluate API24 compatibility.
 - Fix committed: setup-android action now receives packages: '' and the workflow installs only the explicitly pinned NDK r30 and CMake 3.22.1 afterward.
 - Follow-up workflow after the correction: PENDING. Native build status remains NOT VERIFIED; no pass claimed.
+
+
+## P1-LLAMA-API24-CI-002 — 2026-12-25
+
+- Run 51748711123: Android SDK setup step succeeded. The NDK/CMake step failed before package installation because `yes | sdkmanager --licenses` returned Broken pipe under `set -o pipefail`; setup-android had already accepted the SDK licenses.
+- Corrective commit removes the redundant license-pipe command and directly installs the pinned NDK/CMake packages.
+- CMake configure, compile/link and ELF inspection remain NOT RUN in this attempt. Follow-up CI result pending; no API24 compatibility pass is claimed.
