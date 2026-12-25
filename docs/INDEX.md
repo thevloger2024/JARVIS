@@ -20,6 +20,8 @@ All documents are planning, research, governance or operational records unless t
 
 ## Main Assistant Voice
 - [Main Assistant Voice Module — ASSET-007](VOICE/MAIN_ASSISTANT_VOICE_MODULE.md)
+- [Reusable AI Voice Module — ASSET-007 SDK/provider contract](VOICE/UNIVERSAL_VOICE_MODULE.md)
+- [Voice Kit SDK and integration guide](../voice-kit/README.md)
 
 ## Native Android implementation (Google AI Studio workflow on hold)
 - [Google AI Studio Android app master plan](ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md)

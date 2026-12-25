@@ -312,6 +312,12 @@ Result: documentation baseline only; implementation unstarted.
 - Corrective commit removes the redundant license-pipe command and directly installs the pinned NDK/CMake packages.
 - CMake configure, compile/link and ELF inspection remain NOT RUN in this attempt. Follow-up CI result pending; no API24 compatibility pass is claimed.
 
+## VOICE-KIT-CONTRACT-001 — 2026-12-25
+
+- Scope: dependency-free Python Voice Kit provider/status/request/audio contracts and fail-closed policy gates.
+- Added unittest cases for absent backend, no fake audio, injected test provider, mismatched identity, network provider, unverified rights, not-ready backend, invalid requests, size/audio metadata and stop/close forwarding.
+- Automated workflow: `.github/workflows/jarvis-voice-kit.yml`. Test execution result remains PENDING until the actual GitHub Actions run is retrieved; no PASS is claimed here.
+- The fake provider is a contract-test double, not an ASSET-007 synthesis engine. Kotlin compile/JVM tests, Gradle build, real WAV validation, model load, voice-quality, offline-phone and thermal/battery tests: NOT RUN.
 
 ## TEST-2026-12-25-PHASE1-HARDENING
 - Date: 2026-12-25 (Asia/Kolkata); exact operation time unavailable.

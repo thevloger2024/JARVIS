@@ -252,6 +252,12 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Removed the duplicate `yes | sdkmanager --licenses` pipeline after the SDK setup action had already accepted licenses; it was terminating under `pipefail` before NDK/CMake installation.
 - The workflow now proceeds directly to the pinned NDK/CMake package install. Native build result remains pending.
 
+## 2026-12-25 — Reusable AI Voice Kit (JREQ-080)
+
+- Added a language-neutral provider contract plus dependency-free Python and Kotlin SDK facades for AI-generated text-to-speech requests using ASSET-007 by default.
+- Added bounded request/audio validation, exact identity guard, offline-only and speaker-rights gates, status/stop/close lifecycle, and fail-closed unavailable behavior. Added Python contract tests and a GitHub Actions test workflow.
+- Linked the module from README, docs index, voice module, voice subsystem tree, feature registry, requirements and coverage matrix.
+- No trained TTS model/backend, plaintext recording, encrypted private asset or unlock key was added. No voice training/cloning was performed; actual synthesis and rights remain BLOCKED.
 
 ## 2026-12-25 — Phase 1 hardening regression corrections
 - Added lazy public Brain API exports to reduce package initialization coupling.
