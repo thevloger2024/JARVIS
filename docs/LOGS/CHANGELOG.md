@@ -351,3 +351,5 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - JARVIS Android Main Assistant remains local/offline-only; Android INTERNET permission, hosted inference, Firebase, AI Studio prompt/access and default voice were not changed. AI Studio remains ON HOLD under SRC-053.
 - Language support is not claimed universally: the AI must supply already translated text, and the exact clone/engine needs a language-by-language test.
 - Local validation: CPython 3.13.5 compileall PASS and 8/8 mocked-transport tests PASS. No live API call, Android build, device playback, or real multilingual clone-quality test was run. Route and external-text transmission remain NOT APPROVED / DISABLED.
+
+- CI evidence addendum: merged PR #28 workflow 51764561692 completed SUCCESS; Python Voice Kit compileall PASS and 26/26 fake/provider-contract tests PASS. No live service, multilingual clone sweep, Android build or device playback is implied.
