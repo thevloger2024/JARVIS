@@ -542,3 +542,10 @@
 - **Requirement integrity:** owner register and coverage matrix now contain 81 unique IDs; tree index contains 31 subsystem trees. Three phases and 150 canonical planned tests remain unchanged. The old 78-count statements are historical; a small set of current summary sentences was corrected.
 - **Result:** documentation/evidence only. No Gradle plugin, runtime, model, JNI bridge, voice assets, network permission, device execution or app feature was added.
 - **Rollback:** revert this isolated documentation branch/PR only; no main reset/force-push.
+
+
+### Change Audit — CHG-ANDROID-VOICE-UNIFY-APK-20261225
+- **Date:** 2026-12-25 (workspace container). Repository: `thevloger2024/JARVIS` only (no `.git` directory present in container workspace; changes remain in local workspace tree ready for GitHub sync).
+- **Changed Files:** `app/src/main/java/com/example/voice/CentralVoiceConfig.kt`, `app/src/main/java/com/example/platform/VoiceService.kt`, `app/src/main/java/com/example/voice/Asset007VoiceManager.kt`, `app/src/main/java/com/example/ui/JarvisViewModel.kt`, `app/src/main/java/com/example/ui/screens/AssistantScreen.kt`, `app/src/test/java/com/example/CentralVoicePipelineTest.kt`, `releases/android/JARVIS-0.1.0-alpha-debug.apk`, `releases/android/JARVIS-0.1.0-alpha-debug.apk.sha256`, `releases/android/apk_metadata.json`, and append-only logs (`CHANGELOG.md`, `TESTING_HISTORY.md`, `CHANGE_AUDIT.md`).
+- **Untouched Security/Policy Boundaries:** `ASSET-007.ogg.enc.b64`, unlock keys, Play release keystores, `debug.keystore*`, and hosted AI/Firebase/cloud TTS remain absent/disabled. Debug APK uses `debugConfig` (`debug.keystore`) only (`JREQ-072` debug artifact).
+- **Verification:** `:app:testDebugUnitTest` (30/30 PASS), `:app:assembleDebug` (PASS), `compile_applet` (PASS). Device install & real `ASSET-007` synthesis remain NOT RUN.

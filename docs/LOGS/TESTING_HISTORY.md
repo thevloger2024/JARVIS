@@ -452,3 +452,15 @@ Result: documentation baseline only; implementation unstarted.
 - **Maintainer follow-up:** current GitHub repository was readable remotely; official Chaquopy 17.2 / AGP version-range research is documented in `docs/CODING/PYTHON_ANDROID_RUNTIME_INTEGRATION.md`. No actual Gradle sync or build was executed during the maintainer review.
 - **Open gate:** choose an ABI-preserving Python target. Chaquopy Python3.13 is 64-bit only; Python3.11 supports 32-bit and 64-bit. No `abiFilters` were set.
 - **Conclusion:** G3 implementation and build remain NOT STARTED / NOT VERIFIED; the external chat's environment limitation is not a product/source-code failure. All Phase 1 acceptance tests remain NOT RUN unless separately evidenced above.
+
+
+## P2-APK-VOICE-2026-12-25 — PASS (Debug build & JVM/Robolectric suite; device hardware NOT RUN)
+
+- **Environment:** Linux container, JDK 17, Gradle 9.3.1, AGP 9.1.1, Kotlin 2.2.10, Robolectric SDK 36 (no Android emulator/ADB/POCO M6 5G).
+- **Commands & Results:**
+  1. `./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain` → **PASS** (47 tasks; 30/30 Robolectric/JVM unit tests PASS across `ComposePhase2UiTest`, `IdentityAndSecurityTest`, `ModelStagingAndBridgeTest`, `SdCardArchiveAndApkTest`, `VoiceAsset007AndEnrollmentTest`, and `CentralVoicePipelineTest`).
+  2. `compile_applet` → **PASS** (`Build succeeded`).
+  3. `PYTHONPATH=brain python3 -m unittest discover -s brain/tests -t brain -p 'test_*.py'` → **PASS** (`Ran 135 tests in 1.069s — OK (skipped=1)`).
+  4. `PYTHONPATH=voice-kit/python python3 -m unittest discover -s voice-kit/python/tests -p 'test_*.py'` → **PASS** (`Ran 18 tests in 0.019s — OK`).
+- **APK Artifact Recorded (`releases/android/`):** `JARVIS-0.1.0-alpha-debug.apk`, `19,720,596` bytes, SHA-256 `5f3f144841c377756453e7f378fa24357e7a66affee6e9048cab0d833167d4d1`, signed with `debugConfig` (`debug.keystore`).
+- **Scope & Blockers:** Android voice pipeline tests used mocked `VoiceBackend` and `MainAssistantVoiceBackend` contract doubles; real `ASSET-007` local TTS neural weights, `ASSET-007.ogg.enc.b64`, OS audio output on physical hardware, and Play release signing remain **NOT RUN / BLOCKED**.

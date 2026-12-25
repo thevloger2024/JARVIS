@@ -1,0 +1,18 @@
+{
+  "project": "MARK 37 — JARVIS",
+  "artifactType": "APK",
+  "variant": "debug",
+  "file": "releases/android/JARVIS-0.1.0-alpha-debug.apk",
+  "sha256": "5f3f144841c377756453e7f378fa24357e7a66affee6e9048cab0d833167d4d1",
+  "sizeBytes": 19720596,
+  "applicationId": "com.aistudio.jarvis.m37kvr",
+  "namespace": "com.example",
+  "versionCode": 1,
+  "versionName": "0.1.0-alpha",
+  "minSdk": 24,
+  "targetSdk": 36,
+  "signingConfig": "debugConfig (debug.keystore; NOT Play Store release key)",
+  "buildCommand": "./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain",
+  "unitTestSuite": "30/30 PASS (:app:testDebugUnitTest, Robolectric SDK 36; contract/mocked voice backends)",
+  "notes": "Includes unified ASSET-007 VoiceService, CentralVoiceConfig, J37V1 AAD envelope support, and Phase 2 Compose UI. Live ASSET-007 neural TTS weights and ASSET-007.ogg.enc.b64 remain excluded per privacy policy."
+}

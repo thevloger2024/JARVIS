@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.model.LanguageChoice
@@ -24,7 +26,11 @@ data class PrefsSnapshot(
     val speechPitch: Float = 1.0f,
     val sdCardUri: String? = null,
     val sdCardFolderName: String? = null,
-    val installationId: String = ""
+    val installationId: String = "",
+    val firstSeenEpochMs: Long = 0L,
+    val deviceLabel: String = "",
+    val unsyncedChangesCount: Int = 0,
+    val lastArchiveId: String? = null
 )
 
 class JarvisPreferences(private val context: Context) {
@@ -40,6 +46,10 @@ class JarvisPreferences(private val context: Context) {
         val SD_CARD_URI = stringPreferencesKey("sd_card_uri")
         val SD_CARD_NAME = stringPreferencesKey("sd_card_name")
         val INSTALL_UUID = stringPreferencesKey("install_uuid")
+        val FIRST_SEEN_MS = longPreferencesKey("first_seen_epoch_ms")
+        val DEVICE_LABEL = stringPreferencesKey("device_friendly_label")
+        val UNSYNCED_CHANGES = intPreferencesKey("unsynced_changes_count")
+        val LAST_ARCHIVE_ID = stringPreferencesKey("last_archive_id")
     }
 
     val flow: Flow<PrefsSnapshot> = context.dataStore.data.map { p ->
@@ -59,7 +69,11 @@ class JarvisPreferences(private val context: Context) {
             speechPitch = p[Keys.SPEECH_PITCH] ?: 1.0f,
             sdCardUri = p[Keys.SD_CARD_URI],
             sdCardFolderName = p[Keys.SD_CARD_NAME],
-            installationId = p[Keys.INSTALL_UUID] ?: ""
+            installationId = p[Keys.INSTALL_UUID] ?: "",
+            firstSeenEpochMs = p[Keys.FIRST_SEEN_MS] ?: 0L,
+            deviceLabel = p[Keys.DEVICE_LABEL] ?: "",
+            unsyncedChangesCount = p[Keys.UNSYNCED_CHANGES] ?: 0,
+            lastArchiveId = p[Keys.LAST_ARCHIVE_ID]
         )
     }
 
@@ -68,14 +82,39 @@ class JarvisPreferences(private val context: Context) {
         context.dataStore.edit { p ->
             val existing = p[Keys.INSTALL_UUID]
             if (existing.isNullOrBlank()) {
-                val created = "JRV-${UUID.randomUUID().toString().take(12).uppercase()}"
+                val created = UUID.randomUUID().toString()
                 p[Keys.INSTALL_UUID] = created
+                if (p[Keys.FIRST_SEEN_MS] == null) {
+                    p[Keys.FIRST_SEEN_MS] = System.currentTimeMillis()
+                }
                 result = created
             } else {
+                if (p[Keys.FIRST_SEEN_MS] == null) {
+                    p[Keys.FIRST_SEEN_MS] = System.currentTimeMillis()
+                }
                 result = existing
             }
         }
         return result
+    }
+
+    suspend fun setDeviceLabel(label: String) {
+        context.dataStore.edit { it[Keys.DEVICE_LABEL] = label.trim() }
+    }
+
+    suspend fun incrementUnsyncedChanges() {
+        context.dataStore.edit { p ->
+            p[Keys.UNSYNCED_CHANGES] = (p[Keys.UNSYNCED_CHANGES] ?: 0) + 1
+        }
+    }
+
+    suspend fun markSynced(archiveId: String?) {
+        context.dataStore.edit { p ->
+            p[Keys.UNSYNCED_CHANGES] = 0
+            if (!archiveId.isNullOrBlank()) {
+                p[Keys.LAST_ARCHIVE_ID] = archiveId
+            }
+        }
     }
 
     suspend fun setOnboardingDone(done: Boolean) {
@@ -112,7 +151,7 @@ class JarvisPreferences(private val context: Context) {
                 it.remove(Keys.SD_CARD_NAME)
             } else {
                 it[Keys.SD_CARD_URI] = uri
-                it[Keys.SD_CARD_NAME] = name ?: "Selected Folder"
+                it[Keys.SD_CARD_NAME] = name ?: "JARVIS_CARD"
             }
         }
     }

@@ -1,11 +1,38 @@
 package com.example.platform
 
 import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioFormat
+import android.media.AudioManager
+import android.media.AudioTrack
+import android.os.Build
+import com.example.voice.Asset007State
+import com.example.voice.Asset007VoiceManager
+import com.example.voice.CentralVoiceConfig
+import com.example.voice.CentralVoiceProfileJson
 import com.example.voice.MainAssistantVoiceBackend
 import com.example.voice.MainAssistantVoiceContract
+import com.example.voice.VoiceEnrollmentManager
+import com.example.voice.VoiceEnrollmentState
+import com.example.voice.sdk.ReusableVoiceKit
+import com.example.voice.sdk.VoiceAudio
+import com.example.voice.sdk.VoiceBackend
+import com.example.voice.sdk.VoiceSynthesisRequest
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.util.concurrent.atomic.AtomicLong
 
 data class TtsState(
     val ready: Boolean = false,
@@ -13,54 +40,475 @@ data class TtsState(
     val engineInfo: String = "Initializing…"
 )
 
+data class VoiceIntakeSlot(
+    val slotId: String,
+    val role: String,
+    val state: String,
+    val licenseAndSourceStatus: String,
+    val notes: String
+)
+
 /**
- * Only ASSET-007 may speak as the default Main Assistant.
- * Android system TTS and hosted/alternate voices are never automatic fallbacks.
+ * Centralized Main Assistant Speech Coordinator locked strictly to ASSET-007.
+ * Supports injected [MainAssistantVoiceBackend] or [VoiceBackend] (via [ReusableVoiceKit]),
+ * enforces offline-only & rights-verified checks, discards stale generation sequences on
+ * interruption/supersession, acquires transient audio focus, and never falls back to
+ * Android OS TextToSpeech, cloud TTS, or ASSET-008/009 substitutes.
  */
 class VoiceService(
-    @Suppress("UNUSED_PARAMETER") context: Context,
-    private val backend: MainAssistantVoiceBackend? = null
+    private val context: Context,
+    private val backend: MainAssistantVoiceBackend? = null,
+    private val voiceKitBackend: VoiceBackend? = null
 ) {
-    private val accepted = backend?.voiceAssetId == MainAssistantVoiceContract.REQUIRED_ASSET_ID
-    private val unavailable = MutableStateFlow(
-        TtsState(
-            ready = false,
-            speaking = false,
-            engineInfo = when {
-                backend == null ->
-                    "Main Assistant voice ASSET-007 is selected, but its local synthesis backend is not installed. No substitute voice will be used."
-                !accepted ->
-                    "Rejected TTS backend: only ASSET-007 may be the default Main Assistant voice."
-                else ->
-                    "ASSET-007 local TTS backend is not ready."
-            }
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val playbackMutex = Mutex()
+    private val generationSeq = AtomicLong(0L)
+
+    val centralProfile: CentralVoiceProfileJson = CentralVoiceConfig.loadProfile(context)
+    val assetManager = Asset007VoiceManager(context)
+    val enrollmentManager = VoiceEnrollmentManager(context)
+
+    val asset007State: StateFlow<Asset007State> = assetManager.state
+    val enrollmentState: StateFlow<VoiceEnrollmentState> = enrollmentManager.state
+
+    private val legacyBackendAccepted =
+        backend?.voiceAssetId == MainAssistantVoiceContract.REQUIRED_ASSET_ID
+
+    private val voiceKit: ReusableVoiceKit? = voiceKitBackend?.let {
+        ReusableVoiceKit(
+            backend = it,
+            voiceAssetId = centralProfile.assetId
+        )
+    }
+
+    private val _localState = MutableStateFlow(computeInitialTtsState())
+    val state: StateFlow<TtsState> =
+        if (legacyBackendAccepted) backend!!.state else _localState.asStateFlow()
+
+    @Volatile
+    private var activeSpeechJob: Job? = null
+
+    @Volatile
+    private var activeAudioTrack: AudioTrack? = null
+
+    private var activeFocusRequest: AudioFocusRequest? = null
+
+    private val audioManager: AudioManager?
+        get() = context.getSystemService(AudioManager::class.java)
+
+    val intakeSlots: List<VoiceIntakeSlot> = listOf(
+        VoiceIntakeSlot(
+            slotId = "ASSET-007",
+            role = "Default Main Assistant Voice (Owner-selected · ${centralProfile.displayName})",
+            state = if (legacyBackendAccepted || voiceKit?.status()?.ready == true) {
+                "LOCAL_BACKEND_ACTIVE"
+            } else {
+                centralProfile.runtime.synthesisStatus
+            },
+            licenseAndSourceStatus = "Private AES-256-GCM asset · speaker cloning rights pending explicit confirmation",
+            notes = "Exclusive default assistant voice (${centralProfile.runtime.requiredLanguages.joinToString(", ")}). OS & cloud TTS fallbacks permanently disabled."
+        ),
+        VoiceIntakeSlot(
+            slotId = "ASSET-008",
+            role = "Optional Multi-Speaker Candidate Slot",
+            state = "PENDING_INTAKE / DISABLED_AS_FALLBACK",
+            licenseAndSourceStatus = "License, source provenance & hardware fit pending owner review",
+            notes = "Separate slot only. Strictly blocked from substituting ASSET-007."
+        ),
+        VoiceIntakeSlot(
+            slotId = "ASSET-009",
+            role = "Optional Multi-Speaker Candidate Slot",
+            state = "PENDING_INTAKE / DISABLED_AS_FALLBACK",
+            licenseAndSourceStatus = "License, source provenance & hardware fit pending owner review",
+            notes = "Separate slot only. Strictly blocked from substituting ASSET-007."
         )
     )
 
-    val state: StateFlow<TtsState> =
-        if (accepted) backend!!.state else unavailable.asStateFlow()
-
-    fun speak(
-        text: String,
-        localeTag: String = "en-IN",
-        rate: Float = 1.0f,
-        pitch: Float = 1.0f
-    ) {
-        val selected = backend ?: return
-        if (!accepted || !selected.state.value.ready || text.isBlank()) return
-        selected.speak(
-            text = text,
-            localeTag = localeTag,
-            rate = rate.coerceIn(0.6f, 1.6f),
-            pitch = pitch.coerceIn(0.7f, 1.4f)
+    private fun computeInitialTtsState(): TtsState {
+        if (voiceKit != null) {
+            val st = voiceKit.status()
+            return TtsState(
+                ready = st.ready,
+                speaking = false,
+                engineInfo = st.message.ifBlank {
+                    if (st.ready) "ASSET-007 local synthesis backend ready."
+                    else "ASSET-007 backend is not ready."
+                }
+            )
+        }
+        if (backend != null && !legacyBackendAccepted) {
+            return TtsState(
+                ready = false,
+                speaking = false,
+                engineInfo = "Rejected TTS backend '${backend.voiceAssetId}': only ${centralProfile.assetId} may be the default Main Assistant voice."
+            )
+        }
+        return TtsState(
+            ready = false,
+            speaking = false,
+            engineInfo = "Main Assistant voice ${centralProfile.assetId} is selected, but its local synthesis backend is not installed. No substitute voice will be used."
         )
     }
 
+    /**
+     * Phase 2 & Phase 1 unified entry point for speaking AI replies with explicit
+     * voice ID enforcement and detailed fail-closed Result.
+     */
+    fun requestSpeechSynthesis(
+        text: String,
+        requestedVoiceId: String = centralProfile.assetId,
+        localeTag: String = "auto",
+        rate: Float = CentralVoiceConfig.DEFAULT_RATE,
+        pitch: Float = CentralVoiceConfig.DEFAULT_PITCH
+    ): Result<Long> {
+        assetManager.assertAllowedVoiceId(requestedVoiceId).onFailure { err ->
+            return Result.failure(err)
+        }
+        if (text.isBlank()) {
+            return Result.failure(IllegalArgumentException("Cannot synthesize empty response text."))
+        }
+
+        val prepared = CentralVoiceConfig.prepareUtterance(text, localeTag, rate, pitch)
+        if (prepared.chunks.isEmpty()) {
+            return Result.failure(IllegalArgumentException("Prepared utterance contains no speakable text."))
+        }
+
+        // Option A: Legacy MainAssistantVoiceBackend contract (PR #12)
+        if (backend != null) {
+            if (!legacyBackendAccepted) {
+                return Result.failure(
+                    IllegalStateException("Rejected non-ASSET-007 backend '${backend.voiceAssetId}'.")
+                )
+            }
+            if (!backend.state.value.ready) {
+                return Result.failure(
+                    IllegalStateException("BLOCKED: ${backend.state.value.engineInfo}")
+                )
+            }
+            val seq = generationSeq.incrementAndGet()
+            backend.stop()
+            for (chunk in prepared.chunks) {
+                if (generationSeq.get() != seq) break
+                backend.speak(
+                    text = chunk,
+                    localeTag = prepared.languageTag,
+                    rate = prepared.rate,
+                    pitch = prepared.pitch
+                )
+            }
+            return Result.success(seq)
+        }
+
+        // Option B: ReusableVoiceKit local synthesis backend (WAV)
+        val kit = voiceKit
+        if (kit != null) {
+            val status = kit.status()
+            if (!status.ready) {
+                val msg = "BLOCKED: ${status.message.ifBlank { "ASSET-007 backend unavailable." }}"
+                _localState.value = TtsState(ready = false, speaking = false, engineInfo = msg)
+                return Result.failure(IllegalStateException(msg))
+            }
+            val seq = generationSeq.incrementAndGet()
+            launchVoiceKitUtterance(seq, kit, prepared)
+            return Result.success(seq)
+        }
+
+        // Fail-closed: no backend installed; never fall back to OS TextToSpeech or cloud
+        val blockedMsg =
+            "BLOCKED: ${asset007State.value.ttsSynthesisBlockedReason} " +
+                "Voice ${centralProfile.assetId} is exclusive and OS/cloud fallbacks are disabled."
+        _localState.value = TtsState(ready = false, speaking = false, engineInfo = blockedMsg)
+        return Result.failure(IllegalStateException(blockedMsg))
+    }
+
+    /**
+     * Convenience wrapper matching PR #12 `VoiceService.speak(...)` signature while preserving
+     * centralized sequence cancellation and punctuation formatting.
+     */
+    fun speak(
+        text: String,
+        localeTag: String = "en-IN",
+        rate: Float = CentralVoiceConfig.DEFAULT_RATE,
+        pitch: Float = CentralVoiceConfig.DEFAULT_PITCH
+    ) {
+        requestSpeechSynthesis(
+            text = text,
+            requestedVoiceId = centralProfile.assetId,
+            localeTag = localeTag,
+            rate = rate,
+            pitch = pitch
+        )
+    }
+
+    /**
+     * Synthesizes a single utterance through [ReusableVoiceKit] synchronously/suspending for
+     * callers and tests verifying generated WAV bytes directly alongside sequence cancellation.
+     */
+    suspend fun synthesizeResponseForTestOrPlayback(
+        text: String,
+        localeHint: String = "auto",
+        rate: Float = CentralVoiceConfig.DEFAULT_RATE,
+        pitch: Float = CentralVoiceConfig.DEFAULT_PITCH
+    ): Result<List<VoiceAudio>> {
+        val kit = voiceKit ?: return Result.failure(
+            IllegalStateException("BLOCKED: No local ASSET-007 VoiceBackend is installed.")
+        )
+        val status = kit.status()
+        if (!status.ready) {
+            return Result.failure(IllegalStateException("BLOCKED: ${status.message}"))
+        }
+        val prepared = CentralVoiceConfig.prepareUtterance(text, localeHint, rate, pitch)
+        if (prepared.chunks.isEmpty()) {
+            return Result.failure(IllegalArgumentException("Empty response cannot be synthesized."))
+        }
+        val seq = generationSeq.incrementAndGet()
+        val outputs = mutableListOf<VoiceAudio>()
+        return runCatching {
+            for (chunk in prepared.chunks) {
+                if (generationSeq.get() != seq) {
+                    error("Speech generation cancelled by newer response sequence.")
+                }
+                val audio = kit.synthesize(
+                    VoiceSynthesisRequest(
+                        text = chunk,
+                        languageTag = prepared.languageTag,
+                        rate = prepared.rate,
+                        pitch = prepared.pitch
+                    )
+                )
+                if (generationSeq.get() != seq) {
+                    error("Stale speech generation discarded after synthesis.")
+                }
+                outputs.add(audio)
+            }
+            outputs.toList()
+        }
+    }
+
+    private fun launchVoiceKitUtterance(
+        seq: Long,
+        kit: ReusableVoiceKit,
+        prepared: com.example.voice.PreparedUtterance
+    ) {
+        activeSpeechJob?.cancel()
+        stopActiveAudioTrackOnly()
+        activeSpeechJob = scope.launch {
+            playbackMutex.withLock {
+                if (generationSeq.get() != seq) return@withLock
+                _localState.value = TtsState(
+                    ready = true,
+                    speaking = true,
+                    engineInfo = "Speaking via ${centralProfile.assetId} (${prepared.languageTag})"
+                )
+                val focusGranted = requestAssistantAudioFocus()
+                try {
+                    for (chunk in prepared.chunks) {
+                        if (generationSeq.get() != seq) break
+                        val audio = kit.synthesize(
+                            VoiceSynthesisRequest(
+                                text = chunk,
+                                languageTag = prepared.languageTag,
+                                rate = prepared.rate,
+                                pitch = prepared.pitch
+                            )
+                        )
+                        if (generationSeq.get() != seq) break
+                        playWavAudioBlocking(seq, audio)
+                    }
+                } catch (t: Throwable) {
+                    _localState.value = TtsState(
+                        ready = kit.status().ready,
+                        speaking = false,
+                        engineInfo = "ASSET-007 synthesis interrupted/failed: ${t.message}"
+                    )
+                } finally {
+                    if (focusGranted) abandonAssistantAudioFocus()
+                    if (generationSeq.get() == seq) {
+                        _localState.value = TtsState(
+                            ready = kit.status().ready,
+                            speaking = false,
+                            engineInfo = if (kit.status().ready) {
+                                "ASSET-007 local synthesis backend ready."
+                            } else {
+                                kit.status().message
+                            }
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun playWavAudioBlocking(seq: Long, audio: VoiceAudio) {
+        if (generationSeq.get() != seq) return
+        val pcm = extractPcm16FromWavOrRaw(audio.bytes)
+        if (pcm.isEmpty()) return
+
+        val channelMask = if (audio.channels <= 1) {
+            AudioFormat.CHANNEL_OUT_MONO
+        } else {
+            AudioFormat.CHANNEL_OUT_STEREO
+        }
+        val minBuf = AudioTrack.getMinBufferSize(
+            audio.sampleRateHz,
+            channelMask,
+            AudioFormat.ENCODING_PCM_16BIT
+        ).coerceAtLeast(pcm.size.coerceAtLeast(2048))
+
+        val track = runCatching {
+            AudioTrack.Builder()
+                .setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ASSISTANT)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build()
+                )
+                .setAudioFormat(
+                    AudioFormat.Builder()
+                        .setSampleRate(audio.sampleRateHz)
+                        .setChannelMask(channelMask)
+                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                        .build()
+                )
+                .setBufferSizeInBytes(minBuf)
+                .setTransferMode(AudioTrack.MODE_STATIC)
+                .build()
+        }.getOrNull() ?: return
+
+        activeAudioTrack = track
+        try {
+            track.write(pcm, 0, pcm.size)
+            if (generationSeq.get() == seq) {
+                track.play()
+                val bytesPerFrame = 2 * audio.channels.coerceIn(1, 2)
+                val durationMs = ((pcm.size.toLong() * 1000L) /
+                    (audio.sampleRateHz.toLong() * bytesPerFrame)).coerceIn(20L, 120_000L)
+                val deadline = System.currentTimeMillis() + durationMs
+                while (generationSeq.get() == seq && System.currentTimeMillis() < deadline) {
+                    Thread.sleep(20L)
+                }
+            }
+        } catch (_: Throwable) {
+            // AudioTrack may be unimplemented in Robolectric host tests; fail cleanly
+        } finally {
+            runCatching {
+                if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
+                track.release()
+            }
+            if (activeAudioTrack === track) activeAudioTrack = null
+        }
+    }
+
+    private fun extractPcm16FromWavOrRaw(bytes: ByteArray): ByteArray {
+        if (bytes.size >= 44 &&
+            bytes[0] == 'R'.code.toByte() &&
+            bytes[1] == 'I'.code.toByte() &&
+            bytes[2] == 'F'.code.toByte() &&
+            bytes[3] == 'F'.code.toByte()
+        ) {
+            var pos = 12
+            while (pos + 8 <= bytes.size) {
+                val chunkId = String(bytes, pos, 4, Charsets.US_ASCII)
+                val chunkSize = ByteBuffer.wrap(bytes, pos + 4, 4)
+                    .order(ByteOrder.LITTLE_ENDIAN)
+                    .int
+                val dataStart = pos + 8
+                if (chunkId == "data" && chunkSize >= 0 && dataStart + chunkSize <= bytes.size) {
+                    return bytes.copyOfRange(dataStart, dataStart + chunkSize)
+                }
+                if (chunkSize < 0) break
+                pos = dataStart + chunkSize + (chunkSize % 2)
+            }
+            return bytes.copyOfRange(44, bytes.size)
+        }
+        return bytes
+    }
+
+    private fun requestAssistantAudioFocus(): Boolean {
+        val am = audioManager ?: return false
+        return runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                    .setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_ASSISTANT)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                            .build()
+                    )
+                    .build()
+                activeFocusRequest = req
+                am.requestAudioFocus(req) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+            } else {
+                @Suppress("DEPRECATION")
+                am.requestAudioFocus(
+                    null,
+                    AudioManager.STREAM_MUSIC,
+                    AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK
+                ) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+            }
+        }.getOrDefault(false)
+    }
+
+    private fun abandonAssistantAudioFocus() {
+        val am = audioManager ?: return
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                activeFocusRequest?.let { am.abandonAudioFocusRequest(it) }
+                activeFocusRequest = null
+            } else {
+                @Suppress("DEPRECATION")
+                am.abandonAudioFocus(null)
+            }
+        }
+    }
+
+    suspend fun importAsset007(
+        requestedVoiceId: String,
+        b64Bytes: ByteArray,
+        ownerKeyOrPassphrase: String,
+        enforceCanonicalAssetHashes: Boolean = true
+    ): Result<Asset007State> = assetManager.importEncryptedAsset(
+        requestedVoiceId = requestedVoiceId,
+        b64Bytes = b64Bytes,
+        ownerKeyOrPassphrase = ownerKeyOrPassphrase,
+        enforceCanonicalAssetHashes = enforceCanonicalAssetHashes
+    )
+
+    suspend fun playAsset007Sample(): Result<Unit> = assetManager.playVerifiedPreview()
+
+    suspend fun deleteAsset007() {
+        stop()
+        assetManager.deleteImportedAsset()
+    }
+
+    private fun stopActiveAudioTrackOnly() {
+        runCatching {
+            activeAudioTrack?.let { tr ->
+                if (tr.playState == AudioTrack.PLAYSTATE_PLAYING) tr.stop()
+                tr.release()
+            }
+        }
+        activeAudioTrack = null
+    }
+
     fun stop() {
-        if (accepted) backend?.stop()
+        generationSeq.incrementAndGet()
+        activeSpeechJob?.cancel()
+        activeSpeechJob = null
+        stopActiveAudioTrackOnly()
+        abandonAssistantAudioFocus()
+        assetManager.stopPlayback()
+        if (legacyBackendAccepted) backend?.stop()
+        voiceKit?.stop()
+        if (_localState.value.speaking) {
+            _localState.value = _localState.value.copy(speaking = false)
+        }
     }
 
     fun shutdown() {
-        if (accepted) backend?.shutdown()
+        stop()
+        if (legacyBackendAccepted) backend?.shutdown()
+        voiceKit?.close()
+        scope.cancel()
     }
 }

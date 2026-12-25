@@ -340,3 +340,12 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Corrected current summary counts: 31 subsystem trees and 81 requirements. Older 78-requirement references are historical and are labelled as such.
 - Recorded an owner-supplied G3 report that its external coding-agent session was blocked before repository inspection, changed 0 files and ran 0 tests. No G3 implementation is claimed.
 - Added official Chaquopy/AGP compatibility and ABI-selection preflight to the Python integration plan. This is research only; no plugin, interpreter, source bridge, ABI filter or app configuration was installed/changed.
+
+
+## 2026-12-25 — Unified VoiceService (`ASSET-007`), centralized voice config, and tracked debug APK release copy
+
+- Restored missing Phase 2 members (`VoiceIntakeSlot`, `asset007State`, `enrollmentState`, `enrollmentManager`, `requestSpeechSynthesis`, `playAsset007Sample`, `importAsset007`, `deleteAsset007`) in `app/src/main/java/com/example/platform/VoiceService.kt` alongside `MainAssistantVoiceBackend` and `ReusableVoiceKit` (`VoiceBackend`), fixing all `:app:compileDebugKotlin` build errors.
+- Added `app/src/main/java/com/example/voice/CentralVoiceConfig.kt` loading `app/src/main/assets/voice/main-assistant/voice-profile.json` (`ASSET-007`, `hi-IN`/`en-IN`/`Hinglish`, `fallbackAllowed = false`), utterance punctuation chunking, and monotonic sequence cancellation with `AudioFocusRequest` + `AudioTrack` WAV playback.
+- Updated `Asset007VoiceManager.kt` to support canonical `J37V1` + AAD envelopes alongside plain AES-GCM test envelopes, updated `JarvisViewModel.speakText` and `AssistantScreen` reply speech controls, and added `CentralVoicePipelineTest.kt`.
+- Verified `:app:testDebugUnitTest` (30/30 PASS), `compile_applet` (PASS), and `:app:assembleDebug` (PASS), and added the debug-signed APK copy to `releases/android/JARVIS-0.1.0-alpha-debug.apk` (`19,720,596` bytes, SHA-256 `5f3f144841c377756453e7f378fa24357e7a66affee6e9048cab0d833167d4d1`) with `.sha256` and `apk_metadata.json`.
+- Real `ASSET-007` neural voice cloning weights, `ASSET-007.ogg.enc.b64`, and physical POCO M6 5G hardware installation/playback remain UNVERIFIED / NOT RUN.

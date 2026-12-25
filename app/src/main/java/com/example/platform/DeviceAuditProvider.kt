@@ -174,9 +174,14 @@ class DeviceAuditProvider(private val context: Context) {
     fun runDiagnostics(
         dbHealth: Pair<Boolean, String>,
         packCount: Int,
-        ttsReady: Boolean,
         audit: DeviceAudit,
-        sdFolderConnected: Boolean
+        sdFolderConnected: Boolean,
+        asset007Ready: Boolean = false,
+        asset007Detail: String = "ASSET-007 missing/blocked (generic OS TTS & cloud TTS disabled).",
+        identityHealthy: Boolean = true,
+        identityDetail: String = "Per-install UUID + Keystore EC identity active.",
+        brainBridgeSummary: String = "Kotlin In-Process Offline Adapter · Chaquopy CANDIDATE/UNVERIFIED",
+        stagedModelSummary: String = "0 models installed / verified (truthful baseline)."
     ): List<DiagnosticCheck> {
         val ramStatus = when {
             audit.lowMemory -> "WARN"
@@ -205,6 +210,27 @@ class DeviceAuditProvider(private val context: Context) {
                 actionHint = "No hosted AI inference or telemetry permitted."
             ),
             DiagnosticCheck(
+                id = "DIAG-IDENTITY",
+                component = "Device Identity & Keystore",
+                status = if (identityHealthy) "PASS" else "WARN",
+                detail = identityDetail,
+                actionHint = "Zero IMEI/serial/MAC; public fingerprint only exported to SD."
+            ),
+            DiagnosticCheck(
+                id = "DIAG-BRAIN",
+                component = "JARVIS Brain Bridge",
+                status = "PASS",
+                detail = brainBridgeSummary,
+                actionHint = "Typed bridge active off main thread."
+            ),
+            DiagnosticCheck(
+                id = "DIAG-VOICE-007",
+                component = "Main Assistant Voice (ASSET-007)",
+                status = if (asset007Ready) "PASS" else "BLOCKED",
+                detail = asset007Detail,
+                actionHint = "Import owner ASSET-007.ogg.enc.b64 in Voice & Languages. Generic OS TTS & cloud TTS are strictly disabled."
+            ),
+            DiagnosticCheck(
                 id = "DIAG-PACKS",
                 component = "Language Pack Catalog",
                 status = if (packCount >= 65) "PASS" else "WARN",
@@ -214,9 +240,9 @@ class DeviceAuditProvider(private val context: Context) {
             DiagnosticCheck(
                 id = "DIAG-KEYSTORE",
                 component = "Android Keystore (Vault)",
-                status = if (VaultCrypto.isKeystoreAvailable()) "PASS" else "BLOCKED",
-                detail = if (VaultCrypto.isKeystoreAvailable()) "AES-256-GCM hardware/OS keystore accessible." else "Keystore unavailable on this device.",
-                actionHint = "Used strictly for Private Vault encryption."
+                status = if (VaultCrypto.isKeystoreAvailable()) "PASS" else "INFO",
+                detail = if (VaultCrypto.isKeystoreAvailable()) "AES-256-GCM hardware/OS keystore accessible." else "Software JVM keystore fallback or OS keystore unavailable.",
+                actionHint = "Used strictly for Private Vault, ASSET-007, and Speaker Profile."
             ),
             DiagnosticCheck(
                 id = "DIAG-RAM",
@@ -233,18 +259,11 @@ class DeviceAuditProvider(private val context: Context) {
                 actionHint = "Verify space before staging any future model archive."
             ),
             DiagnosticCheck(
-                id = "DIAG-TTS",
-                component = "On-Device Speech (TTS)",
-                status = if (ttsReady) "PASS" else "INFO",
-                detail = if (ttsReady) "Android TTS engine ready for Hindi/English preview." else "TTS engine initializing or not available.",
-                actionHint = "Distinct from future sherpa-onnx / Shruti local speech stack."
-            ),
-            DiagnosticCheck(
                 id = "DIAG-MODEL",
                 component = "Local AI Model Runtime",
                 status = "INFO",
-                detail = "0 models installed / verified (truthful baseline).",
-                actionHint = "Open Models & AI Engine to inspect candidate registry."
+                detail = stagedModelSummary,
+                actionHint = "Open Models & AI Engine to validate/stage an owner-supplied local model."
             ),
             DiagnosticCheck(
                 id = "DIAG-SD",

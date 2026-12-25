@@ -108,7 +108,7 @@ fun AssistantScreen(
                         style = MaterialTheme.typography.headlineMedium
                     )
                     Text(
-                        text = "Deterministic offline router · 0 cloud inference",
+                        text = state.brainHealth?.runtimeKind?.label ?: "Deterministic Brain Bridge · 0 cloud",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -118,7 +118,7 @@ fun AssistantScreen(
                         IconButton(onClick = onStopSpeak) {
                             Icon(
                                 imageVector = Icons.Outlined.StopCircle,
-                                contentDescription = "Stop speech",
+                                contentDescription = "Stop ASSET-007 playback",
                                 tint = MaterialTheme.colorScheme.error
                             )
                         }
@@ -171,8 +171,9 @@ fun AssistantScreen(
             items(state.messages, key = { it.id }) { msg ->
                 MessageBubble(
                     message = msg,
-                    ttsReady = state.ttsReady,
-                    onSpeak = { onSpeak(msg.text) }
+                    ttsSpeaking = state.ttsSpeaking,
+                    onSpeak = onSpeak,
+                    onStopSpeak = onStopSpeak
                 )
             }
         }
@@ -243,8 +244,9 @@ fun AssistantScreen(
 @Composable
 private fun MessageBubble(
     message: ChatMessage,
-    ttsReady: Boolean,
-    onSpeak: () -> Unit
+    ttsSpeaking: Boolean,
+    onSpeak: (String) -> Unit,
+    onStopSpeak: () -> Unit
 ) {
     val glass = LocalGlassTokens.current
     val timeText = remember(message.timestamp) {
@@ -276,12 +278,27 @@ private fun MessageBubble(
                         label = message.agentBadge,
                         tone = if (message.isUser) BadgeTone.INFO else BadgeTone.READY
                     )
-                    Text(
-                        text = timeText,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 8.dp)
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = timeText,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 8.dp)
+                        )
+                        if (!message.isUser) {
+                            IconButton(
+                                onClick = {
+                                    if (ttsSpeaking) onStopSpeak() else onSpeak(message.text)
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = if (ttsSpeaking) Icons.Outlined.StopCircle else Icons.AutoMirrored.Outlined.VolumeUp,
+                                    contentDescription = if (ttsSpeaking) "Stop ASSET-007 speech" else "Speak response with ASSET-007",
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                    }
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 BilingualText(
@@ -290,27 +307,11 @@ private fun MessageBubble(
                     color = if (message.isUser) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                 )
                 Spacer(modifier = Modifier.height(6.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "${message.languageDetected} · ${message.sourceNote}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f)
-                    )
-                    if (!message.isUser && ttsReady) {
-                        IconButton(onClick = onSpeak) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Outlined.VolumeUp,
-                                contentDescription = "Speak reply",
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-                }
+                Text(
+                    text = "${message.languageDetected} · ${message.sourceNote}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }
