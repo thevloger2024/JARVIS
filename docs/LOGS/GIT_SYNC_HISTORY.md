@@ -200,3 +200,14 @@ Current documentation-completion sync is recorded after the commit SHA is known 
 - Follow-up branch: fix/llama-cpp-api24-ci-bootstrap-2026-12-25. It carries the corrected SDK setup (skip unavailable default tools package and remove duplicate yes/license pipe) plus the corresponding Phase 1/testing/audit/changelog corrections.
 - No model weights or production runtime were installed. app/, brain/, app Gradle files, manifest, minSdk and INTERNET permission were not changed by the PoC.
 - API24 native build status: NOT VERIFIED. The corrected workflow must complete its NDK/CMake install, configure, compile/link and ELF checks before any pass can be recorded.
+
+
+## 2026-12-25 — PR #13–#15 merge and G2 native build verification chronology
+
+- **PR #13** — offline inference blueprint maintainer review. GitHub reports merged at 2026-12-25T07:26:46Z (12:56:46 IST), merger identity thevloger2024, merge commit `2d0b8b2b442070e31c3b59dfdbce2f6ff8b4e1e9`, head `24491228bf4d47896eb4c1f4edfde1d5770c4d8c`.
+- **PR #14** — isolated llama.cpp API24 / arm64 PoC. GitHub reports merged at 2026-12-25T07:37:52Z (13:07:52 IST), merger identity thevloger2024, merge commit `cfacca44d0712aff29f58e2f09d2bbd6bbe49608`, final merged head `6012338238c5c6ff8f5ef5e0b3272157b36c722d`.
+- **PR #15** — SDK bootstrap corrections. GitHub reports merged at 2026-12-25T07:40:49Z (13:10:49 IST), merger identity thevloger2024, merge commit `48ad1c9131af1ecee7798fdd288d258399dddcc9`, head `a31277e90bb669d3fcbba74d6a55b4317dc6cddf`.
+- CI run `51749129194`, job `159977696303`, on PR #15 head, completed SUCCESS at 2026-12-25T07:43:39Z (13:13:39 IST). CMake API24 arm64 configure, 80/80 Ninja steps, JNI/native link and ELF64/AArch64 verification passed. Shared library SHA-256 `9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386`; evidence artifact ID `17834188810`.
+- The first two workflow failures (runs `51748541845` and `51748711123`) were setup-only and did not reach native compilation; both issues were corrected in PR #15 before the successful run.
+- This confirms G2 compile/link only. G1 transitive SBOM/license, G3/G4 Python bridge, real model inference, device/POCO and full Phase 1 acceptance remain incomplete.
+- Exact actor attribution and times are in [ACTOR_ACTIVITY_LEDGER.md](ACTOR_ACTIVITY_LEDGER.md). GitHub merge identity is recorded as metadata; this history does not infer manual versus automatic merge behavior.
