@@ -473,3 +473,11 @@
 - PR #18 was merged into main as `940c9e49b4428a47aedf8e9308668f1d71c1ca0b` at 2026-12-25T07:50:56Z.
 - GitHub Actions run `51750440959`: PASS; Python 3.12.16 compileall PASS; Voice Kit unittest suite **9/9 PASS**.
 - Scope of PASS is the Python SDK contract suite using a fake provider. No real ASSET-007 synthesis, Kotlin/Android build, playback, device, voice quality, RAM, thermal or battery verification is claimed.
+
+
+## AUDIT-2026-12-25-PIPER-VOICE-BACKEND
+- Repository: `thevloger2024/JARVIS`; feature branch: `feat/universal-local-tts-backend-2026-12-25`; base: main `989f30519d2cdfb1d472f0d06afda84136cf25b0`.
+- Added offline Python Piper CLI adapter, package export, four adapter contract tests, provider contract and setup documentation.
+- Security/rights boundary: no model weights or executable committed; no automatic download/network access; caller must provide local ONNX model/config and only assert rights after independent review. No ASSET-007 likeness claim.
+- Verification at audit time: tests NOT RUN in this GitHub connector session; GitHub Actions pending. Android integration and device synthesis NOT RUN.
+- Rollback: revert this feature branch/PR only; do not reset or force-push main.
