@@ -274,6 +274,12 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Reworked P1 report aggregation so duplicate IDs preserve the worst outcome. P1-T36 now inspects AST imports; P1-T46 reports only the implemented memory-admission boundary; P1-T50 repeats complete deterministic contract flows.
 - Added supplementary Phase 1 regression tests. Execution status is NOT RUN in the GitHub connector environment; no PASS is claimed.
 
+## 2026-12-25 — Reusable AI Voice Kit (JREQ-080)
+
+- Added a language-neutral provider contract plus dependency-free Python and Kotlin SDK facades for AI-generated text-to-speech requests using ASSET-007 by default.
+- Added bounded request/audio validation, exact identity guard, offline-only and speaker-rights gates, status/stop/close lifecycle, and fail-closed unavailable behavior. Added Python contract tests and a GitHub Actions test workflow.
+- Linked the module from README, docs index, voice module, voice subsystem tree, feature registry, requirements and coverage matrix.
+- No trained TTS model/backend, plaintext recording, encrypted private asset or unlock key was added. No voice training/cloning was performed; actual synthesis and rights remain BLOCKED.
 
 ## 2026-12-25 — JarvisMind import fix and local remember/recall
 - Re-exported the JarvisMind components so the package and its test modules import; the existing Brain API is unchanged.
