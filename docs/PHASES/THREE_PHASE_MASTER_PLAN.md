@@ -236,7 +236,7 @@ All tests begin NOT RUN. Each test needs exact command, environment, expected re
 4. Device UUID registry and Android Keystore-backed device key; no IMEI/serial dependency.
 5. One-time owner voice enrollment and encrypted speaker profile; local speaker-identification candidate; separate local ASR and TTS model packs.
 6. Import/restore workflow for approved model, memory and voice profile. Re-check actual device API, ABI, available RAM, internal staging space and card write/read ability.
-7. Build and place the same signed APK in repository release artifacts and card package folder after the Phase 2 gate; a failed build must not create a placeholder APK.
+7. Build only a clearly labelled Phase 2 test/debug APK for installation and workflow verification; do not publish it as the final release or put it in the final release folder. Phase 3 creates the final signed release APK and copies that exact verified artifact to the repository release and SD-card package.
 
 ### Exit gate
 
