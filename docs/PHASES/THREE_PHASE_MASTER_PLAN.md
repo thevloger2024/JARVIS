@@ -411,3 +411,13 @@ The native Android host is **`app/src/main/kotlin/<approved-package>/`**. Kotlin
 Do not put the core JARVIS brain in `toolchains/python/`: that folder is reserved for A-07 coding-language runtime/pack fixtures. The Python interpreter/runtime may be packaged into the APK through the approved build integration, but the brain's editable source remains in `brain/jarvis_brain/` and the app build consumes a versioned, tested package. Model weights and voice model binaries remain external licensed assets stored on the portable SD archive, not in Git.
 
 This placement is a design specification, not a claim that these directories or source modules have already been created.
+
+
+## 18. Phase implementation work packages
+
+Companion documents provide implementation scope, sequencing, safety boundaries, acceptance gates and evidence/reporting requirements for each of the three phases. They do not add phases or replace canonical tests:
+- [Phase 1 — Python Mind + Local AI Engine](PHASE_1_IMPLEMENTATION_WORK_PACKAGE.md)
+- [Phase 2 — Native Android + SD Card + Voice/Device Identity](PHASE_2_IMPLEMENTATION_WORK_PACKAGE.md)
+- [Phase 3 — Full Integration + Cross-Device Verification + Release](PHASE_3_IMPLEMENTATION_WORK_PACKAGE.md)
+
+These are tool-neutral engineering instructions, not Google AI Studio prompts. The existing ON HOLD decision under SRC-053 remains unchanged. Implementation/test states require evidence.
