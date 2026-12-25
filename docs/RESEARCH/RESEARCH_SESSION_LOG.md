@@ -113,3 +113,13 @@ Across the two recorded research groups (RS-20261224-001–003 and RS-20261224-0
 - Findings: llama.cpp/arm64 CPU is a conditional PoC candidate; Chaquopy 17.2 is a compatible documented Python-host candidate; LiteRT-LM remains secondary under the current Kotlin compiler gate; Qwen3-0.6B GGUF is an unapproved candidate only.
 - Added sources SRC-066–SRC-073 and findings F-024–F-027. Updated R-010/R-018; added backlog tasks RQ-018–RQ-020; no runtime/model selection was approved.
 - No model/dependency/binary downloaded, no code/Gradle/manifest changed, no test/build/benchmark executed. All implementation gates remain NOT RUN or BLOCKED. Google AI Studio remains ON HOLD under SRC-053.
+
+
+## RS-20261225-003 — llama.cpp Android API-24 native PoC preparation
+
+- Date: 2026-12-25 (Asia/Kolkata).
+- Repository: thevloger2024/JARVIS only; base main SHA 2d0b8b2b442070e31c3b59dfdbce2f6ff8b4e1e9.
+- Reviewed the current llama.cpp release list and exact b13709 pre-release commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009; inspected its CMake options, Android guide, JNI public header and MIT root license.
+- Pinned Android NDK r30 (30.0.16248370), Android SDK CMake 3.22.1, Ninja, arm64-v8a and android-24 as build-only inputs.
+- Source/license/tool versions are recorded in native/llama_cpp_poc/PINNED_DEPENDENCIES.md and docs/PHASE_1/LLAMA_CPP_API24_POC.md.
+- Exact source configure/build, transitive license/SBOM scan, API24 binary verification and phone/device tests are NOT RUN. No model or weights downloaded; no production dependency approved.
