@@ -104,3 +104,16 @@ Every test record must include exact language/version, pack ID, toolchain, envir
 - Learning: no skill level increase unless exact test and review evidence exists; no cross-language/version transfer.
 
 Every result records pack ID, language/version, tool versions, device/API/ABI, exact command, exit code, evidence URI, timestamp and NOT RUN/BLOCKED/FAIL/PASS state.
+
+
+## Developer Environment and Git workflow tests — JREQ-081 (all NOT RUN)
+
+Use the canonical 36-case inventory in [the Developer Environment + Git plan](../CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md). Minimum test domains:
+- Command parsing: unknown command, separator/pipeline/redirection/substitution rejection, malformed args, path traversal, symlink escape, bounded depth/output and cancellation.
+- Workspace: app-private persistence, file/index/object integrity, SAF import/export, revoked/moved/deleted URI handling and no cross-app access.
+- Git local: known fixtures for status/log/diff/branch/stage/commit; commit only selected paths; no secret staging; exact SHA and recovery.
+- Git remote: unknown remote rejection, fetch non-destructive behavior, dirty-tree pull block, fast-forward-only, divergence/conflict preview, token expiry/revoke, TLS/SSH checks, approved branch push and PR SHA verification.
+- Isolation: no access to Vault/credentials/other MARK repos; source-code worker receives no Git token; network deny except explicitly approved Git adapter; resource caps and process-death recovery.
+- Device: POCO M6 5G plus API/OEM matrix, repository-size latency, RAM/storage/thermal/battery and offline behavior.
+
+A documentation update is not evidence that any test passed. All new tests remain NOT RUN.

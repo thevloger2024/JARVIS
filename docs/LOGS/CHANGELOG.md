@@ -310,3 +310,11 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Recorded PR #18 Voice Kit compileall + 9/9 fake-provider Python contract tests; actual ASSET-007 synthesis and Android playback remain unverified.
 - PR #19 Python test evidence is treated cautiously: local 132/135 test pass counts exist in test history without an exact commit/operator mapping; no run is assigned to PR #19.
 - Opened documentation-only PR #23 to sync the actor ledger, native bridge status, SBOM and append-only records. Phase 1 remains incomplete.
+
+
+
+## 2026-12-25T14:35:18+05:30 — Termux-inspired Developer Environment / JREQ-081 planning
+
+- Added a Termux-inspired, JARVIS-owned Developer Environment + safe Git plan and dedicated system tree; updated requirement, architecture, Code Studio, Git policy, security, network, coverage and research references.
+- Design covers an app-private workspace, typed allowlisted command console, JGit-first/native-Git-secondary evaluation, protected GitHub App auth, Git-only network review and safe fetch/pull/push/PR workflow.
+- No terminal implementation, Git engine, GitHub token, package manager, Termux package, model or runtime was installed. Android manifest/INTERNET permission unchanged. All 36 new acceptance tests remain NOT RUN.

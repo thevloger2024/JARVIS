@@ -60,3 +60,15 @@ Public repository metadata; internal operational metadata; private owner content
 Malicious prompt/document; compromised model output; unauthorized agent/tool call; notification or lock-screen disclosure; token leakage; unsafe dependency/model update; malicious repository change; self-repair escalation; backup/export data exposure; permission revocation during an active task.
 
 Related: [Security plan](../SECURITY/SECURITY_PLAN.md), [Model/data tree](MODEL_DATA_TREE.md), [Network/MCP/tool tree](NETWORK_MCP_TOOL_TREE.md), [Governance tree](PROJECT_GOVERNANCE_ISOLATION_TREE.md).
+
+
+## Developer Environment threat cases — JREQ-081 (PLANNED)
+
+- Shell-command injection through separators, pipes, redirection, substitutions or malformed argument quoting.
+- Workspace escape through traversal, absolute paths, symlinks, provider URI substitution or race conditions.
+- Git remote substitution, credential theft, token leakage through command history/process args/environment/logs/crash dumps, and token replay after expiry/revocation.
+- Unsafe pull/merge overwriting dirty/untracked files, conflict loss, wrong branch push, secret commit and remote-ref mismatch.
+- Isolated worker IPC abuse, process escape, unbounded CPU/RAM/disk/output, incomplete cancellation and operation replay after process death.
+- Malicious repository content attempting prompt injection or permission escalation; treat all repository data and model output as untrusted.
+
+Required controls: typed command allowlist; app-private workspace; GitHub App least privilege; Keystore-protected secret material; short-lived tokens; network allowlist; owner approval; no-force/no-reset policy; immutable redacted audit; adversarial tests. No candidate control is VERIFIED until those tests pass.

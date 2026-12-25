@@ -506,3 +506,14 @@
 - Scope is documentation and test-evidence correction only. No app/brain source, runtime dependency, model weight, voice asset/key, manifest, minSdk, INTERNET permission or other MARK repository changed.
 - Verification: compare at PR creation 17 commits ahead / 0 behind, 13 changed files. No new executable code test was run by this documentation PR.
 - Rollback: revert/close PR #23 only; no force-push, destructive reset or direct main write.
+
+
+
+### Change Audit — CHG-JREQ081-TERMUX-DEVELOPER-ENVIRONMENT-20261225
+
+- **Date/time:** 2026-12-25T14:35:18+05:30 (Asia/Kolkata). Actor: ChatGPT GPT-6 using connected GitHub integration.
+- **Repository:** `thevloger2024/JARVIS` only. Base main SHA: `a11f6bd4b902d993fde172bce9d62116332dd6b8`. Feature branch: `research/termux-style-git-environment-2026-12-25`. First docs commit: `5bf2515bb43dc58ed58e1b09b9678946823324be`.
+- **Scope:** JREQ-081 design-only documentation. Added Termux/Git plan + dedicated tree and aligned requirement register, requirements summary, feature registry, coverage, tree index, docs index, README, architecture, Code Studio plans/specification, tool-feature map, Git policy, security plan, API/network register and source catalog. This commit extends execution/service/network/security/page/action/test trees, research register/session/findings/backlog, decision log and append-only changelog.
+- **Boundary:** No Android source, Python brain, Gradle, manifest, minSdk, INTERNET permission, dependency, toolchain, model, voice, user data or other MARK repository changed. No Termux code or assets copied.
+- **Verification:** Markdown/path/content review is pending final branch verification. No Android build, app tests, Git-engine tests or physical-device tests were run. New DEV-GIT-T01–T36 remain NOT RUN.
+- **Rollback:** revert or close the dedicated documentation PR/branch; no force-push, reset, direct main write or destructive operation.

@@ -61,3 +61,14 @@ A-07 Coding Studio
 ## Runtime truth
 
 Python, QuickJS and SQLite integrations are only candidates. This tree does not mark them installed. Use the Android runtime plan, language bundle matrix and Python integration plan.
+
+
+## Termux-inspired Developer Environment / Git — JREQ-081 (PLANNED)
+
+- Terminal Console is a typed allowlisted action interface, not an unrestricted shell; unknown commands and shell operators are rejected.
+- WorkspaceRepository owns an app-private Git worktree and object database. SAF is limited to explicit import/export and persisted URI grants.
+- GitAdapter (JGit candidate first; pinned native Git secondary) exposes status/log/branch/diff/stage/commit/fetch/pull-preview/push/PR through GitWorkflowCoordinator.
+- GitCredentialBroker supplies the minimum short-lived authorization only to remote transport; coding/runtime processes never receive tokens.
+- Fetch does not modify the worktree. Pull previews divergence and dirty files, defaults to fast-forward-only on a clean tree, and stops for owner choice on conflicts.
+- Remote scope is only the canonical JARVIS repository; no force-push, reset, clean, arbitrary shell, package manager, Vault or other MARK repository.
+- See [Developer Environment / Git tree](DEVELOPER_ENVIRONMENT_GIT_TREE.md) and [implementation plan](../CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md).

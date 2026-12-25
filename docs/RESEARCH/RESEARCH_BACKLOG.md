@@ -46,3 +46,13 @@ Status: OPEN; priority Android-first.
 - CI run 51749129194: **SUCCESS**. Pinned llama.cpp and JNI probe configured and compiled/linked for Android API24 / arm64-v8a.
 - ELF64 / AArch64 readelf verification passed. Temporary output SHA-256: 9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386.
 - RQ-018 remains OPEN / IN PROGRESS until transitive license/SBOM review and the later device/runtime verification are addressed. This build result alone does not approve production selection.
+
+
+
+### RQ-019 — Developer Environment / Git engine selection (OPEN)
+
+- Compare a pinned JGit version with a reproducible native Git build on Android API24+ / actual POCO M6 5G ABI.
+- Record exact license/NOTICE/transitive SBOM, APK size, startup, status/diff time, object integrity, SSH/HTTPS, push pack size, memory/CPU/thermal/battery and repository-size limits.
+- Validate GitHub App narrow repository permissions, short-lived token expiry/refresh/revocation and Git-only network policy.
+- Threat-test typed command parsing, workspace boundaries, isolated worker and secret redaction before enabling any command execution or remote write.
+- Owner approval and INTERNET manifest review required before implementation can enable remote sync. No dependency is approved by this backlog entry.

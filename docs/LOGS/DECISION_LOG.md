@@ -32,3 +32,6 @@
 
 
 - DEC-017 (2026-12-25): Fix the default Main Assistant TTS voice to owner-selected ASSET-007. No Android system/default, hosted or alternate-asset fallback; report unavailable until a compatible local ASSET-007 backend is verified. Keep source audio encrypted and unlock key separately private; confirm speaker rights before any cloning/training. APPROVED AS OWNER REQUIREMENT / ARCHITECTURE; synthesis remains BLOCKED.
+
+
+- DEC-018 (2026-12-25T14:35:18+05:30): Add a Termux-inspired but JARVIS-owned developer environment inside native Code Studio: scoped app-private workspace, typed allowlisted command console, and JARVIS-only Git workflows with explicit preflight, diff, tests and owner approval. Do not embed unrestricted Termux/root/package manager or enable arbitrary shell; no other MARK repository scope. JGit is the first evaluation candidate, not an approved dependency; GitHub App short-lived least-privilege auth and a separately reviewed Git-only network path are required. APPROVED AS OWNER-REQUESTED DESIGN / PLANNED; no terminal/Git implementation or INTERNET manifest change authorized by this record.

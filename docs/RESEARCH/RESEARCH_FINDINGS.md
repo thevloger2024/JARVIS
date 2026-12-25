@@ -91,3 +91,9 @@ Sources SRC-070/071. The current Kotlin guide explicitly says LiteRT-LM Android 
 
 ### F-027 Qwen3-0.6B GGUF — UNAPPROVED MODEL CANDIDATE
 Source SRC-073. The ggml-org conversion card identifies Qwen/Qwen3-0.6B as its source and lists Q4_0 429 MB and Q8_0 805 MB; it displays Apache-2.0. The card's quantization/size listing is not a RAM, latency, Hindi/Hinglish quality or battery benchmark. Exact file revision/SHA and artifact notice chain must be pinned before any owner-approved download. No model downloaded or installed.
+
+
+
+### F-028 Termux-inspired Developer Environment and safe Git workflow — PARTIAL
+
+Sources: SRC-080–SRC-089. A scoped, persistent local workspace and actual Git object/index/ref adapter can improve JARVIS's local coding and Git workflow. A terminal pane alone is not sufficient: push requires authenticated write permission; pull performs fetch plus an integration step and may modify the worktree or conflict. Use a JARVIS-owned typed command facade and app-private Git worktree; SAF is for explicit import/export. Termux's Android/Bionic environment and proot userland should not be mistaken for root or a general Android shell. JGit is the first engine candidate but has feature/performance tradeoffs; native Git is a secondary option. GitHub App least-privilege short-lived credentials are preferred; never paste tokens into terminal input. Do not embed a full Termux distribution or unrestricted package manager in the initial architecture. No implementation, package installation or device test is evidenced.
