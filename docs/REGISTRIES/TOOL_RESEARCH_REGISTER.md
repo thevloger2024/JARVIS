@@ -35,3 +35,13 @@ Every tool research must capture exact queries, URLs, publication/release/versio
 | TR-023 | SQLite / Room local data and SQL sandbox | Disposable SQL database, production-data separation, migrations, query limits, Android API behavior | SEARCH_SNIPPET_ONLY; SRC-052; official page re-open required |
 | TR-024 | Android NDK / CMake toolchain | Host installation, ABI builds, JNI boundaries, native library packaging, license, app size and security | RESEARCHED_FOR_DESIGN; SRC-047; no NDK installed |
 | TR-025 | Google AI Studio eligibility | Official access age, product terms, data handling and alternative tool-neutral build workflow | 18+ restriction verified; SRC-053; no new AI Studio prompt or access instructions |
+
+
+| TR-026 | LiteRT-LM Android runtime | Kotlin API, model format and provenance, CPU/GPU/NPU backend, exact supported models, Android API/ABI, memory, latency, thermal, license and offline behavior | RESEARCHED_CANDIDATE_ONLY; SRC-056/057 |
+| TR-027 | llama.cpp Android runtime | Exact version/commit, GGUF model, Android build/ABI, ContentResolver staging, CPU/GPU kernels, license, resource use and offline tests | RESEARCHED_CANDIDATE_ONLY; SRC-058 |
+| TR-028 | Android SD-card / SAF portable data home | Android API restrictions, OEM picker, persistable URI, eject/full/read-only/corruption, atomic journal/snapshot and restore | RESEARCHED_FOR_DESIGN; SRC-054/055; device test pending |
+| TR-029 | Installation identity / Android Keystore | Resettable UUID, key-pair lifecycle, Keystore invalidation, portable public fingerprint and cross-device restore threat model | RESEARCHED_FOR_DESIGN; SRC-061/062; implementation pending |
+| TR-030 | Local speaker identification / voice profile | sherpa-onnx runtime, exact speaker model, false accept/reject, enrollment, replay risk, profile encryption, consent and cross-device restore | CANDIDATE_ONLY; SRC-060; asset/model not selected |
+| TR-031 | Persistent memory, RAG and LoRA/PEFT learning | Distinguish memory/retrieval/experience ledger from model training; dataset rights, compute, validation and adapter rollback | RESEARCHED_FOR_DESIGN; SRC-063/064 |
+| TR-032 | APK-on-SD and repeat installation workflow | Android package installer, app signature/version/hash, app-private installation, OS permission lifecycle and card release archive | RESEARCH_REQUIRED; Android installer test pending |
+| TR-033 | 4 GB MediaTek local inference profile | Exact SoC/API/ABI/RAM/thermal and CPU/GPU/NPU drivers, model/context RAM, ASR/TTS concurrency and battery | NOT_STARTED; owner handset audit pending |
