@@ -24,7 +24,7 @@ Owner baseline: JARVIS Master Blueprint v1.0 (2026-12-23) plus owner-approved co
 | JREQ-066 | Broad Android API 21–37 compatibility and future-version handling, with POCO M6 5G as the first physical target and capability-gated local AI/OEM behavior | API emulator matrix, POCO audit and physical tests, multi-OEM regression, runtime capability checks and network-blocked local AI tests |
 
 ## Cross-reference
-The detailed 67-row owner register remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Every implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
+The detailed owner-requirement register (81 unique IDs, JREQ-001–JREQ-081) remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Every implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
 
 ## Current truth
 All requirements remain PLANNED unless the registries and test evidence explicitly show otherwise. A document, diagram, mockup or button label does not count as implementation.
@@ -47,7 +47,7 @@ The canonical owner register contains 81 unique requirements, JREQ-001 through J
 
 ## Phase 1 Requirement Status Note — 2026-12-25 (UTC)
 
-All 78 owner requirements (`JREQ-001`–`JREQ-078`) remain preserved without reduction or deletion. Phase 1 (`brain/jarvis_brain/`, 67/67 stdlib contract tests PASS) addresses contract/library foundations only for: `JREQ-001`, `JREQ-004`, `JREQ-005`, `JREQ-013`–`JREQ-018`, `JREQ-021`, `JREQ-026`, `JREQ-027`, `JREQ-029`, `JREQ-038`, `JREQ-045`, `JREQ-049`, `JREQ-050`, `JREQ-068`–`JREQ-070`, `JREQ-076`, `JREQ-077`.
+All 78 owner requirements (`JREQ-001`–`JREQ-078`) remain preserved without reduction or deletion. This is the Phase 1 snapshot recorded before JREQ-079, JREQ-080 and JREQ-081 were appended; it is not the current total. Phase 1 (`brain/jarvis_brain/`, 67/67 stdlib contract tests PASS) addresses contract/library foundations only for: `JREQ-001`, `JREQ-004`, `JREQ-005`, `JREQ-013`–`JREQ-018`, `JREQ-021`, `JREQ-026`, `JREQ-027`, `JREQ-029`, `JREQ-038`, `JREQ-045`, `JREQ-049`, `JREQ-050`, `JREQ-068`–`JREQ-070`, `JREQ-076`, `JREQ-077`.
 
 No requirement is marked `VERIFIED` yet because real local LLM weights, native runtime integration, and physical POCO M6 5G / 4 GB MediaTek device evidence remain `BLOCKED` / `NOT RUN`. See [`PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md`](PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md).
 
