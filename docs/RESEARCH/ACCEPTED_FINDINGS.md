@@ -20,3 +20,6 @@ Search-only snippet evidence is not equivalent to opening a primary source. See 
 | FIND-011 | sherpa-onnx documents local ASR/TTS/VAD/speaker identification and Android support | SRC-060 | Speech runtime candidate; separate exact model and license review | Project docs opened; no model artifact/device benchmark |
 | FIND-012 | LoRA/PEFT reduces trainable parameter count but still requires training data, compute, memory and evaluation | SRC-063/064 | Memory/verified experience first; no automatic private-data model training on phone | Documentation opened; no training pipeline |
 | FIND-013 | A 4 GB RAM / MediaTek profile must be measured per exact SoC and backend | SRC-057/059 | CPU-first, runtime capability checks and physical tests; SD does not increase RAM | Reference specs and general runtime docs only; owner device not audited |
+
+
+| FIND-014 | External retrieval memory can complement fixed model parameters and can be revised separately from model weights | SRC-065 | JARVIS first learns from reviewed, source-linked memory and tested experience records; weight training remains separate | Research reference; implementation pending |
