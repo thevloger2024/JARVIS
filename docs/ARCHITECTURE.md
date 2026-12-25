@@ -61,3 +61,16 @@ Tool flow: UI action → typed request → workspace and pack validation → own
 The runtime registry must distinguish source-only, parse/format/static-analysis, build-host, interpreter, compiler, transpiler and query-engine capability. The first Android interpreter candidate is Python via Chaquopy 17.2.0 / Python 3.13, packaged into the APK at build time. JavaScript/QuickJS and disposable SQL are separate spikes. C/C++ NDK builds are for JARVIS-owned native libraries at developer build time, not arbitrary phone compilation.
 
 All catalog packs remain L0 until exact tool/version/license/API/ABI, package, sandbox, security and language test evidence exists. The machine-readable catalog is toolchains/catalog/language-packs.json. POCO M6 5G is the first physical-device validation target.
+
+
+## Python Mind + local inference engine + portable Android host (JREQ-068–JREQ-078) — PLANNED
+
+- Python owns the project brain/orchestration: language routing, context assembly, intent/task planning, policy checks, typed tool broker, memory retrieval, output validation, learning ledger and diagnostics.
+- The LLM's learned weights and tokenizer are separate model artifacts; a native local inference runtime performs tensor/token calculations and manages context/KV cache, load/unload, cancellation and backend selection.
+- Kotlin/Jetpack Compose owns Android UI, lifecycle, SAF, audio, permissions, Keystore, notifications, scheduling and device adapters. The Python brain uses a narrow bridge to Android/native inference interfaces; it does not receive arbitrary shell, credential, Vault or unrestricted filesystem access.
+- LiteRT-LM Android Kotlin API and llama.cpp Android are runtime candidates only. A controlled CPU-first comparison and physical target benchmark decide the primary runtime. GPU/NPU use is not inferred from chipset brand or a framework matrix.
+- The SD card is the portable home for the model archive and durable exportable memory/voice/device/profile snapshots. An internal transactional working cache may exist only for active sessions and must display unsynced status if the card is absent. SAF root restrictions, card ejection, private model staging and uninstall behavior are explicit design cases.
+- Each app installation receives a random JARVIS UUID and Keystore-scoped key. The portable registry stores public metadata/fingerprint, never private keys or IMEI/serial. A second phone is a new installation until explicitly restored/trusted.
+- Owner voice enrollment is explicit and one-time by default; store an encrypted speaker template, not raw audio. Voice identification is not authentication for sensitive actions. Keep manual fallback and user-controlled re-enrollment.
+- Usage-based improvement means approved memory and verified experience records first. It is not automatic model-weight training. LoRA/PEFT remains a separately researched, reversible offline option.
+- The exact three phase structure and at least 50 tests per phase are canonical in [the Three-Phase Master Plan](PHASES/THREE_PHASE_MASTER_PLAN.md). Current state remains PLANNED; no app/engine/model/APK test has passed.
