@@ -437,3 +437,9 @@
 - Boundaries: no model, runtime or dependency added; no workflow file changed. Remembered text is stored unencrypted and is not screened for secrets.
 - Open: `Brain` and `JarvisMind` remain two parallel designs. No merge to main.
 - Follow-up: memory forget intent, readable tool replies, help list updated (`broker.py`).
+
+### Verification Addendum — CHG-VOICE-KIT-JREQ-080-20261225
+
+- PR #18 was merged into main as `940c9e49b4428a47aedf8e9308668f1d71c1ca0b` at 2026-12-25T07:50:56Z.
+- GitHub Actions run `51750440959`: PASS; Python 3.12.16 compileall PASS; Voice Kit unittest suite **9/9 PASS**.
+- Scope of PASS is the Python SDK contract suite using a fake provider. No real ASSET-007 synthesis, Kotlin/Android build, playback, device, voice quality, RAM, thermal or battery verification is claimed.
