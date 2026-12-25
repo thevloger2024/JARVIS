@@ -149,3 +149,7 @@ All documents are planning, research, governance or operational records unless t
 - [Canonical three-phase master plan and 150 tests](PHASES/THREE_PHASE_MASTER_PLAN.md)
 
 These are tool-neutral instructions, not Google AI Studio prompts. Google AI Studio remains ON HOLD under SRC-053.
+
+## 2026-12-25 12:27 IST — Phase 1 Python brain
+- [Phase 1 test evidence](TESTING/PHASE_1_TEST_EVIDENCE.md)
+- [Brain README](../brain/README.md)
