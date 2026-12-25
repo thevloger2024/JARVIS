@@ -400,3 +400,14 @@ A test can be PASS, FAIL, BLOCKED or NOT RUN. No test suite may claim “zero er
 | Portable encryption key flow | Not selected | Security review and owner-controlled restore design; never export Keystore private key |
 
 This document does not choose an SD size, cut model scope, select an unverified model, generate an AI Studio prompt, claim code exists or claim any of the 150 test cases has been executed.
+
+
+## 17. Canonical source-code placement
+
+The Python brain source of truth is **`brain/jarvis_brain/`** in this JARVIS repository. Its module boundaries are input, language, context, planning, policy, model adapter interfaces, typed tools, memory, verified learning, output and diagnostics. Phase 1 tests live under `brain/tests/`.
+
+The native Android host is **`app/src/main/kotlin/<approved-package>/`**. Kotlin owns OS lifecycle, UI, SAF, audio, Keystore, notifications and platform adapters. The Android app's `ai/runtime/` package hosts the selected local inference adapter and its bridge to the Python mind.
+
+Do not put the core JARVIS brain in `toolchains/python/`: that folder is reserved for A-07 coding-language runtime/pack fixtures. The Python interpreter/runtime may be packaged into the APK through the approved build integration, but the brain's editable source remains in `brain/jarvis_brain/` and the app build consumes a versioned, tested package. Model weights and voice model binaries remain external licensed assets stored on the portable SD archive, not in Git.
+
+This placement is a design specification, not a claim that these directories or source modules have already been created.
