@@ -219,3 +219,16 @@
 - Google AI Studio prompts/use are on hold due official 18+ eligibility (SRC-053); a tool-neutral native Android implementation contract replaces access-specific instructions.
 - Validation at this stage: blobs created but commit, PR and post-commit recursive-tree/index/link validation pending. No Android app tests or device tests were run.
 - No other MARK repository was accessed or modified. No main write, force-push or reset.
+
+
+## CHANGE-AUDIT-2026-12-25-013 — Three-phase AI brain / SD / voice planning update
+
+- Repository: thevloger2024/JARVIS only.
+- Feature branch: plan/three-phase-engine-sd-card-voice-2026-12-25.
+- Base: main at 51d8aeb788ce85bb493744ac7aedd793e8349cbb; main was not modified directly.
+- Scope: exactly three phases; Python brain vs local inference engine vs Kotlin Android host; 4 GB MediaTek resource plan; SAF/removable storage; portable memory/model archive; APK copy/install; installation UUID/Keystore identity; voice enrollment and asset intake; memory/retrieval vs LoRA training; 50+ tests per phase.
+- Added: docs/PHASES/THREE_PHASE_MASTER_PLAN.md, docs/RESEARCH/ON_DEVICE_AI_ENGINE_SD_CARD_VOICE_RESEARCH.md, docs/TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md.
+- Updated: MASTER_PLAN, ARCHITECTURE, Android master/acceptance plans, README, documentation index, AI-agent route, subsystem tree index, system coverage matrix, owner requirements, requirements summary, model/tool/permission registries, source catalog, research register/findings/accepted findings/session/artifact index, voice/memory/database/permission plans.
+- New owner requirement range: JREQ-068–JREQ-078. New dedicated subsystem tree count: 30. Requirements target count: 78.
+- No code, dependency, model, APK, private voice sample, credentials or runtime binary added. No other MARK repository was read or modified for implementation reuse.
+- Exact file-level GitHub commit SHAs are in the feature-branch history; final PR head will be recorded after structural validation.
