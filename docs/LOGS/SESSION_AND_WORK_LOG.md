@@ -313,3 +313,13 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - PR #19 Mind exports/memory changed Python files; no CI run was found for its exact head. Repo test log records 132/135 local Python pass counts without exact commit/operator attribution; ledger records that distinction rather than assigning it.
 - Updated actor ledger, native PoC report/bridge/architecture/work-package and operational test/audit/changelog/SBOM/tool/Git-sync records. All earlier PR17–22 implementation changes are preserved.
 - No model download, no app Gradle/manifest/minSdk/INTERNET permission change, no production runtime approval and no other-MARK repository operation.
+
+
+## SESSION-2026-12-25-014 — PR17–22 activity and evidence synchronization
+
+- Repository: thevloger2024/JARVIS only; base main `989f30519d2cdfb1d472f0d06afda84136cf25b0`.
+- Verified PR metadata/merge identities for PRs #17–#22, plus run 51750341580 (expanded JNI API24/arm64 compile/export pass) and run 51750440959 (Voice Kit Python 9/9 fake-provider contract pass).
+- Reconciled actor ledger with exact UTC/IST conversion, branch/head/merge SHAs and tool/model attribution uncertainty. PR #19 local Python test counts are not assigned to its head because commit/operator evidence is absent.
+- Updated native bridge/PoC, Phase 1 work package/architecture audit, testing history, tool registries, dependency SBOM and append-only logs.
+- Opened draft PR #23, branch `docs/activity-ledger-pr17-22-native-ci-voice-evidence-2026-12-25`, opening head `8cdd15d60d3a7db9493fc378db6a71b478da6049`, compare 17 ahead / 0 behind / 13 files.
+- This is docs-only. No app or brain implementation changed in this PR; no model, voice key, cloud route or permission was added. Other MARK repos untouched.
