@@ -383,3 +383,11 @@ Result: documentation baseline only; implementation unstarted.
 - Job `python-contract-tests`: SUCCESS.
 - Python: CPython 3.12.16. `compileall`: PASS. `python -m unittest discover -s voice-kit/python/tests -v`: **9/9 PASS**.
 - This confirms the Python SDK contract/policy tests using a fake provider only. It does not prove ASSET-007 waveform generation, cloning permission, Kotlin compilation, Android packaging, offline device playback or performance. Those remain NOT RUN/BLOCKED.
+
+
+## TEST-2026-12-25-PIPER-ADAPTER
+- Added four unittest cases covering missing model readiness, rights fail-closed behavior, language/model mismatch and unsupported pitch.
+- Expected command: `cd voice-kit/python && python -m compileall -q jarvis_voice tests && python -m unittest discover -s tests -v`.
+- Execution environment in this connector session: no repository checkout or Python test runner available. Result: NOT RUN; no PASS claimed.
+- Not covered yet: actual Piper executable/model inference, Hindi/English speech quality, WAV playback, cancellation on device, Android runtime, offline network audit, target-phone RAM/thermal/battery.
+- CI status: pending retrieval after branch push.
