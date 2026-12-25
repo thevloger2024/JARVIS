@@ -29,3 +29,19 @@ Do not create a release, APK, tag or production deployment before the gates are 
 - [ ] Clean Android build and lint/unit/UI/integration evidence is recorded from the exported/synced source.
 - [ ] AI Studio emulator evidence is separated from actual target-device evidence.
 - [ ] Signing keys and Play publishing credentials remain outside Git; no public release without owner approval.
+
+
+## SD-card APK and portable archive release checks — PLANNED (2026-12-25)
+
+- [ ] Final signed release APK is produced from a clean, reproducible JARVIS-only source checkout after all three phase gates.
+- [ ] APK version name, version code, package ID, signing certificate fingerprint and SHA-256 are recorded.
+- [ ] Same verified APK bytes are copied to repository release artifacts and JARVIS_CARD/packages/apk/.
+- [ ] SD card manifest records app compatibility, artifact version, byte size and hash; card copy hash matches release APK.
+- [ ] The install flow launches Android's system package installer; no silent install or claim of running the installed app entirely from the SD card.
+- [ ] Exact target device API/ABI, RAM, storage, SoC, permissions and OEM build are recorded.
+- [ ] SD total/free capacity, filesystem, read/write speed, health, ejection/read-only/full/corrupt handling and restore are tested.
+- [ ] Model/voice packages are included only when their redistribution licenses allow it; otherwise user-selected source import instructions are recorded.
+- [ ] Memory snapshots and speaker profile remain encrypted; no raw voice enrollment recording or Keystore private key is shipped.
+- [ ] Second-phone restore creates a new installation UUID, keeps private keys device-local and requires explicit owner trust/unlock.
+- [ ] Test/debug APKs are clearly labelled and kept separate from final release artifacts.
+- [ ] 150 distinct phase tests and required stress cycles have evidence; no NOT RUN test is treated as PASS.
