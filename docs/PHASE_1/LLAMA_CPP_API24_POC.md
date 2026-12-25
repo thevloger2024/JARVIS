@@ -59,3 +59,11 @@ See [PINNED_DEPENDENCIES.md](../../native/llama_cpp_poc/PINNED_DEPENDENCIES.md) 
 - GitHub Actions workflow run: pending PR creation.
 - Android emulator/device install, model load, inference and benchmark: NOT RUN.
 - Existing 67/67 Python contract test result is historical evidence only and was not rerun here.
+
+
+## CI setup correction — 2026-12-25
+
+- First PR run: GitHub Actions run 51748541845 for PR #14 failed during the Android SDK setup action because its default configuration attempted to install the removed SDK package named tools.
+- The failure happened before NDK/CMake installation and before CMake configure or native compilation. It is not evidence that llama.cpp fails at Android API24.
+- Corrective change: explicitly set the setup action's packages input to an empty string so only the command-line tools are bootstrapped; the workflow then installs the exact NDK/CMake packages itself.
+- Follow-up PR workflow run after this correction: pending. G2 remains NOT VERIFIED until the configure/build/ELF steps complete.
