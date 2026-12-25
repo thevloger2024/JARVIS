@@ -26,6 +26,8 @@ jobs:
 
       - name: Set up Android SDK command-line tools
         uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
       - name: Install pinned NDK and CMake
         shell: bash
