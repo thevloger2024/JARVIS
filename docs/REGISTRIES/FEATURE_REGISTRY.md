@@ -27,7 +27,7 @@ All capabilities are PLANNED until code and tests prove otherwise.
 | Coding Experience | Local per-language/version evidence ledger and approved retrieval learning | Repeated verified tasks, source provenance, privacy and no unapproved model training |
 
 
-| Android app / AI Studio workflow | Native Kotlin/Jetpack Compose app, phased AI Studio generation, local-first data/AI, permission-aware services and reviewed GitHub branch delivery | Clean build, source/diff review, no-cloud network test, P1–P10 acceptance matrix and actual-device evidence |
+| Android app / tool-neutral native workflow | Native Kotlin/Jetpack Compose app, local-first data/AI, permission-aware services and reviewed JARVIS feature-branch delivery; Google AI Studio prompt/use remains ON HOLD under SRC-053 | Clean build, source/diff review, no-cloud network test, exactly three-phase acceptance matrix and actual-device evidence |
 
 
 ## Android Coding Studio / execution adapters — JREQ-067
