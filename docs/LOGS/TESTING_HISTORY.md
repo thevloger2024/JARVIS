@@ -427,3 +427,9 @@ Result: documentation baseline only; implementation unstarted.
 - Expected command: `cd voice-kit/python && python -m compileall -q jarvis_voice tests && python -m unittest discover -s tests -v`.
 - Execution environment in this connector session: no repository checkout or Python test runner available. Result: NOT RUN; no PASS claimed.
 - Not covered yet: actual Piper executable/model inference, Hindi/English speech quality, WAV playback, cancellation on device, Android runtime, offline network audit, target-phone RAM/thermal/battery.
+
+
+## VOICE-PIPER-CI-001 — 2026-12-25
+- GitHub Actions run `51753241949`: SUCCESS; job `python-contract-tests` completed successfully on the feature branch.
+- Tested head at run time: `5d0cb227deaad3a7e98b67db082e3c8bbf059aad`; Python 3.12; compileall and the complete then-current Voice Kit unittest discovery command passed (the 9 existing SDK tests plus 4 Piper adapter tests).
+- The Hindi model installer and subsequent documentation/log updates were added after this run. Those later changes were not covered by run `51753241949`; installer execution, network download/checksum verification, ONNX load, real Piper synthesis, Android integration and phone playback remain NOT RUN.
