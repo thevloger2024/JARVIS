@@ -74,3 +74,7 @@ Source SRC-062 (search-result evidence; page open unavailable during this sessio
 Sources SRC-063/064. LoRA trains smaller update matrices while freezing the base model weights and may reduce the trainable parameter count; PEFT is not automatically memory-free. Training still requires datasets, compute, memory, evaluation, artifact versioning and rollback. Not a continuous 4 GB phone training plan.
 
 All findings are planning/research only. No model, Python runtime, speaker profile, voice asset, APK or app source has been downloaded, installed, built or tested as part of this finding set.
+
+
+### F-023 Retrieval-augmented generation and external memory — ARCHITECTURE_REFERENCE
+Source SRC-065. The NeurIPS 2020 RAG paper describes combining parametric model memory with an explicit non-parametric retrieval store. JARVIS can improve recall and user-specific usefulness by retrieving approved external memory without changing base model weights. This supports a memory-first baseline, but does not by itself provide verified lifelong learning or correctness guarantees. No embedding model/vector database is selected.
