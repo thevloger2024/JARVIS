@@ -5,7 +5,7 @@ A provider-neutral SDK layer that lets AI apps turn generated text into speech t
 ## Included
 - Language-neutral provider contract: [PROVIDER_CONTRACT.md](PROVIDER_CONTRACT.md)
 - Python SDK under `python/jarvis_voice/` (Python 3.11+, no runtime dependencies for the SDK)
-- Offline Piper CLI adapter for owner-installed Hindi or Indian-English ONNX voice models
+- Offline Piper CLI adapter with a Hindi starter model; custom en-IN models may be supplied separately if licensed and compatible
 - Verified Hindi Piper Rohan medium model installer (model files stay outside Git)
 - Python contract and Piper adapter tests under `python/tests/`
 - Kotlin/Android facade: `app/src/main/java/com/example/voice/sdk/ReusableVoiceKit.kt`
@@ -42,7 +42,7 @@ audio = voice.synthesize(VoiceRequest(
 # Play audio.data as audio/wav in the host application's audio player.
 ```
 
-Piper must be installed separately on the host. Use a separate backend and voice ID for an English model. `auto` selects Hindi for Devanagari text and Indian English otherwise; `hinglish` routes to the configured model language and does not translate text. Pitch adjustment is unsupported. The adapter does not download models during synthesis or call a hosted service.
+Piper must be installed separately on the host. A custom `en-IN` model may be supplied to a separate backend only if you obtain a compatible model and verify its license; this repository does not provide an Indian-English model. `auto` selects Hindi for Devanagari text and Indian English otherwise; `hinglish` routes to the configured model language and does not translate text. Pitch adjustment is unsupported. The adapter does not download models during synthesis or call a hosted service.
 
 Run tests: `cd voice-kit/python && python -m unittest discover -s tests -v`.
 
