@@ -419,3 +419,13 @@
 - Security/truth boundary: no model/runtime/dependency installed, no hosted inference, no credential or private user data added. JSON memory remains unencrypted. Worker timeouts cannot forcibly terminate non-cooperative Python code.
 - Verification: GitHub contents writes succeeded. Python test/build/lint execution NOT RUN in this connector environment. No CI result is claimed.
 - No main merge, force-push, reset, release or changes to any other MARK repository.
+
+### Change Audit — CHG-VOICE-KIT-JREQ-080-20261225
+
+- Date: 2026-12-25 (Asia/Kolkata). Repository: `thevloger2024/JARVIS` only. Branch: `feat/reusable-voice-kit-clean-2026-12-25`.
+- Requirement: JREQ-080, linked to JREQ-075/JREQ-079.
+- Added: `voice-kit/README.md`, provider contract, Python package/SDK/tests, Kotlin `ReusableVoiceKit.kt`, test workflow and `docs/VOICE/UNIVERSAL_VOICE_MODULE.md`.
+- Updated: README, docs index/requirements, owner requirement register, system coverage matrix, feature registry, Main Assistant voice module, voice subsystem tree and append-only logs.
+- Safety: no voice recording, encrypted reference, unlock key, trained model, weights, cloud API or runtime dependency added. No speaker likeness training/cloning performed. Existing ASSET-007-only Main Assistant gate and no-fallback behavior preserved.
+- Verification: local Python compile and 9/9 contract tests PASS using a fake provider only. GitHub Actions, Kotlin/Android compile, real synthesis, offline-device and target-device tests NOT RUN at audit time.
+- Rollback: revert this feature branch/PR only; do not reset or force-push main.
