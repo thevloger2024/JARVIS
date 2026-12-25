@@ -200,3 +200,13 @@ Current documentation-completion sync is recorded after the commit SHA is known 
 - Follow-up branch: fix/llama-cpp-api24-ci-bootstrap-2026-12-25. It carries the corrected SDK setup (skip unavailable default tools package and remove duplicate yes/license pipe) plus the corresponding Phase 1/testing/audit/changelog corrections.
 - No model weights or production runtime were installed. app/, brain/, app Gradle files, manifest, minSdk and INTERNET permission were not changed by the PoC.
 - API24 native build status: NOT VERIFIED. The corrected workflow must complete its NDK/CMake install, configure, compile/link and ELF checks before any pass can be recorded.
+
+## 2026-12-25 — Reusable AI Voice Kit PR #18 merged
+
+- Repository: `thevloger2024/JARVIS` only.
+- PR: [#18 — feat(voice): add reusable ASSET-007 AI Voice Kit SDK](https://github.com/thevloger2024/JARVIS/pull/18).
+- Source branch: `feat/reusable-voice-kit-asset007-2026-12-25`.
+- Merge commit: `940c9e49b4428a47aedf8e9308668f1d71c1ca0b`; merged at 2026-12-25T07:50:56Z.
+- Result: MERGED into main. 22 files changed, 462 additions, 0 deletions.
+- CI: Voice Kit workflow run `51750440959` SUCCESS; Python compile PASS; 9/9 contract tests PASS.
+- No voice model, private audio/key, cloud TTS or other-MARK repository was added/modified. Real ASSET-007 synthesis remains blocked pending a permitted local provider and target-device tests.
