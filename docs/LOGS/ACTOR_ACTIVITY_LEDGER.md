@@ -14,6 +14,7 @@
 | ACT-CI | GitHub Actions hosted runner / workflow | Executed the pinned Android SDK, NDK, CMake, Ninja, JNI compile/link and ELF verification workflow; generated the evidence artifact. |
 | ACT-UPSTREAM | Upstream project/tool maintainers and Android SDK publishers | Supplied the pinned llama.cpp source/API/license and Android NDK/CMake packages. They did not author JARVIS-specific code or logs. |
 | ACT-PR16 | PR #16 GitHub author identity `thevloger2024` | PR author/commit metadata identifies this GitHub account. The PR description names code/doc changes, but does not identify the actual coding model or tool; do not guess it. |
+| ACT-CONTRIBUTOR | GitHub identity `kgsvideo2025-star` | PR/commit/merge metadata identifies this GitHub account for several later JARVIS contributions. The coding model/tool and human operator are not independently established by metadata; do not infer them. |
 
 ## Chronology
 
@@ -57,3 +58,36 @@
 ## Maintenance rule
 
 Append a new row whenever the owner, a research/coding agent, the assistant, an upstream publisher, CI, or a GitHub account performs a materially relevant action. Preserve source links, SHA/PR/run IDs, UTC timestamps and IST conversion. Never overwrite historical failures; append the fix and the superseding result. Never infer a human actor solely from a machine-generated commit field.
+
+
+## Chronology addendum — PR #17–#22 and later CI evidence (append-only)
+
+| Date/time (UTC) | Date/time (IST) | Actor | Action / output | Evidence / attribution |
+|---|---|---|---|---|
+| 2026-12-25T07:49:12Z | 2026-12-25 13:19:12 IST | ACT-CONTRIBUTOR | Opened PR #17, **Feat/native llama inference engine 2026 12 25**. It added native GGUF load/generate/cancel/unload JNI source, a Kotlin reference wrapper outside app/src, bridge documentation and build-symbol checks. The PR body remained an unfilled template; implementation attribution beyond GitHub author identity is unknown. | [PR #17](https://github.com/thevloger2024/JARVIS/pull/17); branch `feat/native-llama-inference-engine-2026-12-25`; head `a5ee31c77146bdf45b04c4cd6ff522e7871f5629`; base `39ccaec0340e3786c4502cd01d589f61412d3ee3`. |
+| 2026-12-25T07:49:58Z | 2026-12-25 13:19:58 IST | ACT-CONTRIBUTOR | Opened PR #18, **feat(voice): add reusable ASSET-007 AI Voice Kit SDK**. It added provider-neutral contracts, Python and Kotlin SDK facades, offline/identity/rights gates and test workflow. The PR explicitly said no trained TTS backend was bundled. | [PR #18](https://github.com/thevloger2024/JARVIS/pull/18); branch `feat/reusable-voice-kit-asset007-2026-12-25`; head `2717fd5d863f4c4ffb87acd2e4cb977c3bfd2dff`. |
+| 2026-12-25T07:50:07Z | 2026-12-25 13:20:07 IST | ACT-CI | Started expanded native JNI build workflow for PR #17. | Run `51750341580`; head `a5ee31c77146bdf45b04c4cd6ff522e7871f5629`. |
+| 2026-12-25T07:50:10Z | 2026-12-25 13:20:10 IST | ACT-CONTRIBUTOR (GitHub merge metadata) | PR #17 recorded merged. | `merged_by.login=kgsvideo2025-star`; merge commit `a7d413fd0c151d26e888257d47a38173dd5d8593`. |
+| 2026-12-25T07:50:52Z | 2026-12-25 13:20:52 IST | ACT-CI | Started Python Voice Kit contract workflow for PR #18. | Run `51750440959`; head `2717fd5d863f4c4ffb87acd2e4cb977c3bfd2dff`. |
+| 2026-12-25T07:50:56Z | 2026-12-25 13:20:56 IST | ACT-CONTRIBUTOR (GitHub merge metadata) | PR #18 recorded merged. | `merged_by.login=kgsvideo2025-star`; merge commit `940c9e49b4428a47aedf8e9308668f1d71c1ca0b`. |
+| 2026-12-25T07:51:05Z | 2026-12-25 13:21:05 IST | ACT-CI | Voice Kit Python workflow completed SUCCESS; CPython 3.12.16 compileall passed and 9/9 fake-provider contract tests passed. This is not a real ASSET-007 synthesis test. | Run `51750440959`; job `159981872713`; no audio/model/backend or Android device test. |
+| 2026-12-25T07:51:23Z | 2026-12-25 13:21:23 IST | ACT-CONTRIBUTOR | Opened PR #19, **Fix/mind exports and memory**. It changed JarvisMind exports/flow, planner/tool broker, and tests for exports, memory and tool contracts. The PR description did not supply a test/CI report. | [PR #19](https://github.com/thevloger2024/JARVIS/pull/19); branch `fix/mind-exports-and-memory`; head `90dd66829282bc0810c68678637f8e1b8b39ff00`. |
+| 2026-12-25T07:51:34Z | 2026-12-25 13:21:34 IST | ACT-CONTRIBUTOR (GitHub merge metadata) | PR #19 recorded merged. | `merged_by.login=kgsvideo2025-star`; merge commit `dfb1e0d4d49433f3b09dd5cefa2ca00a4088cd20`. No matching Actions run for its head was returned when checked; no test PASS is attributed. |
+| 2026-12-25T07:51:48Z | 2026-12-25 13:21:48 IST | ACT-OWNER | Opened PR #20, activity-ledger/G2 evidence documentation sync. | [PR #20](https://github.com/thevloger2024/JARVIS/pull/20); branch `docs/phase1-native-poc-ci-evidence-activity-ledger-2026-12-25`. |
+| 2026-12-25T07:52:42Z | 2026-12-25 13:22:42 IST | ACT-CONTRIBUTOR | Committed voice merge/CI log synchronization directly to the JARVIS default branch history. | Commit `fc734c49ab3351ae70912c5bc1e2779136018a5e`; title `log(voice): append verified PR merge and CI result`; GitHub author metadata `kgsvideo2025-star`. |
+| 2026-12-25T07:53:07Z | 2026-12-25 13:23:07 IST | ACT-CI | Expanded native JNI source build completed SUCCESS. CMake configure, native compile/link, ELF64/AArch64 verification and all four exported JNI symbol checks (nativeLoad/nativeGenerate/nativeCancel/nativeUnload) passed. | [Run #51750341580](https://github.com/thevloger2024/JARVIS/actions/runs/51750341580); job `159981564728`; head `a5ee31c77146bdf45b04c4cd6ff522e7871f5629`; native library SHA-256 `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`; artifact `17834667204`; ZIP digest `4a431a3a60e5906a30351602414883e5d1ae41d0be4a8d79ced76498fc99962c`. |
+| 2026-12-25T07:53:10Z | 2026-12-25 13:23:10 IST | ACT-OWNER (GitHub merge metadata) | PR #20 recorded merged. | `merged_by.login=thevloger2024`; merge commit `1b5bd615eafa2b03931f56b31314146cc5da258e`. |
+| 2026-12-25T07:53:38Z | 2026-12-25 13:23:38 IST | ACT-OWNER | Opened PR #21, follow-up activity ledger/G2 evidence reconciliation based on the latest main. | [PR #21](https://github.com/thevloger2024/JARVIS/pull/21); branch `docs/jarvis-activity-ledger-g2-evidence-2026-12-25`. |
+| 2026-12-25T07:54:09Z | 2026-12-25 13:24:09 IST | ACT-CONTRIBUTOR | Opened PR #22, Voice Kit documentation cleanup and test/audit/changelog sync. | [PR #22](https://github.com/thevloger2024/JARVIS/pull/22); branch `feat/reusable-voice-kit-clean-2026-12-25`; head `56a98398808da277dcdbe46fd6011f4dac29a70e`. |
+| 2026-12-25T07:54:42Z | 2026-12-25 13:24:42 IST | ACT-CONTRIBUTOR (GitHub merge metadata) | PR #22 recorded merged. | `merged_by.login=kgsvideo2025-star`; merge commit `090ffd74053ef4b3431bb48a78c4f8eb6d4b217e`. |
+| 2026-12-25T07:55:59Z | 2026-12-25 13:25:59 IST | ACT-CONTRIBUTOR (GitHub merge metadata) | PR #21 recorded merged after main had advanced through PR #22. | PR author `thevloger2025`; merger `kgsvideo2025-star`; base `090ffd74053ef4b3431bb48a78c4f8eb6d4b217e`; head `027ce6c75cd997253d770d5e491cf0ecab54c8b4`; merge commit `989f30519d2cdfb1d472f0d06afda84136cf25b0`. |
+| 2026-12-25T07:55:59Z | 2026-12-25 13:25:59 IST | ACT-GPT / documentation continuation | Re-read latest main after PR #21 merge and opened a fresh documentation evidence branch from main `989f30519d2cdfb1d472f0d06afda84136cf25b0`. | Branch `docs/activity-ledger-pr17-22-native-ci-voice-evidence-2026-12-25`; exact later commit/PR recorded after creation. |
+
+## Additional native/voice verification and attribution boundaries
+
+- PR #17 was authored/merged under GitHub identity `kgsvideo2025-star`. Its PR description was an unfilled template; the coding model/tool is unknown and is not attributed. The actual CI run proves native compile/link and symbol exports only.
+- Expanded JNI run #51750341580: Android API24 / arm64-v8a; ELF64/AArch64; nativeLoad/nativeGenerate/nativeCancel/nativeUnload exported. It does **not** prove an Android app package, JNI class load at runtime, model load, generated response, tokenizer/chat-template quality, Hindi/Hinglish quality, or POCO handset performance.
+- PR #18 Voice Kit run #51750440959: CPython 3.12.16, compileall and 9/9 fake-provider contract tests PASS. No trained TTS model/provider or actual ASSET-007 audio synthesis is present.
+- PR #19's coding tool/model is not established from metadata. No matching Actions run was returned for its head when checked; its tests are not counted as PASS.
+- PR #22 modified Voice Kit changelog/audit/testing history; no new model/backend or synthesis proof was asserted.
+- No other MARK repository was changed. JARVIS still has exactly three phases, 78 owner requirements and 150 canonical planned tests; none was renumbered here.
