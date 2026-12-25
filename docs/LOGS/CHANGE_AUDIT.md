@@ -554,3 +554,10 @@
 - **Validation:** CPython 3.13.5 compileall PASS; eight mocked-HTTP unit tests PASS. No actual HeyGen HTTP request, provider billing/quota test, exact-clone language sweep, Android/Gradle build or phone playback was executed.
 - **State:** source and tests are proposed on this isolated branch; no merge to main. Network route/data transmission remain NOT APPROVED and disabled by default. Google AI Studio remains ON HOLD under SRC-053.
 - **Rollback:** close the feature PR and revert this branch's commits; no direct-main write, force-push, reset or other MARK repository operation.
+
+
+### CI evidence addendum — PR #28 / HeyGen adapter
+
+- GitHub Actions run `51764561692`, job `160027352069`, on merged source head `0169eb4d1c0cc09c2e7528000747d467b106e2c3`: SUCCESS.
+- The workflow compiled the complete Python Voice Kit and passed all 26 unit tests (8 HeyGen mocked-transport tests plus 18 existing Voice Kit/backend tests).
+- No live API request, provider billing test, clone-language quality review, Android build or physical-device playback was executed. The optional cloud route remains unapproved/disabled; this CI result does not authorize external data transmission.
