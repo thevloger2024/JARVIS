@@ -43,3 +43,6 @@ All Phase 1 tools run strictly offline via typed allowlist in `brain/jarvis_brai
 | `system.clock` | `LOW` | `NONE` | `TESTED` (contract scope only) |
 
 Note: No shell, Vault, credential, network, or A-07 compiler/runtime execution tools are registered in Phase 1.
+
+
+| T-019 | llama.cpp b13709 pre-release commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009 | Isolated CPU-only JNI compile/link proof for Android API24 arm64-v8a | Root MIT license inspected; NDK r30 and CMake 3.22.1 pinned; transitive license scan and build result pending | POC_PINNED_NOT_BUILT; NOT A PRODUCTION DEPENDENCY |
