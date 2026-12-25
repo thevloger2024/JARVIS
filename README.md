@@ -34,8 +34,8 @@ JARVIS is an independent Android-first personal AI project. This repository cont
 5. [Master plan](docs/MASTER_PLAN.md)
 6. [Requirements](docs/REQUIREMENTS.md)
 7. [Architecture](docs/ARCHITECTURE.md)
-8. [System tree index — 29 subsystem trees](docs/TREES/00_TREE_INDEX.md)
-9. [Coverage matrix — JREQ-001 through JREQ-067](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
+8. [System tree index — 30 subsystem trees](docs/TREES/00_TREE_INDEX.md)
+9. [Coverage matrix — JREQ-001 through JREQ-078](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
 
 ## Native Android implementation (Google AI Studio on hold)
 
