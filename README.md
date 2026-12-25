@@ -79,9 +79,17 @@ JARVIS is an independent Android-first personal AI project. This repository reta
 - [Testing strategy](docs/TESTING/TEST_STRATEGY.md) · [Release checklist](docs/RELEASES/RELEASE_CHECKLIST.md)
 - [Operational logs](docs/LOGS/)
 
+## Main Assistant Voice — ASSET-007
+
+- [Main Assistant Voice Module](docs/VOICE/MAIN_ASSISTANT_VOICE_MODULE.md)
+- The only allowed default Main Assistant voice identity is owner-selected ASSET-007.
+- Generic Android system TTS, hosted TTS and alternate voice fallback are prohibited.
+- The encrypted audio reference and private unlock key are supplied separately; the key must never enter Git.
+- The synthesis model/backend is not installed yet. Do not claim the app speaks in ASSET-007 until offline device tests pass.
+
 ## Current evidence limits
 
-All 30 subsystem trees and 78 unique owner requirements (JREQ-001–JREQ-078) are planning/design records. No Android app source/build/APK/AAB, installed inference runtime/model, completed device audit or app test result exists. Google AI Studio prompts/use remain ON HOLD under SRC-053; no JARVIS application code has been generated. Features remain PLANNED until code and evidence establish a higher state.
+The 30 subsystem trees and 78 prior owner requirements remain the planning/coverage baseline. A native Android source baseline exists. No local LLM or local TTS synthesis model is installed, no ASSET-007 synthesis backend is verified, and no target-device voice test result is claimed. Google AI Studio remains ON HOLD under SRC-053. Features remain PLANNED/BLOCKED until code and evidence establish a higher state.
 
 
 ## Exactly three development phases

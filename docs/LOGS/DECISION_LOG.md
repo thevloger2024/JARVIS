@@ -29,3 +29,6 @@
 - DEC-015 (2026-12-25): The 65-entry language catalog is a machine-readable discovery inventory, not an implementation claim. All packs start L0; each language/version and each capability needs independent tests. APPROVED AS CATALOG GOVERNANCE.
 - DEC-016 (2026-12-25): Google AI Studio prompt and direct use are ON HOLD for this teen owner because official Google help states 18+ eligibility (SRC-053). Do not bypass eligibility or use another person's account. Keep native Android implementation tool-neutral. APPROVED AS SAFETY / TOOLING BOUNDARY.
 - REQCAP-005 (2026-12-25): Capture the owner's coding-tool, feature and language-bundle implementation request as JREQ-067. PLANNED.
+
+
+- DEC-017 (2026-12-25): Fix the default Main Assistant TTS voice to owner-selected ASSET-007. No Android system/default, hosted or alternate-asset fallback; report unavailable until a compatible local ASSET-007 backend is verified. Keep source audio encrypted and unlock key separately private; confirm speaker rights before any cloning/training. APPROVED AS OWNER REQUIREMENT / ARCHITECTURE; synthesis remains BLOCKED.

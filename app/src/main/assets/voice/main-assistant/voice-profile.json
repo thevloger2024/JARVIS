@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "project": "MARK 37 — JARVIS",
+  "requirementIds": ["JREQ-075", "JREQ-079"],
+  "assetId": "ASSET-007",
+  "role": "DEFAULT_MAIN_ASSISTANT_TTS_VOICE_REFERENCE",
+  "displayName": "Owner-selected Main Assistant Voice",
+  "isDefaultMainAssistantVoice": true,
+  "fallbackAllowed": false,
+  "source": {
+    "format": "Ogg Opus",
+    "durationMilliseconds": 36620,
+    "sampleRateHz": 48000,
+    "channels": 1,
+    "sourceBytes": 87147,
+    "sourceSha256": "202d938029197b1f43597c63c20dd8c0d0def9a63a27dff3ff3adfe81b15df50"
+  },
+  "encryptedReference": {
+    "expectedPath": "app/src/main/assets/voice/main-assistant/ASSET-007.ogg.enc.b64",
+    "encoding": "Base64",
+    "encryption": "AES-256-GCM",
+    "payloadMagic": "J37V1",
+    "payloadLayout": "5-byte magic + 12-byte nonce + ciphertext + 16-byte GCM tag",
+    "associatedData": "MARK37-JARVIS|ASSET-007|MAIN_ASSISTANT_VOICE_REFERENCE|v1",
+    "payloadBytes": 87180,
+    "payloadSha256": "c3145b42bfebbae86e8572907ac22c4fd3febb5967dcd6c29012864bcba3dd19",
+    "base64FileSha256": "37b086a19ee396c4304ab07bf91b871210ce519103684ebca06c68be69adea5d",
+    "deliveryState": "ENCRYPTED_FILE_SUPPLIED_SEPARATELY; PLACE_AT_EXPECTED_PATH_BEFORE_BUILD",
+    "unlockKey": "OWNER_HELD_PRIVATE_FILE_ONLY; NEVER_COMMIT"
+  },
+  "runtime": {
+    "requiredVoiceAssetId": "ASSET-007",
+    "requiredLanguages": ["hi-IN", "en-IN", "Hinglish"],
+    "localOnly": true,
+    "hostedTtsAllowed": false,
+    "systemTtsFallbackAllowed": false,
+    "alternateVoiceFallbackAllowed": false,
+    "synthesisBackend": "NOT_INSTALLED",
+    "synthesisStatus": "BLOCKED_LOCAL_TTS_MODEL_AND_BACKEND_NOT_INSTALLED"
+  },
+  "rightsAndConsent": {
+    "ownerSelection": "EXPLICITLY_SELECTED_BY_OWNER_FOR_MAIN_ASSISTANT",
+    "speakerIdentityIndependentlyVerified": false,
+    "speakerPermissionForVoiceCloning": "MUST_BE_CONFIRMED_BEFORE_TRAINING_OR_CLONING"
+  },
+  "privacy": {
+    "plaintextAudioCommittedToGit": false,
+    "unlockKeyCommittedToGit": false,
+    "localAtRestStorage": "Android Keystore AES-256-GCM under noBackupFilesDir",
+    "temporaryPlaintext": "Short-lived cache file supplied only inside a backend callback and deleted after use",
+    "rawAudioLogging": false
+  }
+}

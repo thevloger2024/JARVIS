@@ -12,6 +12,9 @@ local.properties
 secrets/
 private/
 # Private audio/biometric material
+*.key.txt
+*UNLOCK_KEY*
+private-assets/voice/
 *.wav
 *.ogg
 *.opus

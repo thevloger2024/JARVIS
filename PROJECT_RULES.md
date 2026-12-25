@@ -7,6 +7,7 @@ JARVIS is fully independent. Do not copy/import/fork/merge/reuse code, data, ass
 - Android first; Windows later.
 - No external hosted AI inference API; no silent cloud fallback.
 - Hindi, English and Hinglish for input, understanding, context, text and speech, including mixed-language sentences.
+- ASSET-007 is the only allowed default Main Assistant voice reference. Do not fall back to generic system TTS, hosted TTS or alternate voices.
 - Background/lock-screen behavior within Android/OEM limits and actual user-granted permissions.
 - Read permitted incoming notifications and invoke only source-app/OS actions actually exposed.
 - Send useful proactive JARVIS alerts without spamming.

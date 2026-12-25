@@ -53,6 +53,16 @@ The Python brain stays in `brain/jarvis_brain/`, not A-07's `toolchains/python/`
 ## SD and installation contract
 Follow the master plan's versioned `manifest.json`, `models/`, encrypted `memory/snapshots/` and `memory/journal/`, `profiles/speaker/`, `devices/` (installation IDs/public fingerprints only), `packages/apk/` (version/signature/hash), `integrity/`, `logs/redacted/` and `backups/` layout. Card capacity, filesystem, speed and free space are UNKNOWN until physical audit. Do not cut scope or lock model sizes by estimates. Copying an APK to SD does not install it or make an ordinary app run fully from the card.
 
+## Main Assistant voice requirement — JREQ-079 / ASSET-007
+
+- ASSET-007 is the only default Main Assistant TTS voice reference. Preserve its exact source identity and SHA-256.
+- Import the separately delivered encrypted asset from the documented app asset path; never add plaintext audio or the private unlock key to Git.
+- Implement the explicit owner-key import UI and Android Keystore vault integration.
+- Implement a local/offline TTS backend that consumes the ASSET-007 reference/profile and reports `voiceAssetId=ASSET-007`.
+- Disable system-TTS, hosted-TTS and alternate voice fallbacks. Missing model/backend must remain BLOCKED/UNAVAILABLE.
+- Confirm speaker identity and rights before any voice cloning/training. ASSET-008/009 remain separate pending slots.
+- Test real Hindi, English and Hinglish output, language switching, interruption, audio focus, process death, memory, battery and thermal behavior on the audited target device.
+
 ## Acceptance gate
 Complete unchanged P2-T01–P2-T50. Test OS/SAF/SD/audio/Keystore behavior on real hardware where required, with exact environment, expected/actual result and evidence. Phase 2 requires a clean native build/install; stable bridge/UI lifecycle; safe card removal/full/corruption, checksums, snapshots and restore; UUID/Keystore and no-hardware-ID source scan; voice consent/encryption/deletion/manual fallback; verified asset licenses/hashes; typed mode when microphone permission is denied. All P2 tests remain NOT RUN until executed.
 

@@ -174,6 +174,16 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - No requirement, phase count, test ID, model/runtime decision or feature scope changed. Google AI Studio remains ON HOLD under SRC-053; no prompt/access workflow for that service was added.
 - Documentation only. No code, Android app, model, runtime, APK, voice asset or test result was created.
 
+
+## 2026-12-25 — Owner-selected Main Assistant Voice (ASSET-007)
+
+- Captured JREQ-079: the exact owner-selected ASSET-007 reference is the only default Main Assistant TTS identity; no system/cloud/alternate fallback.
+- Added Kotlin voice identity/backend contracts, Android Keystore asset-vault code, an ASSET-007 profile manifest and detailed implementation instructions.
+- Replaced generic Android system TTS initialization with an ASSET-007-only backend gate. Missing backend is accurately reported as unavailable.
+- Updated voice plan/tree, owner requirements, coverage, feature/model/asset registries, Phase 2 work package, Android acceptance, root AI-agent rules, README and documentation index.
+- Original source audio: 36.62-second Ogg/Opus, mono, 48 kHz, 87,147 bytes; SHA-256 `202d938029197b1f43597c63c20dd8c0d0def9a63a27dff3ff3adfe81b15df50`.
+- Encrypted reference and separate private unlock-key files are supplied outside Git; the encrypted file must be placed at the documented app asset path before building. No plaintext audio or key is committed.
+- The recording is a voice reference, not a TTS model. No cloning/training or local synthesis backend was performed or claimed; speaker rights for cloning remain unverified.
 ## 2026-12-25 — Phase 1 Python Mind package and contract test suite implemented
 
 - Implemented pure Python 3.11 stdlib package under `brain/jarvis_brain/` (`dependencies = []`, offline-only, no hosted LLM, no silent cloud fallback) plus `brain/pyproject.toml` and `brain/README.md`.

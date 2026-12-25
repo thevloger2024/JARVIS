@@ -25,6 +25,8 @@ MODEL-CAND-005 is a research placeholder, not a named model or recommendation. M
 
 No new foundation model is selected. Installed/verified model count remains **0**. All previous candidates retain their existing states. A runtime, ASR model, TTS voice, speaker-identification model, embedding model and LLM are separate artifacts. No owner-provided voice asset or the two described Hugging Face voice assets were identified in the current tracked JARVIS tree; preserve pending intake slots and do not invent asset IDs or URLs.
 
+
+Voice asset distinction (2026-12-25): ASSET-007 is an encrypted owner-supplied audio reference, not a TTS model or installed runtime. The Main Assistant voice identity is fixed to ASSET-007; no model/backend is installed and no synthesis/clone is claimed. A separate, licensed local TTS synthesis backend must be reviewed and tested before speech output becomes Ready.
 ---
 
 ## Phase 1 Model Inventory Status — 2026-12-25 (UTC)

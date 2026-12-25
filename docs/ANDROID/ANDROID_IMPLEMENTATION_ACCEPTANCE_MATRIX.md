@@ -14,7 +14,7 @@
 | P3 — Permission Center | Permission explanations, requests, state refresh and denied fallbacks | Grant/deny/revoke policy tests | Android system-settings and OEM behavior | Blanket first-run permission requests |
 | P4 — Assistant core | Typed command flow, context, intent/policy, tasks and result states | Parser, policy, task-state, cancellation tests | Offline typed-command walkthrough | Hosted model calls or false Ready states |
 | P5 — Local AI runtime | Manifest, adapter, scheduler, lazy load/unload and resource controls | Model manifest/checksum, routing and offline tests | Exact target-device RAM/latency/thermal/battery evidence | Unapproved weights/runtime or network fallback |
-| P6 — Voice | Push-to-talk, local ASR/TTS, interruption, transcripts | Audio state, language, transcript and interruption tests | Hindi, English, Roman/Devanagari Hinglish, noise and screen-off tests | Unrestricted always-on microphone claim |
+| P6 — Voice | Push-to-talk, local ASR/TTS, interruption, transcripts; Main Assistant default locked to ASSET-007 | Audio state, language, transcript, ASSET-007 backend identity, no-fallback and interruption tests | Hindi, English, Roman/Devanagari Hinglish, noise, offline synthesis and screen-off tests | Generic/system/cloud/alternate voice fallback; unrestricted always-on microphone claim |
 | P7 — Agents/A-07 | Agent contracts, manager, Mobius tool boundary, A-07 language packs and sandbox | Routing, contract, permission, sandbox and regression tests | Only actual installed/approved tools show available | Arbitrary shell, cross-repo access, hosted coding model |
 | P8 — Phone/notifications/memory | Notification listener, exposed actions, capability adapters, user-controlled memory | Action policy, privacy redaction, data retention tests | Permission grant/revoke, source-app action, device capability checks | Unsupported SMS/call/app automation or stealth tracking |
 | P9 — Power/Vault/recovery | Power governor, secure vault, diagnostics, JARVIS-only recovery | Auth, checkpoint, fault-injection, rollback tests | Doze, Battery Saver, process death, low memory and thermal tests | Device factory reset, full-device reboot or data wipe |
@@ -136,3 +136,8 @@ This section supersedes the older P0–P10 sequence as the project's top-level s
 | Phase 3 — Full Integration + Cross-Device Verification + Release | Full accepted feature integration, performance/security/privacy, API/OEM matrix, signed APK, checksums, repository release and portable SD package | 50 distinct Phase 3 test cases pass; critical flows receive 50 stress repetitions where repeatable; release gates, device evidence, licenses, SBOM and rollback pass |
 
 The 150 listed tests in [the Three-Phase Master Plan](../PHASES/THREE_PHASE_MASTER_PLAN.md) are acceptance criteria, not previously executed results. Each run must be recorded as PASS, FAIL, BLOCKED or NOT RUN with exact evidence. No claim of “zero errors” or “all phones supported” is permitted without the corresponding tests. AI Studio prompt/use remains on hold under SRC-053; this matrix is tool-neutral.
+
+
+### ASSET-007 Main Assistant voice gate — JREQ-079
+
+No voice-output Ready state is allowed until a local backend identifies as ASSET-007, consumes the verified owner reference/profile, works with network disabled and passes actual-device language/audio tests. Android system TTS and other voice assets are not automatic substitutes.

@@ -23,6 +23,7 @@ This file is mandatory for every AI agent working in MARK 37 — JARVIS.
 7. Record exact commands, environment, result and evidence. NOT RUN and BLOCKED are not PASS. Documentation checks are not Android app tests.
 8. Never commit secrets, tokens, private keys, personal audio, private voice samples, biometric data or signing keystores.
 9. No hosted AI inference API and no silent cloud fallback. Document every allowed network route and its purpose.
+9a. The only default Main Assistant TTS identity is ASSET-007. Never substitute system TTS, hosted TTS or ASSET-008/009. If the ASSET-007 local synthesis backend is not ready, report BLOCKED/UNAVAILABLE.
 10. Never force-push, hard-reset, discard unknown local changes or merge main/release or high-risk changes without owner approval.
 11. Self-repair uses an isolated branch/worktree and least-privilege sandbox. Push only tested JARVIS-owned branches.
 12. UI uses restrained Liquid Glass only; no futuristic/sci-fi/cyberpunk/neon/HUD/holographic/glowing-orb/flashy styling.

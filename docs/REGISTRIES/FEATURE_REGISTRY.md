@@ -62,6 +62,14 @@ A catalog entry or pack manifest does not mean a runtime is installed. Python an
 
 All rows are PLANNED. No engine, model, speaker profile, voice asset, app module or APK is implemented by this registry update.
 
+
+## Main Assistant Voice — JREQ-079
+
+| Feature | Current implementation | Verification required |
+|---|---|---|
+| ASSET-007 voice lock | Encrypted source reference supplied separately; Kotlin voice identity/backend gate and Keystore vault added on the feature branch; generic system TTS fallback disabled | Encrypted asset import; owner-key UI; local ASSET-007 synthesis backend; offline Hindi/English/Hinglish audio and POCO device tests |
+
+The source recording is not a TTS model. Actual synthesis remains BLOCKED until an approved local backend is installed and verified. No substitute voice may be used silently.
 ---
 
 ## Phase 1 Python Mind Contract Features — 2026-12-25 (UTC)
