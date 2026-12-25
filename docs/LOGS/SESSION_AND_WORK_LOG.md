@@ -370,3 +370,10 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - **Validation:** CPython 3.13.5 compileall PASS and 8/8 mocked-transport tests PASS. No live HeyGen API call, clone language sweep, Android build or device playback test.
 - **Language limitation:** requested-language routing is implemented, but this TTS module does not translate. Language-engine support of the exact clone requires direct tests; no “every language” guarantee is made.
 - **Pending:** review the draft PR, current HeyGen plan/retention terms, exact data-transfer approval, secure backend deployment and separate Android network/security approval before activation.
+
+
+### SESSION-2026-12-25-017 — CI verification addendum
+
+- GitHub Actions run `51764561692`, job `160027352069`, completed SUCCESS for PR #28 source head `0169eb4d1c0cc09c2e7528000747d467b106e2c3`.
+- Full Voice Kit compileall passed and the complete test suite passed **26/26**, including the eight new HeyGen mocked HTTP contract cases. No live API or Android/physical-device test ran.
+- Source module is on main through merged PR #28. Documentation/policy alignment PR #29 remains draft/open and unmerged.
