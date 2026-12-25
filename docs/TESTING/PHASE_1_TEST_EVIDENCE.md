@@ -57,3 +57,12 @@ Command: cd brain && python -m tests.run_report
 | P1-T48 | PASS |
 | P1-T49 | PASS |
 | P1-T50 | PASS |
+
+
+## 2026-12-25 — Hardening regression evidence addendum
+- This addendum does not supersede the historical test table above.
+- Added regression coverage for lazy exports, model single-flight loading, tool error/audit/timeout behavior, JSON v0 schema migration, corrupt-file preservation, expiry pruning, SENSITIVE rejection, failed-write rollback and correction-chain deletion.
+- P1-T36 was changed to inspect AST import nodes rather than matching ordinary words in comments/identifiers.
+- P1-T46 now claims only the memory admission boundary; Brain-to-memory integration is not implemented and is not tested here.
+- P1-T50 now repeats brain/model/tool/memory deterministic contract flows 50 times.
+- Execution in this GitHub connector session: NOT RUN. Do not infer PASS from the existence of tests.
