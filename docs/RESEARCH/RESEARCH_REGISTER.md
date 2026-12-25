@@ -11,7 +11,7 @@
 | R-007 | App architecture/sandbox | SRC-008/012 | Fundamentals opened; architecture snippet only |
 | R-008 | Special app permissions | SRC-014 | Search-result only |
 | R-009 | Indic-Transcribe-Flex | None verified | UNVERIFIED |
-| R-010 | Local conversational LLM for target phone | Pending | NOT_STARTED |
+| R-010 | Local conversational LLM for target phone | SRC-073 plus SRC-066–SRC-072 | PARTIAL; Qwen3-0.6B GGUF is an unapproved PoC candidate only; exact artifact revision/hash, owner approval and handset benchmarks pending |
 | R-011 | Small offline Hindi/English TTS | Pending | NOT_STARTED |
 | R-012 | Low-power wake word/DSP | Pending | NOT_STARTED |
 | R-013 | Compose/navigation/testing versions | Pending | NOT_STARTED |
@@ -21,7 +21,7 @@
 
 | R-017 | Multi-language coding architecture, parsers, language servers, static analysis and language detection | SRC-015–SRC-020 | PARTIAL; modular pack design justified, no tool/model approved |
 
-| R-018 | Native on-device LLM runtime for Android (LiteRT-LM vs llama.cpp) | SRC-056–SRC-058 | PARTIAL; candidates researched, target-device benchmarks not run |
+| R-018 | Native on-device LLM runtime for Android (LiteRT-LM vs llama.cpp) | SRC-056–SRC-058, SRC-066–SRC-072 | PARTIAL; llama.cpp CPU/arm64 is a conditional PoC candidate; Chaquopy 17.2 is a documented Python-host candidate; minSdk 24 and Kotlin 2.2.10 constraints cross-checked; native build and device tests NOT RUN |
 | R-019 | SD card / SAF portable archive and crash-safe restore | SRC-054/055 | PARTIAL; platform restrictions researched; OEM/card tests pending |
 | R-020 | JARVIS installation identity without hardware IDs | SRC-061/062 | PARTIAL; resettable app UUID + Keystore key design; physical implementation pending |
 | R-021 | Offline speaker identification / one-time voice enrollment | SRC-060 | PARTIAL; runtime capability researched; exact model/license and owner asset IDs pending |

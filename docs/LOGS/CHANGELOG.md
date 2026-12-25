@@ -214,3 +214,11 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - **Documentation Sync:** Updated `REPOSITORY_READING_LEDGER.md` (`126/126 FULLY_READ`), `PHASE_1_ARCHITECTURE_AND_AUDIT.md`, `README.md`, `docs/INDEX.md`, `MASTER_PLAN.md`, `PHASE_1_IMPLEMENTATION_WORK_PACKAGE.md`, `ARCHITECTURE.md`, `REQUIREMENTS.md`, `SYSTEM_COVERAGE_MATRIX.md`, `FEATURE_REGISTRY.md`, `TOOL_REGISTRY.md`, `AI_MODEL_REGISTRY.md`, `DEPENDENCY_SBOM.md`, `SECURITY_PLAN.md`, `TEST_STRATEGY.md`, and append-only logs.
 - **Untouched:** `app/**`, `toolchains/python/**`, Gradle scripts, `metadata.json`, `debug.keystore*`.
 - **Verification:** `brain/tests` **`67/67 PASS`** (`0.369s`); `test_python_probe.py` **`1/1 PASS`** (`0.003s`). Phase 1 exit gate remains **INCOMPLETE**; Git branch/PR **BLOCKED** (`.git` absent).
+
+
+## 2026-12-25 — Phase 1 offline inference blueprint maintainer review
+
+- Cross-checked Gemini's research report against live JARVIS Gradle/Python source and official upstream runtime/model documentation.
+- Recorded exact live Gradle baseline (AGP 9.1.1, Kotlin 2.2.10, Gradle 9.3.1, minSdk 24) and corrected the API-28 llama.cpp sample versus JARVIS API-24 compatibility gate.
+- Added the conditional llama.cpp/Chaquopy/LiteRT runtime review, Qwen3-0.6B GGUF candidate-only record, SRC-066–SRC-073, findings F-024–F-027, RQ-018–RQ-020 and canonical JREQ/P1 test mapping.
+- No code, dependency, manifest, model, runtime, app minSdk or INTERNET permission changed. No model downloaded/installed and no test/build/benchmark executed.

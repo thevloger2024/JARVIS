@@ -101,3 +101,15 @@ Across the two recorded research groups (RS-20261224-001–003 and RS-20261224-0
 - Design decisions: exactly three phases; 50 distinct tests per phase plus critical stress repetitions; Python brain separate from native local inference; SD card as portable durable data home; random app UUID + Keystore identity; one-time encrypted speaker enrollment; approved memory/experience before any weight training.
 - Application implementation/build/emulator/device/voice/SD/model tests: NOT RUN. This research session does not claim implementation or test passes.
 - Google AI Studio remains ON HOLD under SRC-053; no AI Studio prompt or access flow generated.
+
+
+## RS-20261225-002 — Maintainer review of Phase 1 real inference blueprint
+
+- Date: 2026-12-25 (Asia/Kolkata; exact minute not captured).
+- Repository: thevloger2024/JARVIS only; read-only baseline `main` @ `21165182b4cdbabb326aa4efaf6743f851f8bbf4`.
+- Reviewed the owner-supplied Gemini blueprint and re-opened official upstream pages for llama.cpp Android build/license, Chaquopy 17.2 Android/version compatibility, LiteRT-LM Kotlin metadata/releases, Google AI Edge MediaTek NPU list, ggml-org Qwen3-0.6B GGUF card, and MediaTek Dimensity 6100+ product specifications.
+- Live project facts checked: AGP 9.1.1; Kotlin 2.2.10; Gradle wrapper 9.3.1; compileSdk 36; minSdk 24; targetSdk 36; only `:app` module; no Chaquopy plugin, NDK/CMake integration or concrete model adapter; manifest has no INTERNET permission; Python Brain declares Python >=3.11 and zero runtime dependencies.
+- Corrections: preserve minSdk 24 while testing whether llama.cpp can build at that API; do not assume a Kotlin 2.3+ AAR from a note that explicitly covers 0.17.0–0.18.1; treat LiteRT issue #5203 as an unadjudicated allegation; distinguish the ggml-org Q4_0 429 MB listing from Q4_K_M files in third-party conversion repos; do not convert generic RAM estimates into device limits.
+- Findings: llama.cpp/arm64 CPU is a conditional PoC candidate; Chaquopy 17.2 is a compatible documented Python-host candidate; LiteRT-LM remains secondary under the current Kotlin compiler gate; Qwen3-0.6B GGUF is an unapproved candidate only.
+- Added sources SRC-066–SRC-073 and findings F-024–F-027. Updated R-010/R-018; added backlog tasks RQ-018–RQ-020; no runtime/model selection was approved.
+- No model/dependency/binary downloaded, no code/Gradle/manifest changed, no test/build/benchmark executed. All implementation gates remain NOT RUN or BLOCKED. Google AI Studio remains ON HOLD under SRC-053.

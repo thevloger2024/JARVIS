@@ -164,3 +164,7 @@ These are tool-neutral instructions, not Google AI Studio prompts. Google AI Stu
 
 - [Git Export and PR Checklist](PHASE_1/GIT_EXPORT_AND_PR_CHECKLIST.md) — Export steps, changed-file manifest, verification commands, and PR draft for `feature/phase-1-python-jarvis-brain` targeting `main` (`.git` absent in container; `BLOCKED`).
 - Updated [Repository Reading Ledger](PHASE_1/REPOSITORY_READING_LEDGER.md) (`126/126 FULLY_READ`) and [Phase 1 Architecture & Audit](PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md) (`67/67` Python tests PASS, contract scope only).
+
+
+## Phase 1 runtime research review — 2026-12-25
+- [Real offline inference runtime — maintainer review](PHASE_1/REAL_INFERENCE_RUNTIME_RESEARCH_REVIEW.md) — live Gradle/Python baseline cross-check, runtime/Python candidates, canonical JREQ/P1 test mapping and PoC readiness. No dependency or model installed.

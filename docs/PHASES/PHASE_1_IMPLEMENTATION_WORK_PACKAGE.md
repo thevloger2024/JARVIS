@@ -76,3 +76,13 @@ Record changed paths/JREQ IDs; dependency/source/license evidence; commands/envi
 - **Automated Evidence:** `python3 -m compileall -q brain/jarvis_brain brain/tests && python3 -m unittest discover -s brain/tests -q` → **`Ran 67 tests in 0.369s — OK`** ([audit](../PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md)).
 - **Container Micro-Benchmark (NOT device):** `init_ms=1.536`, `handle_100_ms=152.530`, `avg_ms=1.525`, `cur_kb=220.6`, `peak_kb=229.6`.
 - **Still BLOCKED / NOT RUN:** Real LLM weights, native runtime binding (`LiteRT-LM` / `llama.cpp`), physical 4 GB MediaTek / POCO M6 5G benchmarks, and Git branch/PR (`feature/phase-1-python-jarvis-brain` → `main`). Exit gate: **INCOMPLETE**.
+
+
+## Phase 1 Runtime Blueprint Review — 2026-12-25
+
+- Maintainer review: [REAL_INFERENCE_RUNTIME_RESEARCH_REVIEW.md](../PHASE_1/REAL_INFERENCE_RUNTIME_RESEARCH_REVIEW.md).
+- Live Gradle baseline: AGP 9.1.1, Kotlin 2.2.10, Gradle 9.3.1, minSdk 24. Chaquopy 17.2 is a compatible documented candidate for the AGP/API range but is not integrated or built.
+- llama.cpp remains the conditional CPU/arm64 PoC candidate. Its current upstream Android example uses API 28; preserve app minSdk 24 until an API-24 build is actually tested or a separately approved feature-level compatibility decision is recorded.
+- LiteRT-LM remains secondary; Kotlin metadata and exact AAR compatibility must be checked against the current Kotlin 2.2.10 project.
+- Qwen3-0.6B GGUF remains MODEL-CAND-006 / candidate-only. No exact artifact revision/hash is approved, and no model has been downloaded or installed.
+- No code, Gradle configuration, manifest permission, dependency, model or runtime changed in this review. No tests/builds/benchmarks ran; Phase 1 exit gate remains INCOMPLETE.

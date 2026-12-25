@@ -15,3 +15,9 @@ References to public web pages, model cards or repositories are catalog entries,
 - [Three-phase master plan and 150-test acceptance map](../PHASES/THREE_PHASE_MASTER_PLAN.md)
 - [AI brain / local engine / SD storage tree](../TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md)
 - Source IDs SRC-054–SRC-065; session RS-20261225-001.
+
+
+## 2026-12-25 — Phase 1 runtime maintainer review
+- [Maintainer review](../PHASE_1/REAL_INFERENCE_RUNTIME_RESEARCH_REVIEW.md)
+- Sources reviewed: SRC-066–SRC-073; SRC-059 opened-source status corrected by addendum.
+- Downloads/installations/approved models/native builds: still 0.
