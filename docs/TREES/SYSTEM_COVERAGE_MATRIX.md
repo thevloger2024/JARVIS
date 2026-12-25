@@ -101,6 +101,7 @@ The trees also explicitly cover device/capability adapters, contact/call/message
 | JREQ-078 | 4 GB MediaTek physical audit and capability-based OEM/API support | ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md; DEVICE_AUDIT_TEMPLATE.md; AI_BRAIN_ENGINE_STORAGE_TREE.md | PLANNED |
 
 | JREQ-079 | ASSET-007 is the only default Main Assistant TTS voice; no generic/system/cloud/alternate fallback | VOICE/MAIN_ASSISTANT_VOICE_MODULE.md; VOICE_AND_LANGUAGE_PLAN.md; VOICE_LANGUAGE_AUDIO_TREE.md; ASSET_LICENSE_REGISTER.md; app/src/main/java/com/example/voice/ | IMPLEMENTED CONTRACT / ENCRYPTED ASSET AND TTS BACKEND VERIFICATION PENDING |
+| JREQ-080 | Reusable language-neutral AI Voice Kit with Python/Kotlin SDKs and pluggable local ASSET-007 provider contract | VOICE/UNIVERSAL_VOICE_MODULE.md; ../voice-kit/README.md; ../voice-kit/PROVIDER_CONTRACT.md; app/src/main/java/com/example/voice/sdk/ReusableVoiceKit.kt; voice-kit/python/ | IMPLEMENTED SDK/CONTRACT / REAL TTS BACKEND, RIGHTS AND DEVICE VERIFICATION PENDING |
 ---
 
 ## Phase 1 Coverage Update — 2026-12-25 (UTC)
