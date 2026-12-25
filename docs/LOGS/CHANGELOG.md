@@ -124,3 +124,12 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Specified the SD-card portable archive, SAF constraints, memory snapshot/journal, APK copy, app installation UUID, Keystore public fingerprint, one-time encrypted speaker profile, user-controlled portable restore, and usage-based memory versus model training.
 - Added 150 distinct planned phase test cases plus ≥50 stress repetitions for critical deterministic flows. All are NOT RUN.
 - Google AI Studio remains ON HOLD under SRC-053; no AI Studio prompts/access workflow were created. No app source, APK, runtime or voice asset was built/downloaded/installed.
+
+
+## 2026-12-25 — Canonical source-code placement clarified
+
+- Defined `brain/jarvis_brain/` as the source-of-truth location for the core Python Mind and `brain/tests/` for Phase 1 tests.
+- Defined native Android host placement at `app/src/main/kotlin/<approved-package>/` and the local inference adapter boundary under app `ai/runtime/`.
+- Clarified that existing `toolchains/python/` is for A-07 coding-language runtime/pack fixtures, not the core JARVIS mind.
+- Reaffirmed that model weights and large licensed voice/model assets stay outside Git in the verified portable SD-card archive.
+- Documentation/design only; no source module or runtime was created.
