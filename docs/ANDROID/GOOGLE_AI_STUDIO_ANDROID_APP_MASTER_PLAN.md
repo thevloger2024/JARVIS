@@ -326,3 +326,17 @@ The detailed coding and runtime contracts are now maintained separately:
 Python/Chaquopy 17.2.0 + Python 3.13 is the first Android runtime candidate. Gradle must package the interpreter into the APK; Python binaries are not stored in Git. The repository contains a candidate manifest, app-module Gradle template, empty third-party requirements lock, standard-library probe and test fixture. They are NOT an installed or built runtime. QuickJS, SQL lab and other language runtimes are also candidates only.
 
 JREQ-067 captures the complete native Coding Studio, feature/tool adapters, pack contracts and safe execution requirement. The dedicated subsystem tree count is 29; unique owner requirements are JREQ-001–JREQ-067. All implementations remain PLANNED until source, build, tests and real-device evidence prove otherwise.
+
+
+## Owner correction — exactly three delivery phases; AI Studio held (2026-12-25)
+
+This correction supersedes the earlier P0–P10 milestone table as the top-level delivery sequence. JARVIS has exactly three project phases and no fourth:
+1. Phase 1 — Python Mind + Local AI Engine.
+2. Phase 2 — Native Android + SD-Card Portability + Voice/Device Identity.
+3. Phase 3 — Full Integration + Cross-Device Verification + Release.
+
+The older P0–P10 labels are work-item references only and must be mapped into those three phases; they must not be represented as additional phases. The canonical full requirements, SD-card layout, Python/native bridge, memory/learning rules, speaker profile and 50-test-per-phase lists are in [THREE_PHASE_MASTER_PLAN.md](../PHASES/THREE_PHASE_MASTER_PLAN.md).
+
+**Google AI Studio workflow remains ON HOLD** under the repository's SRC-053 18+ eligibility rule. Do not generate/use a Google AI Studio prompt for this owner. This is a tool-neutral native Android plan; Kotlin/Jetpack Compose remains the app target and no hosted inference is allowed.
+
+SD-card capacity and actual phone hardware have not been measured. This correction does not shrink features or choose a final model size. No Android source, APK, model, voice asset or device test is created by this planning amendment.
