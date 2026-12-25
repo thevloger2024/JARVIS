@@ -252,3 +252,11 @@
 - PR state: OPEN / DRAFT / NOT MERGED. Merge was not attempted.
 - PR summary: 42 changed files; documentation-only; 78 requirements; 30 trees; 150 planned tests.
 - Main remains unchanged. Owner review is required before any merge.
+
+
+## CHANGE-AUDIT-2026-12-25-016 — Canonical Python Mind source path
+
+- Updated FILE_TREE.md, THREE_PHASE_MASTER_PLAN.md and ARCHITECTURE.md to specify `brain/jarvis_brain/` as the Python brain source root.
+- Clarified Android host path and distinguished it from existing A-07 `toolchains/python/` fixtures.
+- No implementation source, dependency or runtime binary added.
+- Validation status: documentation-only; app build and phase tests remain NOT RUN.
