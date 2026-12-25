@@ -200,3 +200,16 @@ Current documentation-completion sync is recorded after the commit SHA is known 
 - Follow-up branch: fix/llama-cpp-api24-ci-bootstrap-2026-12-25. It carries the corrected SDK setup (skip unavailable default tools package and remove duplicate yes/license pipe) plus the corresponding Phase 1/testing/audit/changelog corrections.
 - No model weights or production runtime were installed. app/, brain/, app Gradle files, manifest, minSdk and INTERNET permission were not changed by the PoC.
 - API24 native build status: NOT VERIFIED. The corrected workflow must complete its NDK/CMake install, configure, compile/link and ELF checks before any pass can be recorded.
+
+
+## 2026-12-25 — Draft PR #15: native PoC CI bootstrap correction
+
+- Repository: thevloger2024/JARVIS only.
+- PR: https://github.com/thevloger2024/JARVIS/pull/15 — OPEN / DRAFT / NOT MERGED at capture.
+- Branch: fix/llama-cpp-api24-ci-bootstrap-2026-12-25.
+- Base main SHA: cfacca44d0712aff29f58e2f09d2bbd6bbe49608.
+- Head SHA at PR creation: a31277e90bb669d3fcbba74d6a55b4317dc6cddf.
+- Scope: Android SDK setup correction plus Phase 1 PoC, changelog, audit, testing and Git sync documentation. Six changed files, six commits ahead, zero behind main at opening.
+- Workflow run 51749129194 for this PR/head: Android SDK command-line setup PASS; NDK r30 / CMake 3.22.1 install PASS; toolchain reporting PASS; CMake API24/arm64 configure was IN_PROGRESS at this log capture; compile/link and ELF inspection not yet run.
+- Earlier run 51748541845 failed at deprecated SDK package tools. Run 51748711123 failed at redundant yes/license pipe. Both stopped before native compilation; exact logs are recorded in the PoC report and TESTING_HISTORY.md.
+- No API24 build pass is claimed. No app source, permissions, minSdk, Python Brain, model weights or other MARK repo changed.
