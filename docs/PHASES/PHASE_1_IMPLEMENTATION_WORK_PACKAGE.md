@@ -111,3 +111,11 @@ Record changed paths/JREQ IDs; dependency/source/license evidence; commands/envi
 - Model integrity must be verified by the existing Python manifest contract before native load. No model weights are approved or present.
 - The previous CI run failed at the license-acceptance shell pipeline, before CMake configure/compile. The pipeline is corrected in this branch; the corrected workflow must still run.
 - Phase 1 remains INCOMPLETE. Native compile, model execution, streaming bridge, G3/G4 Python embedding/DTO bridge, runtime/model approval, physical-device resource tests and P1 acceptance evidence remain outstanding.
+
+
+## Superseding native G2 evidence after PR #17 — 2026-12-25
+
+- PR #17 added the JNI GGUF load/generate/cancel/unload source and Kotlin reference wrapper under `native/llama_cpp_poc/`.
+- Its CI run 51750341580 passed API24 / arm64-v8a compile/link and ELF64/AArch64 verification; `llvm-nm` confirmed all four JNI exports. Exact checksum and artifact are recorded in [LLAMA_CPP_API24_POC.md](../PHASE_1/LLAMA_CPP_API24_POC.md).
+- This supersedes earlier notes saying native compile/link was pending. It does not mean the model has loaded or generated a response: no model weights are approved/available, no app/Gradle integration exists, and no handset test has been run.
+- G1 transitive SBOM/license review remains PARTIAL; G3 Python/Chaquopy embedding, G4 typed bridge/streaming tests, owner-approved model selection and physical-device validation remain outstanding.
