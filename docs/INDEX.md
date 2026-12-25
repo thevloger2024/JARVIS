@@ -18,6 +18,9 @@ All documents are planning, research, governance or operational records unless t
 - [Version history](VERSION_HISTORY.md)
 - [Licenses and attributions](../LICENSES_AND_ATTRIBUTIONS.md)
 
+## Main Assistant Voice
+- [Main Assistant Voice Module — ASSET-007](VOICE/MAIN_ASSISTANT_VOICE_MODULE.md)
+
 ## Native Android implementation (Google AI Studio workflow on hold)
 - [Google AI Studio Android app master plan](ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md)
 - [Google AI Studio prompt status — ON HOLD (18+ eligibility)](ANDROID/GOOGLE_AI_STUDIO_MASTER_BUILD_PROMPT.md)
@@ -148,8 +151,16 @@ All documents are planning, research, governance or operational records unless t
 - [Phase 3 — Full Integration + Cross-Device Verification + Release](PHASES/PHASE_3_IMPLEMENTATION_WORK_PACKAGE.md)
 - [Canonical three-phase master plan and 150 tests](PHASES/THREE_PHASE_MASTER_PLAN.md)
 
+## Phase 1 implementation evidence (`brain/jarvis_brain/`)
+- [Phase 1 repository reading ledger (126 baseline files)](PHASE_1/REPOSITORY_READING_LEDGER.md)
+- [Phase 1 architecture reconciliation, security audit, and `P1-T01`–`P1-T50` evidence](PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md)
+
 These are tool-neutral instructions, not Google AI Studio prompts. Google AI Studio remains ON HOLD under SRC-053.
 
 ## 2026-12-25 12:27 IST — Phase 1 Python brain
 - [Phase 1 test evidence](TESTING/PHASE_1_TEST_EVIDENCE.md)
 - [Brain README](../brain/README.md)
+## Phase 1 Extension Documents — 2026-12-25 (UTC)
+
+- [Git Export and PR Checklist](PHASE_1/GIT_EXPORT_AND_PR_CHECKLIST.md) — Export steps, changed-file manifest, verification commands, and PR draft for `feature/phase-1-python-jarvis-brain` targeting `main` (`.git` absent in container; `BLOCKED`).
+- Updated [Repository Reading Ledger](PHASE_1/REPOSITORY_READING_LEDGER.md) (`126/126 FULLY_READ`) and [Phase 1 Architecture & Audit](PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md) (`67/67` Python tests PASS, contract scope only).

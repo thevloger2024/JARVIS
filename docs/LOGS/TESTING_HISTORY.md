@@ -239,3 +239,36 @@ Result: documentation baseline only; implementation unstarted.
 - `cd brain && python -m tests.run_report` (Python 3.12.3, Linux x86_64): 49 PASS (contract level), 1 BLOCKED (P1-T26). Lint/type check NOT RUN. Clean venv install succeeded.
 - Phase 1 acceptance: BLOCKED (no approved local runtime/model, no target-device measurements).
 - Not done: full 184-file audit, registry/tree/coverage-matrix updates, JREQ mapping, push/PR (see report).
+
+## VOICE-ASSET-VERIFY-2026-12-25 — ASSET-007 encrypted intake
+
+- Source file inspected: Ogg/Opus; mono; 48,000 Hz; 36.62 seconds; 87,147 bytes.
+- Source SHA-256: `202d938029197b1f43597c63c20dd8c0d0def9a63a27dff3ff3adfe81b15df50`.
+- AES-256-GCM encrypted payload: 87,180 bytes; payload SHA-256 `c3145b42bfebbae86e8572907ac22c4fd3febb5967dcd6c29012864bcba3dd19`.
+- Base64 delivery file: 116,240 bytes; SHA-256 `37b086a19ee396c4304ab07bf91b871210ce519103684ebca06c68be69adea5d`.
+- Local AES-GCM decrypt and byte-for-byte source equality: PASS.
+- Plaintext audio and unlock key are not included in Git changes. Encrypted reference supplied separately.
+- Kotlin source review: performed by inspection only; Android Gradle build/compile/lint/unit tests NOT RUN.
+- TTS backend/model: NOT INSTALLED; synthesis tests BLOCKED.
+- Physical phone audio, offline Hindi/English/Hinglish, interruption, lifecycle, battery and thermal tests: NOT RUN.
+- Speaker permission for cloning/training: NOT VERIFIED; no voice clone/training performed.
+## P1-VERIFY-2026-12-25-021 — Phase 1 Python Mind contract suite (`brain/tests/`)
+
+- Environment: Linux container, Python 3.11.2, `unittest` stdlib (no `pytest`, no external packages, no `.git`, no Android emulator/physical handset).
+- Command: `python3 -m compileall -q brain/jarvis_brain brain/tests && python3 -m unittest discover -s brain/tests -v`
+- Result: **53/53 PASS** in `0.170s` (covers canonical `P1-T01`–`P1-T50` including 50-repeat determinism check `P1-T50`, `ContextBuilder`, `A-07` isolation, and AST static forbidden-import scan).
+- Regression check: `PYTHONPATH=toolchains/python/src/main/python python3 -m unittest toolchains/python/tests/test_python_probe.py -v` -> **1/1 PASS** in `0.003s`.
+- Container micro-benchmark (non-device, Python heap only): `init_ms=1.441`, `handle_100_ms=60.715`, `avg_ms=0.607`, `cur_kb=64.4`, `peak_kb=67.9`.
+- **Important scope limit:** Model adapter tests (`P1-T22`–`P1-T25`, `P1-T27`–`P1-T28`, `P1-T32`–`P1-T34`, `P1-T50`) used `FakeContractModelAdapter` to prove deterministic contracts only. Real local LLM inference, LiteRT-LM/llama.cpp benchmarks, POCO M6 5G thermal/RAM/battery tests, and Phase 2/Phase 3 tests (`P2-T01`–`P2-T50`, `P3-T01`–`P3-T50`) remain **NOT RUN / BLOCKED**.
+
+---
+
+### Test Run — `TST-P1-EXT-20261225`
+- **Date:** `2026-12-25` (UTC; Linux container, Python `3.11.2`; **NOT** Android / POCO M6 5G)
+- **Commands & Results:**
+  1. `python3 -m compileall -q brain/jarvis_brain brain/tests && python3 -m unittest discover -s brain/tests -q` → **PASS** (`Ran 67 tests in 0.369s — OK`; initial run caught 1 failure where Devanagari digits `१२३` triggered Hindi detection in `test_route_with_context_preserves_original_and_handles_ambiguous`, fixed in `language/router.py` and re-run to 67/67 OK).
+  2. `PYTHONPATH=toolchains/python/src/main/python python3 -m unittest toolchains/python/tests/test_python_probe.py -v` → **PASS** (`Ran 1 test in 0.003s — OK`).
+  3. Container micro-benchmark (`JarvisMind().handle("status")` x 100, Python `tracemalloc`, **non-device**): `init_ms=1.536`, `handle_100_ms=152.530`, `avg_ms=1.525`, `cur_kb=220.6`, `peak_kb=229.6`.
+  4. Static secret-pattern grep (`brain/`, `docs/PHASE_1/`): **PASS** (zero secrets; only benign `task-{uuid}` matched `sk-`).
+  5. File-length check (`wc -l`): All `.py` files in `brain/` are `<= 496` lines (`memory/store.py` = 496, `planning/planner.py` = 470).
+- **NOT RUN / BLOCKED:** Real LLM inference, native `LiteRT-LM` / `llama.cpp` runtime binding, Android RSS/PSS, thermal rise, battery drain, and physical 4 GB MediaTek / POCO M6 5G audits.

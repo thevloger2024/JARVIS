@@ -316,3 +316,41 @@
 - `cd brain && python -m tests.run_report` (Python 3.12.3, Linux x86_64): 49 PASS (contract level), 1 BLOCKED (P1-T26). Lint/type check NOT RUN. Clean venv install succeeded.
 - Phase 1 acceptance: BLOCKED (no approved local runtime/model, no target-device measurements).
 - Not done: full 184-file audit, registry/tree/coverage-matrix updates, JREQ mapping, push/PR (see report).
+
+## AUDIT-VOICE-2026-12-25 — Main Assistant voice module
+
+- Repository: thevloger2024/JARVIS only. Branch: `feature/main-assistant-voice-asset-2026-12-25`, based on main at `cb5ef034939902038e9aba61c6077ed30c43297d`.
+- Before: ASSET-007 was a pending intake slot; Android VoiceService initialized the generic device TextToSpeech engine; no main-voice identity gate existed.
+- After: Kotlin ASSET-007 contract/backend gate and Android Keystore vault source added; generic system TTS fallback disabled; voice manifest and implementation specification added; JREQ-079 and relevant registries/plans/logs updated.
+- Input: owner-uploaded 36.62-second mono Ogg/Opus, 48 kHz, 87,147 bytes; original SHA-256 `202d938029197b1f43597c63c20dd8c0d0def9a63a27dff3ff3adfe81b15df50`.
+- Encrypted delivery artefact: 87,180-byte AES-256-GCM payload, SHA-256 `c3145b42bfebbae86e8572907ac22c4fd3febb5967dcd6c29012864bcba3dd19`. Base64 delivery file SHA-256 `37b086a19ee396c4304ab07bf91b871210ce519103684ebca06c68be69adea5d`.
+- Privacy: plaintext audio and unlock key are not committed. Encrypted audio is supplied separately and must be copied to the documented app asset path; matching unlock key must remain private.
+- Truth boundary: encrypted source round-trip verified; Android import UI, local TTS model/backend and synthesis tests remain pending. Speaker identity/permission for cloning is not independently verified.
+- Android build/lint/unit/device audio tests: NOT RUN.
+- Scope: no other MARK repository touched. Main is not edited directly; PR is required. Do not merge without owner approval.
+## CHANGE-AUDIT-2026-12-25-022 — Phase 1 Python Mind (`brain/jarvis_brain/`) and `P1-T01`–`P1-T50` contract suite
+
+- Repository: `thevloger2024/JARVIS` (imported workspace copy; **no `.git` directory or commit SHAs available — BLOCKED**).
+- Added `brain/pyproject.toml`, `brain/README.md`, `brain/jarvis_brain/` (13 cohesive stdlib-only subpackages + `domain.py`, `mind.py`, `__init__.py`), and `brain/tests/{unit,contract,integration}/` covering all 50 canonical Phase 1 IDs plus 3 extra security/isolation checks.
+- Added `docs/PHASE_1/REPOSITORY_READING_LEDGER.md` and `docs/PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md`; updated `docs/INDEX.md` and append-only logs (`CHANGELOG.md`, `CHANGE_AUDIT.md`, `TESTING_HISTORY.md`, `SESSION_AND_WORK_LOG.md`, `GIT_SYNC_HISTORY.md`).
+- Kept `app/` and `toolchains/python/` untouched. Zero external pip dependencies, zero network/shell imports, zero model weights committed, zero cloud fallback.
+- Two initial test errors (`build_default_agent_registry` missing export in `agents/__init__.py` and `max_steps` vs `max_plan_steps` in `mind.py`) were fixed and re-verified (`53/53 PASS`).
+- Exit gate remains **INCOMPLETE** pending approved local model weights, LiteRT-LM/llama.cpp native evaluation, 4 GB MediaTek / POCO M6 5G hardware tests, and JARVIS feature-branch PR review.
+
+---
+
+### Change Audit Entry — `CHG-P1-EXT-20261225`
+- **Timestamp:** `2026-12-25` (UTC; exact per-action `Asia/Kolkata` seconds `UNKNOWN_NOT_RECOVERABLE` in container environment)
+- **Actor / Tool:** AI coding agent operating in workspace root (`.`) — Python 3.11.2 stdlib only
+- **Linked Requirements:** `JREQ-001`, `JREQ-004`, `JREQ-005`, `JREQ-013`–`JREQ-018`, `JREQ-021`, `JREQ-026`, `JREQ-027`, `JREQ-029`, `JREQ-038`, `JREQ-045`, `JREQ-049`, `JREQ-050`, `JREQ-068`–`JREQ-070`, `JREQ-076`, `JREQ-077`
+- **Reason:** Complete remaining 87 baseline doc reads (`126/126 FULLY_READ`), extend `brain/jarvis_brain/` with missing Phase 1 contracts & hardening, expand test suite from 53 to 67 tests, sync registries/plans/matrices, and document Git export checklist.
+- **Before → After:**
+  - Reading ledger: `39 FULLY_READ / 87 METADATA_ONLY` → **`126 FULLY_READ / 0 METADATA_ONLY`**.
+  - Python Mind (`brain/jarvis_brain/`): Added `entities.py`, `route_with_context`, `PrivacyClass`/`ContextStore`/`redact_bundle`, `PolicyAuditRecord`/`check_escalation`, `ToolAuditRecord`/timeout/cancel/output schema, `MemoryStore` privacy class + migration + SHA-256 export/import + index rebuild, `ExperienceLedger` full metadata + supersession, `ResourceMetrics` + corrupt-model recovery reporting.
+  - Tests: `53/53 PASS` → **`67/67 PASS`** (`0.369s`); `toolchains/python` probe untouched (`1/1 PASS`).
+- **Changed Files:** `brain/jarvis_brain/{__init__,domain}.py`, `brain/jarvis_brain/language/{__init__,router,entities}.py`, `brain/jarvis_brain/context/{__init__,builder}.py`, `brain/jarvis_brain/policy/evaluator.py`, `brain/jarvis_brain/tools/broker.py`, `brain/jarvis_brain/memory/store.py`, `brain/jarvis_brain/learning/ledger.py`, `brain/jarvis_brain/diagnostics/service.py`, `brain/jarvis_brain/models/adapters.py`, `brain/tests/integration/test_extended_contracts_security.py`, `docs/PHASE_1/{REPOSITORY_READING_LEDGER,PHASE_1_ARCHITECTURE_AND_AUDIT,GIT_EXPORT_AND_PR_CHECKLIST}.md`, `README.md`, `docs/INDEX.md`, `docs/MASTER_PLAN.md`, `docs/PHASES/PHASE_1_IMPLEMENTATION_WORK_PACKAGE.md`, `docs/ARCHITECTURE.md`, `docs/REQUIREMENTS.md`, `docs/TREES/SYSTEM_COVERAGE_MATRIX.md`, `docs/REGISTRIES/{FEATURE_REGISTRY,TOOL_REGISTRY,AI_MODEL_REGISTRY,DEPENDENCY_SBOM}.md`, `docs/SECURITY/SECURITY_PLAN.md`, `docs/TESTING/TEST_STRATEGY.md`, and append-only logs.
+- **Untouched:** `app/**`, `toolchains/python/**`, Gradle configs, `metadata.json`, `debug.keystore*`.
+- **Security / Privacy Impact:** Zero new dependencies, zero secrets, zero network/cloud fallback, AST scan PASS, secret grep PASS. Unresolved: pure-Python timeout thread cannot be forcibly killed; at-rest encryption and CI branch protection deferred.
+- **Branch / Commit / PR:** Requested `feature/phase-1-python-jarvis-brain` → `main` — **`BLOCKED`** (no `.git` directory or GitHub credentials in container).
+- **Rollback:** Remove added files under `brain/` and `docs/PHASE_1/` or revert PR after local export.
+- **Phase Exit Gate:** **INCOMPLETE** (no real LLM weights, native runtime, or POCO M6 5G hardware benchmarks).

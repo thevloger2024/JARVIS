@@ -1,5 +1,5 @@
 # Asset and License Register
-Status: PLANNED; no third-party runtime assets or model artifacts installed.
+Status: planning baseline with owner-selected encrypted ASSET-007 reference supplied separately; no TTS synthesis model/backend installed.
 
 | Asset ID | Asset | Origin | License/provenance | Current state |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@ Code license, model-weight license, tokenizer/vocabulary license, dataset licens
 
 | Asset ID | Asset | Origin | Required evidence | Current state |
 |---|---|---|---|---|
-| ASSET-007 | Owner-provided voice asset (identity/file not located in current tracked JARVIS tree) | Project owner | Exact file, purpose, consent, checksum, size, format and retention choice; raw voice never committed to Git | PENDING_OWNER_ASSET_IDENTIFICATION |
+| ASSET-007 | Owner-selected Main Assistant voice reference (36.62-second Ogg/Opus, mono, 48 kHz) | Project owner upload in this conversation | Original SHA-256 `202d938029197b1f43597c63c20dd8c0d0def9a63a27dff3ff3adfe81b15df50`; AES-256-GCM encrypted reference supplied separately; private unlock key; speaker permission for cloning must be confirmed | ENCRYPTED_REFERENCE_SUPPLIED; BACKEND_AND_DEVICE_VERIFICATION_PENDING |
 | ASSET-008 | Hugging Face assistant TTS voice A | To be identified by exact owner reference | Exact repository/model ID, revision, creator, model card, license/redistribution rights, checksum, size, language and Android fit | PENDING_SOURCE_ID |
 | ASSET-009 | Hugging Face assistant TTS voice B | To be identified by exact owner reference | Exact repository/model ID, revision, creator, model card, license/redistribution rights, checksum, size, language and Android fit | PENDING_SOURCE_ID |
 | ASSET-010 | Local speaker-identification model/template format | sherpa-onnx or other reviewed candidate | Runtime + model license, false accept/reject results, encryption, device restore and privacy review | CANDIDATE_ONLY |
@@ -25,3 +25,6 @@ Code license, model-weight license, tokenizer/vocabulary license, dataset licens
 | ASSET-012 | Portable AI model bundle | Approved model source only | Weights/tokenizer/config provenance, license, checksum, size, quantization, runtime, target-device resource report | NONE_APPROVED |
 
 Do not use any placeholder row as permission to select a substitute asset. Preserve the owner voice and two requested TTS voice slots until exact identities are confirmed through authoritative source data.
+
+
+ASSET-007 implementation note (2026-12-25): the raw file and unlock key are excluded from Git. An encrypted copy and separate private key are delivered to the owner. The Android vault source and manifest define the expected app asset path, SHA-256 check and Keystore storage. This is a reference asset, not a TTS model. No voice cloning has been performed.

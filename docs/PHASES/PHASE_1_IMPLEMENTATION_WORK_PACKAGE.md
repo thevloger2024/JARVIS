@@ -67,3 +67,12 @@ Record changed paths/JREQ IDs; dependency/source/license evidence; commands/envi
 
 ## References
 [Master plan](THREE_PHASE_MASTER_PLAN.md) · [AI brain/storage tree](../TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md) · [On-device research](../RESEARCH/ON_DEVICE_AI_ENGINE_SD_CARD_VOICE_RESEARCH.md) · [Model registry](../REGISTRIES/AI_MODEL_REGISTRY.md) · [Testing strategy](../TESTING/TEST_STRATEGY.md)
+
+---
+
+## Phase 1 Work Package Progress — 2026-12-25 (UTC)
+
+- **Implemented & Tested (pure Python 3.11 stdlib contract scope):** `input/`, `language/` (incl. `entities.py` & `route_with_context`), `context/` (incl. `PrivacyClass`, `redact_bundle`, `ContextStore`), `planning/`, `policy/` (incl. `PolicyAuditRecord` & escalation denial), `models/` (contracts, `UnavailableModelAdapter`, `FakeContractModelAdapter` + `ResourceMetrics`), `agents/`, `tools/` (incl. timeout, cancellation, output schema, `ToolAuditRecord`), `memory/` (incl. `PrivacyClass`, SQLite migration guard, SHA-256 local JSON export/import, index rebuild/invalidation), `knowledge/`, `learning/` (incl. full `LessonRecord` metadata & supersession), `output/`, and `diagnostics/` (incl. `ResourceMetrics` & corrupt-model recovery request).
+- **Automated Evidence:** `python3 -m compileall -q brain/jarvis_brain brain/tests && python3 -m unittest discover -s brain/tests -q` → **`Ran 67 tests in 0.369s — OK`** ([audit](../PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md)).
+- **Container Micro-Benchmark (NOT device):** `init_ms=1.536`, `handle_100_ms=152.530`, `avg_ms=1.525`, `cur_kb=220.6`, `peak_kb=229.6`.
+- **Still BLOCKED / NOT RUN:** Real LLM weights, native runtime binding (`LiteRT-LM` / `llama.cpp`), physical 4 GB MediaTek / POCO M6 5G benchmarks, and Git branch/PR (`feature/phase-1-python-jarvis-brain` → `main`). Exit gate: **INCOMPLETE**.

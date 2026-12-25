@@ -61,3 +61,25 @@ A catalog entry or pack manifest does not mean a runtime is installed. Python an
 | Three-Phase Testing | 50 distinct test cases in each phase plus critical stress repetitions | Three separate evidence-backed phase test reports |
 
 All rows are PLANNED. No engine, model, speaker profile, voice asset, app module or APK is implemented by this registry update.
+
+
+## Main Assistant Voice — JREQ-079
+
+| Feature | Current implementation | Verification required |
+|---|---|---|
+| ASSET-007 voice lock | Encrypted source reference supplied separately; Kotlin voice identity/backend gate and Keystore vault added on the feature branch; generic system TTS fallback disabled | Encrypted asset import; owner-key UI; local ASSET-007 synthesis backend; offline Hindi/English/Hinglish audio and POCO device tests |
+
+The source recording is not a TTS model. Actual synthesis remains BLOCKED until an approved local backend is installed and verified. No substitute voice may be used silently.
+---
+
+## Phase 1 Python Mind Contract Features — 2026-12-25 (UTC)
+
+| Feature ID | Component | Status | Evidence |
+|---|---|---|---|
+| `P1-FEAT-BRAIN-CORE` | `brain/jarvis_brain/` (`JarvisMind`, `InputParser`, `TaskPlanner`, `OutputFormatter`, `AgentRegistry`) | `TESTED` (contract scope only) | `P1-T01`–`P1-T03`, `P1-T07`–`P1-T16`, `P1-T50` (67/67 suite PASS) |
+| `P1-FEAT-LANG-ENTITIES` | `brain/jarvis_brain/language/` (`LanguageRouter`, `route_with_context`, `entities.py`) | `TESTED` (text/contract scope only) | `P1-T04`–`P1-T06`, `test_extract_numbers_*`, `test_extract_dates_*`, `test_route_with_context_*` |
+| `P1-FEAT-CONTEXT-PRIVACY` | `brain/jarvis_brain/context/` (`ContextBuilder`, `ContextStore`, `redact_bundle`, `PrivacyClass`) | `TESTED` (contract scope only) | `test_context_builder_*`, `test_vault_items_excluded_*`, `test_context_store_*` |
+| `P1-FEAT-POLICY-BROKER` | `brain/jarvis_brain/policy/` & `tools/` (`PolicyAuditRecord`, `ToolAuditRecord`, escalation denial, timeout, cancellation, output schema) | `TESTED` (contract scope only) | `P1-T35`–`P1-T43`, `test_policy_audit_*`, `test_tool_timeout_*`, `test_adversarial_*` |
+| `P1-FEAT-MODEL-CONTRACT` | `brain/jarvis_brain/models/` (`ModelManifest`, `UnavailableModelAdapter`, `FakeContractModelAdapter`, `ResourceMetrics`) | `TESTED` (contract-only; real model `BLOCKED`) | `P1-T17`–`P1-T34`, `test_resource_metrics_*` |
+| `P1-FEAT-MEMORY-LEDGER` | `brain/jarvis_brain/memory/` & `learning/` (`MemoryStore` SHA-256 local JSON export/import, SQLite migration guard, `ExperienceLedger` supersession) | `TESTED` (contract scope only; encryption at rest Phase 2) | `P1-T45`–`P1-T49`, `test_local_export_import_*`, `test_legacy_sqlite_migration_*`, `test_lesson_metadata_*` |
+| `P1-FEAT-DIAGNOSTICS` | `brain/jarvis_brain/diagnostics/` (`DiagnosticsService`, redaction, `ResourceMetrics`, corrupt-model recovery request) | `TESTED` (contract scope only) | `P1-T44`, `test_resource_metrics_and_corrupt_model_diagnostics` |

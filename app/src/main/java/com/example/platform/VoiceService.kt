@@ -1,13 +1,11 @@
 package com.example.platform
 
 import android.content.Context
-import android.speech.tts.TextToSpeech
-import android.speech.tts.UtteranceProgressListener
+import com.example.voice.MainAssistantVoiceBackend
+import com.example.voice.MainAssistantVoiceContract
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import java.util.Locale
-import java.util.UUID
 
 data class TtsState(
     val ready: Boolean = false,
@@ -15,77 +13,54 @@ data class TtsState(
     val engineInfo: String = "Initializing…"
 )
 
-class VoiceService(context: Context) : TextToSpeech.OnInitListener {
+/**
+ * Only ASSET-007 may speak as the default Main Assistant.
+ * Android system TTS and hosted/alternate voices are never automatic fallbacks.
+ */
+class VoiceService(
+    @Suppress("UNUSED_PARAMETER") context: Context,
+    private val backend: MainAssistantVoiceBackend? = null
+) {
+    private val accepted = backend?.voiceAssetId == MainAssistantVoiceContract.REQUIRED_ASSET_ID
+    private val unavailable = MutableStateFlow(
+        TtsState(
+            ready = false,
+            speaking = false,
+            engineInfo = when {
+                backend == null ->
+                    "Main Assistant voice ASSET-007 is selected, but its local synthesis backend is not installed. No substitute voice will be used."
+                !accepted ->
+                    "Rejected TTS backend: only ASSET-007 may be the default Main Assistant voice."
+                else ->
+                    "ASSET-007 local TTS backend is not ready."
+            }
+        )
+    )
 
-    private val _state = MutableStateFlow(TtsState())
-    val state: StateFlow<TtsState> = _state.asStateFlow()
+    val state: StateFlow<TtsState> =
+        if (accepted) backend!!.state else unavailable.asStateFlow()
 
-    private var tts: TextToSpeech? = runCatching { TextToSpeech(context.applicationContext, this) }.getOrNull()
-
-    override fun onInit(status: Int) {
-        val engine = tts
-        if (status == TextToSpeech.SUCCESS && engine != null) {
-            engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                override fun onStart(utteranceId: String?) {
-                    _state.value = _state.value.copy(speaking = true)
-                }
-
-                override fun onDone(utteranceId: String?) {
-                    _state.value = _state.value.copy(speaking = false)
-                }
-
-                @Deprecated("Deprecated in Java")
-                override fun onError(utteranceId: String?) {
-                    _state.value = _state.value.copy(speaking = false)
-                }
-            })
-            val defaultEngine = engine.defaultEngine ?: "System TTS"
-            val hiSupport = engine.isLanguageAvailable(Locale("hi", "IN")) >= TextToSpeech.LANG_AVAILABLE
-            val enInSupport = engine.isLanguageAvailable(Locale("en", "IN")) >= TextToSpeech.LANG_AVAILABLE
-            val tags = buildList {
-                if (hiSupport) add("hi-IN")
-                if (enInSupport) add("en-IN")
-                if (isEmpty()) add("default locale")
-            }.joinToString(", ")
-            _state.value = TtsState(
-                ready = true,
-                speaking = false,
-                engineInfo = "$defaultEngine ($tags)"
-            )
-        } else {
-            _state.value = TtsState(
-                ready = false,
-                speaking = false,
-                engineInfo = "OS TTS engine unavailable on this device"
-            )
-        }
-    }
-
-    fun speak(text: String, localeTag: String = "en-IN", rate: Float = 1.0f, pitch: Float = 1.0f) {
-        val engine = tts ?: return
-        if (!_state.value.ready) return
-        val locale = when (localeTag) {
-            "HI", "hi-IN" -> Locale("hi", "IN")
-            "EN", "en-IN" -> Locale("en", "IN")
-            else -> if (text.any { it in '\u0900'..'\u097F' }) Locale("hi", "IN") else Locale("en", "IN")
-        }
-        val avail = engine.isLanguageAvailable(locale)
-        if (avail >= TextToSpeech.LANG_AVAILABLE) {
-            engine.language = locale
-        }
-        engine.setSpeechRate(rate.coerceIn(0.6f, 1.6f))
-        engine.setPitch(pitch.coerceIn(0.7f, 1.4f))
-        engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, UUID.randomUUID().toString())
+    fun speak(
+        text: String,
+        localeTag: String = "en-IN",
+        rate: Float = 1.0f,
+        pitch: Float = 1.0f
+    ) {
+        val selected = backend ?: return
+        if (!accepted || !selected.state.value.ready || text.isBlank()) return
+        selected.speak(
+            text = text,
+            localeTag = localeTag,
+            rate = rate.coerceIn(0.6f, 1.6f),
+            pitch = pitch.coerceIn(0.7f, 1.4f)
+        )
     }
 
     fun stop() {
-        tts?.stop()
-        _state.value = _state.value.copy(speaking = false)
+        if (accepted) backend?.stop()
     }
 
     fun shutdown() {
-        tts?.stop()
-        tts?.shutdown()
-        tts = null
+        if (accepted) backend?.shutdown()
     }
 }

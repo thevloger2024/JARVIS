@@ -99,3 +99,13 @@ The trees also explicitly cover device/capability adapters, contact/call/message
 | JREQ-076 | Reviewed memory/experience learning; no private-data auto training | MEMORY_KNOWLEDGE_TREE.md; CODING_EXPERIENCE_TREE.md; AI_BRAIN_ENGINE_STORAGE_TREE.md | PLANNED |
 | JREQ-077 | At least 50 tests per phase; repeated critical stress cycles | PHASES/THREE_PHASE_MASTER_PLAN.md; TEST_TREE.md; TEST_STRATEGY.md | PLANNED / all tests NOT RUN |
 | JREQ-078 | 4 GB MediaTek physical audit and capability-based OEM/API support | ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md; DEVICE_AUDIT_TEMPLATE.md; AI_BRAIN_ENGINE_STORAGE_TREE.md | PLANNED |
+
+| JREQ-079 | ASSET-007 is the only default Main Assistant TTS voice; no generic/system/cloud/alternate fallback | VOICE/MAIN_ASSISTANT_VOICE_MODULE.md; VOICE_AND_LANGUAGE_PLAN.md; VOICE_LANGUAGE_AUDIO_TREE.md; ASSET_LICENSE_REGISTER.md; app/src/main/java/com/example/voice/ | IMPLEMENTED CONTRACT / ENCRYPTED ASSET AND TTS BACKEND VERIFICATION PENDING |
+---
+
+## Phase 1 Coverage Update — 2026-12-25 (UTC)
+
+All 30 dedicated subsystem trees and all 78 owner requirements (`JREQ-001`–`JREQ-078`) remain intact and have been read in full (`126/126` baseline files `FULLY_READ`; see [`docs/PHASE_1/REPOSITORY_READING_LEDGER.md`](../PHASE_1/REPOSITORY_READING_LEDGER.md)).
+
+- **Contract/library implementation status (`TESTED — contract scope only, 67/67 PASS`):** `brain/jarvis_brain/` covers Phase 1 contracts mapped to `AI_BRAIN_ENGINE_STORAGE_TREE.md` (`JREQ-068`–`JREQ-070`, `JREQ-076`, `JREQ-077`), `TASK_ORCHESTRATION_TREE.md`, `SECURITY_PRIVACY_TREE.md`, `MEMORY_KNOWLEDGE_TREE.md`, `OBSERVABILITY_ERROR_AUDIT_TREE.md`, and text-layer `VOICE_LANGUAGE_AUDIO_TREE.md`.
+- **Not yet VERIFIED:** Real model weights, native Android bridge, SD-card SAF archive, Keystore UUID, speaker profile, A-07 runtimes, and physical POCO M6 5G testing remain `PLANNED` / `BLOCKED` / `NOT RUN`.

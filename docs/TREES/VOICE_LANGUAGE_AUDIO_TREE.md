@@ -42,3 +42,8 @@ VOICE SESSION CONTROLLER
 Recognition accuracy by language/script; code-switch accuracy; proper names/numbers/dates; noise/accent robustness; first-token and end-to-end latency; TTS intelligibility; interruption latency; audio focus correctness; RAM/storage/thermal/battery impact; offline/network-blocked behavior; process-death and permission-revoke behavior.
 
 Always-on microphone is NOT a baseline promise. It requires a proven low-power hardware/OS path and measured battery evidence; otherwise push-to-talk remains the supported mode. Related: [Voice plan](../VOICE/VOICE_AND_LANGUAGE_PLAN.md), [Power tree](POWER_TREE.md), [Test tree](TEST_TREE.md).
+
+
+## Required Main Assistant voice — JREQ-079
+
+The default Main Assistant output voice is fixed to owner-selected **ASSET-007**. A local TTS backend must identify as ASSET-007 and use its verified local reference/profile. Android system TTS, cloud TTS and ASSET-008/009 must never be automatic substitutes. Missing backend/model means BLOCKED/UNAVAILABLE, not Ready. Plaintext source audio and unlock key are not committed to this public repository. See [Main Assistant Voice Module](../VOICE/MAIN_ASSISTANT_VOICE_MODULE.md).

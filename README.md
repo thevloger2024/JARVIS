@@ -79,9 +79,17 @@ JARVIS is an independent Android-first personal AI project. This repository reta
 - [Testing strategy](docs/TESTING/TEST_STRATEGY.md) · [Release checklist](docs/RELEASES/RELEASE_CHECKLIST.md)
 - [Operational logs](docs/LOGS/)
 
+## Main Assistant Voice — ASSET-007
+
+- [Main Assistant Voice Module](docs/VOICE/MAIN_ASSISTANT_VOICE_MODULE.md)
+- The only allowed default Main Assistant voice identity is owner-selected ASSET-007.
+- Generic Android system TTS, hosted TTS and alternate voice fallback are prohibited.
+- The encrypted audio reference and private unlock key are supplied separately; the key must never enter Git.
+- The synthesis model/backend is not installed yet. Do not claim the app speaks in ASSET-007 until offline device tests pass.
+
 ## Current evidence limits
 
-All 30 subsystem trees and 78 unique owner requirements (JREQ-001–JREQ-078) are planning/design records. No Android app source/build/APK/AAB, installed inference runtime/model, completed device audit or app test result exists. Google AI Studio prompts/use remain ON HOLD under SRC-053; no JARVIS application code has been generated. Features remain PLANNED until code and evidence establish a higher state.
+The 30 subsystem trees and 78 prior owner requirements remain the planning/coverage baseline. A native Android source baseline exists. No local LLM or local TTS synthesis model is installed, no ASSET-007 synthesis backend is verified, and no target-device voice test result is claimed. Google AI Studio remains ON HOLD under SRC-053. Features remain PLANNED/BLOCKED until code and evidence establish a higher state.
 
 
 ## Exactly three development phases
@@ -102,3 +110,13 @@ Each of the exactly three phases now has a dedicated tool-neutral engineering wo
 - [Phase 3 — Full Integration + Cross-Device Verification + Release](docs/PHASES/PHASE_3_IMPLEMENTATION_WORK_PACKAGE.md)
 
 These are not Google AI Studio prompts and do not change the ON HOLD decision under SRC-053. No code, model, APK or test implementation is implied.
+
+---
+
+## Phase 1 Python Mind Status Update — 2026-12-25 (UTC)
+
+- **Scope:** Pure Python 3.11 stdlib brain contracts (`brain/jarvis_brain/`) and test suite (`brain/tests/`), leaving `app/` and `toolchains/python/` untouched.
+- **Status:** `IMPLEMENTED` / `TESTED (contract scope only — 67/67 unittest PASS)`. **Phase 1 exit gate remains INCOMPLETE.**
+- **Reading Coverage:** `126 / 126` baseline files `FULLY_READ` — see [`docs/PHASE_1/REPOSITORY_READING_LEDGER.md`](docs/PHASE_1/REPOSITORY_READING_LEDGER.md).
+- **Evidence & Export:** [`docs/PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md`](docs/PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md) and [`docs/PHASE_1/GIT_EXPORT_AND_PR_CHECKLIST.md`](docs/PHASE_1/GIT_EXPORT_AND_PR_CHECKLIST.md) (`.git` absent in this workspace — Git branch/PR `BLOCKED`).
+- **Still Open / BLOCKED:** Real local LLM weights, native runtime binding (`LiteRT-LM` / `llama.cpp`), physical 4 GB MediaTek / POCO M6 5G benchmarks, and GitHub PR review. Do not start Phase 2.
