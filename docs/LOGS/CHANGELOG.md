@@ -340,3 +340,14 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Corrected current summary counts: 31 subsystem trees and 81 requirements. Older 78-requirement references are historical and are labelled as such.
 - Recorded an owner-supplied G3 report that its external coding-agent session was blocked before repository inspection, changed 0 files and ran 0 tests. No G3 implementation is claimed.
 - Added official Chaquopy/AGP compatibility and ABI-selection preflight to the Python integration plan. This is research only; no plugin, interpreter, source bridge, ABI filter or app configuration was installed/changed.
+
+
+## 2026-12-25T09:41:42Z — Optional HeyGen multilingual voice adapter (JREQ-082)
+
+- Added an optional Python provider at `voice-kit/python/jarvis_voice/providers/heygen_cloud.py`, plus typed status/result/errors and fake-transport tests.
+- Added `voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md` with secure backend configuration, language-routing notes and integration boundaries.
+- Registered JREQ-082, ASSET-013 and the proposed HeyGen network route; updated Voice Kit docs, voice plan/tree, README, docs index, requirements, coverage and research source/session records.
+- The adapter is disabled by default and requires both `JARVIS_ALLOW_HEYGEN_CLOUD_TTS=1` and `JARVIS_ALLOW_EXTERNAL_TEXT=1`. API key/private voice ID remain outside Git and APKs. No automatic fallback/retry.
+- JARVIS Android Main Assistant remains local/offline-only; Android INTERNET permission, hosted inference, Firebase, AI Studio prompt/access and default voice were not changed. AI Studio remains ON HOLD under SRC-053.
+- Language support is not claimed universally: the AI must supply already translated text, and the exact clone/engine needs a language-by-language test.
+- Local validation: CPython 3.13.5 compileall PASS and 8/8 mocked-transport tests PASS. No live API call, Android build, device playback, or real multilingual clone-quality test was run. Route and external-text transmission remain NOT APPROVED / DISABLED.
