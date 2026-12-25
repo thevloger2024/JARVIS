@@ -184,6 +184,10 @@ class IndicF5Backend:
 
             if hasattr(waveform, "detach"):
                 waveform = waveform.detach().cpu().numpy()
+            if getattr(waveform, "dtype", None) == np.int16:
+                waveform = waveform.astype(np.float32) / 32768.0
+            else:
+                waveform = np.asarray(waveform, dtype=np.float32)
             waveform = np.asarray(waveform, dtype=np.float32).squeeze()
             if waveform.ndim != 1 or waveform.size == 0:
                 raise ValueError("IndicF5 returned empty or non-mono audio")
