@@ -265,3 +265,16 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Work: lazy exports; model load/unload serialization; typed/audited tool exceptions; JSON memory schema versioning/migration/retention/rollback; test outcome aggregation; AST import inspection; honest P1-T46 scope; expanded P1-T50 contract stress test; supplementary regression suite.
 - Test execution: NOT RUN here. The connector can edit GitHub files but did not provide a local Python test runner. Do not count tests as passed.
 - Next action: inspect branch diff, open one draft PR for review, then run the Python suite in a real execution environment before marking implementation TESTED.
+
+
+## SESSION-2026-12-25-012 — G2 API24 llama.cpp JNI build proof
+
+- Repository: thevloger2024/JARVIS only; main after PR #16: 39ccaec0340e3786c4502cd01d589f61412d3ee3. PR #16 was independently merged while this evidence/documentation update was being prepared.
+- Verified final corrected Actions run 51749129194 for PR #15 head a31277e90bb669d3fcbba74d6a55b4317dc6cddf. Job 159977696303 completed SUCCESS at 2026-12-25T07:43:39Z (13:13:39 IST).
+- Android SDK setup, NDK r30 30.0.16248370, CMake 3.22.1, toolchain report, Android API24/arm64-v8a CMake configure, 80/80 native build actions, JNI link and ELF64/AArch64 checks all passed.
+- Shared library SHA-256: 9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386. Artifact ID 17834188810 preserves ELF header and checksum text (short retention).
+- Updated Phase 1 PoC, research/backlog, tool/dependency/SBOM and operational logs to distinguish G2 compile/link PASS from device/runtime/inference NOT RUN.
+- Added ACTOR_ACTIVITY_LEDGER.md with evidence-based role attribution and UTC/IST chronology for user-supplied Gemini research, assistant repo changes, PR13–16, merge metadata and CI.
+- PR #16 by GitHub author identity thevloger2024 includes Python Brain hardening and regression tests; its PR body explicitly says Python test suite, compileall, lint/type checks and CI were NOT RUN. The implementation tool/model is not specified and is not guessed.
+- No production app Gradle/manifest/minSdk/permissions/ABI set, model weights or other MARK repository was modified by this PoC/evidence documentation. PR16 independently changes brain/** and testing-related docs as listed in its own PR.
+- G1 remains PARTIAL because transitive/vendor license/SBOM is incomplete; G3 Chaquopy embedding and G4 bridge remain not started. No physical device test or model inference is claimed.
