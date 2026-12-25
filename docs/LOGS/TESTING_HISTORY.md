@@ -405,3 +405,12 @@ Result: documentation baseline only; implementation unstarted.
 
 - Existing `TEST-2026-12-25-MIND-MEMORY` records Python 3.13/Linux x86_64 local runs: 132 tests OK / 1 skipped; follow-up 135 tests OK / 1 skipped.
 - That record does not name an exact commit/PR or operator. Do not attribute those results to PR #16 or #19 without additional evidence. P1-T26 remains BLOCKED; real model inference remains untested.
+
+
+## DOC-2026-12-25-PR17-22-EVIDENCE-SYNC
+
+- Documentation-only sync reviewed GitHub PR metadata and CI evidence for PRs #17–#22.
+- Native PR #17 workflow run 51750341580: SUCCESS for Android API24 / arm64-v8a JNI compile/link, ELF64/AArch64 and four JNI exports. Does not run a model or Android package.
+- Voice Kit PR #18 workflow run 51750440959: SUCCESS; CPython 3.12.16 compileall and 9/9 fake-provider contract tests. Not real TTS or Android playback.
+- PR #19 exact head had no corresponding Actions run returned in the checked workflow list. Separate repo test history records Python 3.13 Linux runs of 132 tests OK/1 skipped and 135 tests OK/1 skipped but does not provide exact commit/operator attribution; do not attribute to PR #19.
+- No new code tests were executed by this documentation sync. No new tests marked PASS by this record.
