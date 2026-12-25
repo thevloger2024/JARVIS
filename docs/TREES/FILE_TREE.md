@@ -133,3 +133,14 @@ The Android host remains in `app/src/main/kotlin/<approved-package>/`. Its local
 Phase 1 tests live under `brain/tests/`. Android tests live under `app/src/test/` and `app/src/androidTest/`. The 150 test IDs and acceptance cases remain in `docs/PHASES/THREE_PHASE_MASTER_PLAN.md`.
 
 These are proposed locations, not a claim that the directories or source modules have already been created.
+
+
+## Three-phase implementation work-package documents
+
+Phase-specific engineering instructions live under `docs/PHASES/`:
+- `PHASE_1_IMPLEMENTATION_WORK_PACKAGE.md` — Python Mind and local-engine boundaries.
+- `PHASE_2_IMPLEMENTATION_WORK_PACKAGE.md` — native Android, SD portability, voice and device identity.
+- `PHASE_3_IMPLEMENTATION_WORK_PACKAGE.md` — integration, cross-device verification and release.
+- `THREE_PHASE_MASTER_PLAN.md` — canonical phase scope and 150 test IDs.
+
+These are docs only; they do not authorize automatic code generation, dependency installation, model selection or phase advancement.

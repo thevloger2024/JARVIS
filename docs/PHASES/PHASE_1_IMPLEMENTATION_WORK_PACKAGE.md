@@ -1,0 +1,69 @@
+# Phase 1 Implementation Work Package — Python Mind + Local AI Engine
+
+**ID:** J37-PHASE-1-WORK-PACKAGE | **Status:** Instructions only / NOT IMPLEMENTED  
+**Phase:** 1 of exactly three | **Canonical tests:** P1-T01–P1-T50 in [the master plan](THREE_PHASE_MASTER_PLAN.md).
+
+> Tool-neutral engineering instructions for an authorized developer. Not a Google AI Studio prompt or access workflow. The ON HOLD decision under SRC-053 remains unchanged.
+
+## Before implementation
+Read AGENTS.md, PROJECT_RULES.md, MARK_PROJECT_REGISTRY.md, README.md, docs/AI_AGENT_START_HERE.md, master plan, requirements register, architecture, tree index, coverage matrix, AI brain/storage tree, on-device research, model/tool/dependency registries and current append-only logs. Verify live Git/PR state and work only on a JARVIS feature branch.
+
+## Objective
+Build the project-owned Python JARVIS Mind and runtime-neutral contracts for local inference. Keep the architecture separate: Kotlin host → typed bridge → Python brain → context/memory + policy → local model adapter → typed tool broker → approved adapter. Python is not the foundation model, model weights, Android host or A-07 coding-agent subsystem.
+
+## Non-negotiable boundaries
+- Implement Phase 1 only; do not start Phase 2/3 or add a fourth phase.
+- Preserve all owner requirements and feature scope; no silent reduction or deferral.
+- No hosted LLM/Gemini inference, Firebase AI Logic, remote inference or silent cloud fallback. Missing/failed models must produce truthful unavailable/error states.
+- LiteRT-LM and llama.cpp remain candidates only. Do not install/select without exact source, version, license, ABI, security, resource and approval evidence.
+- CPU is the baseline. GPU/NPU support must be proved on the exact device.
+- Do not assume the described 4 GB MediaTek phone is the POCO M6 5G until audited. Do not assume RAM headroom, SD capacity, model size or speed.
+- Model output is untrusted data, never execution authority. No arbitrary shell, unrestricted filesystem, credentials, Vault, unrestricted network or Android permission control.
+- Memory and verified experience improve retrieval; no automatic fine-tuning on private conversations, code, voice or repository data.
+- Never commit secrets, private data, raw audio, biometric templates, model weights, keys or signing credentials.
+
+## Required source layout
+Core Python Mind belongs in `brain/jarvis_brain/`, not `toolchains/python/`:
+- `brain/pyproject.toml`, `brain/README.md`: package metadata and reproducible setup.
+- `input/`: typed request schema, validation and Unicode-safe normalization.
+- `language/`: Hindi, English and Hinglish routing; preserve original text.
+- `context/`: bounded, relevance- and permission-filtered context.
+- `planning/`: deterministic intent, bounded task graph, retry ceiling, checkpoints and cancellation.
+- `policy/`: risk levels, permissions, approvals and deny-by-default decisions.
+- `models/`: runtime-neutral manifest/engine interfaces, integrity and lifecycle.
+- `tools/`: allowlisted typed tool registry, argument validator and broker.
+- `memory/`: source-linked admission, retrieval, retention and deletion.
+- `learning/`: evidence-reviewed experience ledger, not weight training.
+- `output/`: response validation, uncertainty and truthful states.
+- `diagnostics/`: typed failures, health and recovery requests.
+- `brain/tests/unit/`, `contract/`, `integration/`: separate test suites.
+
+Prefer the Python standard library initially. Any extra dependency requires exact provenance/version/license/resource review and approval. Do not install packages because they merely appear in a plan.
+
+## Implementation sequence
+1. Define typed domain objects, package metadata and stable public interfaces.
+2. Implement request validation and mixed Hindi/English/Hinglish preservation without losing original input.
+3. Route only known deterministic local intents; unknown intents must not invent tools.
+4. Add bounded planning, retries, timeout, cancellation, deterministic checkpoints and compatible resume.
+5. Implement policy evaluator and typed tool broker. Reject unknown IDs/invalid arguments; high-risk actions require platform-level explicit approval.
+6. Define model manifest, format/tokenizer/template compatibility, checksum, resource estimate, actual-backend reporting, load/unload, streaming, timeout and typed failure contracts.
+7. Add memory provenance, purpose, confidence, date, retention and privacy class. Deletion removes derived index references.
+8. Admit experience lessons only with reproducible evidence and linked tests/tool version. Unverified guesses are not lessons.
+9. Add redacted diagnostics; distinguish missing model, hash failure, unsupported format, backend unavailable, timeout, cancellation and policy denial.
+10. Build fake-model/fake-tool tests so contracts run without model downloads.
+11. Benchmark runtime candidates only after contracts are stable. Record exact device/OS/ABI, runtime/model hash/license, backend, load time, first-token latency, throughput, memory, battery and thermal results.
+12. If a model/device pair fails, mark it BLOCKED. Never use hosted inference to pass.
+
+## Security and correctness
+Model output must be parsed and validated, never executed. Reject path traversal, shell commands, unknown tools, malformed arguments and permission escalation. Network inference is denied. Context is bounded and permission-filtered. Logs exclude private context. Corrections retain provenance/review state. Memory deletion removes derived references. Experience records do not change weights. Retry/time/resource budgets are enforced.
+
+## Acceptance gate
+Complete unchanged P1-T01–P1-T50; do not renumber, merge or omit cases. Each test needs command, environment, expected/actual result and evidence. Phase 1 is not complete until package/unit/contract/integration tests pass, all 50 P1 cases have evidence, approved local inference runs offline on the measured target, resource/thermal evidence exists, tools are policy-checked, cancellation/recovery work and network-block testing proves no remote fallback. A failed model/device pair is BLOCKED.
+
+All P1 tests remain NOT RUN until actually executed. This document changes no test status.
+
+## Required change report
+Record changed paths/JREQ IDs; dependency/source/license evidence; commands/environment; each P1 result/evidence; model/runtime benchmark or blocker; privacy/security review; unresolved risks; and changelog, change-audit, testing-history and session-log updates. Do not advance to Phase 2 automatically.
+
+## References
+[Master plan](THREE_PHASE_MASTER_PLAN.md) · [AI brain/storage tree](../TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md) · [On-device research](../RESEARCH/ON_DEVICE_AI_ENGINE_SD_CARD_VOICE_RESEARCH.md) · [Model registry](../REGISTRIES/AI_MODEL_REGISTRY.md) · [Testing strategy](../TESTING/TEST_STRATEGY.md)

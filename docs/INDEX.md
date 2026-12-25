@@ -140,3 +140,12 @@ All documents are planning, research, governance or operational records unless t
 - [Exactly three-phase master plan — Python Mind, local inference, Android, SD card, device identity, voice and 150 tests](PHASES/THREE_PHASE_MASTER_PLAN.md)
 - [On-device AI engine, memory, SD-card, identity and voice research](RESEARCH/ON_DEVICE_AI_ENGINE_SD_CARD_VOICE_RESEARCH.md)
 - [AI Brain / local engine / SD storage / identity / voice tree](TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md)
+
+
+## Three-phase implementation work packages
+- [Phase 1 — Python Mind + Local AI Engine](PHASES/PHASE_1_IMPLEMENTATION_WORK_PACKAGE.md)
+- [Phase 2 — Native Android + SD Card + Voice/Device Identity](PHASES/PHASE_2_IMPLEMENTATION_WORK_PACKAGE.md)
+- [Phase 3 — Full Integration + Cross-Device Verification + Release](PHASES/PHASE_3_IMPLEMENTATION_WORK_PACKAGE.md)
+- [Canonical three-phase master plan and 150 tests](PHASES/THREE_PHASE_MASTER_PLAN.md)
+
+These are tool-neutral instructions, not Google AI Studio prompts. Google AI Studio remains ON HOLD under SRC-053.
