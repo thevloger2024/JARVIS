@@ -1,6 +1,6 @@
 # Native llama.cpp inference bridge — Phase 1 prototype
 
-**Status:** JNI inference source exists; native build, model execution and device validation are NOT VERIFIED.
+**Status:** JNI inference source compile/link and four JNI export checks are VERIFIED for Android API24 / arm64-v8a; Android runtime loading, model execution and device validation remain NOT VERIFIED.
 **Location:** native/llama_cpp_poc/ only. Nothing here is packaged into :app.
 
 ## Native API
@@ -38,3 +38,19 @@ The JNI class is com.example.jarvis.poc.NativeLlamaEngine. Its Kotlin reference 
 ## Verification boundary
 
 The PR workflow must compile/link the pinned source for API 24 / arm64-v8a and verify the JNI exports. That proves build compatibility only. No model weights are included, and no output quality, load time, memory, TTFT, throughput, thermal, battery or phone compatibility result is claimed.
+
+## Expanded JNI compile verification — PR #17
+
+- The JNI load/generate/cancel/unload source added in PR #17 compiled and linked in GitHub Actions run 51750341580 (SUCCESS, 2026-12-25T07:53:07Z).
+- `llvm-readelf` verified an ELF64 AArch64 shared object; `llvm-nm -D --defined-only` verified the four JNI exports.
+- Shared-library SHA-256: `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`; artifact ID `17834667204`.
+- This remains outside the app source sets. No APK integration or Android device load has been performed. No approved GGUF model exists, so actual model loading and generation are NOT RUN.
+- Python manifest/hash validation is a required host precondition but is not yet wired into this JNI wrapper. Android SAF staging, typed Kotlin↔Python DTO bridge, token streaming and physical-device cancellation/thread tests remain NOT IMPLEMENTED / NOT TESTED.
+
+
+## CI compile/export evidence — PR #17 (2026-12-25)
+
+- Run 51750341580 completed SUCCESS at 2026-12-25T07:53:07Z. Android API24 / arm64-v8a native C++ build and JNI link passed; ELF64/AArch64 verified.
+- `llvm-nm -D --defined-only` asserted all four JNI exports: nativeLoad, nativeGenerate, nativeCancel and nativeUnload.
+- Temporary shared library SHA-256: `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`; evidence artifact ID `17834667204`.
+- No Android APK/package was built and the Kotlin wrapper remains outside `app/src`. No target-device JNI load test, GGUF model load, actual generation, token stream, cancellation race test or Python/Chaquopy bridge test was executed. The model integrity check is a required caller-side precondition, not implemented in this native wrapper.

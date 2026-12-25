@@ -44,3 +44,13 @@ This does not change the application dependency graph. It is not a generated com
 - Temporary shared-library SHA-256: `9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386`.
 - This evidence confirms a build-only PoC; it does not add llama.cpp to the shipped app dependency graph and does not make it production-approved.
 - Complete transitive/vendor license scan and machine-generated SBOM remain NOT COMPLETE. No binary was committed; the short-lived CI artifact contains the ELF header and checksum evidence only.
+
+
+## PR #17 expanded llama.cpp JNI build evidence — 2026-12-25
+
+- Workflow: [51750341580](https://github.com/thevloger2024/JARVIS/actions/runs/51750341580); head `a5ee31c77146bdf45b04c4cd6ff522e7871f5629`; completed SUCCESS at 2026-12-25T07:53:07Z.
+- Native target: Android API24 / arm64-v8a; NDK 30.0.16248370; CMake 3.22.1; CPU only.
+- Expanded C++ JNI implementation compiled/linked; ELF header reports ELF64 / AArch64; four JNI symbols (load/generate/cancel/unload) are exported and verified.
+- Temporary native library SHA-256: `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`.
+- Evidence artifact ID `17834667204`, ZIP digest `4a431a3a60e5906a30351602414883e5d1ae41d0be4a8d79ced76498fc99962c`.
+- This source build does not add the library to the Android app dependency graph. No APK packaging, model weights, Android JNI load, inference, runtime telemetry or physical-device benchmark was performed. A complete transitive/vendor license SBOM remains pending; no production approval is granted.
