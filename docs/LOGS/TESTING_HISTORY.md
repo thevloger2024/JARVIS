@@ -290,3 +290,11 @@ Result: documentation baseline only; implementation unstarted.
 - Result: NOT RUN at branch preparation. The workflow was added but no actual GitHub Actions result was available yet.
 - NOT RUN: CMake configure, NDK compile/link, ELF inspection, Android app build/package, Python tests, Chaquopy, emulator/device runtime loading, model load/inference, offline networking, POCO hardware audit, memory/thermal/battery tests.
 - Existing 67/67 Python contract test record remains historical; it was not rerun. No test is marked PASS here. Phase 1 exit gate remains INCOMPLETE.
+
+
+## P1-LLAMA-API24-CI-001 — 2026-12-25
+
+- Run 51748541845 / PR #14: **FAIL at Android SDK bootstrap**. The setup action attempted to install the deprecated/removed SDK package named tools and sdkmanager returned package-not-found.
+- Failure point was before NDK/CMake package installation; configure, compile, link and ELF inspection were skipped. This does not evaluate API24 compatibility.
+- Fix committed: setup-android action now receives packages: '' and the workflow installs only the explicitly pinned NDK r30 and CMake 3.22.1 afterward.
+- Follow-up workflow after the correction: PENDING. Native build status remains NOT VERIFIED; no pass claimed.
