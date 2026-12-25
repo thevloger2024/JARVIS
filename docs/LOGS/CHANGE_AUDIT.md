@@ -396,3 +396,13 @@
 - Run 51748711123 passed Android SDK command-line setup but failed before NDK/CMake installation because the redundant `yes | sdkmanager --licenses` pipeline exited with Broken pipe under `pipefail` after the setup action had already accepted SDK licenses.
 - Removed the redundant license-pipe command; kept direct installation of the exact NDK r30 and CMake 3.22.1.
 - No native configure/build ran, so G2 is still NOT VERIFIED. No production app/runtime/model setting changed.
+
+### Change Audit — CHG-VOICE-KIT-JREQ-080-20261225
+
+- Date: 2026-12-25 (Asia/Kolkata). Repository: `thevloger2024/JARVIS` only. Base main SHA: `48ad1c9131af1ecee7798fdd288d258399dddcc9`. Branch: `feat/reusable-voice-kit-asset007-2026-12-25`.
+- Requirement: JREQ-080, linked to JREQ-075/JREQ-079.
+- Added: `voice-kit/README.md`, provider contract, Python package/SDK/tests, Kotlin `ReusableVoiceKit.kt`, test workflow and `docs/VOICE/UNIVERSAL_VOICE_MODULE.md`.
+- Updated: README, docs index/requirements, owner requirement register, system coverage matrix, feature registry, Main Assistant voice module, voice subsystem tree and append-only logs.
+- Safety: no voice recording, encrypted reference, unlock key, trained model, weights, cloud API or runtime dependency added. No speaker likeness training/cloning performed. Existing ASSET-007-only Main Assistant gate and no-fallback behavior preserved.
+- Verification at audit preparation: source and docs committed to feature branch; Python CI result pending GitHub Actions. Kotlin compile, Android build, playback, offline-device and target-device tests NOT RUN.
+- Rollback: revert this feature branch/PR only; do not reset or force-push main.
