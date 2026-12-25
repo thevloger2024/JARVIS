@@ -56,3 +56,12 @@ Any added/removed/renamed screen, action, service, agent, permission, data entit
 ## Validation rules
 
 A documentation validator should check: every linked tree exists; requirement IDs are unique and each is represented; every named agent/feature has a registry entry; visible actions have stable IDs; file-tree paths match architecture; feature states are truthful; and README/docs index links resolve. Until automated validation exists, mark these checks MANUAL. Documentation checks are not Android app tests.
+
+
+| 30 | Python Mind / local AI engine / portable storage / device identity / voice | [AI_BRAIN_ENGINE_STORAGE_TREE.md](AI_BRAIN_ENGINE_STORAGE_TREE.md) | Python brain, model runtime, memory, SD card, installation UUID, encrypted speaker profile and test/release tree |
+
+## Three-phase delivery contract
+
+The only top-level delivery phases are listed in [PHASES/THREE_PHASE_MASTER_PLAN.md](../PHASES/THREE_PHASE_MASTER_PLAN.md): Phase 1 — Python Mind + Local AI Engine; Phase 2 — Native Android + SD-Card Portability + Voice/Device Identity; Phase 3 — Full Integration + Cross-Device Verification + Release. Older milestone labels are sub-work items only, not additional phases.
+
+The coverage matrix now maps **78 unique owner requirements (JREQ-001–JREQ-078)**. Dedicated subsystem tree count is **30**. This remains a planning map, not implementation proof.
