@@ -357,3 +357,16 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - **Head at opening:** `c42bb22957920d90424fc209a755a7a6319d03d9`.
 - **Compare:** 12 commits ahead / 0 behind; 12 docs-only files changed.
 - The PR description was corrected to spell the repository owner as `thevloger2024`. PR is OPEN / NOT MERGED. No app implementation or test PASS is claimed.
+
+
+## SESSION-2026-12-25-017 — Optional HeyGen multilingual voice module
+
+- **Timestamp:** 2026-12-25T15:11:42+05:30 (Asia/Kolkata).
+- **Repository:** `thevloger2024/JARVIS` only; branch `feat/optional-heygen-multilingual-voice-module-2026-12-25`, base main `53dc98a25e67b3c3715f598f25c765e83989a1fa`.
+- **Owner request:** preserve the liked JARVIS Original Female Voice, make a reusable voice module, add language selection and send the module first.
+- **Provider evidence:** the private HeyGen Instant Voice Clone `JARVIS Original Female Voice` was previously verified ACTIVE; the exact voice ID remains private/outside Git. A short same-voice sample was played in the conversation. The new adapter never puts the private ID into source.
+- **Implemented on branch:** optional Python HeyGen cloud TTS client, two independent opt-in flags, explicit requested language, HTTPS/result validation, no automatic retry/fallback, mock tests, and setup/integration documentation. Added JREQ-082 and separate ASSET-013 tracking plus API/network route approval status.
+- **Policy preserved:** Main Assistant ASSET-007 local-only identity contract unchanged; offline VoiceKit remains unchanged; no Android INTERNET permission, no hosted LLM, no Firebase or external text transfer enabled. The module is not injected into Android. Google AI Studio remains ON HOLD under SRC-053.
+- **Validation:** CPython 3.13.5 compileall PASS and 8/8 mocked-transport tests PASS. No live HeyGen API call, clone language sweep, Android build or device playback test.
+- **Language limitation:** requested-language routing is implemented, but this TTS module does not translate. Language-engine support of the exact clone requires direct tests; no “every language” guarantee is made.
+- **Pending:** review the draft PR, current HeyGen plan/retention terms, exact data-transfer approval, secure backend deployment and separate Android network/security approval before activation.
