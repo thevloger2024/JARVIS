@@ -154,3 +154,16 @@ Result: documentation baseline only; implementation unstarted.
 - Docs structure: JREQ-067 and 29th tree added; index and docs link validation still pending final post-commit checks.
 - Host Python fixture: NOT RUN. Chaquopy/Gradle build: NOT RUN. Android build/lint/unit/UI/integration tests: NOT RUN. Emulator tests: NOT RUN. POCO ADB/device runtime, ABI, app-size, RAM, thermal and battery tests: NOT RUN.
 - No runtime/compiler/parser/LSP/model or Android app source was installed or created. This is documentation and candidate packaging metadata only.
+
+
+## DOC-VERIFY-2026-12-25-013 — Three-phase brain / SD / voice documentation checks
+
+- Feature branch: plan/three-phase-engine-sd-card-voice-2026-12-25; base main SHA 51d8aeb788ce85bb493744ac7aedd793e8349cbb.
+- New planning artifacts: three-phase master plan (150 distinct test cases), on-device AI/SD/identity/voice research report and dedicated AI brain/engine/storage subsystem tree.
+- Requirement register and coverage matrix additions: JREQ-068–JREQ-078; structural validation is pending the post-commit recursive tree and cross-document audit.
+- Research source additions: SRC-054–SRC-065; source snippets versus opened pages are separately marked.
+- Runtime status: LiteRT-LM, llama.cpp and sherpa-onnx remain candidates only. No model/runtime was downloaded, installed, built or benchmarked.
+- SD/voice/device state: no SD card audit, actual SoC/ABI audit, speaker enrollment, voice asset intake or APK build was performed.
+- Phase test plans: P1-T01–P1-T50, P2-T01–P2-T50 and P3-T01–P3-T50 are test definitions only. All 150 are NOT RUN. The ≥50 critical-flow stress repetition requirement is also NOT RUN.
+- Android Gradle build, lint, JVM/unit, UI, instrumentation, emulator, network-blocked inference, ADB/physical device, 4 GB RAM, SD-card eject/restore, voice accuracy and APK signature/release tests: NOT RUN.
+- Documentation correctness checks are not Android application tests. No zero-defect claim is made.
