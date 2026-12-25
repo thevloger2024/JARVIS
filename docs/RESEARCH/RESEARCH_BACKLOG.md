@@ -25,3 +25,10 @@ Status: OPEN; priority Android-first.
 | RQ-018 | Prove llama.cpp Android native build at the existing API 24 floor and pin CMake/NDK/source revision | The official example uses android-28; blindly raising app minSdk may break the compatibility target | Reproducible API-24 build or explicit feature-level API decision, exact native artifact, ABI and license evidence |
 | RQ-019 | Prove Chaquopy 17.2 packaging of brain/jarvis_brain with current AGP/Kotlin/Gradle and required ABIs | Published version range looks compatible, but JARVIS has no plugin/sourceSets integration or Android build result | Clean Gradle build, Python import/Brain tests on emulator, ABI and cancellation/bridge evidence |
 | RQ-020 | Pin and evaluate an owner-approved GGUF test model | Model-card size is not a physical-device RAM or quality benchmark | Exact immutable repo revision/file, SHA-256, license/notice check, owner approval, offline smoke test and physical RAM/thermal measurements |
+
+
+## RQ-018 status checkpoint — 2026-12-25
+
+- State: IN_PROGRESS.
+- Completed setup: immutable llama.cpp source commit, NDK r30, CMake 3.22.1 and CPU-only flags recorded; isolated API24 arm64 JNI CMake recipe and CI workflow added.
+- Remaining exit evidence: CI configure/build/ELF64 AArch64 pass, complete transitive notices/SBOM, and subsequent physical-device/runtime tests. No pass claimed yet.
