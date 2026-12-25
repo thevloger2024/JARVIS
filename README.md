@@ -41,7 +41,7 @@ JARVIS is an independent Android-first personal AI project. This repository reta
 6. [Requirements](docs/REQUIREMENTS.md)
 7. [Architecture](docs/ARCHITECTURE.md)
 8. [System tree index — 31 subsystem trees](docs/TREES/00_TREE_INDEX.md)
-9. [Coverage matrix — JREQ-001 through JREQ-081](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
+9. [Coverage matrix — JREQ-001 through JREQ-082](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
 
 ## Native Android implementation (Google AI Studio on hold)
 
@@ -128,3 +128,11 @@ These are not Google AI Studio prompts and do not change the ON HOLD decision un
 - [Developer Environment + Safe Git Plan](docs/CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md)
 - [Developer Environment / Git system tree](docs/TREES/DEVELOPER_ENVIRONMENT_GIT_TREE.md)
 - New owner requirement: JREQ-081. This is a PLANNED design only. JARVIS does not yet contain an unrestricted terminal, embedded Termux distribution, installed Git runtime, GitHub credential flow or remote Git sync. Any later implementation must use typed allowlisted actions, an app-private worktree, the JARVIS-only remote, short-lived least-privilege credentials, explicit pull/push approvals and the existing sandbox/security rules. The Android INTERNET permission remains absent until a separate reviewed change.
+
+
+## Optional HeyGen Voice Module — JREQ-082
+
+- [Optional HeyGen multilingual cloud-TTS module](voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md) and [Python adapter](voice-kit/python/jarvis_voice/providers/heygen_cloud.py).
+- The exact owner-selected female clone is available in the private HeyGen workspace. Its public repository module is optional and disabled by default; it is not injected into the Android app.
+- The app's Main Assistant remains local/offline-only, keeps its existing voice identity rules and still has no INTERNET permission. Sending text to HeyGen requires a separate explicit approval and two opt-in flags; no alternative voice is used on failure.
+- The adapter forwards text in the requested language; it does not translate. Language support must be tested for this exact clone/engine rather than claiming every language works.
