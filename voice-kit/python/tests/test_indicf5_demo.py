@@ -2,6 +2,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from jarvis_voice.demo import enable_local_only_mode, read_reference_transcript, write_wav_atomically
 
@@ -67,7 +68,7 @@ class IndicF5DemoHelperTests(unittest.TestCase):
                 )
 
     def test_local_only_mode_sets_offline_flags(self):
-        with unittest.mock.patch.dict(os.environ, {}, clear=False):
+        with patch.dict(os.environ, {}, clear=False):
             enable_local_only_mode()
             self.assertEqual(os.environ["HF_HUB_OFFLINE"], "1")
             self.assertEqual(os.environ["TRANSFORMERS_OFFLINE"], "1")
