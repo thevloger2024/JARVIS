@@ -190,3 +190,9 @@ Result: documentation baseline only; implementation unstarted.
 - Confirmed the core Python Mind source path is consistently specified as `brain/jarvis_brain/` in the file tree and three-phase plan; Architecture links to both.
 - Confirmed `toolchains/python/` is explicitly reserved for A-07 coding-language pack/runtime fixtures.
 - This is a document-content check only. No Python module, Android source, runtime or APK was created or tested.
+
+## DOC-VERIFY-2026-12-25-016 — Canonical source path cross-check
+
+- Confirmed THREE_PHASE_MASTER_PLAN.md, ARCHITECTURE.md and FILE_TREE.md identify `brain/jarvis_brain/` as the Python Mind source path.
+- Confirmed `toolchains/python/` remains separate A-07 coding-toolchain material.
+- No source module or runtime build exists; implementation and app tests remain NOT RUN.
