@@ -497,3 +497,10 @@ Result: documentation baseline only; implementation unstarted.
 - Change: queue producer now exits its bounded put loop when either stop or cancel is signalled; native driver lock is released before unload proceeds.
 - Regression check: concurrent generation plus unload with a paused consumer and filled queue.
 - Result after patch: compileall PASS; 17/17 executed isolated unit/contract tests PASS. One live Brain/ModelManager integration case and full P1 run_report NOT RUN.
+
+
+## OWNER-API-POLICY-CORRECTION — 2026-12-25T22:06:57+05:30
+
+- The prior HeyGen adapter test records (8/8 mocked tests and PR #28's 26/26 suite) are historical evidence for code that the owner has now rejected and that this cleanup branch removes. They are not evidence of an active JARVIS feature.
+- No live HeyGen API calls were made by the repository adapter. The adapter files and its dedicated tests are deleted from the cleanup branch.
+- Post-removal full Python Voice Kit CI and source scan: PENDING until the cleanup PR's workflow completes. Android build/device speech tests are outside this cleanup and remain NOT RUN.
