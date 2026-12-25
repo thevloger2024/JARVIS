@@ -157,6 +157,9 @@ All documents are planning, research, governance or operational records unless t
 
 These are tool-neutral instructions, not Google AI Studio prompts. Google AI Studio remains ON HOLD under SRC-053.
 
+## 2026-12-25 12:27 IST — Phase 1 Python brain
+- [Phase 1 test evidence](TESTING/PHASE_1_TEST_EVIDENCE.md)
+- [Brain README](../brain/README.md)
 ## Phase 1 Extension Documents — 2026-12-25 (UTC)
 
 - [Git Export and PR Checklist](PHASE_1/GIT_EXPORT_AND_PR_CHECKLIST.md) — Export steps, changed-file manifest, verification commands, and PR draft for `feature/phase-1-python-jarvis-brain` targeting `main` (`.git` absent in container; `BLOCKED`).
