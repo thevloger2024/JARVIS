@@ -242,3 +242,13 @@
 - Verified the new roadmap exposes exactly three top-level phases; older milestone labels are explicitly subtasks only.
 - Verified main remains unchanged from the feature branch base.
 - App/runtime/model/voice/APK and physical-device implementation status remains NOT BUILT / NOT RUN; no application PASS is claimed.
+
+
+## CHANGE-AUDIT-2026-12-25-015 — Draft PR opened
+
+- Draft PR: https://github.com/thevloger2024/JARVIS/pull/7.
+- Base: main; base SHA: 51d8aeb788ce85bb493744ac7aedd793e8349cbb.
+- Head branch at PR creation: plan/three-phase-engine-sd-card-voice-2026-12-25; head SHA: 6eb8dd283a5eddff6cbed99cf6d7e135d5fdd228.
+- PR state: OPEN / DRAFT / NOT MERGED. Merge was not attempted.
+- PR summary: 42 changed files; documentation-only; 78 requirements; 30 trees; 150 planned tests.
+- Main remains unchanged. Owner review is required before any merge.
