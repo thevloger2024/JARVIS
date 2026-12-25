@@ -335,3 +335,10 @@ Result: documentation baseline only; implementation unstarted.
 - Result: 132 tests run, OK, 1 skipped. P1-T26 remains BLOCKED.
 - Model cases use a contract/fake adapter; no real model inference was tested.
 - Follow-up run, same command and environment: 135 tests run, OK, 1 skipped.
+
+## VOICE-KIT-CI-001 — 2026-12-25
+
+- Workflow run: [51750440959](https://github.com/thevloger2024/JARVIS/actions/runs/51750440959), pull request #18, merged feature head `2717fd5d863f4c4ffb87acd2e4cb977c3bfd2dff`.
+- Job `python-contract-tests`: SUCCESS.
+- Python: CPython 3.12.16. `compileall`: PASS. `python -m unittest discover -s voice-kit/python/tests -v`: **9/9 PASS**.
+- This confirms the Python SDK contract/policy tests using a fake provider only. It does not prove ASSET-007 waveform generation, cloning permission, Kotlin compilation, Android packaging, offline device playback or performance. Those remain NOT RUN/BLOCKED.
