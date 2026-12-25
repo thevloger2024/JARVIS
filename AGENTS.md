@@ -37,13 +37,13 @@ This file is mandatory for every AI agent working in MARK 37 — JARVIS.
 21. Resolve document conflicts using docs/AI_AGENT_START_HERE.md. Append dated corrections; do not rewrite history silently.
 22. Proposed file trees are not authorization to create empty directories, install dependencies or choose unapproved frameworks.
 
-## Google AI Studio Android workflow rules
+## Native Android development workflow rules (Google AI Studio on hold)
 
 23. Use the native Android option and Kotlin/Jetpack Compose. Do not create a web app, React wrapper, WebView or substitute platform.
-24. Google AI Studio is a development-time code-generation/build-preview tool only. It must not become a production inference dependency in the JARVIS APK.
+24. Google AI Studio prompts and usage are ON HOLD for this owner because the official service has an 18+ eligibility requirement (SRC-053). Do not bypass eligibility or use another person's account. Follow only the tool-neutral native Android implementation contract.
 25. Do not enable Firebase AI Logic, Gemini API calls, Firestore, Firebase Auth, Cloud Run, cloud memory, analytics or telemetry in the initial JARVIS baseline.
-26. Generate one approved milestone at a time. Review all files, dependency/manifest changes and test output before accepting the generated diff.
-27. Sync/import only the JARVIS repository on a dedicated working branch. Never connect a flow that writes directly to main. If branch targeting is unclear, export ZIP and review locally.
+26. Use an eligible, authorized native Android development environment. Generate/implement one approved milestone at a time; review all files, dependency/manifest changes and test output.
+27. Keep all source work in JARVIS-owned feature branches, inspect the complete diff and use a local ZIP/source review when a tool's Git branch behavior is unclear. Never write directly to main.
 28. Do not publish, sign or upload to Play Store until the release checklist and owner approval are complete.
 
 ## A-07 Coding Agent rules
@@ -56,3 +56,15 @@ This file is mandatory for every AI agent working in MARK 37 — JARVIS.
 34. Learning records must be source-linked, licensed, owner-authorized, privacy-redacted and backed by reproducible evidence. No automatic fine-tuning on private code.
 35. Coding agents manage only JARVIS. They may not use another MARK repository as an implementation, data or training source.
 36. Tutor explanations must be language/version-scoped and distinguish examples from code actually tested.
+
+
+## Android Coding Studio / runtime bundle rules
+
+37. The 65-entry language catalog and all current bundle manifests are L0 / not installed unless a matching test record proves a higher state.
+38. Editor, parser, LSP, formatter, linter, type checker, compiler, interpreter, test runner, debugger and local AI model are separate capabilities. Do not infer one from another.
+39. Store manifests, source fixtures and build recipes in Git; do not commit downloaded SDKs, interpreter binaries, compilers, wheels, model weights or local caches.
+40. Package an approved Python runtime through a reproducible Android Gradle build only after Android module and AGP compatibility exist. Chaquopy 17.2.0 / Python 3.13 remains a candidate, not an installed dependency.
+41. Never expose arbitrary shell, package manager, runtime executable download, Vault, credentials, app permissions or private app data to user code.
+42. Run user code only through a proven isolated worker with typed allowlisted actions, explicit approval, network deny, CPU/RAM/time/output/disk quotas, cancellation and cleanup. android:isolatedProcess=true is a candidate boundary, not proof.
+43. Every toolchain must have exact version, source, license, checksum, ABI/API, SBOM, CVE review, pack tests and owner approval before install.
+44. POCO M6 5G is the first physical test target. Do not claim runtime/ABI compatibility before the actual device audit and physical tests.

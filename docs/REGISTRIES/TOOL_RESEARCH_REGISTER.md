@@ -25,3 +25,13 @@ Every tool research must capture exact queries, URLs, publication/release/versio
 
 
 | TR-017 | Android API 21–37 compatibility and POCO M6 5G local-AI device profile | min/target/compile API, AndroidX minSdk, OS behavior changes, ABI/CPU/GPU/NPU support, official ML Kit GenAI device list, RAM, thermal/battery, OEM background policy and emulator/physical evidence | RESEARCHED_FOR_PLAN_ONLY; SRC-032–SRC-044; physical audit and app implementation NOT RUN |
+
+
+| TR-018 | Python on Android via Chaquopy Gradle plugin | Current plugin/Python version, AGP/Gradle/Kotlin compatibility, minSdk, ABI, packages/wheels, license, APK size, buildPython and isolated-process feasibility | RESEARCHED_CANDIDATE_ONLY; SRC-045–SRC-046; no JARVIS build |
+| TR-019 | Python package availability for Android | Python-version-specific wheels, native ABI availability, license, dependencies, security advisories, hashes and offline packaging | NOT_STARTED; initial requirements file intentionally empty |
+| TR-020 | QuickJS JavaScript runtime | Exact source/release/license, Android NDK/ABI, ES version, host bridge, memory/time limits and conformance tests | RESEARCHED_CANDIDATE_ONLY; SRC-048 |
+| TR-021 | Android isolated-process execution broker | isolatedProcess semantics, IPC, app data visibility, native runtime loading, no-permission proof and adversarial tests | DESIGN_CANDIDATE_ONLY; SRC-049; not implemented |
+| TR-022 | Google Play interpreted / dynamic code distribution policy | Runtime package loading, executable code downloads, user-generated scripts, app permissions and policy review | RESEARCHED_FOR_DESIGN; SRC-050–SRC-051 |
+| TR-023 | SQLite / Room local data and SQL sandbox | Disposable SQL database, production-data separation, migrations, query limits, Android API behavior | SEARCH_SNIPPET_ONLY; SRC-052; official page re-open required |
+| TR-024 | Android NDK / CMake toolchain | Host installation, ABI builds, JNI boundaries, native library packaging, license, app size and security | RESEARCHED_FOR_DESIGN; SRC-047; no NDK installed |
+| TR-025 | Google AI Studio eligibility | Official access age, product terms, data handling and alternative tool-neutral build workflow | 18+ restriction verified; SRC-053; no new AI Studio prompt or access instructions |

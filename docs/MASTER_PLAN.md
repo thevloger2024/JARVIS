@@ -93,3 +93,17 @@ Google AI Studio Build mode is the proposed development-time code-generation and
 Implementation is staged P0–P10. The P1-only copy-paste starter prompt, full master plan, acceptance matrix and Android implementation tree are linked in docs/INDEX.md. Only one phase is generated and verified at a time. AI Studio source sync must target a dedicated JARVIS branch; use ZIP/local Git review when safe branch targeting is unclear. No direct-to-main sync or release without owner approval.
 
 This is planning and tool research only: no Android app source, manifest, Gradle build, APK/AAB, model/runtime installation, Firebase integration, emulator run or device test was created/executed in this task.
+
+
+## Android Coding Studio, runtimes and language bundles — 2026-12-25
+
+The A-07 Android Coding Studio now has a dedicated runtime/feature implementation plan and a toolchain matrix. It must separate the local reasoning model from the compiler/interpreter and from editor/LSP/formatter/test tools.
+
+- Native UI: project workspace, editor, pack catalog, diagnostics, Run/Test Center, Tutor and SBOM/license center.
+- Pack contract: stable ID, version/dialect, exact tools, source/license/checksum, API/ABI, package recipe, capabilities, quotas, sandbox, tests and support state.
+- Python is the first runtime experiment via Chaquopy 17.2.0 / Python 3.13 candidate. Gradle packages the interpreter into the APK; Git contains only manifest/template/source/tests, not runtime binaries.
+- JavaScript/TypeScript, SQL, native C/C++ and all other listed language families have distinct and honest runtime vs build-host vs source-only modes.
+- All execution passes through a typed policy broker and a proven isolated worker. No arbitrary shell, permission/Vault/credential access, runtime package downloads, hosted compiler or hosted inference.
+- POCO M6 5G is the first physical target. Exact ABI/RAM/storage/OS and all runtime resource use must be measured.
+
+Reference the Android runtime plan, tool-feature map, Python integration, language matrix and execution tree from docs/INDEX.md. This is planning/source metadata only. No Android app module or runtime has yet been built or installed. Current design adds JREQ-067 and a 29th subsystem tree. Google AI Studio prompt/workflow is on hold because Google lists the service as 18+ (SRC-053); use the tool-neutral native implementation contract instead.

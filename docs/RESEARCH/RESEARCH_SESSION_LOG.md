@@ -71,3 +71,18 @@ Across the two recorded research groups (RS-20261224-001–003 and RS-20261224-0
 - NNAPI deprecation, OEM background behavior, capability detection and physical resource measurements must be addressed.
 - Downloads/installations/code runs: 0. Android builds/emulator tests/POCO ADB audits/device benchmarks: 0. Models/dependencies approved or installed: 0.
 - Outcome: compatibility matrix, device audit, acceptance criteria and JREQ-066 added to a JARVIS-only branch. No other MARK repository accessed or modified.
+
+
+## RS-20261225-007 — Android coding tools, language runtimes and sandbox
+
+- Date: 2026-12-25 (Asia/Kolkata); exact per-query timestamps unavailable.
+- Queries covered: Chaquopy Android Gradle integration and supported Python versions; package licensing; Python build-host requirement; supported Android ABIs and minSdk; NDK/CMake native compilation; QuickJS embedding and license; Android isolatedProcess service; Google Play interpreted/dynamic code policy; Room/SQLite; Google AI Studio age availability; Android app toolchain packaging.
+- Opened sources: SRC-045–SRC-050 and SRC-053 (7 distinct pages).
+- Search-only sources: SRC-051–SRC-052 (2 references).
+- Findings: Chaquopy 17.2.0 is a Gradle plugin which packages Python runtime into the Android app; current docs list Python 3.10–3.15, minSdk 24, and ABI-specific builds. Python 3.12+ is 64-bit only. The build machine also needs a matching Python major/minor version for some tasks. Current Chaquopy releases are open-source. No plugin has been applied to JARVIS because no Android app module exists.
+- QuickJS is a potential embedded JavaScript engine with MIT licensing, but Android native build, ABI, host-bridge security and device behavior remain untested.
+- Android's isolatedProcess service is a candidate isolation boundary; an adversarial proof is required before running untrusted code there.
+- Google Play policies prohibit unauthorized executable-code downloads and constrain interpreted code loaded at runtime. No app-side arbitrary pip/npm/cargo downloads are planned.
+- Google AI Studio has an official 18+ availability gate; the repository will use tool-neutral Android implementation documents instead of new AI Studio prompts.
+- Downloads: 0. Installations: 0. Android builds, emulator tests and POCO physical tests: 0. Code fixtures were added to the repository but not executed by an Android runtime.
+- Outcome: added language-toolchain matrix, runtime plan, feature mapping, Python/Chaquopy integration metadata/template and JREQ-067 on a JARVIS-only branch. All packs remain L0 or research candidates until reproducible tests pass.

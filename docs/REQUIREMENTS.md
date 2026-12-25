@@ -24,7 +24,10 @@ Owner baseline: JARVIS Master Blueprint v1.0 (2026-12-23) plus owner-approved co
 | JREQ-066 | Broad Android API 21–37 compatibility and future-version handling, with POCO M6 5G as the first physical target and capability-gated local AI/OEM behavior | API emulator matrix, POCO audit and physical tests, multi-OEM regression, runtime capability checks and network-blocked local AI tests |
 
 ## Cross-reference
-The detailed 66-row owner register remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Every implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
+The detailed 67-row owner register remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Every implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
 
 ## Current truth
 All requirements remain PLANNED unless the registries and test evidence explicitly show otherwise. A document, diagram, mockup or button label does not count as implementation.
+
+
+| JREQ-067 | Native Android Coding Studio with extensible language packs, bundled/reproducible runtimes, tool-feature adapters, safe sandboxed execution and truthful per-language capability levels; Python prioritized on POCO M6 5G | Pack manifest/catalog, Gradle/APK build, isolated worker security suite, ABI/API tests, language-specific L3 evidence, SBOM/license/network audit and POCO resource tests |

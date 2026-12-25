@@ -155,3 +155,17 @@ For the complete A-07 plan, see [the Coding Agent and Learning Plan](CODING/CODI
 ## 10. Keep this guide current
 
 When the project adds or renames a requirement, tree, agent, feature, plan, registry or workflow, update the relevant row in this guide's source-of-truth tables and task routes along with `docs/INDEX.md`, `docs/TREES/00_TREE_INDEX.md` and the relevant registries. This guide should remain the first route a newly connected AI agent follows.
+
+
+## 11. Android Coding Studio and current eligibility correction — 2026-12-25
+
+This section supersedes the older current-state snapshot in section 7 where counts, device priority and development-tool eligibility differ.
+
+- Current main baseline at this work start: d9fd3862219c3c030c02337705ba095457a55b22. JREQ-001–JREQ-066 and 28 subsystem trees were present before JREQ-067 was added on the feature branch.
+- The active feature branch adds JREQ-067 and the 29th subsystem tree for Android code execution/runtime. Re-check current Git refs rather than reusing this SHA after merge.
+- POCO M6 5G is the first physical-device target; exact RAM, storage, ABI, Android/API, HyperOS and patch level must be audited from the device.
+- Read these before implementing A-07 Android coding features: ANDROID_RUNTIME_AND_LANGUAGE_PACK_IMPLEMENTATION_PLAN.md, ANDROID_LANGUAGE_TOOLCHAIN_BUNDLE_MATRIX.md, TOOL_AND_FEATURE_IMPLEMENTATION_MAP.md, PYTHON_ANDROID_RUNTIME_INTEGRATION.md, NATIVE_ANDROID_CODE_STUDIO_IMPLEMENTATION_SPEC.md and TREES/CODING_EXECUTION_RUNTIME_TREE.md.
+- Machine-readable catalog: toolchains/catalog/language-packs.json. All 65 entries start at L0 / not installed / not verified; each language/version/runtime needs separate proof.
+- Python/Chaquopy 17.2.0 + Python 3.13 is a candidate. Git contains its manifest/template/fixtures, not the Python runtime binary. APK packaging and POCO validation are still pending.
+- Google AI Studio is an 18+ service (SRC-053). Its prompt and direct use are ON HOLD for this teen owner. Do not provide access steps, bypass age eligibility or use another person's account. Use the tool-neutral native Android implementation contract instead.
+- No Android app module, APK/AAB, runtime, compiler, model or execution sandbox is currently claimed built/installed by the documentation branch.

@@ -74,3 +74,17 @@ MARK 37 — JARVIS ANDROID APP
 - Runtime capability checks for OS/API, ABI, RAM, storage, CPU/GPU/NPU, AICore/model support, permissions and OEM background behavior.
 - Multi-OEM testing: AOSP/Pixel, Samsung, Xiaomi/POCO, vivo, OPPO/realme, Motorola, tablets and foldables.
 - Link: [Android Version and POCO M6 5G Compatibility Matrix](../ANDROID/ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md).
+
+
+## Android Coding Studio and language bundles (JREQ-067)
+
+- Native Code Studio UI: project home, scoped file picker, editor, tabs, pack catalog, pack details, diagnostics, Run/Test Center, Tutor and SBOM/license screens.
+- Language Pack Manager: versioned manifests and per-capability states; parser/LSP/formatter/linter/type-checker/build/test/debug/runtime adapters are distinct.
+- Python: Chaquopy Gradle plugin + Python 3.13 candidate packaged at APK build time; source manifest, Gradle template, empty requirements lock, probe and test fixture in toolchains/python/.
+- JavaScript: QuickJS runtime candidate, NDK/ABI/bridge security testing required; TypeScript adds a separate transpiler.
+- SQL: disposable SQLite lab only, separate from JARVIS production data.
+- C/C++: NDK/CMake build-host compilation of JARVIS-owned JNI libraries; not general phone compiler.
+- Other languages: phone runtime vs build-host vs source-only status from the language/toolchain matrix.
+- ToolPolicyBroker and isolated worker candidate: typed allowlist, explicit Run, network deny, quotas, cancellation, cleanup and audit.
+- All bundles require exact source, version, license, checksum, API/ABI, resource profile, SBOM and regression evidence.
+- See the dedicated [Coding Execution and Runtime Tree](CODING_EXECUTION_RUNTIME_TREE.md) and [Android runtime plan](../CODING/ANDROID_RUNTIME_AND_LANGUAGE_PACK_IMPLEMENTATION_PLAN.md).

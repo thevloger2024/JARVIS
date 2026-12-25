@@ -18,3 +18,12 @@ Every future network route needs exact host, method, TLS/auth strategy, data cla
 Google AI Studio Build mode is recorded as a developer-authoring route, not an application network route. It may be used to generate/review source and preview builds in the development environment. It is not bundled as the installed app's inference engine.
 
 The initial Android app baseline must not contain Firebase AI Logic, Gemini API calls, Firestore, Firebase Auth, Cloud Run, cloud memory, product analytics or silent telemetry. The product's hosted-inference and silent-fallback routes remain PROHIBITED. Any future non-inference network feature still needs a separate owner-approved route, destination, purpose, minimum data, policy and offline test.
+
+
+## Coding toolchain packaging and execution boundary
+
+- Build-time dependencies may be resolved from reviewed Gradle/Maven repositories during a reproducible developer build; record exact versions, licenses, hashes and SBOM. This is not an app runtime endpoint.
+- The shipped app must not perform arbitrary pip/npm/cargo or executable/native library downloads. Runtime code/package acquisition is DENY by default and requires a separate policy/security review.
+- User-authored scripts are explicit, local, bounded interpreter jobs only after the execution sandbox is proven. They receive no ambient Android permissions, private Vault access, credentials or unrestricted network.
+- NDK/CMake builds are developer/build-host operations. Do not download or compile arbitrary native libraries in the shipped app.
+- Google AI Studio is an age-gated development service (18+); it is not an app route and is not a runtime dependency. The current implementation contract remains tool-neutral.

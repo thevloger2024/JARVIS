@@ -107,3 +107,19 @@ Release readiness requires all relevant P10 checks to pass, no unresolved Critic
 - Measure latency, peak RAM, storage, thermal rise and battery impact on the real POCO.
 - Add Pixel/AOSP, Samsung, Xiaomi/POCO, vivo, OPPO/realme, Motorola, tablet and foldable test lanes.
 - Skipped tests are NOT RUN; emulator success is not physical-device evidence.
+
+
+## Android Coding Studio / language toolchain acceptance (JREQ-067)
+
+- Code Studio screens show real workspace, editor, pack, diagnostics, Run, test, Tutor and SBOM/license state; every control has action ID and tests.
+- Every language entry maps to one explicit execution mode: interpreter/compiler/transpiler/query/format/static analysis/build-host/source-only.
+- Pack manager validates source, version, license, checksum, dependency closure, Android API/ABI and owner approval before inclusion.
+- Python Chaquopy integration is a spike only: build from clean checkout, confirm Python 3.13 and plugin versions, APK contents, standard-library probe and package-size change.
+- Verify runtime worker isolation with adversarial tests before enabling Run; no user code executes in JARVIS main process.
+- Python receives no arbitrary pip/package-index access. Add a package only after Android wheel/ABI/license/hash/CVE/SBOM review.
+- QuickJS and SQL labs are separate test gates; TS needs transpiler + JS runtime; C/C++ native app libraries are build-host-only.
+- Shell/terminal actions remain disabled unless a specific typed allowlisted adapter is approved; no unrestricted shell.
+- POCO M6 5G is the first physical test device. Exact RAM/ABI/OS build must be read before enabling bundles.
+- A failed/unavailable runtime must leave edit/explain features usable and show a clear Run-unavailable state.
+- No hosted coding inference, remote compiler, runtime executable download, silent fallback or private-source upload.
+- Mark packs NOT INSTALLED until actual APK inclusion and tests are evidenced; all current pack statuses remain L0/candidate.

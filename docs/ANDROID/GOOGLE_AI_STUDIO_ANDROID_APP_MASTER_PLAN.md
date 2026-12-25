@@ -303,3 +303,26 @@ The canonical compatibility contract is [Android Version and POCO M6 5G Compatib
 - **Coverage:** Android API 21–37 is mapped, with automated API-image smoke coverage, selected transition-API full regression and later OEM/device expansion: Pixel/AOSP, Xiaomi/POCO, Samsung, vivo, OPPO/realme, Motorola, tablets and foldables.
 - **On-device AI:** current ML Kit GenAI custom-generation/agent support table does not list POCO M6 5G. Do not assume Gemini Nano eligibility from Android version alone. The app must run core typed/local workflows without a GenAI model; a CPU-first local model is only a candidate until license, memory, latency, thermal and battery tests pass. No hosted inference fallback.
 - **Truth state:** no handset was connected; no ADB audit, APK install, emulator run, model benchmark or physical-device test was performed for this planning change.
+
+
+## 18. Superseding development-tool eligibility and handoff correction — 2026-12-25
+
+**Important service eligibility:** Google's official help lists Google AI Studio as an 18+ service (SRC-053). This repository therefore places the AI Studio starter prompt and direct AI Studio workflow on HOLD for this teen owner. Do not use another person's account, bypass age gates or follow the old prompt document. The earlier step-by-step AI Studio instructions above are retained as historical planning context only and are superseded by this notice.
+
+The Android product plan remains valid and tool-neutral: native Kotlin + Jetpack Compose, local-first runtime, reviewed code, reproducible build, tests and POCO-first validation. An eligible developer can follow the tool-neutral contract in NATIVE_ANDROID_CODE_STUDIO_IMPLEMENTATION_SPEC.md and ANDROID_RUNTIME_AND_LANGUAGE_PACK_IMPLEMENTATION_PLAN.md using an age-appropriate, authorized Android development environment. No AI Studio prompt or access procedure is supplied in this repository update.
+
+Current Android-specific export/sync limitations must be verified from current official documentation before any future use; do not assume Android source export supports the same connectors as web applications. Safe project handoff should preserve a local reviewable Git branch and complete diff.
+
+## 19. Coding Studio and language bundle implementation checkpoint — 2026-12-25
+
+The detailed coding and runtime contracts are now maintained separately:
+- ANDROID_RUNTIME_AND_LANGUAGE_PACK_IMPLEMENTATION_PLAN.md
+- ANDROID_LANGUAGE_TOOLCHAIN_BUNDLE_MATRIX.md
+- TOOL_AND_FEATURE_IMPLEMENTATION_MAP.md
+- PYTHON_ANDROID_RUNTIME_INTEGRATION.md
+- NATIVE_ANDROID_CODE_STUDIO_IMPLEMENTATION_SPEC.md
+- ../TREES/CODING_EXECUTION_RUNTIME_TREE.md
+
+Python/Chaquopy 17.2.0 + Python 3.13 is the first Android runtime candidate. Gradle must package the interpreter into the APK; Python binaries are not stored in Git. The repository contains a candidate manifest, app-module Gradle template, empty third-party requirements lock, standard-library probe and test fixture. They are NOT an installed or built runtime. QuickJS, SQL lab and other language runtimes are also candidates only.
+
+JREQ-067 captures the complete native Coding Studio, feature/tool adapters, pack contracts and safe execution requirement. The dedicated subsystem tree count is 29; unique owner requirements are JREQ-001–JREQ-067. All implementations remain PLANNED until source, build, tests and real-device evidence prove otherwise.

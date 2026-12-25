@@ -18,11 +18,11 @@ All documents are planning, research, governance or operational records unless t
 - [Version history](VERSION_HISTORY.md)
 - [Licenses and attributions](../LICENSES_AND_ATTRIBUTIONS.md)
 
-## Google AI Studio / Android implementation
+## Native Android implementation (Google AI Studio workflow on hold)
 - [Google AI Studio Android app master plan](ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md)
-- [Google AI Studio master build prompt — P1 only](ANDROID/GOOGLE_AI_STUDIO_MASTER_BUILD_PROMPT.md)
+- [Google AI Studio prompt status — ON HOLD (18+ eligibility)](ANDROID/GOOGLE_AI_STUDIO_MASTER_BUILD_PROMPT.md)
 - [Android implementation acceptance matrix](ANDROID/ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md)
-- [Android implementation / AI Studio delivery tree](TREES/ANDROID_IMPLEMENTATION_TREE.md)
+- [Android implementation / developer workflow tree](TREES/ANDROID_IMPLEMENTATION_TREE.md)
 - [Android API 21–37 and POCO M6 5G compatibility matrix](ANDROID/ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md)
 - [Device compatibility](ANDROID/DEVICE_COMPATIBILITY.md)
 - [Device audit template](ANDROID/DEVICE_AUDIT_TEMPLATE.md)
@@ -37,9 +37,18 @@ All documents are planning, research, governance or operational records unless t
 - [Coding Experience Ledger Template](CODING/CODING_EXPERIENCE_LEDGER_TEMPLATE.md)
 - [Combined A-07 coding overview](TREES/CODING_AGENT_LANGUAGE_PACK_TREE.md)
 
+## Android Coding Studio and toolchain bundles
+- [Android runtime and language-pack implementation plan](CODING/ANDROID_RUNTIME_AND_LANGUAGE_PACK_IMPLEMENTATION_PLAN.md)
+- [Android language/toolchain bundle matrix](CODING/ANDROID_LANGUAGE_TOOLCHAIN_BUNDLE_MATRIX.md)
+- [Tool and feature implementation map](CODING/TOOL_AND_FEATURE_IMPLEMENTATION_MAP.md)
+- [Python Android runtime integration](CODING/PYTHON_ANDROID_RUNTIME_INTEGRATION.md)
+- [Native Android Code Studio implementation contract](CODING/NATIVE_ANDROID_CODE_STUDIO_IMPLEMENTATION_SPEC.md)
+- [Machine-readable 65-pack language catalog](../toolchains/catalog/language-packs.json)
+- [Toolchain source and bundle registry](../toolchains/README.md)
+
 ## Trees and coverage
-- [Tree index — 28 subsystem trees](TREES/00_TREE_INDEX.md)
-- [Requirement coverage matrix — JREQ-001 through JREQ-066](TREES/SYSTEM_COVERAGE_MATRIX.md)
+- [Tree index — 29 subsystem trees](TREES/00_TREE_INDEX.md)
+- [Requirement coverage matrix — JREQ-001 through JREQ-067](TREES/SYSTEM_COVERAGE_MATRIX.md)
 - [Combined system/UI specification](TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
 - [Page tree](TREES/PAGE_TREE.md)
 - [Bottom navigation tree](TREES/BOTTOM_NAVIGATION_TREE.md)
@@ -68,6 +77,7 @@ All documents are planning, research, governance or operational records unless t
 - [Language pack manager tree](TREES/CODING_LANGUAGE_PACK_TREE.md)
 - [Coding experience/tutor tree](TREES/CODING_EXPERIENCE_TREE.md)
 - [Test/quality tree](TREES/TEST_TREE.md)
+- [Coding execution/runtime tree](TREES/CODING_EXECUTION_RUNTIME_TREE.md)
 - [Android implementation / AI Studio delivery tree](TREES/ANDROID_IMPLEMENTATION_TREE.md)
 
 ## Registries

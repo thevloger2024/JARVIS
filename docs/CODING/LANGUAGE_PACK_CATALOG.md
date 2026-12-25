@@ -132,3 +132,18 @@ Do not claim “all languages supported.” New languages, dialects and versions
 P0 identifies the first languages/formats to evaluate for the Android-first product. It does not mean they are currently supported. Prioritize Kotlin/Java for Android, Python for automation, JavaScript/TypeScript for web, HTML/CSS for UI, SQL for data, shell/PowerShell for approved automation, and common structured formats. P1/P2 are added by demand, toolchain feasibility and owner-approved priorities.
 
 See [LANGUAGE_PACK_SPEC_TEMPLATE.md](LANGUAGE_PACK_SPEC_TEMPLATE.md), [Coding Agent Plan](CODING_AGENT_AND_LEARNING_PLAN.md) and research sources SRC-015–SRC-020.
+
+## J. Android runtime and executable capability mapping — JREQ-067
+
+The full Android execution strategy is in [Android Language and Toolchain Bundle Matrix](ANDROID_LANGUAGE_TOOLCHAIN_BUNDLE_MATRIX.md). The catalog remains L0 until per-version tests pass.
+
+- Python: Chaquopy 17.2.0 / Python 3.13 candidate; Gradle packages the interpreter into the APK. See [Python Android Runtime Integration](PYTHON_ANDROID_RUNTIME_INTEGRATION.md).
+- JavaScript: QuickJS candidate; Android NDK/ABI and sandbox bridge are not tested.
+- TypeScript: requires both a pinned transpiler and a supported JS runtime.
+- SQL: use a separate disposable SQLite database; never expose JARVIS's own Room/SQLite tables to user code.
+- C/C++: NDK/CMake build app-owned JNI libraries at build time; this is not an on-device arbitrary native compiler.
+- Kotlin/Java: Android app/build-host tools first; arbitrary on-device compilers are not selected.
+- Shell languages: source-only and static review by default; no unrestricted shell.
+- All remaining languages: code reading/generation, parser and tool support are separate capability claims. Runtime support remains unavailable until proven.
+
+Toolchain source, license, version, ABI, API, build recipe, package set, resource limit, sandbox proof and tests are mandatory per pack.
