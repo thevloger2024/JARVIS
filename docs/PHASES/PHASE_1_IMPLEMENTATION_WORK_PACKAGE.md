@@ -119,3 +119,11 @@ Record changed paths/JREQ IDs; dependency/source/license evidence; commands/envi
 - Its CI run 51750341580 passed API24 / arm64-v8a compile/link and ELF64/AArch64 verification; `llvm-nm` confirmed all four JNI exports. Exact checksum and artifact are recorded in [LLAMA_CPP_API24_POC.md](../PHASE_1/LLAMA_CPP_API24_POC.md).
 - This supersedes earlier notes saying native compile/link was pending. It does not mean the model has loaded or generated a response: no model weights are approved/available, no app/Gradle integration exists, and no handset test has been run.
 - G1 transitive SBOM/license review remains PARTIAL; G3 Python/Chaquopy embedding, G4 typed bridge/streaming tests, owner-approved model selection and physical-device validation remain outstanding.
+
+
+## Superseding PR #17 JNI build checkpoint — 2026-12-25
+
+- PR #17 expanded the isolated JNI PoC to include GGUF load, CPU context, prompt tokenization/evaluation, sampler/token decode, cooperative cancellation and unload. The Kotlin wrapper is under `native/llama_cpp_poc/kotlin/`, not an Android app source set.
+- Run 51750341580 passed API24 / arm64-v8a native compile/link, ELF64/AArch64 verification and JNI symbol checks for `nativeLoad`, `nativeGenerate`, `nativeCancel` and `nativeUnload`.
+- This supersedes older pending native compile notes. It does **not** verify app packaging, JNI runtime load, model load, actual prompt response, Python bridge, streaming, Hindi/Hinglish quality or phone resource use.
+- No model artifact approved or downloaded. The host-side model manifest/license/SHA validation and SAF-to-absolute-path staging remain unwired. G1 supply-chain review, G3 Chaquopy embedding, G4 typed bridge and device/Phase 1 acceptance remain outstanding.
