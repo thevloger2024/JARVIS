@@ -383,3 +383,10 @@
 - Source pin is a GitHub pre-release, not stable; root MIT license inspected; transitive license/SBOM review remains incomplete. No production approval granted.
 - Verification: source/API/CMake declaration inspection completed; CI workflow not yet run; no CMake/NDK build, emulator/device test, model load, inference or benchmark executed. No tests marked PASS by this entry.
 - Rollback: revert this feature branch/PR; production app remains unchanged.
+
+
+### Change Audit Addendum — CI setup correction for CHG-P1-LLAMA-API24-POC-20261225
+- Observed PR #14 run 51748541845 failed during android-actions/setup-android bootstrap because its default tools package is no longer available.
+- Confirmed from job steps/logs that NDK/CMake installation, CMake configure, JNI linking and ELF verification were skipped; no native compilation was attempted.
+- Updated the workflow with packages: '' so explicit NDK/CMake installation is handled by the next step. Follow-up run is pending.
+- This correction does not alter the app, permissions, minSdk, ABI set or runtime/model approval. API24 build status remains NOT VERIFIED.
