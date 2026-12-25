@@ -238,3 +238,9 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - First PR CI run failed before native configuration because the Android setup action's default tools SDK package is no longer available.
 - Updated setup action configuration to skip additional default packages; the next step installs only the pinned NDK/CMake versions.
 - Native API24 compatibility remains untested until the follow-up configure/build completes.
+
+
+## 2026-12-25 — Native PoC CI SDK license-step correction
+
+- Removed the duplicate `yes | sdkmanager --licenses` pipeline after the SDK setup action had already accepted licenses; it was terminating under `pipefail` before NDK/CMake installation.
+- The workflow now proceeds directly to the pinned NDK/CMake package install. Native build result remains pending.
