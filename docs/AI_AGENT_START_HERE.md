@@ -186,8 +186,3 @@ Current correction: 30 dedicated trees and 78 owner requirements (JREQ-001–JRE
 No owner voice asset or the two Hugging Face TTS voice models were identified in the current tracked JARVIS tree. Do not guess them or substitute other voices. SD-card capacity and exact phone/SoC/ABI remain unaudited. No features/models are removed due to these unknowns.
 
 Google AI Studio remains ON HOLD under SRC-053 eligibility rules. Do not create or use an AI Studio prompt/access workflow. Use the tool-neutral native implementation contract. Current work is documentation/research only; no app source, APK or phase tests are claimed complete.
-
-
-## 13. Optional HeyGen voice-provider update — 2026-12-25
-
-The current canonical register now also includes **JREQ-082** and **ASSET-013** for a separate optional HeyGen cloud-TTS adapter. Review `voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md`, `docs/REGISTRIES/API_AND_NETWORK_REGISTER.md` and `docs/REGISTRIES/ASSET_LICENSE_REGISTER.md` before touching it. This module remains disabled by default, is not the offline Main Assistant, and is not wired to Android. It needs explicit approval of response-text transmission and separate Android network/security review. The current register scope is 82 requirements (JREQ-001–JREQ-082); the older counts above are historical checkpoints. Google AI Studio remains ON HOLD under SRC-053.
