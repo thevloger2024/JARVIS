@@ -78,3 +78,16 @@ All findings are planning/research only. No model, Python runtime, speaker profi
 
 ### F-023 Retrieval-augmented generation and external memory — ARCHITECTURE_REFERENCE
 Source SRC-065. The NeurIPS 2020 RAG paper describes combining parametric model memory with an explicit non-parametric retrieval store. JARVIS can improve recall and user-specific usefulness by retrieving approved external memory without changing base model weights. This supports a memory-first baseline, but does not by itself provide verified lifelong learning or correctness guarantees. No embedding model/vector database is selected.
+
+
+### F-024 llama.cpp Android API floor and license — CANDIDATE_ONLY
+Sources SRC-066/067. The official Android build example uses arm64-v8a and ANDROID_PLATFORM=android-28, with GGML_NATIVE, OpenMP, llamafile and OpenSSL disabled. The upstream project license file is MIT. This does not prove that API 24 builds are impossible; JARVIS currently has minSdk 24, so an API-24 native build must be attempted and verified before changing the app floor. No pinned revision or binary was created.
+
+### F-025 Chaquopy 17.2 versus live JARVIS Gradle configuration — COMPATIBILITY_CANDIDATE
+Sources SRC-068/069. Live JARVIS main declares AGP 9.1.1, Kotlin 2.2.10, Gradle wrapper 9.3.1, minSdk 24 and compile/target SDK 36. Chaquopy 17.2 documents AGP 7.3–9.5 and minimum API 24; it can add Python from a separate source directory and Python 3.11 supports 32-bit and 64-bit ABIs. Published compatibility is encouraging, but plugin integration, Gradle build, app startup and bridge behavior are NOT TESTED.
+
+### F-026 LiteRT-LM Kotlin metadata gate — CANDIDATE_ONLY
+Sources SRC-070/071. The current Kotlin guide explicitly says LiteRT-LM Android AAR versions 0.17.0–0.18.1 carry Kotlin metadata 2.4.0 and require Kotlin 2.3+; it says 0.16.1 builds with Kotlin 2.2+. JARVIS currently uses Kotlin 2.2.10. The precise metadata compatibility of v0.21.0 must be inspected from that exact artifact rather than inferred from an older-version note. No Kotlin upgrade or dependency was made.
+
+### F-027 Qwen3-0.6B GGUF — UNAPPROVED MODEL CANDIDATE
+Source SRC-073. The ggml-org conversion card identifies Qwen/Qwen3-0.6B as its source and lists Q4_0 429 MB and Q8_0 805 MB; it displays Apache-2.0. The card's quantization/size listing is not a RAM, latency, Hindi/Hinglish quality or battery benchmark. Exact file revision/SHA and artifact notice chain must be pinned before any owner-approved download. No model downloaded or installed.

@@ -148,3 +148,21 @@ Evidence rule: “Opened” means the source page was retrieved, not that a mode
 
 
 | SRC-065 | Lewis et al. / NeurIPS 2020 — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks | https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf | Search-result excerpt only; PDF not opened. Published in NeurIPS 2020; accessed 2026-12-25 (Asia/Kolkata). | Distinguish parametric model weights from external, revisable retrieval memory; supports memory-first “learning from use” design |
+
+
+## Maintainer runtime review sources — 2026-12-25
+
+| ID | Source | URL | Access / evidence | Use |
+|---|---|---|---|---|
+| SRC-066 | ggml-org — llama.cpp Android build guide | https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md | Official upstream page opened 2026-12-25; documented example uses API 28, arm64-v8a, GGML_NATIVE=OFF, GGML_OPENMP=OFF, GGML_LLAMAFILE=OFF and LLAMA_OPENSSL=OFF. No build executed. | Native CPU PoC requirements and API-floor gate |
+| SRC-067 | ggml-org — llama.cpp license | https://github.com/ggml-org/llama.cpp/blob/master/LICENSE | Official upstream license file opened 2026-12-25; MIT text. Exact pinned revision and transitive notices still required. | Runtime license review |
+| SRC-068 | Chaquopy 17.2 — Android Gradle plugin guide | https://chaquo.com/chaquopy/doc/current/android.html | Official vendor docs opened 2026-12-25; plugin setup, ABI filters, Python sourceSets and buildPython requirements reviewed. | Python embedding integration candidate |
+| SRC-069 | Chaquopy — version summary | https://chaquo.com/chaquopy/doc/current/versions.html | Official vendor docs opened 2026-12-25; 17.2 supports Python 3.10–3.15, AGP 7.3–9.5, min API 24. | Compare with JARVIS live Gradle configuration |
+| SRC-070 | Google AI Edge — LiteRT-LM Kotlin getting started | https://github.com/google-ai-edge/LiteRT-LM/blob/main/docs/api/kotlin/getting_started.md | Official upstream page opened 2026-12-25; metadata note explicitly covers 0.17.0–0.18.1 and 0.16.1. Exact 0.21.0 AAR metadata not independently checked. | Kotlin-version compatibility gate |
+| SRC-071 | Google AI Edge — LiteRT-LM releases | https://github.com/google-ai-edge/LiteRT-LM/releases | Official release page opened 2026-12-25; v0.21.0 listed as latest at review. | Candidate release inventory only |
+| SRC-072 | Google AI Edge — MediaTek NeuroPilot supported SoCs | https://developers.google.com/edge/litert/next/mediatek | Official Google page opened 2026-12-25; supported list names Dimensity 7300 and selected 8300/9000-series SoCs, not 6100+. | Do not assume LiteRT NeuroPilot support for MT6835 |
+| SRC-073 | ggml-org — Qwen3-0.6B GGUF model card | https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF | Model card opened 2026-12-25; lists Q4_0 429 MB / Q8_0 805 MB and source Qwen/Qwen3-0.6B; Apache-2.0 displayed. Artifact revision and SHA-256 not pinned. | Unapproved small-model PoC candidate |
+
+Correction/addendum to SRC-059: the official MediaTek Dimensity 6100+ product page was opened on 2026-12-25 during this review. The source documents the SoC family, but it does not identify the owner’s physical phone SKU or prove that the owner’s handset uses this SoC. The historical search-only status is superseded by this opened-source review; physical device identity remains UNKNOWN.
+
+Issue #5203 in the LiteRT-LM repository is a public takedown allegation by an issue submitter, not an adjudicated licensing finding. It is not treated as proof that the upstream license is invalid. Normal exact-artifact license/notice review remains required.

@@ -36,3 +36,12 @@ Voice asset distinction (2026-12-25): ASSET-007 is an encrypted owner-supplied a
   - `UnavailableModelAdapter` — honest default returning `MODEL_UNAVAILABLE` / `MODEL_MISSING` (no cloud fallback).
   - `FakeContractModelAdapter` — **test-only contract adapter** (`contract_only = True`); verifies backend fallback, streaming, timeout, crash, lazy load, unload, and `ResourceMetrics` contracts. **NOT real LLM inference.**
 - **Model manifest & SHA-256 verification:** Implemented and tested (`P1-T17`–`P1-T21`). Zero weights committed.
+
+
+## Phase 1 local inference research candidate — 2026-12-25
+
+| ID | Candidate | Role | Version / artifact | Size observed | License | Status |
+|---|---|---|---|---|---|---|
+| MODEL-CAND-006 | Qwen3-0.6B via ggml-org GGUF conversion | Small offline text-generation PoC only | Exact immutable revision/file SHA not pinned; GGUF card identifies Qwen/Qwen3-0.6B as source | Q4_0: 429 MB; Q8_0: 805 MB (model-card listing; not device RAM usage) | Apache-2.0 shown on the GGUF card; re-check exact artifact/notice chain at pin time | CANDIDATE_ONLY; NOT APPROVED / NOT DOWNLOADED / NOT INSTALLED; physical RAM and quality testing pending |
+
+This entry is a research candidate, not a selection or authorization to download/install. Do not treat Q4_K_M from unrelated conversion repos as the exact ggml-org artifact; this card lists Q4_0 and Q8_0. Installed/verified LLM count remains **0**.

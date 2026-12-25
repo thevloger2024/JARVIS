@@ -234,3 +234,13 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
   - Synced `README.md`, `docs/INDEX.md`, plans, coverage matrix, registries, security/test docs, and append-only logs.
   - Documented Git export & PR checklist (`docs/PHASE_1/GIT_EXPORT_AND_PR_CHECKLIST.md`); Git push/PR remain **`BLOCKED`** (`.git` absent).
   - Phase 1 exit gate remains **INCOMPLETE**; Phase 2 NOT started.
+
+
+## SESSION-2026-12-25-010 — Phase 1 offline inference runtime blueprint review
+
+- Repository: `thevloger2024/JARVIS` only; base main SHA `21165182b4cdbabb326aa4efaf6743f851f8bbf4`.
+- Read the owner-supplied Gemini report, verified live Gradle versions/Android manifest/Python source/model adapter and checked the canonical 78-requirement / 150-test baseline.
+- Opened official upstream runtime, Python embedding, model-card and SoC documentation. Recorded the live build baseline and compatibility gates in `docs/PHASE_1/REAL_INFERENCE_RUNTIME_RESEARCH_REVIEW.md`.
+- Conclusion: `llama.cpp` CPU/arm64 remains a conditional candidate; Chaquopy 17.2 is a compatible documented candidate for current AGP 9.1.1/minSdk 24; LiteRT-LM needs exact AAR/Kotlin metadata verification; Qwen3-0.6B GGUF is unapproved candidate-only.
+- Preserved minSdk 24, no-INTERNET manifest, existing Brain source, exactly three phases and all 150 planned tests. Google AI Studio remains ON HOLD under SRC-053.
+- No code/dependency/model/runtime/manifest/Gradle file changed. No tests, Gradle/native builds, emulator/device benchmarks or inference runs executed. This is a docs-only review; Phase 1 remains incomplete.
