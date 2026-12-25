@@ -188,3 +188,6 @@ These are tool-neutral instructions, not Google AI Studio prompts. Google AI Stu
 ## Developer Environment and Git sync
 - [Termux-Inspired Developer Environment and Safe Git Plan](CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md)
 - [Developer Environment and Git Sync Tree](TREES/DEVELOPER_ENVIRONMENT_GIT_TREE.md)
+
+## Phase 1 Gate G4 bridge contract scaffold — 2026-12-25
+- [Local AI Engine & Kotlin/Python bridge contract (G4)](PHASE_1/ENGINE_BRIDGE_CONTRACT_G4.md) — isolated Python/Kotlin contract scaffold; no concrete native driver or Chaquopy binding.

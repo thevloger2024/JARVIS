@@ -107,3 +107,13 @@ The SDK/contract is implemented as an integration layer only. It does not includ
 | Safe Git pull | PLANNED | Dirty-tree refusal, fast-forward-only path, divergence/conflict preview and recoverability tests |
 
 No working terminal, remote Git sync, GitHub authentication or Android network permission is added by this design document.
+
+## Phase 1 Gate G4 — Local AI Engine bridge contract scaffold — 2026-12-25
+
+| Component | Status | Evidence / boundary |
+|---|---|---|
+| Python engine DTOs, UTF-8 stream decoder, prompt formatter, untrusted tool parser and bridge façade | IMPLEMENTED; isolated contract tests TESTED | 17/17 executed isolated unit/contract tests PASS; one live Brain/ModelManager integration case NOT RUN |
+| Kotlin host DTOs, LocalInferenceEngine interface/unavailable default and JSON dispatcher | IMPLEMENTED; NOT BUILD-VERIFIED | Existing serialization/coroutines dependencies are present; Kotlin/Gradle compilation was NOT RUN |
+| Concrete native driver, Kotlin↔Python/Chaquopy binding, model weights and real inference | BLOCKED / NOT INSTALLED | No native driver implementation or model artifact is included; no hosted fallback |
+
+Do not mark the Local AI Engine feature group VERIFIED from this scaffold. The overall JREQ-070 inference requirement remains PLANNED until model integrity, offline inference, resource and POCO device evidence pass.
