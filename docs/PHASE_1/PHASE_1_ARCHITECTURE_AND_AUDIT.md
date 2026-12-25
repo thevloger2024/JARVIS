@@ -135,3 +135,9 @@ Result: **`Ran 67 tests in 0.369s — OK`**
 2. **Native Android inference engine comparison (LiteRT-LM vs llama.cpp):** Not yet integrated or benchmarked on hardware (`BLOCKED` / `NOT RUN`).
 3. **Physical 4 GB MediaTek / POCO M6 5G benchmark evidence:** Handset audit, RAM/PSS, thermal, and battery measurements (`NOT RUN`).
 4. **Git branch / commit / PR review:** Workspace has no `.git` directory and no GitHub credentials (`BLOCKED` — follow `docs/PHASE_1/GIT_EXPORT_AND_PR_CHECKLIST.md`).
+
+## Native inference source prototype addendum — 2026-12-25
+
+- The repository now has an isolated native JNI source prototype under `native/llama_cpp_poc/` for llama.cpp CPU GGUF loading and synchronous generation.
+- This source does not change the historical 67/67 Python contract-only evidence and does not prove local model inference. API24/arm64 compilation, model execution, tokenizer/template integration, Python bridge and physical-device tests remain NOT RUN.
+- No model or production runtime is approved; Phase 1 remains INCOMPLETE.

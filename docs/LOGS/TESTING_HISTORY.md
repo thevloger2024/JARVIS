@@ -299,6 +299,12 @@ Result: documentation baseline only; implementation unstarted.
 - Fix committed: setup-android action now receives packages: '' and the workflow installs only the explicitly pinned NDK r30 and CMake 3.22.1 afterward.
 - Follow-up workflow after the correction: PENDING. Native build status remains NOT VERIFIED; no pass claimed.
 
+## P1-LLAMA-NATIVE-INFERENCE-SOURCE — 2026-12-25
+
+- Added native JNI source for GGUF model load and inference; source is not yet compiled by CI.
+- Run 51748711123 / PR #14 failed in `sdkmanager --licenses`: `yes` exited 141 after SDK Manager closed the pipe. Configure, CMake build, JNI link and ELF checks were skipped.
+- Corrected workflow: temporarily disable `pipefail` only for license acceptance, restore it before package installation; add checks for native JNI load/generate/cancel/unload exports.
+- Result for this change: NOT RUN pending PR workflow. No model artifact is approved or available, so actual model load/generation and device benchmarks remain NOT RUN. Existing 67/67 Python contract result is historical and not rerun.
 
 ## P1-LLAMA-API24-CI-002 — 2026-12-25
 
@@ -320,3 +326,26 @@ Result: documentation baseline only; implementation unstarted.
 - **PASS scope:** isolated native API24 arm64 compile/link and ELF architecture proof only. NOT run: Android app build/package, Android emulator/physical loading, model load, actual AI inference, Python embedding, offline phone test, RSS/TTFT/tokens-per-second/thermal/battery measurements or P1-T01–P1-T50 complete phase acceptance.
 - Historical failed bootstrap runs 51748541845 (unavailable SDK `tools` package) and 51748711123 (redundant `yes | sdkmanager --licenses` broken pipe) are retained above; neither reached native compilation. They were corrected and superseded by successful run 51749129194.
 - Phase 1 exit gate remains **INCOMPLETE**. G2 is PASS; G1 transitive SBOM/license review remains open; G3/G4 are next and device/model gates remain blocked.
+## VOICE-KIT-CONTRACT-001 — 2026-12-25
+
+- Scope: dependency-free Python Voice Kit provider/status/request/audio contracts and fail-closed policy gates.
+- Added unittest cases for absent backend, no fake audio, injected test provider, mismatched identity, network provider, unverified rights, not-ready backend, invalid requests, size/audio metadata and stop/close forwarding.
+- Automated workflow: `.github/workflows/jarvis-voice-kit.yml`. Test execution result remains PENDING until the actual GitHub Actions run is retrieved; no PASS is claimed here.
+- The fake provider is a contract-test double, not an ASSET-007 synthesis engine. Kotlin compile/JVM tests, Gradle build, real WAV validation, model load, voice-quality, offline-phone and thermal/battery tests: NOT RUN.
+
+## TEST-2026-12-25-PHASE1-HARDENING
+- Date: 2026-12-25 (Asia/Kolkata); exact operation time unavailable.
+- Scope: Phase 1 hardening corrections and supplementary regression tests on `fix/phase-1-hardening-regressions-2026-12-25`.
+- Tests added/changed: model load single-flight; duplicate tool registration; typed/audited tool crash; typed/audited timeout; JSON v0 migration; corrupt-file preservation; expiry pruning; SENSITIVE record rejection; memory write rollback; correction-chain deletion; AST-based import inspection; full deterministic P1-T50 repetitions.
+- Python tests: NOT RUN in this connector environment.
+- Compile/lint/type-check: NOT RUN.
+- GitHub Actions/CI: no workflow run has been verified for this branch.
+- Result: IMPLEMENTATION WRITTEN / TESTING NOT RUN. No PASS is claimed.
+
+
+## TEST-2026-12-25-MIND-MEMORY
+- Environment: Python 3.13, Linux x86_64 (not an Android device).
+- Command: `cd brain && python3 -B -m unittest discover -s tests -t .`
+- Result: 132 tests run, OK, 1 skipped. P1-T26 remains BLOCKED.
+- Model cases use a contract/fake adapter; no real model inference was tested.
+- Follow-up run, same command and environment: 135 tests run, OK, 1 skipped.

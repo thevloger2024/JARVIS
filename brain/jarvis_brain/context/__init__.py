@@ -47,3 +47,6 @@ class ContextManager:
                 chosen.append(item)
                 used += len(item.text)
         return chosen
+
+# JarvisMind components (additive re-exports).
+from .builder import ContextBuilder, ContextStore, redact_bundle  # noqa: E402,F401

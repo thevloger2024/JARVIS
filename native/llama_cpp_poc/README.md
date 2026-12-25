@@ -1,16 +1,24 @@
-# JARVIS llama.cpp Android API-24 PoC
+# JARVIS llama.cpp Android API-24 inference PoC
 
-This folder is deliberately isolated from the Android application. It checks one narrow question: **can the exact pinned llama.cpp CPU library and a tiny JNI wrapper cross-compile for arm64-v8a with Android API 24?**
+This folder contains an isolated CPU-only JNI inference prototype pinned to one immutable llama.cpp commit. It is not an app dependency and is not selected for production.
 
-It does not add CMake/NDK integration to :app, alter app ABIs or minSdk, embed Python, download model weights, perform inference, or make the runtime a production dependency.
+## Implemented source
 
-## Reproducible CI
+- JNI model load from an absolute, readable GGUF file path.
+- CPU-only llama.cpp model and context initialization.
+- Prompt tokenization, prompt evaluation, sampling and token decoding.
+- Opaque native session handles with serialized generation and safe unload ordering.
+- Cooperative cancellation through a native atomic flag and llama.cpp CPU abort callback.
+- Explicit UTF-16/UTF-8 conversion for Hindi, Hinglish and supplementary Unicode.
+- A Kotlin reference wrapper under kotlin/; it is not part of the Android app source set.
 
-The workflow at .github/workflows/jarvis-llama-cpp-api24-poc.yml installs the pins in PINNED_DEPENDENCIES.md, configures the NDK toolchain for ANDROID_PLATFORM=android-24 and ANDROID_ABI=arm64-v8a, builds jarvis_llama_cpp_poc, and checks that the output is an ELF64 AArch64 shared object.
+## Not included
 
-## Local build outline
+No Gradle/CMake integration into :app, no manifest or permission change, no Python embedding, no Chaquopy, no tokenizer/template guessing, no model weights, no model downloads, no SD-card SAF integration and no hosted inference. The host must verify the model manifest/hash and supply a prompt formatted with the manifest's chat template.
 
-From the repository root, with Android command-line tools, NDK r30, CMake 3.22.1, Git and Ninja installed:
+## Reproducible CI build
+
+The workflow installs pinned NDK/CMake versions, configures ANDROID_PLATFORM=android-24 / ANDROID_ABI=arm64-v8a, builds jarvis_llama_cpp_poc, verifies ELF64/AArch64 and checks expected JNI exports.
 
 ~~~bash
 cmake -S native/llama_cpp_poc -B build/llama-poc-api24-arm64 -G Ninja \
@@ -25,8 +33,6 @@ cmake --build build/llama-poc-api24-arm64 --target jarvis_llama_cpp_poc --parall
 
 The first configure fetches the exact llama.cpp Git commit. No fetched source is copied into this repository's tracked tree.
 
-## What a pass means
+A passing CI run proves cross-compilation/linking for an API-24 arm64 Android ELF and presence of JNI exports. It does not prove app packaging, device loading, model loading, token generation, streaming, low-memory stability, performance, accelerator support, thermal/battery suitability or API 24–37 compatibility.
 
-A passing workflow proves source configuration, compilation and linking for an API-24 arm64 Android ELF library. It does **not** prove app packaging, runtime loading on a phone, model load, token generation, performance, low-memory stability, accelerator support, battery/thermal suitability, or API 24–37 device compatibility.
-
-If API 24 compilation fails, preserve the failure logs and investigate the exact cause. Do not raise the app's minSdk automatically. Record any feature-level API floor separately and obtain an explicit compatibility decision before changing app policy.
+A model/device test requires a separately approved model artifact, verified SHA-256 and a read-only audit of the actual target phone. Do not raise app minSdk or add an app dependency on the basis of this PoC alone.

@@ -31,3 +31,4 @@ No candidate above is approved, pinned, downloaded or installed.
 
 
 TOOL-017 evidence addendum (2026-12-25): GitHub Actions run 51749129194 passed Android API-24 / arm64-v8a CMake configure, native library/JNI compile-link and ELF64/AArch64 verification. This is isolated build evidence only; llama.cpp remains unapproved for app integration. Transitive license/SBOM and physical device evidence remain open.
+| TOOL-017 | llama.cpp native CPU library | Isolated JNI GGUF load/generation source PoC; no app integration | Commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009; NDK 30.0.16248370; CMake 3.22.1 | SRC-074–SRC-079; root MIT license checked; transitive SBOM/build not complete | POC_SOURCE_ADDED; BUILD_NOT_VERIFIED; NOT APPROVED FOR PRODUCTION |

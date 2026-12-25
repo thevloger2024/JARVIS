@@ -33,6 +33,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # sdkmanager exits after the final accepted license; with pipefail, yes may
+          # receive SIGPIPE (141) and falsely fail even when sdkmanager succeeded.
+          set +o pipefail
+          yes | sdkmanager --licenses >/dev/null
+          set -o pipefail
           # setup-android@v3 has already accepted the installed SDK licenses.
           # Do not pipe "yes" into sdkmanager --licenses: when no prompt is needed,
           # sdkmanager exits immediately and yes terminates with SIGPIPE under pipefail.
@@ -83,6 +88,11 @@ jobs:
           "$LLVM_READELF" -h "$LIB" | grep -q "ELF64"
           "$LLVM_READELF" -h "$LIB" | grep -q "AArch64"
           sha256sum "$LIB" | tee "$RUNNER_TEMP/jarvis-llama-poc-sha256.txt"
+          LLVM_NM="$ANDROID_SDK_ROOT/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm"
+          "$LLVM_NM" -D --defined-only "$LIB" | grep -Fq "Java_com_example_jarvis_poc_NativeLlamaEngine_nativeLoad"
+          "$LLVM_NM" -D --defined-only "$LIB" | grep -Fq "Java_com_example_jarvis_poc_NativeLlamaEngine_nativeGenerate"
+          "$LLVM_NM" -D --defined-only "$LIB" | grep -Fq "Java_com_example_jarvis_poc_NativeLlamaEngine_nativeCancel"
+          "$LLVM_NM" -D --defined-only "$LIB" | grep -Fq "Java_com_example_jarvis_poc_NativeLlamaEngine_nativeUnload"
 
       - name: Retain temporary PoC build evidence
         uses: actions/upload-artifact@v4

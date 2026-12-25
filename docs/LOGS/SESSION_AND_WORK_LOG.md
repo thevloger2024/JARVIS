@@ -266,3 +266,26 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Updated Phase 1 PoC, research/backlog, tool/dependency/SBOM and operational logs to distinguish G2 compile/link PASS from device/runtime/inference NOT RUN.
 - No production app Gradle/manifest/minSdk/permissions/ABI set, Python Brain, voice assets, model weights or other MARK repository was modified by the PoC.
 - G1 remains PARTIAL because transitive/vendor license/SBOM is incomplete; G3 Chaquopy embedding and G4 bridge remain not started. No physical device test or model inference is claimed.
+## SESSION-2026-12-25-012 — Reusable AI Voice Kit
+
+- Repository: `thevloger2024/JARVIS` only; base main SHA `48ad1c9131af1ecee7798fdd288d258399dddcc9`; working branch `feat/reusable-voice-kit-asset007-2026-12-25`.
+- Inspected ASSET-007 metadata, Kotlin voice identity/backend/vault contracts, voice plan, subsystem tree, requirements and repository rules. Confirmed the source is a 36.62-second encrypted reference, not a trained TTS model; encrypted file/key are supplied separately and speaker permission for cloning is not independently verified.
+- Added a language-neutral provider contract, Python SDK/tests, Kotlin SDK facade, CI workflow and integration documentation. Added JREQ-080 and synced README/index/feature/requirements/coverage/voice tree and append-only logs.
+- No model, voice sample, key, cloud API or runtime dependency added. No voice cloning/training or actual speech synthesis claimed. Python CI result pending; Kotlin build and physical-device tests NOT RUN.
+## SESSION-2026-12-25-012 — Native llama.cpp inference source prototype
+
+- Repository: `thevloger2024/JARVIS` only. Base: `cfacca44d0712aff29f58e2f09d2bbd6bbe49608`. Branch: `feat/native-llama-inference-engine-2026-12-25`.
+- Re-read the main branch native PoC, Phase 1 work package, model/runtime constraints, AI engine tree, JREQ-070 mapping and existing GitHub Actions failure logs.
+- Research reference: exact pinned upstream `llama.h` via GitHub REST contents API at commit `4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009`; tooling: GitHub repository connector/API, version `VERSION_UNAVAILABLE`.
+- Added JNI GGUF load/generation/cancellation/unload source, a Kotlin reference wrapper outside app source sets, bridge contract documentation, JNI export checks and correction for the `sdkmanager --licenses` SIGPIPE/pipefail issue.
+- No model/runtime was added to the app; no model was downloaded. No tests/builds/device benchmarks have been run by this session. Corrected CI is pending.
+- G3 Python embedding, G4 Kotlin↔Python typed bridge, streaming DTOs, template selection, model approval, physical-device validation and Phase 1 exit gate remain open.
+
+## SESSION-2026-12-25-PHASE1-HARDENING-RECOVERY
+- Date: 2026-12-25 (Asia/Kolkata); exact operation time unavailable from the repository connector.
+- Scope: independently reconstruct and document review-driven Phase 1 hardening corrections on a dedicated JARVIS branch because the reported local `ea3e118` commit and source diff were not available in the user's provided terminal outputs or remote Git refs.
+- Verified base: `main` at `21165182b4cdbabb326aa4efaf6743f851f8bbf4`.
+- Branch: `fix/phase-1-hardening-regressions-2026-12-25`.
+- Work: lazy exports; model load/unload serialization; typed/audited tool exceptions; JSON memory schema versioning/migration/retention/rollback; test outcome aggregation; AST import inspection; honest P1-T46 scope; expanded P1-T50 contract stress test; supplementary regression suite.
+- Test execution: NOT RUN here. The connector can edit GitHub files but did not provide a local Python test runner. Do not count tests as passed.
+- Next action: inspect branch diff, open one draft PR for review, then run the Python suite in a real execution environment before marking implementation TESTED.

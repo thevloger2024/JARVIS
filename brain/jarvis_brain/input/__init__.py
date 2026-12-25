@@ -27,3 +27,6 @@ def parse_request(payload: object, limits: Limits = Limits()) -> Request:
     if not normalized:
         raise BrainError(Code.INVALID_INPUT, "empty input")
     return Request(text, normalized, uuid.uuid4().hex, time.time())
+
+# JarvisMind components (additive re-exports).
+from .parser import InputParser  # noqa: E402,F401

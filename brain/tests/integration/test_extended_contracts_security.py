@@ -31,7 +31,7 @@ from jarvis_brain.context import ContextBuilder, ContextStore, redact_bundle
 from jarvis_brain.diagnostics import DiagnosticsService
 from jarvis_brain.language import LanguageRouter, extract_dates, extract_numbers
 from jarvis_brain.learning import ExperienceLedger
-from jarvis_brain.memory import MemoryStore
+from jarvis_brain.memory.store import MemoryStore
 from jarvis_brain.models import FakeContractModelAdapter, GenerationRequest, ModelManifest, ModelRuntimeManager
 from jarvis_brain.planning import CancellationToken
 from jarvis_brain.policy import PolicyEvaluator

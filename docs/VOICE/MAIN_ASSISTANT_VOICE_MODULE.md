@@ -86,3 +86,7 @@ Google AI Studio remains ON HOLD for this owner under the existing 18+ eligibili
 - Local ASSET-007 TTS model/backend: NOT INSTALLED.
 - Voice cloning/training: NOT PERFORMED.
 - Android compile/lint/unit/device audio tests: NOT RUN.
+
+## Reusable SDK integration
+
+The shared Python/Kotlin Voice Kit and language-neutral provider contract are implemented under `voice-kit/` and documented in [Reusable AI Voice Module](UNIVERSAL_VOICE_MODULE.md). AI applications pass generated response text through this SDK and inject an approved local provider. This keeps model/reasoning code separate from speech synthesis. The SDK does not add a TTS model or bypass the ASSET-007 rights, offline and no-fallback requirements.

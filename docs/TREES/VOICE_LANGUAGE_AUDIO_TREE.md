@@ -25,6 +25,7 @@ VOICE SESSION CONTROLLER
 ├── Assistant response
 │   ├── Response language selection / code-switch policy
 │   ├── Text response as the canonical result
+│   ├── Reusable Voice Kit (Python/Kotlin SDK + language-neutral provider contract)
 │   ├── Local TTS adapter and voice registry
 │   ├── Speech chunking, pronunciation dictionary and prosody
 │   ├── Playback focus, pause, stop and barge-in interruption
@@ -47,3 +48,8 @@ Always-on microphone is NOT a baseline promise. It requires a proven low-power h
 ## Required Main Assistant voice — JREQ-079
 
 The default Main Assistant output voice is fixed to owner-selected **ASSET-007**. A local TTS backend must identify as ASSET-007 and use its verified local reference/profile. Android system TTS, cloud TTS and ASSET-008/009 must never be automatic substitutes. Missing backend/model means BLOCKED/UNAVAILABLE, not Ready. Plaintext source audio and unlock key are not committed to this public repository. See [Main Assistant Voice Module](../VOICE/MAIN_ASSISTANT_VOICE_MODULE.md).
+
+
+## Reusable provider boundary — JREQ-080
+
+AI response text is passed to `voice-kit/` through the shared provider contract. Python and Kotlin SDKs enforce exact identity, readiness, offline-only operation and reviewed speaker rights. The AI caller owns playback; the provider owns synthesis/cancellation. No model is bundled and no system/cloud/alternate fallback is permitted. See [Reusable AI Voice Module](../VOICE/UNIVERSAL_VOICE_MODULE.md).
