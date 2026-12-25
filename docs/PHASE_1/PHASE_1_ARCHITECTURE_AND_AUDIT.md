@@ -151,3 +151,12 @@ Result: **`Ran 67 tests in 0.369s — OK`**
 - **This is compile and JNI-export verification only.** No Android app packaging, JNI runtime loading, GGUF load, real inference, token streaming, ASAF/SAF staging, Python bridge, device memory/latency/thermal/battery or POCO handset test was run.
 - The old “native source exists / API24 compilation not run” status above is a historical snapshot, superseded for G2 compile/link by run 51750341580. Phase 1 still remains INCOMPLETE.
 - Repo-level Python test-history entries separately state 132 tests OK / 1 skipped and follow-up 135 OK / 1 skipped on Python 3.13 Linux; no exact commit/PR or operator is assigned. P1-T26 remains BLOCKED; fake adapters are not real inference.
+
+
+## G3 preflight and blocked execution report — 2026-12-25
+
+- Owner-supplied coding-agent report: its separate execution chat could not access a checkout or local Python/JDK/Gradle/Android SDK/emulator/device. It reports 0 changed files and all G3 build/test/runtime checks NOT RUN. The tool/model/operator and exact report-generation time were not established, so they are not attributed.
+- Maintainer repository inspection through the connected GitHub integration: latest `main` at `ff922de0f6fee19dbea53483e300b556b211d915`; current app Gradle values are AGP 9.1.1, Kotlin 2.2.10, Gradle 9.3.1, compile/target SDK 36, minSdk 24 and Java 17. The manifest has no INTERNET permission.
+- Official Chaquopy 17.2 documentation covers AGP 7.3–9.5 and minSdk 24; AGP 9.1's published compatibility values match the repository's Gradle 9.3.1 / JDK 17 / Kotlin 2.2.10 versions. This is a version-range preflight only, not Gradle sync/build evidence.
+- Chaquopy Python 3.13 is 64-bit only; Python 3.11 supports 32-bit and 64-bit ABIs. Chaquopy requires explicit ABI filters. The project has not yet approved a compatibility-scope change; no ABI filters were added.
+- **G3 remains NOT IMPLEMENTED / BUILD NOT VERIFIED / RUNTIME NOT VERIFIED.** G4 remains deferred. No production JNI integration, model weights, secrets, private voice assets or network permission were added by this blocked attempt.

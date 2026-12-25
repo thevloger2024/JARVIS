@@ -529,3 +529,16 @@
 - Security/rights boundary: no model weights or executable committed; no automatic download/network access; caller must provide local ONNX model/config and only assert rights after independent review. No ASSET-007 likeness claim.
 - Verification at audit time: tests NOT RUN in this GitHub connector session; GitHub Actions pending. Android integration and device synthesis NOT RUN.
 - Rollback: revert this feature branch/PR only; do not reset or force-push main.
+
+
+## AUDIT — 2026-12-25 — Current repository / G3 blocker reconciliation
+
+- **Scope:** `thevloger2024/JARVIS` only; latest main at review start `ff922de0f6fee19dbea53483e300b556b211d915`.
+- **Verified PR state:** PR #23 merged by GitHub identity `thevloger2024`; PR #24 merged by `kgsvideo2025-star`; PR #25 merged by `thevloger2024`. Full times, branches, heads and merge SHAs are in ACTOR_ACTIVITY_LEDGER.md.
+- **G3 report:** owner supplied a report from a separate coding-agent chat which states it had no checkout, interpreter, JDK/Gradle/Android SDK, emulator or device. It reports 0 files changed and 0 tests executed. This is not a source failure and does not establish that all repo-connected environments lack Git access.
+- **Independent remote review:** current main root rules, Android app module, wrapper, Python Brain, manifest, requirements register, coverage matrix and phase plans were inspected via the connected GitHub integration. Manifest contains no INTERNET permission. No production files were changed in this audit.
+- **Published compatibility:** Chaquopy 17.2 docs state AGP 7.3–9.5 and minSdk 24; AGP 9.1.1 compatibility notes specify Gradle 9.3.1, JDK 17 and Kotlin 2.2.10, matching current project values. Actual plugin resolution / Gradle sync / app build remains NOT RUN.
+- **ABI risk:** Chaquopy requires abiFilters; Python 3.13 is 64-bit only, whereas Python 3.11 supports 32-bit and 64-bit. No ABI filters or runtime version changes were made. Device/ABI compatibility choice remains open.
+- **Requirement integrity:** owner register and coverage matrix now contain 81 unique IDs; tree index contains 31 subsystem trees. Three phases and 150 canonical planned tests remain unchanged. The old 78-count statements are historical; a small set of current summary sentences was corrected.
+- **Result:** documentation/evidence only. No Gradle plugin, runtime, model, JNI bridge, voice assets, network permission, device execution or app feature was added.
+- **Rollback:** revert this isolated documentation branch/PR only; no main reset/force-push.

@@ -330,3 +330,13 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Added package export, four fail-closed adapter tests, and setup/limitations documentation.
 - No ONNX weights, Piper binary, private recording or license assertion was committed. `rights_verified` must remain false until the owner reviews model provenance/license and speaker permissions.
 - This generic Piper voice does not reproduce ASSET-007. No Android Piper runtime, actual audio synthesis or device test is claimed.
+
+
+## 2026-12-25 — PR #23–#25 synchronization and G3 environment preflight
+
+- Confirmed PR #23 merged at 2026-12-25T08:12:21Z (13:42:21 IST), merge commit `a11f6bd4b902d993fde172bce9d62116332dd6b8`.
+- Confirmed PR #24 merged at 2026-12-25T09:04:06Z (14:34:06 IST), merge commit `b3fde046bc9af851045985a4db61350a7a215d93`. It adds a generic Piper Hindi Rohan backend/sample path; it is explicitly not ASSET-007.
+- Confirmed PR #25 merged at 2026-12-25T09:06:42Z (14:36:42 IST), merge commit/current main `ff922de0f6fee19dbea53483e300b556b211d915`. JREQ-081 is now part of the canonical 81-requirement scope.
+- Corrected current summary counts: 31 subsystem trees and 81 requirements. Older 78-requirement references are historical and are labelled as such.
+- Recorded an owner-supplied G3 report that its external coding-agent session was blocked before repository inspection, changed 0 files and ran 0 tests. No G3 implementation is claimed.
+- Added official Chaquopy/AGP compatibility and ABI-selection preflight to the Python integration plan. This is research only; no plugin, interpreter, source bridge, ABI filter or app configuration was installed/changed.

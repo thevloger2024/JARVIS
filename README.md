@@ -90,7 +90,7 @@ JARVIS is an independent Android-first personal AI project. This repository reta
 
 ## Current evidence limits
 
-The 31 subsystem trees and 78 prior owner requirements remain the planning/coverage baseline. A native Android source baseline exists. No local LLM or local TTS synthesis model is installed, no ASSET-007 synthesis backend is verified, and no target-device voice test result is claimed. Google AI Studio remains ON HOLD under SRC-053. Features remain PLANNED/BLOCKED until code and evidence establish a higher state.
+The 31 subsystem trees and 81 current owner requirements (`JREQ-001`–`JREQ-081`) form the planning/coverage baseline. The earlier 78-requirement statement is a historical checkpoint before JREQ-079–JREQ-081 were added. A native Android source baseline exists. No local LLM or local TTS synthesis model is installed, no ASSET-007 synthesis backend is verified, and no target-device voice test result is claimed. Google AI Studio remains ON HOLD under SRC-053. Features remain PLANNED/BLOCKED until code and evidence establish a higher state.
 
 
 ## Exactly three development phases

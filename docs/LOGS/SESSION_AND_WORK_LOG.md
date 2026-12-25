@@ -333,3 +333,27 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Added JREQ-081, the Termux-inspired Developer Environment + Git plan, dedicated system tree, architecture and Code Studio integration contract, Git safety policy, research findings, feature/crosswalk and relevant page/action/service/security/test tree updates.
 - Design choice: private app worktree; typed allowlisted commands; JGit-first evaluation with native Git secondary; JARVIS-only remote; GitHub App least-privilege short-lived auth; fetch/pull preview and owner approval; no arbitrary shell/root/package manager/other MARK repos.
 - No code, dependency, model, Termux package, token, manifest permission or runtime installed/changed. No app/device/Git remote tests run; all 36 acceptance tests remain NOT RUN.
+
+
+## SESSION-2026-12-25-016 — G3 blocked report review and PR24/25 reconciliation
+
+- **Timestamp:** 2026-12-25T14:40:54+05:30 (Asia/Kolkata).
+- **Repository:** `thevloger2024/JARVIS` only.
+- **Starting main:** `ff922de0f6fee19dbea53483e300b556b211d915` (includes PR #24 and #25).
+- **Report reviewed:** owner supplied a separate coding-agent report stating that its chat lacked a repository checkout, Python/JDK/Gradle/Android SDK, emulator and device. It reports zero files changed and all G3 tests NOT RUN. Tool/model and exact report generation time are unknown; no attribution is inferred.
+- **Repository review:** inspected live GitHub main metadata, AGENTS.md, PROJECT_RULES.md, MARK_PROJECT_REGISTRY.md, README, AI-agent start guide, master/requirement plans, canonical owner register and crosswalk, Gradle wrapper/version catalog/app module, manifest, Brain package/public API, Phase 1 work package and current logs. Verified 81 unique requirements (JREQ-001–081), 31 subsystem trees, exactly 3 phases and 150 canonical planned tests.
+- **G3 compatibility research:** official Chaquopy 17.2 docs cover AGP 7.3–9.5 and minSdk24. AGP9.1.1's published Gradle/JDK/Kotlin values match Gradle9.3.1/JDK17/Kotlin2.2.10. Python3.13 is 64-bit only; Python3.11 also supports 32-bit. No live Gradle sync/build.
+- **Changes:** docs-only isolated branch `docs/g3-blocked-attempt-pr24-25-ledger-reconciliation-2026-12-25`; reconciles the stale 78-requirement summaries, adds PR23–25 current merge chronology, logs the blocked G3 attempt and publishes the ABI/version gate. No source code or app build configuration altered.
+- **Verification:** all source reads came from connected GitHub API; no Python tests, Gradle build, lint, APK packaging, emulator or device test was executed by this maintainer session. No PASS is claimed.
+- **Safety:** no model weights, secrets, private audio, voice keys, GitHub token, INTERNET permission or other MARK repository used. No direct main writes, force-push or reset.
+
+
+### PR #26 opened — documentation-only G3/ledger sync
+
+- **Time:** 2026-12-25T14:43:29+05:30 (Asia/Kolkata).
+- **PR:** [#26 — docs: reconcile G3 blocker, PR activity and current 81-requirement baseline](https://github.com/thevloger2024/JARVIS/pull/26).
+- **Branch:** `docs/g3-blocked-attempt-pr24-25-ledger-reconciliation-2026-12-25`.
+- **Base:** main `ff922de0f6fee19dbea53483e300b556b211d915`.
+- **Head at opening:** `c42bb22957920d90424fc209a755a7a6319d03d9`.
+- **Compare:** 12 commits ahead / 0 behind; 12 docs-only files changed.
+- The PR description was corrected to spell the repository owner as `thevloger2024`. PR is OPEN / NOT MERGED. No app implementation or test PASS is claimed.

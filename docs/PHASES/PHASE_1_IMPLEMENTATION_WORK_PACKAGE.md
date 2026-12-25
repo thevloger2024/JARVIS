@@ -127,3 +127,16 @@ Record changed paths/JREQ IDs; dependency/source/license evidence; commands/envi
 - Run 51750341580 passed API24 / arm64-v8a native compile/link, ELF64/AArch64 verification and JNI symbol checks for `nativeLoad`, `nativeGenerate`, `nativeCancel` and `nativeUnload`.
 - This supersedes older pending native compile notes. It does **not** verify app packaging, JNI runtime load, model load, actual prompt response, Python bridge, streaming, Hindi/Hinglish quality or phone resource use.
 - No model artifact approved or downloaded. The host-side model manifest/license/SHA validation and SAF-to-absolute-path staging remain unwired. G1 supply-chain review, G3 Chaquopy embedding, G4 typed bridge and device/Phase 1 acceptance remain outstanding.
+
+
+## G3 execution attempt — blocked before repository inspection (2026-12-25)
+
+An owner-supplied coding-agent report states that its execution chat had no checkout, Python 3.11+, JDK/Gradle/Android SDK, emulator or physical device. According to that report:
+- No repository source, Gradle file, manifest, Python source, JNI source or governance file was inspected by that execution agent.
+- No source, tests or governance files were changed (0 files).
+- Python compileall/unittest, Gradle assemble/unit/lint, Chaquopy packaging/runtime smoke and physical-device checks were NOT RUN. Zero PASS results were claimed.
+- The report's environment blocked its own Step 1; it did not demonstrate a Chaquopy compatibility failure or a JARVIS source defect.
+
+Maintainer follow-up on current GitHub `main` (`ff922de0f6fee19dbea53483e300b556b211d915`) confirmed that remote repository source is readable through the connected GitHub integration. This does not provide a local Android build runner or physical handset. The official Chaquopy/AGP version-range preflight is recorded in [Python Android Runtime Integration](../CODING/PYTHON_ANDROID_RUNTIME_INTEGRATION.md); actual build/runtime verification remains open.
+
+**Next required environment gate:** use a repository-connected coding environment with the exact current checkout and a real JDK 17 / Gradle wrapper 9.3.1 / Android SDK 36 build runner / Python build-host matching the selected Chaquopy Python version. Run current Python tests before any edit. Resolve the Python 3.11 (32-bit + 64-bit) versus Python 3.13 (64-bit only) ABI scope before setting `abiFilters`. Keep `minSdk 24`, no INTERNET permission, and canonical source under `brain/jarvis_brain/`. Do not claim device verification without an actual device run.

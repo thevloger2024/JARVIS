@@ -46,3 +46,33 @@ The template is not a complete build and has not been applied. Resolve all curre
 10. Test ABI and API compatibility separately; a build on emulator is not proof of POCO compatibility.
 
 Until all required tests pass, the pack stays L0 / candidate and its Run action must remain disabled.
+
+
+## G3 compatibility preflight — 2026-12-25 (research only; no integration)
+
+Repository configuration fetched from current `main` (commit `ff922de0f6fee19dbea53483e300b556b211d915`):
+- Android Gradle Plugin: `9.1.1`
+- Gradle wrapper: `9.3.1`
+- Kotlin Gradle Plugin: `2.2.10`
+- JDK toolchain target: `17`; Android compile options target Java 17
+- `compileSdk = 36`, `targetSdk = 36`, `minSdk = 24`
+- Canonical Python package: `brain/jarvis_brain/`; `brain/pyproject.toml` requires Python `>=3.11` and has no runtime dependencies.
+- `app/src/main/AndroidManifest.xml` has no `android.permission.INTERNET`.
+
+Official compatibility preflight (reviewed 2026-12-25):
+- Chaquopy 17.2 supports AGP 7.3.x through 9.5.x and requires minSdk 24 or higher. This puts the repository's AGP 9.1.1 / minSdk 24 within the documented range.
+- The AGP 9.1 compatibility table specifies Gradle 9.3.1, JDK 17 and Kotlin Gradle Plugin 2.2.10; the current project versions match that table.
+- Chaquopy documents Python 3.10–3.15. Python 3.12 and later are 64-bit only; Python 3.11 and older support 32-bit and 64-bit ABIs.
+- Chaquopy requires explicit `abiFilters`; each packaged ABI adds runtime size. The repository currently has no app ABI filter.
+
+Sources:
+- Chaquopy 17.2 Gradle plugin and ABI/Python-version requirements: https://www.chaquo.com/chaquopy/doc/current/android.html
+- Chaquopy version compatibility table: https://chaquo.com/chaquopy/doc/current/versions.html
+- Android Gradle Plugin compatibility table: https://developer.android.com/build/releases/about-agp
+- AGP 9.1.1 release/compatibility notes: https://developer.android.com/build/releases/agp-9-1-0-release-notes
+
+**Conclusion:** the official published version ranges do not show an AGP/minSdk/Gradle/JDK/Kotlin version blocker for Chaquopy 17.2.0. This is documentation compatibility evidence only; it is not a Gradle plugin resolution, Gradle sync, Kotlin compilation, APK build, or runtime test.
+
+**Open owner-scope gate — ABI/Python selection:** Python 3.13 (the existing documented candidate) is 64-bit only, which requires narrowing the app's Python-capable ABI set to supported 64-bit ABIs such as `arm64-v8a` and `x86_64`. Python 3.11 is also supported by Chaquopy 17.2 and supports 32-bit ABIs as well. Do not add `abiFilters`, silently remove ABI support, or silently replace the documented Python 3.13 candidate until the full current ABI requirements and the intended compatibility trade-off are reviewed. A read-only POCO M6 5G ABI audit is still required.
+
+**State remains:** RESEARCHED CANDIDATE / NOT INSTALLED / NOT BUILT / NOT TESTED. No source was moved from `brain/jarvis_brain/`; no Python integration has started.

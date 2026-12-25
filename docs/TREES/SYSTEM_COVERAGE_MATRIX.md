@@ -1,6 +1,6 @@
 # JARVIS System Coverage / Requirement-to-Tree Crosswalk
 Status: DOCUMENTATION BASELINE — all product features remain PLANNED unless implementation and test evidence are linked.
-Scope: all 78 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md, mapped to canonical tree/design documents.
+Scope: all 81 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md (JREQ-001–JREQ-081), mapped to canonical tree/design documents.
 
 ## Requirement crosswalk
 
@@ -106,7 +106,7 @@ The trees also explicitly cover device/capability adapters, contact/call/message
 
 ## Phase 1 Coverage Update — 2026-12-25 (UTC)
 
-All 30 dedicated subsystem trees and all 78 owner requirements (`JREQ-001`–`JREQ-078`) remain intact and have been read in full (`126/126` baseline files `FULLY_READ`; see [`docs/PHASE_1/REPOSITORY_READING_LEDGER.md`](../PHASE_1/REPOSITORY_READING_LEDGER.md)).
+At the time of this dated Phase 1 checkpoint, all 30 dedicated subsystem trees and the 78 then-recorded owner requirements (`JREQ-001`–`JREQ-078`) had been read in full (`126/126` baseline files `FULLY_READ`; see [`docs/PHASE_1/REPOSITORY_READING_LEDGER.md`](../PHASE_1/REPOSITORY_READING_LEDGER.md)).
 
 - **Contract/library implementation status (`TESTED — contract scope only, 67/67 PASS`):** `brain/jarvis_brain/` covers Phase 1 contracts mapped to `AI_BRAIN_ENGINE_STORAGE_TREE.md` (`JREQ-068`–`JREQ-070`, `JREQ-076`, `JREQ-077`), `TASK_ORCHESTRATION_TREE.md`, `SECURITY_PRIVACY_TREE.md`, `MEMORY_KNOWLEDGE_TREE.md`, `OBSERVABILITY_ERROR_AUDIT_TREE.md`, and text-layer `VOICE_LANGUAGE_AUDIO_TREE.md`.
 - **Not yet VERIFIED:** Real model weights, native Android bridge, SD-card SAF archive, Keystore UUID, speaker profile, A-07 runtimes, and physical POCO M6 5G testing remain `PLANNED` / `BLOCKED` / `NOT RUN`.
@@ -121,3 +121,8 @@ All 30 dedicated subsystem trees and all 78 owner requirements (`JREQ-001`–`JR
 | JREQ-081 | Termux-inspired scoped Developer Environment and safe JARVIS-only Git workflows | DEVELOPER_ENVIRONMENT_GIT_TREE.md; CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md; GIT_POLICY.md; SECURITY_PRIVACY_TREE.md | PLANNED / research completed; no terminal/Git remote implementation |
 
 The canonical coverage scope is 81 unique requirements (JREQ-001–JREQ-081). Requirement-to-feature mapping is not implementation evidence.
+
+
+## Current coverage-count correction — 2026-12-25
+
+The canonical owner register and this crosswalk now contain **81 unique requirements (JREQ-001–JREQ-081)**. JREQ-079 and JREQ-080 cover the ASSET-007 voice identity and reusable Voice Kit; JREQ-081 covers the planned Termux-inspired Developer Environment and JARVIS-only Git workflows. The older 78-requirement / 30-tree sentence above is a dated historical checkpoint, not the current count. The current tree index lists 31 dedicated subsystem trees. Mapping is not implementation evidence.
