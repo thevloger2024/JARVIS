@@ -107,3 +107,18 @@ The A-07 Android Coding Studio now has a dedicated runtime/feature implementatio
 - POCO M6 5G is the first physical target. Exact ABI/RAM/storage/OS and all runtime resource use must be measured.
 
 Reference the Android runtime plan, tool-feature map, Python integration, language matrix and execution tree from docs/INDEX.md. This is planning/source metadata only. No Android app module or runtime has yet been built or installed. Current design adds JREQ-067 and a 29th subsystem tree. Google AI Studio prompt/workflow is on hold because Google lists the service as 18+ (SRC-053); use the tool-neutral native implementation contract instead.
+
+
+## Owner-approved delivery structure — exactly three phases (2026-12-25)
+
+This section supersedes any older top-level milestone count or P0–P10 presentation. The entire JARVIS product is now organized into exactly three top-level delivery phases:
+
+1. **Phase 1 — Python Mind + Local AI Engine:** Python reasoning/orchestration, local inference interface, model registry and resource governor, local memory/retrieval contracts, typed tool/policy broker, learning ledger and offline tests.
+2. **Phase 2 — Native Android + SD-Card Portability + Voice/Device Identity:** native Kotlin/Jetpack Compose app, Python/native bridge, user-selected SAF card home, memory/model/voice/device registry portability, one-time voice enrollment, APK copy/install workflow.
+3. **Phase 3 — Full Integration + Cross-Device Verification + Release:** all accepted features integrated, 4 GB MediaTek target measurement, multi-device testing, release quality/security/license/privacy checks and signed APK + portable SD package.
+
+Older P0–P10, P1–P10, or similar labels are internal work-items/acceptance checkpoints only. They are not additional phases and may not be expanded into a fourth phase. The complete scope, 50 distinct test cases per phase and release rules are in [THREE_PHASE_MASTER_PLAN.md](PHASES/THREE_PHASE_MASTER_PLAN.md).
+
+Google AI Studio remains ON HOLD under existing SRC-053 eligibility rules. No AI Studio access workflow or generation prompt is authorized in this owner-specific plan; use the tool-neutral native Android implementation contract. No feature or model scope is being reduced because SD-card capacity is unknown.
+
+**Current status:** Planning update only. No app source, model, voice profile, APK or phase test has been implemented/executed by this documentation change.
