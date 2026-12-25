@@ -74,3 +74,8 @@ All catalog packs remain L0 until exact tool/version/license/API/ABI, package, s
 - Owner voice enrollment is explicit and one-time by default; store an encrypted speaker template, not raw audio. Voice identification is not authentication for sensitive actions. Keep manual fallback and user-controlled re-enrollment.
 - Usage-based improvement means approved memory and verified experience records first. It is not automatic model-weight training. LoRA/PEFT remains a separately researched, reversible offline option.
 - The exact three phase structure and at least 50 tests per phase are canonical in [the Three-Phase Master Plan](PHASES/THREE_PHASE_MASTER_PLAN.md). Current state remains PLANNED; no app/engine/model/APK test has passed.
+
+
+## Canonical Python Mind source location
+
+The core Python brain's source-of-truth package is `brain/jarvis_brain/` with tests under `brain/tests/`. The native Android host lives under `app/src/main/kotlin/<approved-package>/`; its local inference adapters belong in the app's `ai/runtime/` package. The existing `toolchains/python/` folder is for A-07 coding-language pack/runtime fixtures only and must not be confused with the core JARVIS brain. See [the canonical file tree](TREES/FILE_TREE.md) and [three-phase plan](PHASES/THREE_PHASE_MASTER_PLAN.md). No such app/brain source modules have been created yet.
