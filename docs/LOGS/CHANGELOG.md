@@ -139,3 +139,28 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Added the explicit `brain/jarvis_brain/` package and `brain/tests/` paths to FILE_TREE.md.
 - Reinforced the distinction from `toolchains/python/`, which remains the A-07 language-pack fixture location.
 - No implementation source directories or runtime binaries were created.
+
+
+## 2026-12-25 — Network-interruption recovery and current-state alignment
+
+- Re-read the live JARVIS branch and PR #7 after the reported network interruption; resumed from the verified branch head rather than recreating earlier work.
+- Corrected the README evidence snapshot from 29 trees / 67 requirements to the current 30 trees / 78 requirements (JREQ-001–JREQ-078).
+- Clarified that the owner-described 4 GB MediaTek-class handset and POCO M6 5G priority test target are not assumed to be the same physical device until audited.
+- Rechecked the structural inventory: 30 subsystem-tree rows, 78 owner requirements, 78 coverage rows and 150 planned tests (50 per phase); all 150 remain NOT RUN.
+- PR #7 remains OPEN / ready for review and unmerged. No GitHub check runs or commit statuses were present at inspection; the Codex review bot reported that it could not complete because of usage limits. No review pass is claimed.
+- Documentation-only correction; no Android source, runtime, model, APK, voice asset or other MARK repository was changed.
+
+
+## 2026-12-25 — Superseding GitHub merge-status correction
+
+- Later GitHub verification confirmed PR #7 was merged at `2026-12-25T04:46:33Z`; the API records `thevloger2024` as the merging account and merge commit `a090fbaa29e4d4ad1631780588bfdfdd9f341168`.
+- The earlier recovery note saying PR #7 remained open reflected the preceding inspection and became stale during the concurrent merge. This entry supersedes that status.
+- The README correction and associated append-only recovery/audit/testing entries were committed after the PR head that was merged, so they were not part of PR #7. They are being proposed separately against the new main head.
+
+
+## 2026-12-25 — Follow-up documentation PR #8 opened
+
+- Opened https://github.com/thevloger2024/JARVIS/pull/8 from `docs/network-recovery-readme-audit-2026-12-25` against main base `a090fbaa29e4d4ad1631780588bfdfdd9f341168`.
+- PR head at opening: `3193a4c912efa458dc0444fd76b8e935e48d8782`; six documentation/log files changed; no application source or dependencies changed.
+- Initial PR metadata: OPEN / NOT MERGED / mergeable-clean. GitHub returned zero check runs and zero status contexts; no automated CI pass is claimed.
+- Owner review is required before merge.

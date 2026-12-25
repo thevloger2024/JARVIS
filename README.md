@@ -75,7 +75,7 @@ JARVIS is an independent Android-first personal AI project. This repository cont
 
 ## Current evidence limits
 
-All 29 subsystem trees and 67 unique owner requirements are planning/design records. No Android app source/build/APK/AAB, runtime, model, compiler pack or actual app test result exists. Google AI Studio prompt/use is on hold because the service is 18+ (SRC-053); no JARVIS application code has been generated. All features remain PLANNED until code and evidence establish a higher state.
+All 30 subsystem trees and 78 unique owner requirements (JREQ-001–JREQ-078) are planning/design records. No Android app source/build/APK/AAB, installed inference runtime/model, completed device audit or app test result exists. Google AI Studio prompts/use remain ON HOLD under SRC-053; no JARVIS application code has been generated. Features remain PLANNED until code and evidence establish a higher state.
 
 
 ## Exactly three development phases
@@ -85,4 +85,4 @@ The project has exactly three top-level phases and no fourth phase:
 - [On-Device AI / SD / Voice Research](docs/RESEARCH/ON_DEVICE_AI_ENGINE_SD_CARD_VOICE_RESEARCH.md)
 - [AI Brain / Engine / SD Storage Tree](docs/TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md)
 
-SD-card capacity and the actual 4 GB MediaTek device profile are not yet audited. No feature/model scope is reduced based on assumptions. All 150 phase tests remain NOT RUN until app code/build exists.
+SD-card capacity and the exact physical profile (handset/SKU, SoC, physical RAM, Android/API, ABI and available storage) remain unaudited. The owner-described 4 GB MediaTek-class phone and the repository's POCO M6 5G priority target must not be assumed to be identical until the device audit confirms the relationship. No feature/model scope is reduced based on assumptions. All 150 phase tests remain NOT RUN.

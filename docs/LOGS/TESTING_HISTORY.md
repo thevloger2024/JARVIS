@@ -196,3 +196,31 @@ Result: documentation baseline only; implementation unstarted.
 - Confirmed THREE_PHASE_MASTER_PLAN.md, ARCHITECTURE.md and FILE_TREE.md identify `brain/jarvis_brain/` as the Python Mind source path.
 - Confirmed `toolchains/python/` remains separate A-07 coding-toolchain material.
 - No source module or runtime build exists; implementation and app tests remain NOT RUN.
+
+
+## DOC-VERIFY-2026-12-25-017 — Network recovery and README evidence-count correction
+
+- Repository/branch: `thevloger2024/JARVIS` / `plan/three-phase-engine-sd-card-voice-2026-12-25`; inspected pre-change HEAD `519511b12e24734856de75414b516b5db134fda4`.
+- README current-state paragraph now agrees with the canonical index/registers: 30 subsystem trees and JREQ-001–JREQ-078 (78 owner requirements).
+- Structural checks re-run against the current branch content: tree index = 30 numbered rows; owner requirement register = 78 unique rows; coverage matrix = 78 unique rows; phase test inventory = 150 distinct IDs, 50 each for P1/P2/P3; roadmap = exactly three top-level phase headings.
+- README links to the three-phase plan, on-device research report and AI brain/storage tree were checked against the current recursive tree.
+- PR review status check: no GitHub check runs or commit statuses returned; Codex review did not complete because its usage limit was reached. Review status is INCOMPLETE, not PASS.
+- All 150 phase tests remain NOT RUN. Android source/build/Gradle/lint/unit/UI/instrumentation/emulator/ADB/physical-device/model/voice/SD/APK-signing/release tests remain NOT RUN. No application PASS is claimed.
+
+
+## DOC-VERIFY-2026-12-25-018 — Post-merge baseline and follow-up patch validation
+
+- Current main baseline at follow-up preparation: `a090fbaa29e4d4ad1631780588bfdfdd9f341168`, the verified PR #7 merge commit.
+- Main recursive tree check: 150 entries; not truncated.
+- Structural checks: 30 subsystem-tree rows; 78 unique owner requirement rows; 78 coverage-matrix rows; 150 distinct planned phase tests (50 P1, 50 P2, 50 P3); exactly three top-level phase headings.
+- Follow-up README check: 46 relative Markdown links; 0 missing targets against the recursive tree. Current evidence paragraph corrected to 30 trees / 78 requirements; stale 29 / 67 statement absent.
+- These are documentation/repository-structure checks only. All 150 phase tests remain NOT RUN. Android app/build/device/model/voice/SD/APK-release tests remain NOT RUN.
+
+
+## DOC-VERIFY-2026-12-25-019 — PR #8 opening snapshot
+
+- Follow-up PR: https://github.com/thevloger2024/JARVIS/pull/8; head at opening `3193a4c912efa458dc0444fd76b8e935e48d8782`; base `a090fbaa29e4d4ad1631780588bfdfdd9f341168`.
+- Documentation verification from the submitted branch: recursive tree 150 entries / not truncated; 30 tree rows; 78 owner requirement rows; 78 coverage rows; 150 phase tests (50 each); exactly three phase headings.
+- README: 46 relative links, zero missing targets; current count paragraph says 30 trees / 78 requirements.
+- GitHub CI: zero check runs and zero status contexts at inspection.
+- All 150 phase tests and every Android app/device/model/voice/SD/APK test remain NOT RUN.
