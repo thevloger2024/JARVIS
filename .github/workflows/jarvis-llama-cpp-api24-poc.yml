@@ -1,0 +1,91 @@
+name: JARVIS llama.cpp Android API-24 arm64 PoC
+
+on:
+  pull_request:
+    paths:
+      - "native/llama_cpp_poc/**"
+      - ".github/workflows/jarvis-llama-cpp-api24-poc.yml"
+      - "docs/PHASE_1/LLAMA_CPP_API24_POC.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jarvis-llama-poc-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-api24-arm64:
+    name: Build pinned CPU library for Android API 24 / arm64-v8a
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout JARVIS
+        uses: actions/checkout@v4
+
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install pinned NDK and CMake
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager --install "ndk;30.0.16248370" "cmake;3.22.1"
+          sudo apt-get update
+          sudo apt-get install -y ninja-build
+
+      - name: Report exact native toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "NDK: $ANDROID_SDK_ROOT/ndk/30.0.16248370"
+          "$ANDROID_SDK_ROOT/cmake/3.22.1/bin/cmake" --version
+          "$ANDROID_SDK_ROOT/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++" --version
+          ninja --version
+
+      - name: Configure API-24 arm64 build
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$ANDROID_SDK_ROOT/cmake/3.22.1/bin/cmake" \
+            -S native/llama_cpp_poc \
+            -B "$RUNNER_TEMP/jarvis-llama-poc-api24-arm64" \
+            -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_SDK_ROOT/ndk/30.0.16248370/build/cmake/android.toolchain.cmake" \
+            -DANDROID_NDK="$ANDROID_SDK_ROOT/ndk/30.0.16248370" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-24 \
+            -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build JNI link probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$ANDROID_SDK_ROOT/cmake/3.22.1/bin/cmake" \
+            --build "$RUNNER_TEMP/jarvis-llama-poc-api24-arm64" \
+            --target jarvis_llama_cpp_poc \
+            --parallel 2
+
+      - name: Verify ELF architecture and checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          LIB="$(find "$RUNNER_TEMP/jarvis-llama-poc-api24-arm64" -type f -name 'libjarvis_llama_cpp_poc.so' -print -quit)"
+          test -n "$LIB"
+          LLVM_READELF="$ANDROID_SDK_ROOT/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          "$LLVM_READELF" -h "$LIB" | tee "$RUNNER_TEMP/jarvis-llama-poc-elf-header.txt"
+          "$LLVM_READELF" -h "$LIB" | grep -q "ELF64"
+          "$LLVM_READELF" -h "$LIB" | grep -q "AArch64"
+          sha256sum "$LIB" | tee "$RUNNER_TEMP/jarvis-llama-poc-sha256.txt"
+
+      - name: Retain temporary PoC build evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-llama-cpp-api24-arm64-poc
+          path: |
+            ${{ runner.temp }}/jarvis-llama-poc-elf-header.txt
+            ${{ runner.temp }}/jarvis-llama-poc-sha256.txt
+          if-no-files-found: error
+          retention-days: 7
