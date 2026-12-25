@@ -113,3 +113,12 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Added JREQ-067 and updated requirements, tree, feature, action, architecture, onboarding, index, research, tools, dependency and network registries.
 - Replaced the Google AI Studio starter prompt with an ON HOLD notice: official Google help lists AI Studio as 18+ (SRC-053). Tool-neutral native Android specs remain available.
 - No Android app module, Python interpreter, runtime binary, compiler, model, sandbox, APK/AAB or dependency was installed/built. No host fixture, Gradle, emulator, or POCO tests were run.
+
+
+## 2026-12-25 — PR #6 and final documentation link correction
+
+- Opened PR #6: https://github.com/thevloger2024/JARVIS/pull/6.
+- PR title: docs: plan Android Coding Studio and language toolchain bundles.
+- Branch feature/android-code-tools-language-packs-2026-12-25, initial plan commit f20605903498fc2453170167b56b5c0889c2fe0d.
+- Follow-up commit 1b8b2d9846727c114ee864753c7f457bc0cd7b98 corrected one relative link in the Android master plan after the 43-file Markdown link sweep.
+- PR #6 remained OPEN / NOT MERGED at this checkpoint. Main remained at d9fd3862219c3c030c02337705ba095457a55b22.

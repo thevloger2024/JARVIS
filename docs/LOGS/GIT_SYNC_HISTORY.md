@@ -116,3 +116,17 @@ Current documentation-completion sync is recorded after the commit SHA is known 
 - Scope: JREQ-067; 65-pack machine-readable catalog; Python/Chaquopy candidate package metadata and Gradle template; Android Code Studio feature/tool map; safe execution broker plan; native development contract; coding execution/runtime tree; feature/requirements/architecture/index/log alignment.
 - New branch tree, commit, PR and post-commit verification: to be appended after commit/PR creation.
 - Main not modified directly. No force-push, reset, destructive overwrite or other-MARK repository access.
+
+
+## 2026-12-25 — Pull Request #6 / Android coding toolchains
+
+- PR: https://github.com/thevloger2024/JARVIS/pull/6
+- Title: docs: plan Android Coding Studio and language toolchain bundles
+- State at creation/checkpoint: OPEN / NOT MERGED; base main.
+- Base SHA: d9fd3862219c3c030c02337705ba095457a55b22.
+- Branch: feature/android-code-tools-language-packs-2026-12-25.
+- Main feature commit: f20605903498fc2453170167b56b5c0889c2fe0d.
+- Follow-up relative-link correction commit: 1b8b2d9846727c114ee864753c7f457bc0cd7b98.
+- PR scope at initial opening: 51 changed files; 1,879 additions / 124 deletions. The link-correction follow-up adds one further commit/file update.
+- Recursive tree, requirement, tree, language catalog, documentation index and changed-Markdown relative-link checks are recorded in TESTING_HISTORY.md.
+- No direct main write, force-push, reset or other-repository operation.

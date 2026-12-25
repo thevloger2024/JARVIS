@@ -154,3 +154,19 @@ Result: documentation baseline only; implementation unstarted.
 - Docs structure: JREQ-067 and 29th tree added; index and docs link validation still pending final post-commit checks.
 - Host Python fixture: NOT RUN. Chaquopy/Gradle build: NOT RUN. Android build/lint/unit/UI/integration tests: NOT RUN. Emulator tests: NOT RUN. POCO ADB/device runtime, ABI, app-size, RAM, thermal and battery tests: NOT RUN.
 - No runtime/compiler/parser/LSP/model or Android app source was installed or created. This is documentation and candidate packaging metadata only.
+
+
+## DOC-VERIFY-2026-12-25-013 — Android Coding Studio and language-toolchain audit
+
+- Branch: feature/android-code-tools-language-packs-2026-12-25; verification checkpoint head: 1b8b2d9846727c114ee864753c7f457bc0cd7b98.
+- GitHub recursive tree: PASS; 121 blobs / 25 directories / truncated=false.
+- Required Code Studio plans, acceptance docs, execution tree and toolchain files: PASS; all expected paths exist.
+- Owner register: PASS; 67 unique consecutive IDs JREQ-001–JREQ-067.
+- Coverage matrix: PASS; 67 unique consecutive IDs JREQ-001–JREQ-067.
+- Tree index: PASS; 29 unique consecutive rows 01–29.
+- Machine-readable language pack catalog: PASS; 65 unique pack IDs; all L0, runtimeInstalled=false, verified=false, ownerApproval=PENDING.
+- Documentation index: PASS; 105/105 Markdown documents under docs (excluding docs/INDEX.md itself) linked; no stale or missing targets.
+- Relative Markdown link sweep: PASS; 43 changed Markdown files checked; zero unresolved links after a one-path correction.
+- Main remained unchanged at d9fd3862219c3c030c02337705ba095457a55b22.
+- Host Python unittest: NOT RUN. Chaquopy/Gradle build: NOT RUN. Android build/lint/unit/UI/integration, emulator, POCO ADB audit/install and physical device runtime tests: NOT RUN.
+- No installed interpreter/compiler/LSP/parser/local code model/sandbox or generated APK/AAB is claimed. This remains documentation plus candidate packaging metadata.
