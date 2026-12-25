@@ -5,13 +5,54 @@ A provider-neutral SDK layer that lets AI apps turn generated text into speech t
 ## Included
 - Language-neutral provider contract: [PROVIDER_CONTRACT.md](PROVIDER_CONTRACT.md)
 - Python SDK under `python/jarvis_voice/`
-- Offline Piper CLI adapter
-- Explicit Hindi Piper Rohan model installer (model weights stay outside Git)
-- Runnable “Hello sir” sample generator
-- Python contract and Piper adapter tests
+- Offline Piper CLI adapter (generic voice option; never an ASSET-007 fallback)
+- Hindi Piper Rohan model installer and generic sample generator
+- Local IndicF5 reference-audio adapter for the selected ASSET-007 voice
+- Private ASSET-007 sample generator (the voice WAV itself is not committed)
+- Python contract and backend tests
 - Kotlin/Android facade: `app/src/main/java/com/example/voice/sdk/ReusableVoiceKit.kt`
 
-## Install the Hindi voice model
+## Use the uploaded ASSET-007 reference voice (Hindi)
+
+The `IndicF5Backend` accepts a **local reference WAV plus the exact transcript spoken in that WAV** and generates Hindi speech conditioned on that recording. AI4Bharat documents Hindi support, MIT model licensing, and the need for reference audio plus its transcript. Its model terms explicitly require permission from the recorded speaker before cloning. See the [official IndicF5 model card](https://huggingface.co/ai4bharat/IndicF5).
+
+The user's uploaded recording is intentionally **not committed to Git**. The repository ignores audio files. Keep the converted reference WAV in a private local folder such as `python/private_voice/ASSET-007-reference.wav`.
+
+### Install the local IndicF5 model
+
+The upstream project documents a Python 3.10 environment:
+
+```bash
+conda create -n indicf5 python=3.10 -y
+conda activate indicf5
+pip install git+https://github.com/ai4bharat/IndicF5.git
+hf auth login
+hf download ai4bharat/IndicF5 --local-dir models/IndicF5
+```
+
+Sign in to Hugging Face and accept any repository access conditions before downloading. Review the model card and MIT terms. The backend uses `trust_remote_code=True` and `local_files_only=True`: only run custom model code downloaded from the official AI4Bharat repository, and no model weights are downloaded during synthesis.
+
+### Generate a private JARVIS WAV
+
+The reference transcript must match the words actually spoken in the reference WAV. Run only after the recorded speaker has explicitly authorised this voice clone and intended use, and after reviewing the model terms:
+
+```bash
+cd voice-kit/python
+python examples/hello_jarvis_indicf5.py \
+  --model-dir models/IndicF5 \
+  --reference-audio private_voice/ASSET-007-reference.wav \
+  --reference-transcript "PASTE THE EXACT WORDS SPOKEN IN THE REFERENCE WAV" \
+  --output examples/hello_jarvis_asset007.wav \
+  --device cpu \
+  --confirm-speaker-permission \
+  --confirm-model-terms
+```
+
+Use `--device cuda` only when a supported NVIDIA GPU and compatible PyTorch/CUDA runtime are available. Both the reference WAV and generated WAV remain local and are not committed. The backend blocks missing permission, missing transcript/model files, unsupported English-only requests, or unavailable local dependencies. It never falls back to Piper, system TTS, cloud speech, or another speaker.
+
+**Current verification boundary:** the uploaded recording has been converted locally to a 24 kHz mono WAV with no pitch or time changes. The exact spoken transcript and speaker permission have not yet been confirmed. No cloned JARVIS speech has been generated; first model inference, voice-similarity review, and Android/device playback remain untested.
+
+## Install the generic Hindi Piper model (optional)
 
 The starter model is Piper `hi_IN-rohan-medium`. The installer downloads the ONNX model, matching JSON config and MODEL_CARD to local storage and verifies their published sizes/MD5 values. Model weights are not stored in Git.
 
@@ -20,54 +61,17 @@ cd voice-kit/python
 python scripts/install_hindi_rohan_model.py --output models/hi_IN-rohan-medium
 ```
 
-Review the downloaded MODEL_CARD and the linked IndicTTS dataset license before product use or enabling the rights gate. The installer does not grant additional rights. Do not set `rights_verified=True` until the applicable terms and intended use have been reviewed.
+Review the downloaded MODEL_CARD and the linked IndicTTS dataset license before product use or enabling the rights gate. The installer does not grant additional rights.
 
-## Generate the “Hello sir” sample
+The older `python/examples/hello_jarvis.py` sample uses generic Piper Rohan. It is **not** the uploaded ASSET-007 reference voice. Keep it as an optional generic provider only; do not use it as an automatic fallback.
 
-Install Piper separately, install the Hindi model above, then run:
+## Run tests
 
 ```bash
 cd voice-kit/python
-python examples/hello_jarvis.py \
-  --model models/hi_IN-rohan-medium/hi_IN-rohan-medium.onnx \
-  --output examples/hello_jarvis.wav \
-  --confirm-model-rights
+python -m unittest discover -s tests -v
 ```
-
-The example generates `examples/hello_jarvis.wav` with this line:
-
-> Hello sir, मैं हूँ Jarvis.
-
-The WAV is generated locally when the example runs; it is not pre-committed because the runtime/model must first be installed and its license reviewed. **This sample uses generic Piper Rohan. It is not the ASSET-007 reference voice.**
-
-## Python integration
-
-```python
-from jarvis_voice import PiperCliBackend, VoiceKit, VoiceRequest
-
-voice_id = "PIPER-HI-IN-ROHAN-MEDIUM"
-backend = PiperCliBackend(
-    executable="piper",
-    model_path="models/hi_IN-rohan-medium/hi_IN-rohan-medium.onnx",
-    model_language="hi-IN",
-    voice_asset_id=voice_id,
-    rights_verified=True,  # only after documented license/rights review
-)
-voice = VoiceKit(backend, voice_asset_id=voice_id)
-audio = voice.synthesize(VoiceRequest(
-    "Hello sir, मैं हूँ Jarvis.", language="hi-IN"
-))
-# Play audio.data as audio/wav in the host application's audio player.
-```
-
-Use a separate backend for a custom `en-IN` model; this repository does not provide one. `auto` selects Hindi for Devanagari text and Indian English otherwise. `hinglish` routes to the configured model language; it does not translate text. Pitch adjustment is unsupported. The adapter does not download models during synthesis or call a hosted service.
-
-Run tests: `cd voice-kit/python && python -m unittest discover -s tests -v`.
 
 ## Kotlin
 
-The Python Piper adapter is not an Android runtime. Android needs a separately packaged and verified native/local Piper runtime adapter.
-
-## ASSET-007 limitation
-
-ASSET-007 is a 36.62-second encrypted reference recording, not a trained TTS model. The actual ASSET-007 synthesis backend is not installed, and cloning/training permission has not been independently confirmed. The generic Piper backend does not reproduce ASSET-007 or claim the same speaker identity. The encrypted reference/key are not included in public Git. No system/cloud/alternate fallback is allowed. See [ASSET-007 voice reference status](ASSET-007-VOICE-REFERENCE.md).
+The Python adapters are not Android runtimes. Android still needs a separately packaged and verified native/local runtime integration before device playback can be claimed.
