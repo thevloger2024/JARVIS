@@ -33,7 +33,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          yes | sdkmanager --licenses >/dev/null
+          # setup-android@v3 has already accepted the installed SDK licenses.
+          # Do not pipe "yes" into sdkmanager --licenses: when no prompt is needed,
+          # sdkmanager exits immediately and yes terminates with SIGPIPE under pipefail.
           sdkmanager --install "ndk;30.0.16248370" "cmake;3.22.1"
           sudo apt-get update
           sudo apt-get install -y ninja-build
