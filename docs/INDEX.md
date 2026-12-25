@@ -183,3 +183,8 @@ These are tool-neutral instructions, not Google AI Studio prompts. Google AI Stu
 ## Phase 1 native inference implementation prototype
 - [Native inference JNI bridge contract — GGUF load, generation, cancellation and lifecycle](PHASE_1/NATIVE_INFERENCE_BRIDGE.md)
 - [Native llama.cpp PoC source and pinned build recipe](../native/llama_cpp_poc/README.md)
+
+
+## Developer Environment and Git sync
+- [Termux-Inspired Developer Environment and Safe Git Plan](CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md)
+- [Developer Environment and Git Sync Tree](TREES/DEVELOPER_ENVIRONMENT_GIT_TREE.md)

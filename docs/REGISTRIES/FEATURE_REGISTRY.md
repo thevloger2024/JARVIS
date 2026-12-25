@@ -94,3 +94,16 @@ The source recording is not a TTS model. Actual synthesis remains BLOCKED until 
 | ASSET-007 synthesis | Provider plug-in boundary only; no trained model/backend bundled | Speaker-rights review, real local synthesis, language quality and target-device tests |
 
 The SDK/contract is implemented as an integration layer only. It does not include the encrypted reference file, private unlock key or trained TTS model. Actual ASSET-007 speech is not yet claimed.
+
+
+## Termux-Inspired Developer Environment — JREQ-081
+
+| Feature | Current state | Verification required |
+|---|---|---|
+| Developer Environment / terminal console | PLANNED; no terminal adapter or arbitrary shell exists | Typed command grammar, workspace scope, command/output quotas, cancellation and adversarial isolation tests |
+| App-private Git workspace | PLANNED | Worktree/index/object integrity, SAF import/export and recovery tests |
+| Git engine | JGit first candidate; native Git secondary; neither approved nor installed | Version/license/SBOM/API/ABI/AGP review, feature compatibility and repository-size benchmarks |
+| GitHub remote workflow | PLANNED; existing Android app manifest omits INTERNET | GitHub App least-privilege permissions, short-lived token lifecycle, explicit Git-only network/manifest approval, fetch/pull/push/PR tests |
+| Safe Git pull | PLANNED | Dirty-tree refusal, fast-forward-only path, divergence/conflict preview and recoverability tests |
+
+No working terminal, remote Git sync, GitHub authentication or Android network permission is added by this design document.

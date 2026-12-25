@@ -31,3 +31,14 @@ Use Android sandbox and least privilege. Android Keystore and OS authentication 
   - Pure Python `ThreadPoolExecutor.shutdown(wait=False)` cannot forcibly kill a misbehaving Python thread on timeout; OS process isolation is required in Phase 2.
   - Real encryption-at-rest (`MemoryStore` / Android Keystore) is deferred to Phase 2.
   - Repository branch protection, CI, and automated secret scanning remain unconfigured (`.git` absent in this workspace).
+
+
+## Terminal and Git security boundary — JREQ-081 (PLANNED)
+
+- Terminal text is parsed into typed action IDs; no arbitrary shell, shell chaining, pipelines, redirection, substitutions, `su`, root, package manager or executable download.
+- Workspace paths are canonicalized and scoped; reject traversal, symlink escape, absolute outside paths, NUL, oversized files and unbounded recursion/output.
+- A separate Git credential broker may provide a narrow short-lived token capability only to the approved Git transport adapter. The terminal, Python code runner and local model never receive credentials.
+- Restrict remote identity to `thevloger2024/JARVIS`; reject any other URL/owner/repository. No other MARK repository is to be enumerated, queried or modified.
+- No Git remote operation until a Git-only network route, TLS/SSH validation and the INTERNET manifest change receive their own review. The current offline app baseline is unchanged by this plan.
+- An Android isolated process is only a candidate boundary. Require adversarial tests for IPC, file handles, credential non-disclosure, path escape, process lifetime, quotas and cancellation before trusting it.
+- No token/private key in command history, logs, crash reports, source code or SBOM artifacts. Log only redacted operation metadata and result identifiers.

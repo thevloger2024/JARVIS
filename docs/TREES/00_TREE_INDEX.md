@@ -39,13 +39,15 @@
 | 28 | Android implementation / developer workflow | [ANDROID_IMPLEMENTATION_TREE.md](ANDROID_IMPLEMENTATION_TREE.md) | Native app layers, tool-neutral development, tests and release (AI Studio workflow on hold) |
 | 29 | Coding execution / runtime | [CODING_EXECUTION_RUNTIME_TREE.md](CODING_EXECUTION_RUNTIME_TREE.md) | Native Coding Studio, language toolchain bundles, policy broker and isolated execution |
 
+| 31 | Developer Environment and Git sync | [DEVELOPER_ENVIRONMENT_GIT_TREE.md](DEVELOPER_ENVIRONMENT_GIT_TREE.md) | Termux-inspired typed console, scoped workspace, allowlisted Git and safe remote sync |
+
 ## Combined A-07 overview
 
 [CODING_AGENT_LANGUAGE_PACK_TREE.md](CODING_AGENT_LANGUAGE_PACK_TREE.md) remains a combined/umbrella A-07 overview. Its three focused subsystem maps are rows 25–27 above; it is not counted as a separate tree.
 
 ## Coverage and status
 
-The coverage matrix maps all **78 unique requirements (JREQ-001–JREQ-078)** to a canonical tree or evidence document. This is a living crosswalk, not a claim that every future feature is already discovered or implemented.
+The coverage matrix maps all **81 unique requirements (JREQ-001–JREQ-081)** to a canonical tree or evidence document. This is a living crosswalk, not a claim that every future feature is already discovered or implemented.
 
 Current dedicated subsystem tree count: **30**.
 

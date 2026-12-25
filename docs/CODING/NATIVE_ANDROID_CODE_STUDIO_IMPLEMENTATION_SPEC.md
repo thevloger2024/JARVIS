@@ -31,3 +31,8 @@ This is the canonical implementation contract for an eligible Android developer 
 ## Acceptance gate
 
 Do not mark the feature as IMPLEMENTED until real Android source exists and clean build/lint/unit/UI tests pass. Do not mark it TESTED until a named emulator/device run is recorded. Do not mark it VERIFIED until POCO M6 5G and additional OEM/API lanes meet the evidence criteria. The current repository state remains planning plus candidate packaging metadata.
+
+
+## 11. Developer Environment / Terminal Console — JREQ-081 (PLANNED)
+
+Add a native Code Studio area for a JARVIS-owned workspace, typed allowlisted command console, bounded job output/progress/cancel and Git change/branch/sync panels. The command parser must reject shell operators and unknown commands; do not invoke an unrestricted shell. Use the app-private workspace as the live Git worktree. Git operations go through the Git workflow coordinator, protected credential broker, explicit preflight and owner approval. Preserve the current rule: Git status/fetch preview/diff are read-first; commit/push/PR require exact diff and tests; pull previews changes and blocks dirty/conflicting state; no force-push or auto-merge. The full contract is in [the Developer Environment + Git plan](TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md). This remains PLANNED until code and test evidence exist.

@@ -51,3 +51,16 @@
 Every tool adapter is invoked with a typed action object, not an arbitrary shell string. It must declare pack ID/version, workspace capability, input files, output files, network requirement (default none), timeout, output cap, memory/storage limits, user approval, and audit ID. Unknown fields, unlisted commands, unsafe paths, network destinations and undeclared dependencies are rejected.
 
 No feature may be displayed as working until the backend adapter exists. Disabled actions must explain whether the tool is not researched, not approved, not installed, not available on this device, or failed verification.
+
+
+## Termux-inspired Developer Environment / Git adapters — JREQ-081
+
+| Feature / action | Required adapter | Boundary | Acceptance evidence |
+|---|---|---|---|
+| Terminal Console | DeveloperEnvironmentFacade + TerminalCommandParser | Typed allowlist only; no shell evaluation | Parser, metacharacter, cancellation and quota tests |
+| Workspace navigation | WorkspaceRepository + ScopedFileAdapter | App-private workspace; canonical path and symlink guard | Path traversal and workspace persistence tests |
+| Git status/log/branch/diff | GitAdapter + GitWorkflowCoordinator | Canonical JARVIS remote only; local/read-only first | Git fixture parity and state tests |
+| Git stage/commit | GitIndexAdapter + ApprovalWorkflow | Selected paths only; tests and secret scan first | Staged diff/commit SHA audit |
+| Fetch/pull | GitTransport + PullPreviewService | Explicit network action; dirty/divergent/conflict preview; no overwrite | Fetch non-destructive and pull recovery tests |
+| Push/PR | GitTransport + GitCredentialBroker + PR adapter | JARVIS feature branch; short-lived least-privilege token; owner approval; no force/auto-merge | Remote SHA and PR metadata verification |
+| Worker and audit | IsolatedExecutionWorker candidate + TerminalAuditWriter | No Vault/secrets/other MARK repos; bounded resources/output | Adversarial process/network/secret tests |
