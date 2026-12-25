@@ -145,3 +145,11 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - PR opened as DRAFT / OPEN / NOT MERGED. No main-branch changes and no merge performed.
 - Review scope: 42 documentation changes, exactly three phases, JREQ-068–JREQ-078, 30 subsystem trees, 150 planned test cases, and linked research logs.
 - No Android code build, model/runtime build, APK build, audio asset import, SD-card test or physical-device test is claimed.
+
+
+## SESSION-2026-12-25-003 — Canonical Python Mind source placement
+
+- Added the exact source layout `brain/jarvis_brain/` and Phase 1 tests under `brain/tests/`.
+- Recorded Kotlin/Compose host placement at `app/src/main/kotlin/<approved-package>/`.
+- Separated core JARVIS brain source from existing A-07 `toolchains/python/` fixtures.
+- No app/brain source files or runtime binaries created.
