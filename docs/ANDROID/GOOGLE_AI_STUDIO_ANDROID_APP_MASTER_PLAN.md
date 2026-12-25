@@ -295,7 +295,7 @@ This is a complete planning baseline for building the JARVIS Android app through
 
 ## 4A. Android API and POCO M6 5G compatibility update — 2026-12-25
 
-The canonical compatibility contract is [Android Version and POCO M6 5G Compatibility Matrix](ANDROID/ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md) (JREQ-066).
+The canonical compatibility contract is [Android Version and POCO M6 5G Compatibility Matrix](ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md) (JREQ-066).
 
 - **Priority device:** POCO M6 5G India. Actual model/SKU, RAM/storage, installed Android/API, HyperOS build, patch level and ABI still require a read-only audit from the handset.
 - **Proposed API baseline:** minSdk API 24 (Android 7.0), based on current AndroidX default minSdk guidance. API 21–23 (Android 5–6) remain a legacy evaluation lane, not a promised first-release support tier.
