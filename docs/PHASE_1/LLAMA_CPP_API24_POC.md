@@ -67,3 +67,10 @@ See [PINNED_DEPENDENCIES.md](../../native/llama_cpp_poc/PINNED_DEPENDENCIES.md) 
 - The failure happened before NDK/CMake installation and before CMake configure or native compilation. It is not evidence that llama.cpp fails at Android API24.
 - Corrective change: explicitly set the setup action's packages input to an empty string so only the command-line tools are bootstrapped; the workflow then installs the exact NDK/CMake packages itself.
 - Follow-up PR workflow run after this correction: pending. G2 remains NOT VERIFIED until the configure/build/ELF steps complete.
+
+
+## CI SDK installation correction — 2026-12-25
+
+- Follow-up run 51748711123 passed Android SDK command-line setup, then stopped in the NDK/CMake install step because `yes | sdkmanager --licenses` returned a broken pipe under shell `pipefail` after the setup action had already accepted licenses.
+- The workflow now relies on setup-android's license acceptance and directly runs sdkmanager for the exact NDK/CMake packages; the redundant license pipe was removed.
+- No CMake configure or native compilation occurred in that run. G2 remains NOT VERIFIED pending a clean follow-up run.
