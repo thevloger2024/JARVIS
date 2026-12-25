@@ -1,7 +1,7 @@
 # AI Brain / Local Engine / SD Storage / Device Identity / Voice Tree
 
 **Tree ID:** J37-TREE-BRAIN-STORAGE-001  
-**Status:** PLANNED; design only.  
+**Status:** DESIGN + isolated native inference PoC source; app integration and runtime verification remain PLANNED/NOT RUN.  
 **Coverage:** JREQ-068–JREQ-078.
 
 - JARVIS AI SYSTEM
@@ -26,7 +26,8 @@
   - Local Inference Engine (native runtime adapter)
     - Model manifest / tokenizer / chat template
     - Artifact SHA-256 and license validation
-    - Candidate runtime adapter (LiteRT-LM or llama.cpp; not selected)
+    - Candidate runtime adapter (LiteRT-LM or llama.cpp; not selected for production)
+    - Isolated llama.cpp CPU/JNI GGUF load + generation PoC under native/llama_cpp_poc/ (not packaged)
     - CPU baseline / optional GPU / optional vendor NPU
     - Context/KV cache / batch and thread controls
     - Streaming / cancellation / timeout / load / unload

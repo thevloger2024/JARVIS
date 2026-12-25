@@ -391,6 +391,17 @@
 - Updated the workflow with packages: '' so explicit NDK/CMake installation is handled by the next step. Follow-up run is pending.
 - This correction does not alter the app, permissions, minSdk, ABI set or runtime/model approval. API24 build status remains NOT VERIFIED.
 
+### Change Audit Entry — CHG-P1-NATIVE-INFERENCE-SOURCE-20261225
+
+- Date: 2026-12-25 (Asia/Kolkata).
+- Repository: `thevloger2024/JARVIS` only. Branch: `feat/native-llama-inference-engine-2026-12-25`; base main SHA: `cfacca44d0712aff29f58e2f09d2bbd6bbe49608`.
+- Requirements: JREQ-004, JREQ-005, JREQ-018, JREQ-024, JREQ-025, JREQ-050, JREQ-069, JREQ-070, JREQ-077 and JREQ-078.
+- Added/updated: JNI model-load/generation source, Kotlin reference wrapper, native bridge contract, native PoC README/pins, Phase 1 PoC/work-package docs, AI engine tree, coverage note, tool/SBOM registries, workflow and append-only logs.
+- Native surface: GGUF file load, CPU context, prompt tokenize/evaluate, sampling/token decoding, UTF-8/UTF-16 conversion, serialized session lifecycle, cooperative cancellation and unload.
+- No app Gradle/manifest/Kotlin source-set change, no minSdk/ABI change, no Python/Chaquopy dependency, no model weights, credentials, voice data or other MARK repository change.
+- The JNI host must verify manifest/hash and chat template before native load. JNI itself checks path shape/readability and bounded parameters only.
+- Verification: source/API review completed against pinned llama.cpp header `include/llama.h` at commit `4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009`. Corrected CI has not yet run. No native compile, model inference, emulator/device, memory/thermal/battery or P1 acceptance pass is claimed.
+- Dependency impact: existing build-time llama.cpp pin remains unapproved for production; no app dependency is installed. Rollback: revert this feature branch/PR. Phase 1 remains INCOMPLETE.
 
 ### Change Audit Addendum — second CI setup correction for CHG-P1-LLAMA-API24-POC-20261225
 - Run 51748711123 passed Android SDK command-line setup but failed before NDK/CMake installation because the redundant `yes | sdkmanager --licenses` pipeline exited with Broken pipe under `pipefail` after the setup action had already accepted SDK licenses.
@@ -406,3 +417,14 @@
 - Safety: no voice recording, encrypted reference, unlock key, trained model, weights, cloud API or runtime dependency added. No speaker likeness training/cloning performed. Existing ASSET-007-only Main Assistant gate and no-fallback behavior preserved.
 - Verification at audit preparation: source and docs committed to feature branch; Python CI result pending GitHub Actions. Kotlin compile, Android build, playback, offline-device and target-device tests NOT RUN.
 - Rollback: revert this feature branch/PR only; do not reset or force-push main.
+
+## AUDIT-2026-12-25-PHASE1-HARDENING
+- Date: 2026-12-25 (Asia/Kolkata); exact operation time unavailable from the repository connector.
+- Actor: GitHub-connected repository operation, requested by the owner.
+- Repository: thevloger2024/JARVIS only.
+- Base: main `21165182b4cdbabb326aa4efaf6743f851f8bbf4`.
+- Branch: `fix/phase-1-hardening-regressions-2026-12-25`.
+- Changes: lazy public exports; model lifecycle lock; typed/audited tool failures; versioned and retention-aware JSON memory; duplicate-safe test reporting; AST-based network import test; strengthened P1-T50 repeat flows; supplementary regression tests.
+- Security/truth boundary: no model/runtime/dependency installed, no hosted inference, no credential or private user data added. JSON memory remains unencrypted. Worker timeouts cannot forcibly terminate non-cooperative Python code.
+- Verification: GitHub contents writes succeeded. Python test/build/lint execution NOT RUN in this connector environment. No CI result is claimed.
+- No main merge, force-push, reset, release or changes to any other MARK repository.
