@@ -67,9 +67,9 @@ All rows are PLANNED. No engine, model, speaker profile, voice asset, app module
 
 | Feature | Current implementation | Verification required |
 |---|---|---|
-| ASSET-007 voice lock | Encrypted source reference supplied separately; Kotlin voice identity/backend gate and Keystore vault added on the feature branch; generic system TTS fallback disabled | Encrypted asset import; owner-key UI; local ASSET-007 synthesis backend; offline Hindi/English/Hinglish audio and POCO device tests |
+| ASSET-007 voice lock | Encrypted source reference supplied separately; Kotlin identity/backend gate and Keystore vault exist; Hindi-only local IndicF5 Python backend and Windows test runner source are implemented on the review branch; system TTS fallback disabled | First real Hindi inference and similarity listening test; English/Hinglish backend; encrypted Android asset import; Android/POCO device tests |
 
-The source recording is not a TTS model. Actual synthesis remains BLOCKED until an approved local backend is installed and verified. No substitute voice may be used silently.
+The source recording is not a TTS model. IndicF5 backend source is present, but weights, reference WAV/transcript and first actual synthesis remain pending. No substitute voice may be used silently.
 ---
 
 ## Phase 1 Python Mind Contract Features — 2026-12-25 (UTC)
@@ -91,7 +91,7 @@ The source recording is not a TTS model. Actual synthesis remains BLOCKED until 
 | Provider contract | `voice-kit/PROVIDER_CONTRACT.md` defines status, request, audio, lifecycle and fail-closed rules | Cross-language conformance tests |
 | Python SDK | `voice-kit/python/jarvis_voice/` provides a dependency-free facade, bounded requests and typed unavailable state | Python CI and real-provider/audio tests |
 | Kotlin SDK | `app/src/main/java/com/example/voice/sdk/ReusableVoiceKit.kt` provides equivalent policy gates for Android/Kotlin hosts | Kotlin compile/unit/integration tests |
-| ASSET-007 synthesis | Provider plug-in boundary only; no trained model/backend bundled | Speaker-rights review, real local synthesis, language quality and target-device tests |
+| ASSET-007 synthesis | Python reference-conditioned IndicF5 backend source and Windows demo runner added; pretrained model weights are downloaded separately and never stored in Git | Model install/download, first Hindi WAV, similarity listening review, offline/network-blocked run, Android/target-device tests |
 
 The SDK/contract is implemented as an integration layer only. It does not include the encrypted reference file, private unlock key or trained TTS model. Actual ASSET-007 speech is not yet claimed.
 

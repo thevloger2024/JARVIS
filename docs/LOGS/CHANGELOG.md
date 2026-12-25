@@ -382,3 +382,10 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Historical records of the mistaken addition and its CI run are retained for auditability, followed by this corrective entry. No HeyGen API request was made by the repository code.
 - Android manifest remains without android.permission.INTERNET; no hosted LLM, external TTS, cloud fallback, or voice substitution is allowed. The private HeyGen sample remains external to JARVIS and is not injected into the app.
 - This cleanup changes no other Android/engine work on current main. Merge and post-cleanup CI evidence will be recorded after the PR is opened and reviewed.
+
+## 2026-12-25 — First ASSET-007 local Hindi TTS desktop prototype
+
+- Added an isolated Windows Python 3.10 setup path for the official AI4Bharat IndicF5 package, pinned model download helper, local OGG-to-24 kHz mono WAV preparation and interactive desktop demo.
+- Added offline-mode flags and an atomic, validated WAV output helper. The demo uses the existing ASSET-007 backend, requires the exact reference transcript and explicit permission/model-terms acknowledgements, and has no hosted inference route or fallback.
+- Added helper tests and updated voice/model/asset/SBOM/tree/research records. Model weights, private audio, transcript, key and generated WAV remain outside Git.
+- Scope: Hindi-only reference-conditioned inference using a pretrained model; this does not train a new JARVIS checkpoint. Real model download, synthesis, voice comparison and Android/device tests remain NOT RUN.

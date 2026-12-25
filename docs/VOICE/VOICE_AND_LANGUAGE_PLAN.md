@@ -37,3 +37,7 @@ Tests: Hindi, English, Roman Hinglish, Devanagari Hinglish, code-switch, Indian 
 - The 36.62-second source recording is not itself a TTS model; no voice clone or synthesis backend is claimed.
 - Speaker identity and permission for voice cloning/training must be confirmed before creating a speaker likeness.
 - See [Main Assistant Voice Module](MAIN_ASSISTANT_VOICE_MODULE.md).
+
+## First ASSET-007 local TTS prototype — 2026-12-25
+
+The first laptop test is a Hindi-only Python desktop path using the existing IndicF5Backend, pinned to official ai4bharat/IndicF5 revision fb652a96e508091045890dae5bb99fe511facbcf. It requires the private ASSET-007 reference WAV and its exact transcript. Inference is CPU-first and offline after the one-time model artifact download. The prototype does not fine-tune or create a new JARVIS model checkpoint. English/Hinglish, Android playback and device resource tests remain pending.

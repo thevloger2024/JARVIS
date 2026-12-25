@@ -1,0 +1,17 @@
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+models/*
+!models/README.md
+private_voice/*
+!private_voice/README.md
+output/*
+!output/README.md
+*.wav
+*.ogg
+*.flac
+*.mp3
+*.m4a
+*.enc.b64

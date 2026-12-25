@@ -166,3 +166,14 @@ Across the two recorded research groups (RS-20261224-001–003 and RS-20261224-0
 - The adapter, tests and setup guide have been removed from the cleanup branch. JREQ-082, ASSET-013 and the proposed API route have been withdrawn. The canonical requirement count is restored to 81 (JREQ-001–JREQ-081).
 - SRC-090 and SRC-092 remain as provenance for the rejected research only; they are not active integration references or permission to call the provider. No live HeyGen API call was made by the repository code.
 - The owner's external HeyGen clone remains outside JARVIS. The Android Main Assistant remains governed by the project's offline/local-only voice rules; no INTERNET permission or alternate voice is introduced.
+
+## RS-20261225-007 — First ASSET-007 local IndicF5 prototype
+
+- Timestamp: 2026-12-25T23:52:51+05:30 (Asia/Kolkata).
+- Repository: thevloger2024/JARVIS only; starting main a96f5ce8b0aa215553afdbc7b4741019a44613a4; implementation branch feat/asset007-basic-local-tts-windows-2026-12-25.
+- Owner direction: first basic local/offline TTS test must condition on the selected ASSET-007 reference; no HeyGen, hosted TTS API, cloud inference or voice substitution. The owner attested that permission from the recorded speaker is held for this intended use.
+- Research: opened official model card SRC-093 and official source README SRC-094. Confirmed reference audio and its exact transcript are required; upstream installation guide documents Python 3.10; current model card identifies MIT licensing and Hindi support. The card notes Indic-Speak is available/recommended, but the existing JARVIS IndicF5 backend is retained for this first scoped prototype.
+- Artifact metadata: connected Hugging Face repo metadata reports model revision fb652a96e508091045890dae5bb99fe511facbcf, repository storage 1,405,840,389 bytes, model.safetensors 1,402,789,408 bytes. No model weights were downloaded by this maintainer session.
+- Implementation scope: add isolated Windows Python 3.10 setup, pinned model download helper, local reference audio conversion, interactive exact-transcript runner, offline environment flags, atomic WAV output helper, tests and governance updates. Model weights, raw/encrypted reference audio, transcript, private unlock key and generated WAV remain outside Git.
+- Language boundary: first prototype supports Hindi only. English/Hinglish, model fine-tuning, Android runtime integration and physical-device playback remain NOT VERIFIED.
+- Testing: helper source tests and CI results are recorded separately; real IndicF5 inference and voice similarity were NOT RUN by this maintainer session.

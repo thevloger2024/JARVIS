@@ -593,3 +593,16 @@
 - Preserved: all unrelated Android/engine/app/APK changes already present on main. No changes to the owner-selected ASSET-007 source, no voice substitution, no new INTERNET permission, no live API call and no secrets/private voice media committed.
 - Verification: AndroidManifest still contains no INTERNET permission. Source/tests for cloud adapter deleted on this branch. Current PR CI and post-merge tree scan are pending.
 - Rollback: revert the cleanup PR only if owner explicitly requests reinstatement; no force-push, hard reset or direct-main write.
+
+## AUDIT-20261225-ASSET007-LOCAL-TTS-PROTOTYPE
+
+- Timestamp: 2026-12-25T23:52:51+05:30 (Asia/Kolkata).
+- Repository: thevloger2024/JARVIS only. Base main SHA: a96f5ce8b0aa215553afdbc7b4741019a44613a4. Branch: feat/asset007-basic-local-tts-windows-2026-12-25.
+- Requirements: JREQ-075, JREQ-079, JREQ-080.
+- Added: voice-kit/python/jarvis_voice/demo.py; Windows setup/model-download/reference-audio/run scripts; private models/reference/output documentation; revised IndicF5 sample runner and helper tests.
+- Updated (append-only): Voice Kit guide; Main Assistant voice contract; reusable Voice Kit status; feature/asset/model/dependency registries; voice plan/tree/file tree; source catalog/research register/session log; changelog/audit/testing/session logs.
+- Security boundaries: no model weights, source audio, encrypted payload, unlock key, reference transcript, generated WAV, token or credential committed. Existing Android manifest/INTERNET setting, app files, Gradle/Android workflows and unrelated local model/runtime systems untouched. No other MARK repository accessed or modified.
+- Model pin/evidence: official ai4bharat/IndicF5 revision fb652a96e508091045890dae5bb99fe511facbcf; model card indicates MIT and Hindi support. Model artifact downloaded by maintainer: NO.
+- Owner permission: owner attested the speaker's explicit permission on 2026-12-25; this is not independent identity verification.
+- Verification: helper tests and CI results will be recorded after they execute. Real IndicF5 inference, similarity listening test, Windows package installation, English/Hinglish, Android and physical-device playback remain NOT RUN.
+- Rollback: revert this feature branch/PR only; no force-push, hard reset, main-branch write or removal of earlier work.

@@ -3,7 +3,7 @@
 **Project:** MARK 37 — JARVIS  
 **Owner requirement:** JREQ-079 (new), linked to JREQ-075  
 **Required Main Assistant voice identity:** ASSET-007  
-**Status:** Voice identity contract and Android backend gate are on this feature branch. The local synthesis model/backend and key-import UI are not yet installed.
+**Status:** Existing local IndicF5 reference-audio backend and a Windows desktop test runner are present on a review branch. Model weights, prepared private WAV/transcript, first inference, similarity review and Android voice integration remain pending.
 
 ## 1. Non-negotiable selection
 
@@ -54,12 +54,13 @@ Encrypted asset metadata:
 
 ## 5. Local TTS synthesis acceptance
 
-The recording is a **voice reference**, not a trained text-to-speech model. Actual speech in this voice requires a compatible, reviewed local TTS/voice-conditioning backend. Do not claim voice cloning or speech synthesis is complete merely because the recording is stored.
+The recording is a **voice reference**, not a trained text-to-speech model. The first prototype uses the pretrained AI4Bharat IndicF5 model with local reference-audio conditioning. This is inference with a supplied reference, not training a new JARVIS model or fine-tuning a checkpoint. The current desktop backend supports Hindi only; English/Hinglish remain unavailable in this prototype.
 
 Before any cloning/training:
-- Confirm the speaker's identity and explicit permission for voice cloning/training.
-- Verify the runtime/model source, version, model/code licenses, checksum, size, ABI/API, resource fit and redistribution rights.
-- Do not train or distribute a speaker likeness without the speaker's permission.
+- The owner attested on 2026-12-25 that the recorded speaker explicitly permitted this intended voice use. Keep this recorded as an owner attestation; do not claim independent identity verification.
+- Review the official IndicF5 model card and its MIT license/access conditions before downloading or using the model.
+- Pin and verify the exact upstream model revision, weight size/hash, Python/runtime dependency closure and redistribution terms before any later model export.
+- Do not train or distribute a speaker likeness beyond the attested intended use without the speaker's permission.
 
 A backend must:
 - Identify itself as ASSET-007.
@@ -83,10 +84,19 @@ Google AI Studio remains ON HOLD for this owner under the existing 18+ eligibili
 - Android voice-ID contract and backend gate: added on this branch.
 - Encrypted media file committed to Git: NO — separate encrypted delivery file supplied; owner must place it at the documented asset path.
 - Owner key-import UI: NOT IMPLEMENTED.
-- Local ASSET-007 TTS model/backend: NOT INSTALLED.
-- Voice cloning/training: NOT PERFORMED.
+- IndicF5 Python backend and desktop demo source: IMPLEMENTED on review branch; model weights and local dependencies: NOT INSTALLED/NOT VERIFIED.
+- Fine-tuning/new JARVIS checkpoint: NOT PERFORMED; first reference-conditioned inference: NOT RUN.
 - Android compile/lint/unit/device audio tests: NOT RUN.
 
 ## Reusable SDK integration
 
 The shared Python/Kotlin Voice Kit and language-neutral provider contract are implemented under `voice-kit/` and documented in [Reusable AI Voice Module](UNIVERSAL_VOICE_MODULE.md). AI applications pass generated response text through this SDK and inject an approved local provider. This keeps model/reasoning code separate from speech synthesis. The SDK does not add a TTS model or bypass the ASSET-007 rights, offline and no-fallback requirements.
+
+## 8. First desktop prototype — ASSET-007 Hindi
+
+- Backend: voice-kit/python/jarvis_voice/backends/indicf5.py.
+- Runner: voice-kit/python/examples/hello_jarvis_indicf5.py; Windows setup/download/reference-preparation/run helpers are under voice-kit/python/scripts/.
+- Official model: ai4bharat/IndicF5, pinned for this prototype to revision fb652a96e508091045890dae5bb99fe511facbcf. The inspected model repository reports MIT licensing and 1,405,840,389 bytes total storage; model.safetensors is 1,402,789,408 bytes.
+- Upstream model instructions require new text, reference audio and the exact transcript spoken in that reference. The desktop demo requires the transcript and explicit permission/model-terms acknowledgements.
+- Inference is CPU-first, Hindi-only and offline after the one-time model artifact download. HF_HUB_OFFLINE, TRANSFORMERS_OFFLINE and local_files_only prevent hosted inference fallback.
+- Not yet verified: Windows package installation, actual model download on the owner laptop, first generated WAV, reference similarity, speed/RAM measurements, English/Hinglish, Android integration or POCO device playback.

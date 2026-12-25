@@ -504,3 +504,9 @@ Result: documentation baseline only; implementation unstarted.
 - The prior HeyGen adapter test records (8/8 mocked tests and PR #28's 26/26 suite) are historical evidence for code that the owner has now rejected and that this cleanup branch removes. They are not evidence of an active JARVIS feature.
 - No live HeyGen API calls were made by the repository adapter. The adapter files and its dedicated tests are deleted from the cleanup branch.
 - Post-removal full Python Voice Kit CI and source scan: PENDING until the cleanup PR's workflow completes. Android build/device speech tests are outside this cleanup and remain NOT RUN.
+
+## ASSET-007-LOCAL-TTS-DEMO-HELPERS — 2026-12-25
+
+- Added standard-library helper tests for exact reference-transcript handling and safe WAV output. These tests do not import model weights, download packages, call a hosted service or generate synthetic speech.
+- Pending execution on the final branch head: python -m compileall -q voice-kit/python/jarvis_voice voice-kit/python/examples voice-kit/python/tests; python -m unittest discover -s voice-kit/python/tests -v.
+- NOT RUN by source authoring alone: IndicF5 dependency installation on Windows, 1.4 GB model download, actual ASSET-007 inference, listening/similarity review, network-disconnected inference, English/Hinglish, Android build, POCO M6 5G playback and battery/thermal measurements.

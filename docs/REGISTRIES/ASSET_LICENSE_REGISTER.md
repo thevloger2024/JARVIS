@@ -1,5 +1,5 @@
 # Asset and License Register
-Status: planning baseline with owner-selected encrypted ASSET-007 reference supplied separately; no TTS synthesis model/backend installed.
+Status: owner-selected encrypted ASSET-007 reference supplied separately; local IndicF5 backend/demo source exists on a review branch; model weights and first synthesis are not yet installed/verified.
 
 | Asset ID | Asset | Origin | License/provenance | Current state |
 |---|---|---|---|---|
@@ -28,3 +28,12 @@ Do not use any placeholder row as permission to select a substitute asset. Prese
 
 
 ASSET-007 implementation note (2026-12-25): the raw file and unlock key are excluded from Git. An encrypted copy and separate private key are delivered to the owner. The Android vault source and manifest define the expected app asset path, SHA-256 check and Keystore storage. This is a reference asset, not a TTS model. No voice cloning has been performed.
+
+## First local ASSET-007 TTS prototype — 2026-12-25
+
+| Item | Source / revision | License / rights | Current state |
+|---|---|---|---|
+| IndicF5 pretrained TTS model | ai4bharat/IndicF5, revision fb652a96e508091045890dae5bb99fe511facbcf; official model card: https://huggingface.co/ai4bharat/IndicF5 | Model card identifies MIT; review model access conditions and current code/dependency notices before use or redistribution | PROTOTYPE_CANDIDATE; weights not downloaded to owner laptop; no inference result |
+| ASSET-007 private reference | Owner-supplied encrypted audio, separate from Git | Speaker permission attested by the owner on 2026-12-25; retain source, unlock material, exact transcript and generated audio privately | PRIVATE_REFERENCE_SUPPLIED; prepared local WAV/transcript still required for demo |
+
+The official model repository metadata inspected 2026-12-25 reported 1,405,840,389 bytes total storage; model.safetensors was 1,402,789,408 bytes. The model artifact and private voice files are excluded from Git. This is a reference-conditioned inference prototype, not a newly trained JARVIS checkpoint.

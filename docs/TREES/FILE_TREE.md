@@ -144,3 +144,21 @@ Phase-specific engineering instructions live under `docs/PHASES/`:
 - `THREE_PHASE_MASTER_PLAN.md` — canonical phase scope and 150 test IDs.
 
 These are docs only; they do not authorize automatic code generation, dependency installation, model selection or phase advancement.
+
+## First desktop ASSET-007 TTS prototype files (review branch)
+
+    voice-kit/python/
+    ├── .gitignore
+    ├── jarvis_voice/demo.py
+    ├── examples/hello_jarvis_indicf5.py
+    ├── models/README.md
+    ├── private_voice/README.md
+    ├── output/README.md
+    ├── scripts/
+    │   ├── setup_indicf5_windows.ps1
+    │   ├── download_indicf5_model.ps1
+    │   ├── prepare_reference_audio.ps1
+    │   └── run_asset007_tts.ps1
+    └── tests/test_indicf5_demo.py
+
+Model weights, decrypted reference audio, transcript, unlock keys and generated WAVs are ignored by Git and remain local/private.

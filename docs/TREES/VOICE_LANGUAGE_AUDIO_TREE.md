@@ -1,5 +1,5 @@
 # Voice / Language / Audio Pipeline Tree
-Status: PLANNED — no ASR, VAD, wake-word, TTS or audio engine is installed.
+Status: PARTIAL — JREQ-079 ASSET-007 Hindi-only local IndicF5 backend/desktop demo source exists on a review branch; model weights and real inference are not installed/verified. ASR, VAD, wake-word and Android audio engine remain uninstalled.
 
 ```text
 VOICE SESSION CONTROLLER
@@ -53,3 +53,11 @@ The default Main Assistant output voice is fixed to owner-selected **ASSET-007**
 ## Reusable provider boundary — JREQ-080
 
 AI response text is passed to `voice-kit/` through the shared provider contract. Python and Kotlin SDKs enforce exact identity, readiness, offline-only operation and reviewed speaker rights. The AI caller owns playback; the provider owns synthesis/cancellation. No model is bundled and no system/cloud/alternate fallback is permitted. See [Reusable AI Voice Module](../VOICE/UNIVERSAL_VOICE_MODULE.md).
+
+## First local TTS prototype status — 2026-12-25
+
+- Python desktop: voice-kit/python/jarvis_voice/backends/indicf5.py and examples/hello_jarvis_indicf5.py.
+- Windows local setup/download/reference-preparation/run helpers are under voice-kit/python/scripts/.
+- Model: pinned official ai4bharat/IndicF5 revision; Hindi output only in the first prototype.
+- Model weights, private reference audio, transcript and generated WAV stay outside Git. No cloud TTS or hosted inference fallback exists.
+- Actual model download, generated audio, similarity review and offline playback remain NOT RUN.

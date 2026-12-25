@@ -8,7 +8,7 @@ Status: NOT GENERATED — no application source or build graph exists.
 | Kotlin | Not selected | N/A | No | No | NOT STARTED |
 | AndroidX / Compose | Not selected | N/A | No | No | NOT STARTED |
 | Local inference runtime | Not selected | N/A | No | No | NOT STARTED |
-| ASR / VAD / TTS dependencies | Not selected | N/A | No | No | NOT STARTED |
+| ASR / VAD / TTS dependencies | IndicF5 Python prototype candidate; upstream package install, Python 3.10, torch/torchaudio/transformers/soundfile/numpy dependency closure | Exact versions captured by the local setup environment after successful install; not pinned yet | No | No | PROTOTYPE_SOURCE_ONLY; NOT INSTALLED/NOT SBOM-VERIFIED |
 | Database / crypto dependencies | Not selected | N/A | No | No | NOT STARTED |
 | Test / lint / static-analysis tools | Not selected | N/A | No | No | NOT STARTED |
 

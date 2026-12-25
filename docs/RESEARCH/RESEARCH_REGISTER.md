@@ -49,3 +49,9 @@
 
 
 | R-012 | Termux-inspired Android developer environment and safe Git operations | SRC-080–SRC-089 | PARTIAL / architecture review completed; no JGit/native Git dependency approved and no Android device tests run |
+
+## R-027 — First ASSET-007 local reference-conditioned TTS prototype
+
+- Sources: SRC-093/SRC-094.
+- Status: PARTIAL. IndicF5 Python backend and Windows test runner source exist on a review branch; model weights, first local inference, similarity review and device verification remain pending.
+- Scope: JREQ-079 / ASSET-007; Hindi-only desktop prototype. Not a new JARVIS checkpoint and not a model fine-tune.

@@ -128,3 +128,7 @@ These are not Google AI Studio prompts and do not change the ON HOLD decision un
 - [Developer Environment + Safe Git Plan](docs/CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md)
 - [Developer Environment / Git system tree](docs/TREES/DEVELOPER_ENVIRONMENT_GIT_TREE.md)
 - New owner requirement: JREQ-081. This is a PLANNED design only. JARVIS does not yet contain an unrestricted terminal, embedded Termux distribution, installed Git runtime, GitHub credential flow or remote Git sync. Any later implementation must use typed allowlisted actions, an app-private worktree, the JARVIS-only remote, short-lived least-privilege credentials, explicit pull/push approvals and the existing sandbox/security rules. The Android INTERNET permission remains absent until a separate reviewed change.
+
+## First local ASSET-007 TTS test
+
+The first desktop prototype is a Hindi-only local IndicF5 reference-conditioned inference path in voice-kit/python/. It includes Windows setup, pinned model download, private WAV preparation and a test runner. Model weights, reference audio, transcript, key and generated WAV stay outside Git. This uses a pretrained model and does not train a new JARVIS checkpoint. Actual voice similarity and Android playback remain unverified until the local test is run and reviewed. See the Voice Kit Windows test instructions in voice-kit/README.md.
