@@ -39,3 +39,10 @@
 - R-018 remains PARTIAL: llama.cpp is still a conditional candidate. The exact b13709 pre-release commit and Android NDK r30 / CMake 3.22.1 build inputs are now pinned for an isolated proof-of-build only.
 - RQ-018 is IN_PROGRESS: the API-24 arm64 CMake/JNI build recipe and PR workflow have been added; no successful run is yet evidenced.
 - This does not approve llama.cpp for production, add it to the Android app, or change minSdk 24. Transitive dependency/license scan and CI build are still pending.
+
+
+## G1/G2 evidence update — 2026-12-25
+
+- G2 is now **PASS for the isolated Android API-24 / arm64-v8a compile/link proof**. GitHub Actions run 51749129194 built the pinned llama.cpp source and JNI probe; ELF64/AArch64 verification succeeded. See docs/PHASE_1/LLAMA_CPP_API24_POC.md.
+- G1 remains PARTIAL: exact source/toolchain pins and upstream root MIT license are recorded, but the full transitive/vendor notice and SBOM audit is not complete.
+- The runtime remains candidate-only and is not integrated into the production Android app. Physical runtime loading/inference/device measurements remain NOT RUN.
