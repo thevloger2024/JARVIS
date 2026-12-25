@@ -47,8 +47,8 @@ All documents are planning, research, governance or operational records unless t
 - [Toolchain source and bundle registry](../toolchains/README.md)
 
 ## Trees and coverage
-- [Tree index — 29 subsystem trees](TREES/00_TREE_INDEX.md)
-- [Requirement coverage matrix — JREQ-001 through JREQ-067](TREES/SYSTEM_COVERAGE_MATRIX.md)
+- [Tree index — 30 subsystem trees](TREES/00_TREE_INDEX.md)
+- [Requirement coverage matrix — JREQ-001 through JREQ-078](TREES/SYSTEM_COVERAGE_MATRIX.md)
 - [Combined system/UI specification](TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
 - [Page tree](TREES/PAGE_TREE.md)
 - [Bottom navigation tree](TREES/BOTTOM_NAVIGATION_TREE.md)
