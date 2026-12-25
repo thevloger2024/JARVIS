@@ -133,3 +133,9 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Clarified that existing `toolchains/python/` is for A-07 coding-language runtime/pack fixtures, not the core JARVIS mind.
 - Reaffirmed that model weights and large licensed voice/model assets stay outside Git in the verified portable SD-card archive.
 - Documentation/design only; no source module or runtime was created.
+
+## 2026-12-25 — Python Mind location added to proposed file tree
+
+- Added the explicit `brain/jarvis_brain/` package and `brain/tests/` paths to FILE_TREE.md.
+- Reinforced the distinction from `toolchains/python/`, which remains the A-07 language-pack fixture location.
+- No implementation source directories or runtime binaries were created.
