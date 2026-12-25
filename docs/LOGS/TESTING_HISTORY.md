@@ -385,9 +385,39 @@ Result: documentation baseline only; implementation unstarted.
 - This confirms the Python SDK contract/policy tests using a fake provider only. It does not prove ASSET-007 waveform generation, cloning permission, Kotlin compilation, Android packaging, offline device playback or performance. Those remain NOT RUN/BLOCKED.
 
 
-## TEST-2026-12-25-PIPER-ADAPTER
-- Added four unittest cases covering missing model readiness, rights fail-closed behavior, language/model mismatch and unsupported pitch.
-- Expected command: `cd voice-kit/python && python -m compileall -q jarvis_voice tests && python -m unittest discover -s tests -v`.
-- Execution environment in this connector session: no repository checkout or Python test runner available. Result: NOT RUN; no PASS claimed.
-- Not covered yet: actual Piper executable/model inference, Hindi/English speech quality, WAV playback, cancellation on device, Android runtime, offline network audit, target-phone RAM/thermal/battery.
-- CI status: pending retrieval after branch push.
+## P1-LLAMA-API24-JNI-EXPORTS — PASS (2026-12-25)
+
+- PR #17 merged head `a5ee31c77146bdf45b04c4cd6ff522e7871f5629`; merge commit `a7d413fd0c151d26e888257d47a38173dd5d8593`.
+- Workflow [51750341580](https://github.com/thevloger2024/JARVIS/actions/runs/51750341580), job `159981564728`, completed SUCCESS at 2026-12-25T07:53:07Z (13:23:07 IST).
+- PASS: SDK/NDK r30/CMake 3.22.1 setup; API24 / arm64-v8a configure; JNI C++ compile/link; ELF64/AArch64 verification; dynamic symbol exports for `Java_com_example_jarvis_poc_NativeLlamaEngine_nativeLoad`, `nativeGenerate`, `nativeCancel`, and `nativeUnload`; evidence artifact upload.
+- ELF: Class ELF64, Type DYN shared object, Machine AArch64.
+- Library SHA-256: `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`.
+- Artifact: ID `17834667204`; ZIP SHA-256 `4a431a3a60e5906a30351602414883e5d1ae41d0be4a8d79ced76498fc99962c`; expires 2027-01-01T07:53:02Z.
+- **PASS scope:** C++ compile/link and exported JNI symbols only. NOT run: Android package/Gradle build, JNI dynamic load on a phone, GGUF model loading, prompt generation, cancellation race/integration tests, streaming, tokenizer/template quality, Python/Chaquopy bridge, RAM/TTFT/throughput/thermal/battery or physical POCO tests.
+
+## VOICE-KIT-CI-001 — verified workflow result (2026-12-25)
+
+- PR #18 merge commit `940c9e49b4428a47aedf8e9308668f1d71c1ca0b`; GitHub Actions run `51750440959`, job `159981872713`, completed SUCCESS at 2026-12-25T07:51:05Z.
+- CPython 3.12.16; Python compileall PASS; `python -m unittest discover -s voice-kit/python/tests -v` **9/9 PASS**.
+- Scope is the Voice Kit Python provider contract with a fake test provider. No ASSET-007 TTS synthesis, rights confirmation, Kotlin/Android compile, app packaging or phone playback/performance verification.
+
+## Python Mind repo-level test evidence attribution note — 2026-12-25
+
+- Existing `TEST-2026-12-25-MIND-MEMORY` records Python 3.13/Linux x86_64 local runs: 132 tests OK / 1 skipped; follow-up 135 tests OK / 1 skipped.
+- That record does not name an exact commit/PR or operator. Do not attribute those results to PR #16 or #19 without additional evidence. P1-T26 remains BLOCKED; real model inference remains untested.
+
+
+## DOC-2026-12-25-PR17-22-EVIDENCE-SYNC
+
+- Documentation-only sync reviewed GitHub PR metadata and CI evidence for PRs #17–#22.
+- Native PR #17 workflow run 51750341580: SUCCESS for Android API24 / arm64-v8a JNI compile/link, ELF64/AArch64 and four JNI exports. Does not run a model or Android package.
+- Voice Kit PR #18 workflow run 51750440959: SUCCESS; CPython 3.12.16 compileall and 9/9 fake-provider contract tests. Not real TTS or Android playback.
+- PR #19 exact head had no corresponding Actions run returned in the checked workflow list. Separate repo test history records Python 3.13 Linux runs of 132 tests OK/1 skipped and 135 tests OK/1 skipped but does not provide exact commit/operator attribution; do not attribute to PR #19.
+- No new code tests were executed by this documentation sync. No new tests marked PASS by this record.
+
+
+### TEST-2026-12-25-PIPER-HINDI-MODEL-INSTALLER
+- Added an explicit downloader for `hi_IN-rohan-medium.onnx`, its JSON config and MODEL_CARD, with expected byte-count and MD5 integrity checks.
+- The script has not been executed in this environment; network download, checksum validation, ONNX load, Piper synthesis and audio listening are NOT RUN.
+- Expected command: `cd voice-kit/python && python scripts/install_hindi_rohan_model.py --output models/hi_IN-rohan-medium`.
+- No model-install or speech-quality PASS is claimed.
