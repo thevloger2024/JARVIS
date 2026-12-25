@@ -293,3 +293,11 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Re-exported the JarvisMind components so the package and its test modules import; the existing Brain API is unchanged.
 - Added `remember` / `yaad rakho` and `recall` / `yaad karo` commands (also in Devanagari) using the existing SQLite MemoryStore. Memory is in-process only unless `memory_db_path` is given.
 - Added `forget` / `bhool jao` (deletes only a single unambiguous match). `status`, `help`, `time` and `capabilities` now reply with their results.
+
+
+## 2026-12-25 — Local Piper TTS backend adapter
+- Added `PiperCliBackend` to the reusable Python Voice Kit for owner-installed local Piper executable + ONNX voice model/config.
+- Supports one model per instance for Hindi (`hi-IN`) or Indian English (`en-IN`), WAV output, local subprocess execution, timeout/stop, file/audio metadata checks and no network/model-download fallback.
+- Added package export, four fail-closed adapter tests, and setup/limitations documentation.
+- No ONNX weights, Piper binary, private recording or license assertion was committed. `rights_verified` must remain false until the owner reviews model provenance/license and speaker permissions.
+- This generic Piper voice does not reproduce ASSET-007. No Android Piper runtime, actual audio synthesis or device test is claimed.
