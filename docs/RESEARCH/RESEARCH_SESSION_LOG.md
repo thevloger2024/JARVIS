@@ -86,3 +86,18 @@ Across the two recorded research groups (RS-20261224-001–003 and RS-20261224-0
 - Google AI Studio has an official 18+ availability gate; the repository will use tool-neutral Android implementation documents instead of new AI Studio prompts.
 - Downloads: 0. Installations: 0. Android builds, emulator tests and POCO physical tests: 0. Code fixtures were added to the repository but not executed by an Android runtime.
 - Outcome: added language-toolchain matrix, runtime plan, feature mapping, Python/Chaquopy integration metadata/template and JREQ-067 on a JARVIS-only branch. All packs remain L0 or research candidates until reproducible tests pass.
+
+
+## RS-20261225-001 — Python mind, on-device engine, SD-card portability, device identity and voice research
+
+- Date: 2026-12-25 (Asia/Kolkata); exact per-query times not captured.
+- Repository: thevloger2024/JARVIS only; active work branch plan/three-phase-engine-sd-card-voice-2026-12-25.
+- Research queries covered: native Android local LLM runtimes; LiteRT-LM Kotlin API; llama.cpp Android and GGUF; Android SAF/removable SD restrictions; Android app-specific external storage lifecycle; MediaTek Dimensity 6100+ official reference specs; Android unique-ID guidance; Android Keystore; sherpa-onnx local ASR/TTS/VAD/speaker ID; PEFT/LoRA training constraints; RAG external memory.
+- Sources added: SRC-054–SRC-065. Official Android/MediaTek pages that were only available as search excerpts are explicitly marked search-only; opened runtime/project/docs are distinguished from downloaded artifacts.
+- New research and implementation specs: ON_DEVICE_AI_ENGINE_SD_CARD_VOICE_RESEARCH.md, PHASES/THREE_PHASE_MASTER_PLAN.md and TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md.
+- Runtime/model disposition: LiteRT-LM and llama.cpp are runtime candidates; sherpa-onnx is a speech-runtime candidate; no model, runtime, voice asset or APK was downloaded, approved or installed.
+- Owner assets: current tracked JARVIS tree did not identify the previously supplied voice recording or the two requested Hugging Face voices. Their exact identifiers, URLs, licenses and checksums remain pending; no substitute assets invented.
+- Target profile: 4 GB MediaTek class described by owner; exact handset/SoC/API/ABI and SD capacity remain unaudited. POCO M6 5G remains the repository's first physical target.
+- Design decisions: exactly three phases; 50 distinct tests per phase plus critical stress repetitions; Python brain separate from native local inference; SD card as portable durable data home; random app UUID + Keystore identity; one-time encrypted speaker enrollment; approved memory/experience before any weight training.
+- Application implementation/build/emulator/device/voice/SD/model tests: NOT RUN. This research session does not claim implementation or test passes.
+- Google AI Studio remains ON HOLD under SRC-053; no AI Studio prompt or access flow generated.
