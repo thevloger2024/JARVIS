@@ -293,3 +293,20 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Re-exported the JarvisMind components so the package and its test modules import; the existing Brain API is unchanged.
 - Added `remember` / `yaad rakho` and `recall` / `yaad karo` commands (also in Devanagari) using the existing SQLite MemoryStore. Memory is in-process only unless `memory_db_path` is given.
 - Added `forget` / `bhool jao` (deletes only a single unambiguous match). `status`, `help`, `time` and `capabilities` now reply with their results.
+
+
+## 2026-12-25 — Expanded llama.cpp JNI build/export verification
+
+- PR #17 added native GGUF load/generate/cancel/unload JNI source and a reference Kotlin wrapper outside app source sets.
+- GitHub Actions run 51750341580 passed Android API24 / arm64-v8a native compile/link, ELF64/AArch64 checks and all four JNI exported-symbol assertions.
+- This remains compile/export evidence only; actual Android library load, model load/inference, Python bridge, streaming and handset benchmark have not been run.
+- Reconciled actor ledger and Phase 1 testing/audit records for PRs #17–#22. Voice Kit run 51750440959 passed its Python fake-provider contract tests 9/9; no actual TTS backend is bundled.
+
+
+## 2026-12-25 — Actor ledger extended through PR #22
+
+- Extended the append-only who/what/when ledger through PRs #17–#22 and recorded exact GitHub merge identities/timestamps and the related native/voice CI runs.
+- Recorded PR #17 expanded JNI compile/export verification as API24/arm64 native-build PASS only; phone load and real model inference remain untested.
+- Recorded PR #18 Voice Kit compileall + 9/9 fake-provider Python contract tests; actual ASSET-007 synthesis and Android playback remain unverified.
+- PR #19 Python test evidence is treated cautiously: local 132/135 test pass counts exist in test history without an exact commit/operator mapping; no run is assigned to PR #19.
+- Opened documentation-only PR #23 to sync the actor ledger, native bridge status, SBOM and append-only records. Phase 1 remains incomplete.

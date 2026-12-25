@@ -102,3 +102,17 @@ See [PINNED_DEPENDENCIES.md](../../native/llama_cpp_poc/PINNED_DEPENDENCIES.md) 
 - Evidence artifact: `jarvis-llama-cpp-api24-arm64-poc`, artifact ID 17834188810, ZIP digest `7cb583187d9a83348a06f8f01ee5298cfe06198141aa6596ad5f7d5d44f5b4b0`, retained until 2027-01-01T07:43:35Z.
 - **G2 PASS is limited to compile/link and ELF architecture verification.** No Android app packaging, device load, model load, prompt inference, offline phone test, RAM/latency/thermal/battery benchmark or POCO test occurred.
 - G1 remains partially complete because the transitive/vendor license/SBOM review is not complete. llama.cpp remains a PoC candidate, not production-approved. No model has been approved or downloaded.
+
+
+## Expanded native inference JNI verification — PR #17 (2026-12-25)
+
+- PR #17 is recorded merged by GitHub identity `kgsvideo2025-star` at 2026-12-25T07:50:10Z; merge commit `a7d413fd0c151d26e888257d47a38173dd5d8593`; merged head `a5ee31c77146bdf45b04c4cd6ff522e7871f5629`.
+- The original version-only JNI probe was replaced by a source-level native session API for GGUF load, CPU context creation, prompt tokenization/evaluation, token sampling/decoding, cooperative cancellation and unload. Kotlin reference wrapper is under `native/llama_cpp_poc/kotlin/`, not `app/src` and not packaged in the Android app.
+- Expanded workflow run [51750341580](https://github.com/thevloger2024/JARVIS/actions/runs/51750341580) completed SUCCESS at 2026-12-25T07:53:07Z (13:23:07 IST), job `159981564728`.
+- PASS: Android SDK/NDK r30/CMake 3.22.1 setup; API24 / arm64-v8a configure; C++ JNI compile/link; ELF64/AArch64 verification; exported JNI symbol checks for `nativeLoad`, `nativeGenerate`, `nativeCancel`, and `nativeUnload`; artifact upload.
+- ELF: Class `ELF64`; Type `DYN`; Machine `AArch64`.
+- Native shared-library SHA-256: `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`.
+- Artifact ID: `17834667204`; name `jarvis-llama-cpp-api24-arm64-poc`; ZIP digest `4a431a3a60e5906a30351602414883e5d1ae41d0be4a8d79ced76498fc99962c`; expiry 2027-01-01T07:53:02Z.
+- This PASS proves only native source compilation/linkage and presence of JNI exports. It does **not** prove APK inclusion, JNI class/library load on Android, GGUF model load, prompt inference, streaming, model quality, Hindi/Hinglish output, memory/latency/thermal/battery, or POCO M6 5G behavior.
+- The C++ host boundary expects the caller to verify manifest, tokenizer/template, file size/license and SHA-256 before calling `nativeLoad`. JNI checks an absolute readable GGUF path but does not implement model-manifest validation, Android SAF staging or Chaquopy/Python integration.
+- No model weights downloaded/committed; no production runtime approved. G1 transitive/vendor SBOM remains PARTIAL; G3/G4 and real inference/device validation remain open.

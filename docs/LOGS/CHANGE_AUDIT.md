@@ -473,3 +473,36 @@
 - PR #18 was merged into main as `940c9e49b4428a47aedf8e9308668f1d71c1ca0b` at 2026-12-25T07:50:56Z.
 - GitHub Actions run `51750440959`: PASS; Python 3.12.16 compileall PASS; Voice Kit unittest suite **9/9 PASS**.
 - Scope of PASS is the Python SDK contract suite using a fake provider. No real ASSET-007 synthesis, Kotlin/Android build, playback, device, voice quality, RAM, thermal or battery verification is claimed.
+
+
+### Verification Addendum — PR #17 Native llama.cpp JNI implementation
+
+- PR #17 author/merger metadata: `kgsvideo2025-star`; branch `feat/native-llama-inference-engine-2026-12-25`; merged 2026-12-25T07:50:10Z; merge commit `a7d413fd0c151d26e888257d47a38173dd5d8593`.
+- Added native JNI source for GGUF model load, CPU context, prompt tokenization/evaluation, sampling/decode, cooperative cancellation and unload; a Kotlin reference wrapper is stored outside app source sets. The PR body did not identify a coding model/tool or provide filled traceability; that attribution remains unknown.
+- Workflow run 51750341580 / job 159981564728 completed SUCCESS at 2026-12-25T07:53:07Z. API24 / arm64-v8a C++ compile/link, ELF64/AArch64 and four JNI export assertions (load/generate/cancel/unload) passed.
+- Shared library SHA-256 `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`; evidence artifact ID `17834667204`, ZIP digest `4a431a3a60e5906a30351602414883e5d1ae41d0be4a8d79ced76498fc99962c`.
+- No Android app packaging or on-device library load/model inference was executed. Native file/manifest hash check remains caller-side requirement; SAF staging, Chaquopy/Python bridge and streaming remain unwired. G2 compile/export pass only; G1 transitive SBOM and device gates remain open.
+
+### Verification Addendum — PR #18 Voice Kit and PR #19 Mind exports/memory
+
+- PR #18 author/merger metadata `kgsvideo2025-star`; merge commit `940c9e49b4428a47aedf8e9308668f1d71c1ca0b`. Run 51750440959 completed SUCCESS; Python 3.12.16 compileall and 9/9 fake-provider contract tests passed. No real ASSET-007 synthesis or Android build/device test.
+- PR #19 author/merger metadata `kgsvideo2025-star`; merge commit `dfb1e0d4d49433f3b09dd5cefa2ca00a4088cd20`. Added JarvisMind exports, planning/tool/memory behavior and tests. No matching Actions run was returned for its head at verification time; do not claim CI PASS. Existing main testing history separately records local 132/135 Python test counts, but does not tie them to this PR or identify operator/commit.
+
+### Merge / ledger synchronization Addendum — PR #20–#22
+
+- PR #20 activity/G2 documentation merged by `thevloger2024` at 2026-12-25T07:53:10Z; merge commit `1b5bd615eafa2b03931f56b31314146cc5da258e`.
+- PR #22 Voice Kit log cleanup merged by `kgsvideo2025-star` at 2026-12-25T07:54:42Z; merge commit `090ffd74053ef4b3431bb48a78c4f8eb6d4b217e`.
+- PR #21 activity-ledger/G2 reconciliation merged by `kgsvideo2025-star` at 2026-12-25T07:55:59Z; PR author `thevloger2024`; merge commit `989f30519d2cdfb1d472f0d06afda84136cf25b0`. Its branch was synchronized with PR #22's newer main before merge.
+- This follow-up branch starts from the latest main after PR #21 merge. No PR17–22 source code is overwritten by the documentation sync.
+
+
+### Change Audit — CHG-JARVIS-ACTOR-LEDGER-PR17-22-20261225
+
+- Date: 2026-12-25 (Asia/Kolkata). Actor: ChatGPT GPT-6 using connected GitHub integration under authenticated GitHub identity `thevloger2024`.
+- Repository: `thevloger2024/JARVIS` only; base main `989f30519d2cdfb1d472f0d06afda84136cf25b0`.
+- Branch: `docs/activity-ledger-pr17-22-native-ci-voice-evidence-2026-12-25`; PR #23 opened at 2026-12-25T08:01:14Z.
+- Added append-only PR17–22 actor chronology and exact GitHub merge identities/timestamps; reconciled native JNI CI run 51750341580 and Voice Kit run 51750440959; explicitly separated local Python test counts from PR attribution where commit/operator mapping is unknown.
+- Updated native bridge/PoC and Phase 1 status, registries/SBOM, testing, changelog, session and Git sync logs.
+- Scope is documentation and test-evidence correction only. No app/brain source, runtime dependency, model weight, voice asset/key, manifest, minSdk, INTERNET permission or other MARK repository changed.
+- Verification: compare at PR creation 17 commits ahead / 0 behind, 13 changed files. No new executable code test was run by this documentation PR.
+- Rollback: revert/close PR #23 only; no force-push, destructive reset or direct main write.

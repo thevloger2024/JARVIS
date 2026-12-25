@@ -141,3 +141,13 @@ Result: **`Ran 67 tests in 0.369s — OK`**
 - The repository now has an isolated native JNI source prototype under `native/llama_cpp_poc/` for llama.cpp CPU GGUF loading and synchronous generation.
 - This source does not change the historical 67/67 Python contract-only evidence and does not prove local model inference. API24/arm64 compilation, model execution, tokenizer/template integration, Python bridge and physical-device tests remain NOT RUN.
 - No model or production runtime is approved; Phase 1 remains INCOMPLETE.
+
+
+## Superseding native JNI build-evidence addendum — PR #17 (2026-12-25)
+
+- PR #17 merged head `a5ee31c77146bdf45b04c4cd6ff522e7871f5629` (merge commit `a7d413fd0c151d26e888257d47a38173dd5d8593`). The JNI C++ source now implements source-level GGUF load, CPU context creation, prompt tokenization/evaluation, sampling/decode, cancellation and unload; the Kotlin reference wrapper remains outside `app/src`.
+- GitHub Actions run 51750341580 completed SUCCESS at 2026-12-25T07:53:07Z (13:23:07 IST). API24 / arm64-v8a CMake configure, JNI compile/link, ELF64/AArch64 verification and exported JNI checks for nativeLoad/nativeGenerate/nativeCancel/nativeUnload all passed.
+- Native library SHA-256: `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`; artifact ID 17834667204.
+- **This is compile and JNI-export verification only.** No Android app packaging, JNI runtime loading, GGUF load, real inference, token streaming, ASAF/SAF staging, Python bridge, device memory/latency/thermal/battery or POCO handset test was run.
+- The old “native source exists / API24 compilation not run” status above is a historical snapshot, superseded for G2 compile/link by run 51750341580. Phase 1 still remains INCOMPLETE.
+- Repo-level Python test-history entries separately state 132 tests OK / 1 skipped and follow-up 135 OK / 1 skipped on Python 3.13 Linux; no exact commit/PR or operator is assigned. P1-T26 remains BLOCKED; fake adapters are not real inference.
