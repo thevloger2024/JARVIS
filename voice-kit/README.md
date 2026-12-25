@@ -80,3 +80,8 @@ The Python adapters are not Android runtimes. Android still needs a separately p
 ## Optional HeyGen multilingual voice provider (not part of offline default)
 
 See [Optional HeyGen Multilingual Voice Module](HEYGEN_OPTIONAL_CLOUD_MODULE.md). This separate Python adapter uses the owner's selected private HeyGen Instant Voice Clone only when both cloud-TTS and external-text opt-in flags are enabled. It does not replace the local-only ASSET-007 provider contract or wire cloud TTS into Android. The caller supplies text already written in the target language; unsupported clone/engine language combinations fail rather than selecting another voice.
+
+
+## Optional HeyGen multilingual voice provider (not part of offline default)
+
+See [Optional HeyGen Multilingual Voice Module](HEYGEN_OPTIONAL_CLOUD_MODULE.md). This separate Python adapter uses the owner's selected private HeyGen Instant Voice Clone only when both cloud-TTS and external-text opt-in flags are enabled. It does not replace the local-only ASSET-007 provider contract or wire cloud TTS into Android. The caller supplies text already written in the target language; unsupported clone/engine language combinations fail rather than selecting another voice.
