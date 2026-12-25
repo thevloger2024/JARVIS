@@ -126,3 +126,12 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Phase test inventory: 150 defined cases, none run. No application source/build/APK, local model/runtime or voice profile exists from this work.
 - No other MARK repository was modified; no external repository implementation/assets/data were copied.
 - Google AI Studio stays ON HOLD under SRC-053; no prompts or access workarounds produced.
+
+
+## SESSION-2026-12-25-003 — Documentation validation checkpoint
+
+- Current verified branch snapshot before this checkpoint: 80a89f878aae841beb8ae176e74e7b6b344a2dda; base main remained 51d8aeb788ce85bb493744ac7aedd793e8349cbb.
+- Recursive tree was complete (not truncated) and all three new plans/trees were present.
+- Structural counts: 30 subsystem trees; 78 unique requirement IDs; 150 planned tests (50 in each of exactly three phases).
+- Relative Markdown link review covered 40 current/changed planning and registry files. One bad relative compatibility-matrix link was corrected; later reviewed batches had no broken links.
+- This checkpoint validates documentation structure only. All app builds, feature tests, device tests, voice tests, storage tests and APK signing/release remain NOT RUN.
