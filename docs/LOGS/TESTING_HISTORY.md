@@ -281,3 +281,12 @@ Result: documentation baseline only; implementation unstarted.
 - Checks performed in this review: live Gradle/manifest/Python source inspection and official web documentation review. These are source/documentation checks, not executable tests.
 - NOT RUN: compileall/unittest, Gradle tasks, Chaquopy integration build, CMake/NDK build, Android JVM/instrumentation tests, model load/inference, offline socket verification, emulator run, POCO physical-device audit, RSS/TTFT/tokens-per-second/thermal/battery measurements.
 - No tests are marked PASS by this review. Existing `P1-T01`–`P1-T50` and Phase 2/3 test states remain unchanged. Phase 1 exit gate: INCOMPLETE.
+
+
+## P1-LLAMA-API24-POC-SETUP — 2026-12-25
+
+- Test scope prepared: pinned llama.cpp source configure/build, Android NDK r30, CMake 3.22.1, android-24, arm64-v8a, JNI link probe and ELF64/AArch64 header verification.
+- Automated workflow: .github/workflows/jarvis-llama-cpp-api24-poc.yml.
+- Result: NOT RUN at branch preparation. The workflow was added but no actual GitHub Actions result was available yet.
+- NOT RUN: CMake configure, NDK compile/link, ELF inspection, Android app build/package, Python tests, Chaquopy, emulator/device runtime loading, model load/inference, offline networking, POCO hardware audit, memory/thermal/battery tests.
+- Existing 67/67 Python contract test record remains historical; it was not rerun. No test is marked PASS here. Phase 1 exit gate remains INCOMPLETE.
