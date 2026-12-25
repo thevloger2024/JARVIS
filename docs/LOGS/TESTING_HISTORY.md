@@ -247,3 +247,23 @@ Result: documentation baseline only; implementation unstarted.
 - TTS backend/model: NOT INSTALLED; synthesis tests BLOCKED.
 - Physical phone audio, offline Hindi/English/Hinglish, interruption, lifecycle, battery and thermal tests: NOT RUN.
 - Speaker permission for cloning/training: NOT VERIFIED; no voice clone/training performed.
+## P1-VERIFY-2026-12-25-021 — Phase 1 Python Mind contract suite (`brain/tests/`)
+
+- Environment: Linux container, Python 3.11.2, `unittest` stdlib (no `pytest`, no external packages, no `.git`, no Android emulator/physical handset).
+- Command: `python3 -m compileall -q brain/jarvis_brain brain/tests && python3 -m unittest discover -s brain/tests -v`
+- Result: **53/53 PASS** in `0.170s` (covers canonical `P1-T01`–`P1-T50` including 50-repeat determinism check `P1-T50`, `ContextBuilder`, `A-07` isolation, and AST static forbidden-import scan).
+- Regression check: `PYTHONPATH=toolchains/python/src/main/python python3 -m unittest toolchains/python/tests/test_python_probe.py -v` -> **1/1 PASS** in `0.003s`.
+- Container micro-benchmark (non-device, Python heap only): `init_ms=1.441`, `handle_100_ms=60.715`, `avg_ms=0.607`, `cur_kb=64.4`, `peak_kb=67.9`.
+- **Important scope limit:** Model adapter tests (`P1-T22`–`P1-T25`, `P1-T27`–`P1-T28`, `P1-T32`–`P1-T34`, `P1-T50`) used `FakeContractModelAdapter` to prove deterministic contracts only. Real local LLM inference, LiteRT-LM/llama.cpp benchmarks, POCO M6 5G thermal/RAM/battery tests, and Phase 2/Phase 3 tests (`P2-T01`–`P2-T50`, `P3-T01`–`P3-T50`) remain **NOT RUN / BLOCKED**.
+
+---
+
+### Test Run — `TST-P1-EXT-20261225`
+- **Date:** `2026-12-25` (UTC; Linux container, Python `3.11.2`; **NOT** Android / POCO M6 5G)
+- **Commands & Results:**
+  1. `python3 -m compileall -q brain/jarvis_brain brain/tests && python3 -m unittest discover -s brain/tests -q` → **PASS** (`Ran 67 tests in 0.369s — OK`; initial run caught 1 failure where Devanagari digits `१२३` triggered Hindi detection in `test_route_with_context_preserves_original_and_handles_ambiguous`, fixed in `language/router.py` and re-run to 67/67 OK).
+  2. `PYTHONPATH=toolchains/python/src/main/python python3 -m unittest toolchains/python/tests/test_python_probe.py -v` → **PASS** (`Ran 1 test in 0.003s — OK`).
+  3. Container micro-benchmark (`JarvisMind().handle("status")` x 100, Python `tracemalloc`, **non-device**): `init_ms=1.536`, `handle_100_ms=152.530`, `avg_ms=1.525`, `cur_kb=220.6`, `peak_kb=229.6`.
+  4. Static secret-pattern grep (`brain/`, `docs/PHASE_1/`): **PASS** (zero secrets; only benign `task-{uuid}` matched `sk-`).
+  5. File-length check (`wc -l`): All `.py` files in `brain/` are `<= 496` lines (`memory/store.py` = 496, `planning/planner.py` = 470).
+- **NOT RUN / BLOCKED:** Real LLM inference, native `LiteRT-LM` / `llama.cpp` runtime binding, Android RSS/PSS, thermal rise, battery drain, and physical 4 GB MediaTek / POCO M6 5G audits.

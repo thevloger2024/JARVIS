@@ -42,3 +42,11 @@ All requirements remain PLANNED unless the registries and test evidence explicit
 | JREQ-078 | 4 GB MediaTek target measurement and capability-based multi-Android compatibility | Physical audit, API/OEM/ABI tests and RAM/thermal/battery evidence |
 
 The canonical owner register contains 78 unique requirements, JREQ-001 through JREQ-078. The canonical tree crosswalk is SYSTEM_COVERAGE_MATRIX.md. All newly added items remain PLANNED until implementation and test evidence exist.
+
+---
+
+## Phase 1 Requirement Status Note — 2026-12-25 (UTC)
+
+All 78 owner requirements (`JREQ-001`–`JREQ-078`) remain preserved without reduction or deletion. Phase 1 (`brain/jarvis_brain/`, 67/67 stdlib contract tests PASS) addresses contract/library foundations only for: `JREQ-001`, `JREQ-004`, `JREQ-005`, `JREQ-013`–`JREQ-018`, `JREQ-021`, `JREQ-026`, `JREQ-027`, `JREQ-029`, `JREQ-038`, `JREQ-045`, `JREQ-049`, `JREQ-050`, `JREQ-068`–`JREQ-070`, `JREQ-076`, `JREQ-077`.
+
+No requirement is marked `VERIFIED` yet because real local LLM weights, native runtime integration, and physical POCO M6 5G / 4 GB MediaTek device evidence remain `BLOCKED` / `NOT RUN`. See [`PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md`](PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md).

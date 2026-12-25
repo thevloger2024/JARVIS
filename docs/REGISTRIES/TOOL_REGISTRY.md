@@ -28,3 +28,18 @@ These are public research references, not selected or installed dependencies.
 | T-016 | Android isolatedProcess service | Candidate no-permission worker boundary for code execution | API behavior opened; sandbox proof NOT RUN; SRC-049 |
 | T-017 | SQLite / Room | Candidate disposable SQL lab and app-owned local data abstraction | Room record search-only; SRC-052; not selected for user SQL runtime |
 | T-018 | Google AI Studio | Development service with 18+ availability requirement | AGE-GATED; no prompt/use instructions in this project change; SRC-053 |
+
+---
+
+## Phase 1 Registered Built-in Tools (`ToolBroker`) — 2026-12-25 (UTC)
+
+All Phase 1 tools run strictly offline via typed allowlist in `brain/jarvis_brain/tools/broker.py` with escalation checks, input/output schema validation, cooperative cancellation, bounded timeouts, and immutable `ToolAuditRecord` entries.
+
+| Tool ID | Risk | Network | Status |
+|---|---|---|---|
+| `system.status` | `LOW` | `NONE` | `TESTED` (contract scope only) |
+| `system.help` | `LOW` | `NONE` | `TESTED` (contract scope only) |
+| `system.capabilities` | `LOW` | `NONE` | `TESTED` (contract scope only) |
+| `system.clock` | `LOW` | `NONE` | `TESTED` (contract scope only) |
+
+Note: No shell, Vault, credential, network, or A-07 compiler/runtime execution tools are registered in Phase 1.
