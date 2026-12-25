@@ -196,3 +196,13 @@ Result: documentation baseline only; implementation unstarted.
 - Confirmed THREE_PHASE_MASTER_PLAN.md, ARCHITECTURE.md and FILE_TREE.md identify `brain/jarvis_brain/` as the Python Mind source path.
 - Confirmed `toolchains/python/` remains separate A-07 coding-toolchain material.
 - No source module or runtime build exists; implementation and app tests remain NOT RUN.
+
+
+## DOC-VERIFY-2026-12-25-017 — Network recovery and README evidence-count correction
+
+- Repository/branch: `thevloger2024/JARVIS` / `plan/three-phase-engine-sd-card-voice-2026-12-25`; inspected pre-change HEAD `519511b12e24734856de75414b516b5db134fda4`.
+- README current-state paragraph now agrees with the canonical index/registers: 30 subsystem trees and JREQ-001–JREQ-078 (78 owner requirements).
+- Structural checks re-run against the current branch content: tree index = 30 numbered rows; owner requirement register = 78 unique rows; coverage matrix = 78 unique rows; phase test inventory = 150 distinct IDs, 50 each for P1/P2/P3; roadmap = exactly three top-level phase headings.
+- README links to the three-phase plan, on-device research report and AI brain/storage tree were checked against the current recursive tree.
+- PR review status check: no GitHub check runs or commit statuses returned; Codex review did not complete because its usage limit was reached. Review status is INCOMPLETE, not PASS.
+- All 150 phase tests remain NOT RUN. Android source/build/Gradle/lint/unit/UI/instrumentation/emulator/ADB/physical-device/model/voice/SD/APK-signing/release tests remain NOT RUN. No application PASS is claimed.
