@@ -542,3 +542,15 @@
 - **Requirement integrity:** owner register and coverage matrix now contain 81 unique IDs; tree index contains 31 subsystem trees. Three phases and 150 canonical planned tests remain unchanged. The old 78-count statements are historical; a small set of current summary sentences was corrected.
 - **Result:** documentation/evidence only. No Gradle plugin, runtime, model, JNI bridge, voice assets, network permission, device execution or app feature was added.
 - **Rollback:** revert this isolated documentation branch/PR only; no main reset/force-push.
+
+
+## AUDIT-JREQ082-OPTIONAL-HEYGEN-CLOUD-VOICE-20261225
+
+- **Timestamp:** 2026-12-25T09:41:42Z (2026-12-25T15:11:42+05:30 Asia/Kolkata). Actor: ChatGPT GPT-6 using the connected GitHub integration.
+- **Repository:** `thevloger2024/JARVIS` only. Base main SHA: `53dc98a25e67b3c3715f598f25c765e83989a1fa`. Feature branch: `feat/optional-heygen-multilingual-voice-module-2026-12-25`.
+- **Created source/docs:** `voice-kit/python/jarvis_voice/providers/__init__.py`; `voice-kit/python/jarvis_voice/providers/heygen_cloud.py`; `voice-kit/python/tests/test_heygen_cloud.py`; `voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md`.
+- **Updated records:** owner requirements (JREQ-082), requirements summary, coverage matrix, feature/API/network/asset registers, README, docs index, Voice Kit README, Main Assistant and reusable voice docs, multilingual voice plan/tree, research source catalog/session log and append-only testing/changelog/session records.
+- **Design boundary:** HeyGen is a distinct optional cloud-TTS adapter for ASSET-013. It is not injected into the Android Main Assistant or the offline-only VoiceKit provider; both cloud TTS and external-text approval flags are required. The app manifest/INTERNET permission, local ASSET-007 default, hosted inference policy and AI Studio ON HOLD decision remain unchanged. Secrets/private voice ID/raw audio/generated personal audio are excluded from Git.
+- **Validation:** CPython 3.13.5 compileall PASS; eight mocked-HTTP unit tests PASS. No actual HeyGen HTTP request, provider billing/quota test, exact-clone language sweep, Android/Gradle build or phone playback was executed.
+- **State:** source and tests are proposed on this isolated branch; no merge to main. Network route/data transmission remain NOT APPROVED and disabled by default. Google AI Studio remains ON HOLD under SRC-053.
+- **Rollback:** close the feature PR and revert this branch's commits; no direct-main write, force-push, reset or other MARK repository operation.
