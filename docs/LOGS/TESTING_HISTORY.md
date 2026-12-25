@@ -183,3 +183,10 @@ Result: documentation baseline only; implementation unstarted.
 - Main branch: unchanged at base SHA during this branch work.
 - Android app build, Gradle, lint, JVM, unit, UI, instrumentation, emulator, ADB/physical device, 4 GB RAM, SD-card, model, ASR/TTS, speaker recognition, APK signature and release tests: NOT RUN. Documentation validation is not application validation.
 - No app code, runtime, model, APK, private audio or voice template is claimed built/installed.
+
+
+## DOC-VERIFY-2026-12-25-015 — Source-path documentation update
+
+- Confirmed the core Python Mind source path is consistently specified as `brain/jarvis_brain/` in the file tree and three-phase plan; Architecture links to both.
+- Confirmed `toolchains/python/` is explicitly reserved for A-07 coding-language pack/runtime fixtures.
+- This is a document-content check only. No Python module, Android source, runtime or APK was created or tested.
