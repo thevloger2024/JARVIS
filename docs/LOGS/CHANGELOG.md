@@ -342,6 +342,17 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Added official Chaquopy/AGP compatibility and ABI-selection preflight to the Python integration plan. This is research only; no plugin, interpreter, source bridge, ABI filter or app configuration was installed/changed.
 
 
+## 2026-12-25T09:41:42Z — Optional HeyGen multilingual voice adapter (JREQ-082)
+
+- Added an optional Python provider at `voice-kit/python/jarvis_voice/providers/heygen_cloud.py`, plus typed status/result/errors and fake-transport tests.
+- Added `voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md` with secure backend configuration, language-routing notes and integration boundaries.
+- Registered JREQ-082, ASSET-013 and the proposed HeyGen network route; updated Voice Kit docs, voice plan/tree, README, docs index, requirements, coverage and research source/session records.
+- The adapter is disabled by default and requires both `JARVIS_ALLOW_HEYGEN_CLOUD_TTS=1` and `JARVIS_ALLOW_EXTERNAL_TEXT=1`. API key/private voice ID remain outside Git and APKs. No automatic fallback/retry.
+- JARVIS Android Main Assistant remains local/offline-only; Android INTERNET permission, hosted inference, Firebase, AI Studio prompt/access and default voice were not changed. AI Studio remains ON HOLD under SRC-053.
+- Language support is not claimed universally: the AI must supply already translated text, and the exact clone/engine needs a language-by-language test.
+- Local validation: CPython 3.13.5 compileall PASS and 8/8 mocked-transport tests PASS. No live API call, Android build, device playback, or real multilingual clone-quality test was run. Route and external-text transmission remain NOT APPROVED / DISABLED.
+
+- CI evidence addendum: merged PR #28 workflow 51764561692 completed SUCCESS; Python Voice Kit compileall PASS and 26/26 fake/provider-contract tests PASS. No live service, multilingual clone sweep, Android build or device playback is implied.
 ## 2026-12-25 — Unified VoiceService (`ASSET-007`), centralized voice config, and tracked debug APK release copy
 
 - Restored missing Phase 2 members (`VoiceIntakeSlot`, `asset007State`, `enrollmentState`, `enrollmentManager`, `requestSpeechSynthesis`, `playAsset007Sample`, `importAsset007`, `deleteAsset007`) in `app/src/main/java/com/example/platform/VoiceService.kt` alongside `MainAssistantVoiceBackend` and `ReusableVoiceKit` (`VoiceBackend`), fixing all `:app:compileDebugKotlin` build errors.

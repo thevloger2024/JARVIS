@@ -196,3 +196,14 @@ Issue #5203 in the LiteRT-LM repository is a public takedown allegation by an is
 | SRC-089 | Git documentation — git-pull and git-push | https://git-scm.com/docs/git-pull ; https://git-scm.com/docs/git-push | Official Git documentation reviewed 2026-12-25. Pull integrates fetched changes; push updates remote refs and transfers objects. | Separate fetch from pull integration; require diff and write approval |
 
 Research access is not an implementation test. No Termux package, JGit dependency, Git executable, GitHub token, model or runtime was installed/downloaded by this research.
+
+
+## HeyGen multilingual cloud-TTS adapter research — 2026-12-25
+
+| ID | Source | URL | Access / evidence | Use |
+|---|---|---|---|---|
+| SRC-090 | HeyGen API — Generate Speech | https://developers.heygen.com/reference/generate-speech | Official developer API reference opened 2026-12-25; documents speech endpoint, voice ID, text, language and API-key authentication. | Build optional TTS adapter and request schema |
+| SRC-091 | HeyGen Help Center — Voice: Languages We Support | https://help.heygen.com/en/articles/voice-languages-we-support | Official Help Center opened 2026-12-25; updated 2026-12-15; describes languages/accents for stock voices and Instant Voice Clones, while warning that not every voice engine supports every language. | Avoid universal language claims; require exact-clone tests |
+| SRC-092 | HeyGen API — List Audio Voice Languages | https://developers.heygen.com/reference/list-audio-voice-languages | Official developer reference opened 2026-12-25; returns available language/locale filters for voice discovery; it does not prove every private clone supports every language. | Language-selection metadata context only |
+
+Research does not approve the route, confirm service retention/plan terms, or establish quality for the owner's exact private clone.

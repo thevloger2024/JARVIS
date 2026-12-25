@@ -454,6 +454,23 @@ Result: documentation baseline only; implementation unstarted.
 - **Conclusion:** G3 implementation and build remain NOT STARTED / NOT VERIFIED; the external chat's environment limitation is not a product/source-code failure. All Phase 1 acceptance tests remain NOT RUN unless separately evidenced above.
 
 
+## HEYGEN-CLOUD-ADAPTER-001 — 2026-12-25
+
+- **Environment:** CPython 3.13.5 (local package test environment).
+- **Checks:** `python -m compileall -q jarvis_voice tests` — PASS; `python -m unittest discover -s tests -v` — **8/8 PASS** for `test_heygen_cloud.py`.
+- **Covered:** disabled-by-default/no-network behavior; independent external-text consent; exact configured voice ID and requested language propagation; language mismatch rejection when provider reports a different Content-Language; HTTPS audio URL validation; invalid text/language rejection before network; HTTP 429 surfaced without automatic retry; environment config missing a consent flag remains disabled.
+- **Test transport:** fake HTTP responses only. No credentials or live provider call used.
+- **NOT RUN:** real HeyGen API synthesis, billing/quota/rate-limit behavior against service, full language support on the owner's exact private clone, generated audio quality/listening review, signed URL expiry/download, Android Kotlin integration, Gradle build/lint, INTERNET permission review, physical-device playback, battery/network/privacy retention tests.
+- **Result scope:** adapter's local unit contract only. Does not prove JARVIS Android integration or universal language support; cloud route remains unapproved and disabled by default.
+
+
+## HEYGEN-CLOUD-ADAPTER-CI-001 — PR #28 (2026-12-25)
+
+- GitHub Actions workflow [51764561692](https://github.com/thevloger2024/JARVIS/actions/runs/51764561692), job `160027352069`, completed SUCCESS for merged PR #28 head `0169eb4d1c0cc09c2e7528000747d467b106e2c3` at 2026-12-25T09:40:31Z.
+- Job steps: checkout, Python setup, Voice Kit compileall and provider contract tests all completed SUCCESS.
+- Compile command: `python -m compileall -q voice-kit/python/jarvis_voice voice-kit/python/tests` — PASS.
+- Full suite: `python -m unittest discover -s voice-kit/python/tests -v` — **26/26 PASS**, including all eight HeyGen adapter fake-transport tests, five existing IndicF5 guard tests, four Piper adapter tests and nine VoiceKit contract tests.
+- This validates Python contracts and mocked transport only. No live HeyGen API call, generated audio, exact-clone multilingual quality, Android/Gradle build, or device playback was included.
 ## P2-APK-VOICE-2026-12-25 — PASS (Debug build & JVM/Robolectric suite; device hardware NOT RUN)
 
 - **Environment:** Linux container, JDK 17, Gradle 9.3.1, AGP 9.1.1, Kotlin 2.2.10, Robolectric SDK 36 (no Android emulator/ADB/POCO M6 5G).

@@ -24,7 +24,7 @@ Owner baseline: JARVIS Master Blueprint v1.0 (2026-12-23) plus owner-approved co
 | JREQ-066 | Broad Android API 21–37 compatibility and future-version handling, with POCO M6 5G as the first physical target and capability-gated local AI/OEM behavior | API emulator matrix, POCO audit and physical tests, multi-OEM regression, runtime capability checks and network-blocked local AI tests |
 
 ## Cross-reference
-The detailed owner-requirement register (81 unique IDs, JREQ-001–JREQ-081) remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Every implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
+The detailed owner-requirement register (82 unique IDs, JREQ-001–JREQ-082) remains canonical at REGISTRIES/OWNER_REQUIREMENTS_REGISTER.md. This file groups rather than replaces it. Every implemented feature must link requirement → source/research → decision → UI/action → service/agent/model/dependency → code files → tests → change → commit/PR/release.
 
 ## Current truth
 All requirements remain PLANNED unless the registries and test evidence explicitly show otherwise. A document, diagram, mockup or button label does not count as implementation.
@@ -58,4 +58,8 @@ Provide a language-neutral provider API plus Python and Kotlin SDKs so compatibl
 
 | JREQ-081 | Termux-inspired, JARVIS-owned Developer Environment in Code Studio with a persistent scoped workspace, typed command console and safe JARVIS-only Git workflows. | Allowlist/sandbox and path tests; Git engine/transport provenance; auth and Git-only network review; safe fetch/pull/conflict and approved feature-branch push tests; POCO/API/OEM evidence |
 
-The canonical owner register now contains 81 unique requirements (JREQ-001 through JREQ-081). This additional requirement is a design request only; terminal and Git remote sync remain PLANNED.
+The canonical owner register now contains 82 unique requirements (JREQ-001 through JREQ-082). This additional requirement is a design request only; terminal and Git remote sync remain PLANNED.
+
+| JREQ-082 | Optional HeyGen cloud-TTS adapter for the selected JARVIS voice, multilingual request routing, two explicit opt-in gates, no alternate voice fallback and separation from the offline Android Main Assistant | Mocked API contract tests; exact-clone language tests; network/data approval; secure server credential and Android integration review |
+
+The optional adapter is code-ready for review but remains disabled by default. It does not grant approval to transmit app response text or change the Android app's offline-only baseline.

@@ -53,3 +53,8 @@ The default Main Assistant output voice is fixed to owner-selected **ASSET-007**
 ## Reusable provider boundary — JREQ-080
 
 AI response text is passed to `voice-kit/` through the shared provider contract. Python and Kotlin SDKs enforce exact identity, readiness, offline-only operation and reviewed speaker rights. The AI caller owns playback; the provider owns synthesis/cancellation. No model is bundled and no system/cloud/alternate fallback is permitted. See [Reusable AI Voice Module](../VOICE/UNIVERSAL_VOICE_MODULE.md).
+
+
+## Optional external TTS provider boundary — JREQ-082
+
+An optional HeyGen cloud TTS adapter exists outside the Main Assistant's offline-only path. It is disabled by default, requires separate cloud and external-text consent flags, keeps the API credential server-side, passes an explicit requested language tag and selected private voice ID, and never falls back to another voice. This adapter is not wired into Android, does not add INTERNET permission, and does not alter the local ASSET-007 provider requirements. See [Optional HeyGen module](../../voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md).

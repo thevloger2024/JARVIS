@@ -544,6 +544,23 @@
 - **Rollback:** revert this isolated documentation branch/PR only; no main reset/force-push.
 
 
+## AUDIT-JREQ082-OPTIONAL-HEYGEN-CLOUD-VOICE-20261225
+
+- **Timestamp:** 2026-12-25T09:41:42Z (2026-12-25T15:11:42+05:30 Asia/Kolkata). Actor: ChatGPT GPT-6 using the connected GitHub integration.
+- **Repository:** `thevloger2024/JARVIS` only. Base main SHA: `53dc98a25e67b3c3715f598f25c765e83989a1fa`. Feature branch: `feat/optional-heygen-multilingual-voice-module-2026-12-25`.
+- **Created source/docs:** `voice-kit/python/jarvis_voice/providers/__init__.py`; `voice-kit/python/jarvis_voice/providers/heygen_cloud.py`; `voice-kit/python/tests/test_heygen_cloud.py`; `voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md`.
+- **Updated records:** owner requirements (JREQ-082), requirements summary, coverage matrix, feature/API/network/asset registers, README, docs index, Voice Kit README, Main Assistant and reusable voice docs, multilingual voice plan/tree, research source catalog/session log and append-only testing/changelog/session records.
+- **Design boundary:** HeyGen is a distinct optional cloud-TTS adapter for ASSET-013. It is not injected into the Android Main Assistant or the offline-only VoiceKit provider; both cloud TTS and external-text approval flags are required. The app manifest/INTERNET permission, local ASSET-007 default, hosted inference policy and AI Studio ON HOLD decision remain unchanged. Secrets/private voice ID/raw audio/generated personal audio are excluded from Git.
+- **Validation:** CPython 3.13.5 compileall PASS; eight mocked-HTTP unit tests PASS. No actual HeyGen HTTP request, provider billing/quota test, exact-clone language sweep, Android/Gradle build or phone playback was executed.
+- **State:** source and tests are proposed on this isolated branch; no merge to main. Network route/data transmission remain NOT APPROVED and disabled by default. Google AI Studio remains ON HOLD under SRC-053.
+- **Rollback:** close the feature PR and revert this branch's commits; no direct-main write, force-push, reset or other MARK repository operation.
+
+
+### CI evidence addendum — PR #28 / HeyGen adapter
+
+- GitHub Actions run `51764561692`, job `160027352069`, on merged source head `0169eb4d1c0cc09c2e7528000747d467b106e2c3`: SUCCESS.
+- The workflow compiled the complete Python Voice Kit and passed all 26 unit tests (8 HeyGen mocked-transport tests plus 18 existing Voice Kit/backend tests).
+- No live API request, provider billing test, clone-language quality review, Android build or physical-device playback was executed. The optional cloud route remains unapproved/disabled; this CI result does not authorize external data transmission.
 ### Change Audit — CHG-ANDROID-VOICE-UNIFY-APK-20261225
 - **Date:** 2026-12-25 (workspace container). Repository: `thevloger2024/JARVIS` only (no `.git` directory present in container workspace; changes remain in local workspace tree ready for GitHub sync).
 - **Changed Files:** `app/src/main/java/com/example/voice/CentralVoiceConfig.kt`, `app/src/main/java/com/example/platform/VoiceService.kt`, `app/src/main/java/com/example/voice/Asset007VoiceManager.kt`, `app/src/main/java/com/example/ui/JarvisViewModel.kt`, `app/src/main/java/com/example/ui/screens/AssistantScreen.kt`, `app/src/test/java/com/example/CentralVoicePipelineTest.kt`, `releases/android/JARVIS-0.1.0-alpha-debug.apk`, `releases/android/JARVIS-0.1.0-alpha-debug.apk.sha256`, `releases/android/apk_metadata.json`, and append-only logs (`CHANGELOG.md`, `TESTING_HISTORY.md`, `CHANGE_AUDIT.md`).

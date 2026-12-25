@@ -37,3 +37,8 @@ Tests: Hindi, English, Roman Hinglish, Devanagari Hinglish, code-switch, Indian 
 - The 36.62-second source recording is not itself a TTS model; no voice clone or synthesis backend is claimed.
 - Speaker identity and permission for voice cloning/training must be confirmed before creating a speaker likeness.
 - See [Main Assistant Voice Module](MAIN_ASSISTANT_VOICE_MODULE.md).
+
+
+## Optional external multilingual TTS provider — JREQ-082
+
+The private HeyGen clone **JARVIS Original Female Voice** has an optional adapter documented in [HEYGEN_OPTIONAL_CLOUD_MODULE.md](../../voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md). This is not part of the local Android voice baseline: it requires two explicit opt-in gates before sending response text to the hosted provider, is not enabled by default, and has no alternate-voice fallback. The AI must first produce text in the desired language; TTS does not translate. Vendor language lists do not prove support by this exact clone/engine. Each language requires actual clone-specific synthesis/listening tests. Google AI Studio remains ON HOLD; use the tool-neutral integration documentation only.

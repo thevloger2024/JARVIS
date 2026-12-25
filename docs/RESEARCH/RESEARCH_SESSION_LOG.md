@@ -147,3 +147,14 @@ Across the two recorded research groups (RS-20261224-001–003 and RS-20261224-0
 - **Findings:** a durable private workspace and real Git adapter improve local status/diff/branch and controlled remote workflows; terminal text alone does not confer auth or write access. Termux's userland is not an unrestricted/root Linux VM. JGit is a plausible first pure-Java candidate with fidelity/performance gaps; native Git is a fallback candidate. SAF is suited to user-mediated import/export, not guaranteed live Git execution. Android isolatedProcess is a candidate boundary, not proof of sandbox safety. Pull is a fetch plus integration and can modify files/conflict; preview and approval are mandatory.
 - **Disposition:** recommend a JARVIS-owned typed-command developer environment in Code Studio; do not embed full Termux distribution/package manager/root. Git remote scope remains only JARVIS. Add JREQ-081 and a 36-case NOT RUN test plan.
 - **Open gates:** pinned JGit/native Git version and license/SBOM; API/ABI/AGP compatibility; repository-size benchmarks; GitHub App grant and token lifecycle; INTERNET manifest review; isolated-worker adversarial tests; POCO/API/OEM tests.
+
+
+## RS-20261225-006 — Optional HeyGen multilingual voice adapter
+
+- **Date:** 2026-12-25 (Asia/Kolkata); exact action timestamp not captured in this log.
+- **Repository:** `thevloger2024/JARVIS` only; branch `feat/optional-heygen-multilingual-voice-module-2026-12-25`, based on main `53dc98a25e67b3c3715f598f25c765e83989a1fa`.
+- **Queries / sources:** reviewed the official HeyGen Generate Speech API reference (SRC-090), language support Help Center page updated 2026-12-15 (SRC-091), and List Audio Voice Languages endpoint (SRC-092). URLs and evidence notes are in SOURCE_CATALOG.md.
+- **Findings:** the TTS API accepts a selected voice ID, text and language; the response provides generated audio metadata. The published language list applies to stock voices and Instant Voice Clones on paid plans, but HeyGen notes that not every voice engine supports every listed language. A public voice-language list does not prove exact private clone compatibility.
+- **Disposition:** add a separate optional Python cloud adapter with exact selected voice binding, requested language, two explicit opt-in gates, server-side secrets and no automatic retry/fallback. Keep the Main Assistant and existing VoiceKit offline-only. The caller must prepare translated text; this adapter performs TTS, not translation.
+- **Tests / access:** fake-transport unit tests only; no live HeyGen API request, no generated audio during this research step, no clone language sweep, no Android/Gradle/device tests. Route activation, text-sharing approval, plan/retention terms and Android network integration remain NOT APPROVED / NOT RUN.
+- **Google AI Studio:** remains ON HOLD under SRC-053; no access prompt or workaround prepared.

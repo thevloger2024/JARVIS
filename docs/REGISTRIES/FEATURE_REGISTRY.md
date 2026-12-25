@@ -108,6 +108,14 @@ The SDK/contract is implemented as an integration layer only. It does not includ
 
 No working terminal, remote Git sync, GitHub authentication or Android network permission is added by this design document.
 
+
+## Optional HeyGen voice provider — JREQ-082
+
+| Feature | Current state | Verification / activation gate |
+|---|---|---|
+| HeyGen cloud TTS for JARVIS Original Female Voice | Python adapter and mocked transport tests added; disabled by default; separate from the local/offline Main Assistant | Two explicit opt-ins; approved external-text data route; API key in a trusted backend secret manager; clone-specific language quality tests; Android network/security/playback review before app wiring |
+
+This optional provider is not the default JARVIS voice, does not replace ASSET-007's local-only contract, and does not authorize adding Android INTERNET permission or a hosted inference route.
 ## Phase 1 Gate G4 — Local AI Engine bridge contract scaffold — 2026-12-25
 
 | Component | Status | Evidence / boundary |
