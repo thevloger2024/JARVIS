@@ -145,3 +145,6 @@ class Executor:
                         raise BrainError(Code.TASK_FAILED, type(exc).__name__) from None
             cp.completed.append(task_id)
         return cp
+
+# JarvisMind components (additive re-exports).
+from .planner import CancellationToken, IntentRouter, TaskCheckpoint, TaskNode, TaskPlanner  # noqa: E402,F401

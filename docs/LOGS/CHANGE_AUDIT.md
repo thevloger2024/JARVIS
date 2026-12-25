@@ -428,3 +428,12 @@
 - Security/truth boundary: no model/runtime/dependency installed, no hosted inference, no credential or private user data added. JSON memory remains unencrypted. Worker timeouts cannot forcibly terminate non-cooperative Python code.
 - Verification: GitHub contents writes succeeded. Python test/build/lint execution NOT RUN in this connector environment. No CI result is claimed.
 - No main merge, force-push, reset, release or changes to any other MARK repository.
+
+
+## AUDIT-2026-12-25-MIND-MEMORY
+- Actor: Claude, requested by the owner. Repository: thevloger2024/JARVIS only.
+- Base: main `39ccaec`. Branch: `fix/mind-exports-and-memory`.
+- Changes: additive public re-exports; memory save/recall intents; one test import now names `memory.store`; new `tests/unit/test_mind_memory.py`.
+- Boundaries: no model, runtime or dependency added; no workflow file changed. Remembered text is stored unencrypted and is not screened for secrets.
+- Open: `Brain` and `JarvisMind` remain two parallel designs. No merge to main.
+- Follow-up: memory forget intent, readable tool replies, help list updated (`broker.py`).

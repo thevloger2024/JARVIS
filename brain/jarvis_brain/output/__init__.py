@@ -27,3 +27,6 @@ def validate(response: Response, max_chars: int) -> Response:
             or (response.status is Status.OK and (response.code or not response.text))):
         raise BrainError(Code.INVALID_OUTPUT)
     return response
+
+# JarvisMind components (additive re-exports).
+from .formatter import OutputFormatter  # noqa: E402,F401
