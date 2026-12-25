@@ -168,3 +168,9 @@ These are tool-neutral instructions, not Google AI Studio prompts. Google AI Stu
 
 ## Phase 1 runtime research review — 2026-12-25
 - [Real offline inference runtime — maintainer review](PHASE_1/REAL_INFERENCE_RUNTIME_RESEARCH_REVIEW.md) — live Gradle/Python baseline cross-check, runtime/Python candidates, canonical JREQ/P1 test mapping and PoC readiness. No dependency or model installed.
+
+
+## Phase 1 native runtime PoC — 2026-12-25
+- [llama.cpp Android API-24 native PoC — pin, G1/G2 gates and evidence](PHASE_1/LLAMA_CPP_API24_POC.md)
+- [Pinned llama.cpp source and Android native build inputs](../native/llama_cpp_poc/PINNED_DEPENDENCIES.md)
+- [Isolated native PoC build instructions](../native/llama_cpp_poc/README.md)

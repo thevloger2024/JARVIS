@@ -371,3 +371,22 @@
 - Branch: `docs/phase1-inference-runtime-review-2026-12-25`, based on verified main SHA `21165182b4cdbabb326aa4efaf6743f851f8bbf4`; commit/PR metadata recorded in GIT_SYNC_HISTORY after creation.
 - Rollback: revert the documentation-only PR/branch; no runtime code rollback needed.
 - Phase 1 exit gate: INCOMPLETE.
+
+
+### Change Audit Entry — CHG-P1-LLAMA-API24-POC-20261225
+- Date: 2026-12-25 (Asia/Kolkata).
+- Repository: thevloger2024/JARVIS only. Branch: poc/llama-cpp-android-api24-2026-12-25; base main SHA 2d0b8b2b442070e31c3b59dfdbce2f6ff8b4e1e9.
+- Requirements: JREQ-004, JREQ-005, JREQ-018, JREQ-023, JREQ-024, JREQ-025, JREQ-038, JREQ-049, JREQ-050, JREQ-068–JREQ-070, JREQ-077 and JREQ-078.
+- Added: native/llama_cpp_poc/CMakeLists.txt; native/llama_cpp_poc/src/llama_poc_jni.cpp; native/llama_cpp_poc/PINNED_DEPENDENCIES.md; native/llama_cpp_poc/README.md; .github/workflows/jarvis-llama-cpp-api24-poc.yml; docs/PHASE_1/LLAMA_CPP_API24_POC.md.
+- Updated: docs/INDEX.md; Phase 1 work package; source catalog/research register/session/backlog; tool registry, dependency registry, SBOM and AI model registry; CHANGELOG, CHANGE_AUDIT, TESTING_HISTORY, SESSION_AND_WORK_LOG and GIT_SYNC_HISTORY.
+- No changes to app/, brain/, production Gradle scripts, AndroidManifest.xml, minSdk, permissions, Python dependencies, voice assets, models or other MARK repositories.
+- Source pin is a GitHub pre-release, not stable; root MIT license inspected; transitive license/SBOM review remains incomplete. No production approval granted.
+- Verification: source/API/CMake declaration inspection completed; CI workflow not yet run; no CMake/NDK build, emulator/device test, model load, inference or benchmark executed. No tests marked PASS by this entry.
+- Rollback: revert this feature branch/PR; production app remains unchanged.
+
+
+### Change Audit Addendum — CI setup correction for CHG-P1-LLAMA-API24-POC-20261225
+- Observed PR #14 run 51748541845 failed during android-actions/setup-android bootstrap because its default tools package is no longer available.
+- Confirmed from job steps/logs that NDK/CMake installation, CMake configure, JNI linking and ELF verification were skipped; no native compilation was attempted.
+- Updated the workflow with packages: '' so explicit NDK/CMake installation is handled by the next step. Follow-up run is pending.
+- This correction does not alter the app, permissions, minSdk, ABI set or runtime/model approval. API24 build status remains NOT VERIFIED.

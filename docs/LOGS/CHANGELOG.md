@@ -222,3 +222,19 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Recorded exact live Gradle baseline (AGP 9.1.1, Kotlin 2.2.10, Gradle 9.3.1, minSdk 24) and corrected the API-28 llama.cpp sample versus JARVIS API-24 compatibility gate.
 - Added the conditional llama.cpp/Chaquopy/LiteRT runtime review, Qwen3-0.6B GGUF candidate-only record, SRC-066–SRC-073, findings F-024–F-027, RQ-018–RQ-020 and canonical JREQ/P1 test mapping.
 - No code, dependency, manifest, model, runtime, app minSdk or INTERNET permission changed. No model downloaded/installed and no test/build/benchmark executed.
+
+
+## 2026-12-25 — Phase 1 G1/G2 native PoC setup
+
+- Added isolated native/llama_cpp_poc CMake project and JNI compile/link probe pinned to llama.cpp b13709 pre-release commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009.
+- Pinned Android NDK r30 (30.0.16248370), SDK CMake 3.22.1, target API24 and ABI arm64-v8a; added PR CI build and ELF verification workflow.
+- Added Phase 1 PoC note and updated index, research source/register/backlog, tool/dependency/SBOM/model registers and append-only logs.
+- No app Gradle/manifest/Kotlin changes, no minSdk or ABI change, no Python bridge, no model weights and no runtime dependency selection.
+- Verification status: build workflow added; configure/build/test has not yet run. Phase 1 remains INCOMPLETE.
+
+
+## 2026-12-25 — Native PoC CI setup correction
+
+- First PR CI run failed before native configuration because the Android setup action's default tools SDK package is no longer available.
+- Updated setup action configuration to skip additional default packages; the next step installs only the pinned NDK/CMake versions.
+- Native API24 compatibility remains untested until the follow-up configure/build completes.

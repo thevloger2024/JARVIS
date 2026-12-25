@@ -244,3 +244,14 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Conclusion: `llama.cpp` CPU/arm64 remains a conditional candidate; Chaquopy 17.2 is a compatible documented candidate for current AGP 9.1.1/minSdk 24; LiteRT-LM needs exact AAR/Kotlin metadata verification; Qwen3-0.6B GGUF is unapproved candidate-only.
 - Preserved minSdk 24, no-INTERNET manifest, existing Brain source, exactly three phases and all 150 planned tests. Google AI Studio remains ON HOLD under SRC-053.
 - No code/dependency/model/runtime/manifest/Gradle file changed. No tests, Gradle/native builds, emulator/device benchmarks or inference runs executed. This is a docs-only review; Phase 1 remains incomplete.
+
+
+## SESSION-2026-12-25-011 — Phase 1 llama.cpp API-24 PoC setup
+
+- Repository: thevloger2024/JARVIS only; base main SHA 2d0b8b2b442070e31c3b59dfdbce2f6ff8b4e1e9.
+- Created isolated branch poc/llama-cpp-android-api24-2026-12-25.
+- Pinned b13709 pre-release llama.cpp commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009, NDK 30.0.16248370, CMake 3.22.1, Ninja, API24 and arm64-v8a.
+- Added CMake FetchContent project, compile/link-only JNI probe, reproducible README/pin record, PR workflow and G1/G2 documentation.
+- Synced docs/index, Phase 1 work package, research source/register/backlog/session logs, tool/dependency/SBOM/model registries and audit/testing/changelog entries.
+- No production app integration, Gradle or manifest change, minSdk/ABI change, Python bridge, model weights, inference or other-MARK change.
+- CI native build and full G1/G2 acceptance remain pending. No tests or physical-device measurements were run. Phase 1 remains INCOMPLETE.

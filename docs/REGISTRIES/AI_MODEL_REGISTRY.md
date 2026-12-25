@@ -45,3 +45,9 @@ Voice asset distinction (2026-12-25): ASSET-007 is an encrypted owner-supplied a
 | MODEL-CAND-006 | Qwen3-0.6B via ggml-org GGUF conversion | Small offline text-generation PoC only | Exact immutable revision/file SHA not pinned; GGUF card identifies Qwen/Qwen3-0.6B as source | Q4_0: 429 MB; Q8_0: 805 MB (model-card listing; not device RAM usage) | Apache-2.0 shown on the GGUF card; re-check exact artifact/notice chain at pin time | CANDIDATE_ONLY; NOT APPROVED / NOT DOWNLOADED / NOT INSTALLED; physical RAM and quality testing pending |
 
 This entry is a research candidate, not a selection or authorization to download/install. Do not treat Q4_K_M from unrelated conversion repos as the exact ggml-org artifact; this card lists Q4_0 and Q8_0. Installed/verified LLM count remains **0**.
+
+
+Runtime research addendum (2026-12-25): RUNTIME-CAND-002 now has an isolated build-only source pin at llama.cpp commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009 (b13709 pre-release). The pin is not a production selection or installed runtime. Model inventory remains zero approved/installed; no model weights were fetched by the PoC.
+
+
+Runtime research addendum (2026-12-25): RUNTIME-CAND-002 now has an isolated build-only source pin at llama.cpp commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009 (b13709 pre-release). The pin is not a production selection or installed runtime. Model inventory remains zero approved/installed; no model weights were fetched by the PoC.

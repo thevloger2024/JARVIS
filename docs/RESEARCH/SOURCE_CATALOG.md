@@ -166,3 +166,15 @@ Evidence rule: “Opened” means the source page was retrieved, not that a mode
 Correction/addendum to SRC-059: the official MediaTek Dimensity 6100+ product page was opened on 2026-12-25 during this review. The source documents the SoC family, but it does not identify the owner’s physical phone SKU or prove that the owner’s handset uses this SoC. The historical search-only status is superseded by this opened-source review; physical device identity remains UNKNOWN.
 
 Issue #5203 in the LiteRT-LM repository is a public takedown allegation by an issue submitter, not an adjudicated licensing finding. It is not treated as proof that the upstream license is invalid. Normal exact-artifact license/notice review remains required.
+
+
+## Phase 1 llama.cpp API-24 PoC sources — 2026-12-25
+
+| ID | Source | URL | Access / evidence | Use |
+|---|---|---|---|---|
+| SRC-074 | ggml-org — llama.cpp b13709 pre-release | https://github.com/ggml-org/llama.cpp/releases/tag/b13709 | Opened 2026-12-25; marked Pre-release; commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009 is GitHub signature-verified. Not a stable production release. | Reproducible candidate revision only |
+| SRC-075 | ggml-org — llama.cpp pinned source tree, Android guide, CMake files and LICENSE | https://github.com/ggml-org/llama.cpp/tree/4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009 | Exact commit inspected through GitHub repository reads; root LICENSE is MIT; Android guide sample uses API28 / arm64-v8a and CPU-safe build switches. Transitive SBOM/license scan not complete. | G1 source/license pin; G2 build recipe |
+| SRC-076 | Android Developers — NDK Downloads | https://developer.android.com/ndk/downloads | Opened 2026-12-25; r30 LTS package version 30.0.16248370. | Exact NDK pin |
+| SRC-077 | Android Developers — Add C and C++ code to your project | https://developer.android.com/studio/projects/add-native-code.html | Opened 2026-12-25; describes CMake-built shared libraries and JNI calls from Kotlin/Java. | JNI probe architecture reference |
+| SRC-078 | Android Developers — Install and configure NDK/CMake | https://developer.android.com/studio/projects/install-ndk | Opened 2026-12-25; documents exact NDK/CMake SDK installation and configuration. | Reproducible native toolchain setup |
+| SRC-079 | AndroidX — native build workflow example | https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-asynclayoutinflater-release/.github/actions/build-single-project/action.yml | Opened 2026-12-25; AndroidX build action installs SDK CMake 3.22.1 as an explicit package. | CMake 3.22.1 reproducibility reference |
