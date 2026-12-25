@@ -31,7 +31,7 @@
 | 20 | Database/storage lifecycle | [DATABASE_STORAGE_LIFECYCLE_TREE.md](DATABASE_STORAGE_LIFECYCLE_TREE.md) | Entities, integrity, backup, export and deletion |
 | 21 | Observability/error/audit | [OBSERVABILITY_ERROR_AUDIT_TREE.md](OBSERVABILITY_ERROR_AUDIT_TREE.md) | Logs, metrics, error intelligence and audit |
 | 22 | Build/CI/release/delivery | [BUILD_RELEASE_DELIVERY_TREE.md](BUILD_RELEASE_DELIVERY_TREE.md) | Build gates, SBOM, review, signing, release and rollback |
-| 23 | Compatibility/accessibility | [COMPATIBILITY_ACCESSIBILITY_TREE.md](COMPATIBILITY_ACCESSIBILITY_TREE.md) | Android/OEM/ABI, power, TalkBack and localization |
+| 23 | Compatibility/accessibility | [COMPATIBILITY_ACCESSIBILITY_TREE.md](COMPATIBILITY_ACCESSIBILITY_TREE.md) | Android API 21–37, POCO/OEM/ABI, AI capability, power and accessibility |
 | 24 | Governance/repository isolation | [PROJECT_GOVERNANCE_ISOLATION_TREE.md](PROJECT_GOVERNANCE_ISOLATION_TREE.md) | JARVIS-only scope, approvals, branches and audit |
 | 25 | A-07 Coding Agent | [CODING_AGENT_TREE.md](CODING_AGENT_TREE.md) | Project discovery, code authoring, sandbox and review |
 | 26 | Language Pack Manager | [CODING_LANGUAGE_PACK_TREE.md](CODING_LANGUAGE_PACK_TREE.md) | Extensible language/version packs and toolchain lifecycle |
@@ -44,7 +44,7 @@
 
 ## Coverage and status
 
-The coverage matrix maps all **65 unique requirements (JREQ-001–JREQ-065)** to a canonical tree or evidence document. This is a living crosswalk, not a claim that every future feature is already discovered or implemented.
+The coverage matrix maps all **66 unique requirements (JREQ-001–JREQ-066)** to a canonical tree or evidence document. This is a living crosswalk, not a claim that every future feature is already discovered or implemented.
 
 Current dedicated subsystem tree count: **28**.
 

@@ -18,3 +18,7 @@
 - DEC-011 (2026-12-24T23:40:09+05:30): The initial JARVIS Android app must not enable Firebase AI Logic, hosted Gemini inference, Firebase Auth, Firestore, Cloud Run, cloud memory, analytics or silent telemetry. Offline/no-hosted-inference and no-silent-fallback rules remain unchanged. APPROVED.
 - REQCAP-002 (2026-12-24T23:40:09+05:30): Capture the owner's request for a complete Google AI Studio-assisted native Android application plan and staged repository delivery as JREQ-065. PLANNED; no Android application code was generated in this task.
 - REQCAP-003 (2026-12-24T23:40:09+05:30): Consolidate duplicate A-07 JREQ-051 wording while retaining JREQ-052–064, then add JREQ-065 for Android app delivery. This is an ID integrity correction; historical log entries remain append-only.
+
+
+- DEC-012 (2026-12-25): Prioritize POCO M6 5G (India) as the first JARVIS physical validation device; retain broad Android API21–37 and multi-OEM compatibility planning. Propose API24 as the first-release minSdk baseline, with API21–23 legacy evaluation only. Gate Gemini Nano/ML Kit GenAI by official supported-device/AICore checks; do not assume POCO M6 5G is supported and do not use hosted inference fallback. APPROVED AS COMPATIBILITY PLAN; implementation/testing pending.
+- REQCAP-004 (2026-12-25): Capture owner request for broad Android-version compatibility, prioritizing POCO M6 5G and retaining other devices, as JREQ-066. PLANNED.

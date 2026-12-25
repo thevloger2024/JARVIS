@@ -23,6 +23,7 @@ All documents are planning, research, governance or operational records unless t
 - [Google AI Studio master build prompt — P1 only](ANDROID/GOOGLE_AI_STUDIO_MASTER_BUILD_PROMPT.md)
 - [Android implementation acceptance matrix](ANDROID/ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md)
 - [Android implementation / AI Studio delivery tree](TREES/ANDROID_IMPLEMENTATION_TREE.md)
+- [Android API 21–37 and POCO M6 5G compatibility matrix](ANDROID/ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md)
 - [Device compatibility](ANDROID/DEVICE_COMPATIBILITY.md)
 - [Device audit template](ANDROID/DEVICE_AUDIT_TEMPLATE.md)
 - [Permission matrix](ANDROID/PERMISSION_MATRIX.md)
@@ -38,7 +39,7 @@ All documents are planning, research, governance or operational records unless t
 
 ## Trees and coverage
 - [Tree index — 28 subsystem trees](TREES/00_TREE_INDEX.md)
-- [Requirement coverage matrix — JREQ-001 through JREQ-065](TREES/SYSTEM_COVERAGE_MATRIX.md)
+- [Requirement coverage matrix — JREQ-001 through JREQ-066](TREES/SYSTEM_COVERAGE_MATRIX.md)
 - [Combined system/UI specification](TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
 - [Page tree](TREES/PAGE_TREE.md)
 - [Bottom navigation tree](TREES/BOTTOM_NAVIGATION_TREE.md)

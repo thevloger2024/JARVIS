@@ -65,3 +65,12 @@ MARK 37 — JARVIS ANDROID APP
 - No package ID, SDK/AGP/Gradle version or runtime is locked until toolchain/device research and owner review.
 - A source tree, prompt, screenshot or emulator build is not evidence of a feature being verified on a physical device.
 - Keep the detailed screen/action contracts in PAGE_TREE.md and BUTTON_ACTION_TREE.md; keep Android platform/permission constraints in ANDROID/ and PERMISSION_CAPABILITY_TREE.md.
+
+
+## Android version/device compatibility subsystem (JREQ-066)
+
+- API 21–37 matrix, future API preview/stable checks and version-specific behavior guards.
+- POCO M6 5G India as first physical-device audit/validation target.
+- Runtime capability checks for OS/API, ABI, RAM, storage, CPU/GPU/NPU, AICore/model support, permissions and OEM background behavior.
+- Multi-OEM testing: AOSP/Pixel, Samsung, Xiaomi/POCO, vivo, OPPO/realme, Motorola, tablets and foldables.
+- Link: [Android Version and POCO M6 5G Compatibility Matrix](../ANDROID/ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md).

@@ -1,6 +1,6 @@
 # JARVIS System Coverage / Requirement-to-Tree Crosswalk
 Status: DOCUMENTATION BASELINE — all product features remain PLANNED unless implementation and test evidence are linked.
-Scope: all 65 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md, mapped to canonical tree/design documents.
+Scope: all 66 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md, mapped to canonical tree/design documents.
 
 ## Requirement crosswalk
 
@@ -81,3 +81,5 @@ The trees also explicitly cover device/capability adapters, contact/call/message
 - Open research, API limits, hardware limits, unresolved design choices and owner approvals remain explicit backlog items.
 - No code, dependency, model, asset, workflow or history is imported from another MARK repository.
 - Cross-check the matrix whenever a requirement, tree, feature, tool, permission, model or test is added/removed.
+
+| JREQ-066 | Broad Android API 21–37 compatibility, with POCO M6 5G as first physical target; feature-level local-AI/OEM capability and fallback | ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md; DEVICE_COMPATIBILITY.md; DEVICE_AUDIT_TEMPLATE.md; ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md; ANDROID_IMPLEMENTATION_TREE.md | PLANNED / research captured; device tests NOT RUN |

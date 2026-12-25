@@ -82,3 +82,15 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - PR contains 40 changed files (4 new, 36 updated), 2 commits.
 - Final recursive tree, 28 tree rows, 65 requirement IDs, all-docs index coverage and relative-link checks are recorded in TESTING_HISTORY.md.
 - Scope stayed within JARVIS. No Android app generation/build/tests were performed.
+
+
+## SESSION-2026-12-25-001 — Android version / POCO M6 5G compatibility
+
+- Date: 2026-12-25 (Asia/Kolkata); individual action times are not available.
+- Repository: `thevloger2024/JARVIS`.
+- Branch: `research/google-ai-studio-android-deep-dive-2026-12-24`; base main SHA: `e76ea52c3835f7bcab88f6cac1624f60426fcc39`.
+- Owner request: design compatibility for Android versions broadly, prioritize POCO M6 5G and retain other Android/OEM devices in scope.
+- Research: Android API21–37, AndroidX minSdk, Android17, POCO M6 5G India model/firmware profile, ML Kit GenAI support, agent prerequisites, NNAPI and Play target API.
+- Added compatibility matrix, POCO-first audit requirements, local-AI capability gates and JREQ-066.
+- Exact POCO RAM/storage SKU and installed OS/API/HyperOS build are not yet audited. No APK/source/model/runtime was produced; no app/device tests were run.
+- No other MARK repository was accessed or modified.

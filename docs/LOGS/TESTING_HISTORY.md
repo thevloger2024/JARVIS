@@ -120,3 +120,26 @@ Result: documentation baseline only; implementation unstarted.
 - Research evidence: PASS; 5 opened official Google/Cloud sources plus 6 Android source snippets explicitly marked search-only; no snippet is counted as an opened page.
 - Pull Request #4: PASS; open/unmerged, based on current main; main SHA unchanged.
 - Android build/lint/unit/UI/integration/emulator/physical-device tests: NOT RUN — no application source/build was created. Documentation validation is not an app test.
+
+
+## DOC-VERIFY-2026-12-25-010 — Android API and POCO compatibility documentation review
+
+- Source provenance: SRC-032–SRC-040 are opened sources; SRC-041–SRC-044 are explicitly search-result-only.
+- Compatibility map: Android API21–37 documented; API24 proposed minimum, API21–23 legacy evaluation.
+- POCO M6 5G: first physical-device validation target. Exact device SKU and installed Android/API/HyperOS build remain UNKNOWN / NOT AUDITED.
+- AI availability: reviewed official ML Kit GenAI custom-generation/agent support list does not list POCO M6 5G; Gemini Nano is not assumed.
+- JREQ-066 added to owner register and coverage matrix; post-commit structure/index/link checks still require final verification.
+- Android build/lint/unit/UI/integration/emulator, ADB audit, POCO installation, thermal/battery/model benchmark and other physical-device tests: NOT RUN. This is not an application test pass.
+
+
+## DOC-VERIFY-2026-12-25-011 — Post-PR structural verification
+
+- Branch: `research/google-ai-studio-android-deep-dive-2026-12-24`; PR #5: https://github.com/thevloger2024/JARVIS/pull/5.
+- Recursive Git tree: PASS; 107 blobs; truncated=false.
+- Markdown documentation inventory: 100 files including `docs/INDEX.md`; all 99 other `docs/*.md` files are linked from the documentation index.
+- Owner requirements register: PASS; 66 unique consecutive IDs, JREQ-001–JREQ-066.
+- System coverage matrix: PASS; 66 unique consecutive IDs, JREQ-001–JREQ-066.
+- New compatibility matrix: present; linked by docs index, device compatibility plan, acceptance matrix and Android implementation tree.
+- PR state at verification: OPEN / NOT MERGED; 20 changed files at creation. Main SHA remained `e76ea52c3835f7bcab88f6cac1624f60426fcc39`.
+- Relative Markdown link scan across all 20 changed files: NOT RUN in this verification.
+- Android build/lint/unit/UI/integration/emulator tests, POCO ADB audit/install, physical device benchmark, battery/thermal/local-model tests: NOT RUN. No application test PASS is claimed.

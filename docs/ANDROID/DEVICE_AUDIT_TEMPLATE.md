@@ -1,26 +1,45 @@
 # Android Target Device Audit Template
-Status: NOT COMPLETED for the current JARVIS target device. Older device details in conversation are historical clues only, not current verified measurements.
 
-Capture:
-- Manufacturer/model/product codename and owner confirmation.
-- Android version, API level, security patch, OEM skin/build fingerprint.
-- RAM available/total, storage free/total, CPU architecture/ABI, cores, governor if available.
-- GPU/NPU/accelerator and supported delegates.
-- Microphone/audio route, camera/sensor inventory and low-power voice capabilities.
-- Battery capacity/health/temperature and idle/active drain baseline.
-- Battery Saver, Doze, app standby and OEM auto-start/background restrictions.
-- Notification listener, accessibility, exact alarm, background location and other supported settings.
-- Screen density, font scaling and Devanagari rendering.
-- Reproducible commands/screenshots, local time, tool versions and owner consent.
+Status: **NOT COMPLETED** for POCO M6 5G. The owner selected this as the first priority device, but exact hardware/software details remain unknown.
 
-Never claim compatibility from a guessed device profile. Keep personal identifiers out of public logs.
+## Device identity
+- Manufacturer/model: POCO M6 5G (India).
+- Exact model number and product codename: TO VERIFY.
+- RAM/storage SKU: TO VERIFY; do not infer.
+- Android release/API, HyperOS/MIUI version, security patch and fingerprint: TO VERIFY.
+- SoC, CPU architecture/ABI, GPU/NPU/DSP and accelerator support: verify, do not assume.
+- Bootloader/OS integrity state: record only if relevant; do not unlock/root for this audit.
 
+## Resources
+- Physical RAM total/free and low-memory behavior.
+- Internal storage total/free and app-private storage budget.
+- CPU core layout and sustained performance.
+- GPU/NPU/delegate support from a runtime capability probe.
+- Battery health/temperature, idle baseline and active drain.
+- Thermal throttling and sustained inference behavior.
 
-## Google AI Studio / source workflow evidence (when P1 begins)
-- AI Studio Build mode selected: exact option/version/date (if exposed).
-- Native Android option visible and selected; Kotlin/Compose output verified.
-- Browser emulator/device model and Android/API version.
-- USB/device install eligibility, if used, with owner consent.
-- GitHub connected repository and exact target branch; otherwise record ZIP export and local import commit.
-- Full generated file list, Gradle wrapper/JDK/Kotlin/AGP/SDK versions, manifest permission diff and dependency/license changes.
-- AI Studio preview/build result separately from independent Android Studio/Gradle result.
+## Display, language and media
+- Resolution, density, refresh rate and font scaling.
+- Hindi Devanagari, Roman Hinglish, English and mixed text rendering.
+- Keyboard/input method, TalkBack, contrast and focus order.
+- Microphone, speaker, Bluetooth/wired audio and audio-focus behavior.
+- Camera, media and file picker only for explicitly enabled features.
+
+## OS/OEM lifecycle
+- Permission state, notification listener and special access.
+- HyperOS auto-start, background restrictions, per-app battery policy and task killing.
+- App foreground/minimized/background/screen-off/locked behavior.
+- Process kill, low-memory pressure, Doze, Battery Saver, reboot and restore.
+- Permission grant, deny, permanent denial, Settings revocation and re-grant.
+
+## Read-only commands (only with a connected device and owner approval)
+- `adb shell getprop ro.product.model`
+- `adb shell getprop ro.product.device`
+- `adb shell getprop ro.build.version.release`
+- `adb shell getprop ro.build.version.sdk`
+- `adb shell getprop ro.build.fingerprint`
+- `adb shell getprop ro.product.cpu.abi`
+- `adb shell cat /proc/meminfo`
+- `adb shell df -h /data`
+
+Redact serials, Android IDs, account names, network identifiers and private notification/audio data before sharing or committing. Do not change settings, flash firmware or unlock the bootloader during a read-only audit.

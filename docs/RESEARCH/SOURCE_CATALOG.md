@@ -74,3 +74,31 @@ Source evidence supports modular tool design, not universal language support. Ex
 | SRC-031 | https://developer.android.com/develop/background-work/services/fgs/changes | Foreground service changes — Android Developers | Search snippet only; page open failed |
 
 These sources inform the proposed development workflow and Android constraints only. They do not establish a selected package ID, SDK/Gradle/Kotlin version, dependency, model, permission, build, or release.
+
+
+## Android-version and POCO M6 5G compatibility — 2026-12-25
+
+### Successfully opened
+
+| ID | Exact URL | Title/publisher | Date/version | Evidence |
+|---|---|---|---|---|
+| SRC-032 | https://developer.android.com/guide/practices/compatibility?hl=en | Device compatibility — Android Developers | Viewed 2026-12-25 | Opened; API/device compatibility |
+| SRC-033 | https://developer.android.com/training/basics/supporting-devices/platforms?authuser=0 | Support platform versions — Android Developers | Viewed 2026-12-25 | Opened; min/target SDK and older OS guidance |
+| SRC-034 | https://android-developers.googleblog.com/2026/06/Android-17.html | Android 17 is here — Android Developers Blog | 2026-06-16 | Opened; Android 17 stable |
+| SRC-035 | https://developer.android.com/jetpack/androidx/versions?authuser=6 | AndroidX releases — Android Developers | Viewed 2026-12-25 | Opened; default AndroidX minSdk 24 |
+| SRC-036 | https://developers.google.com/ml-kit/genai | ML Kit GenAI overview — Google for Developers | Viewed 2026-12-25 | Opened; GenAI/AICore and device list; POCO M6 5G not listed |
+| SRC-037 | https://developers.google.com/ml-kit/genai/agent/android/get-started | ML Kit agent workflow prerequisites — Google for Developers | Viewed 2026-12-25 | Opened; API34+, eligible device/AICore, minSdk26, Kotlin2.1.20+ |
+| SRC-038 | https://support.google.com/googleplay/android-developer/answer/18977446?rd=1 | Google Play Developer Program Policy | Viewed 2026-12-25 | Opened; policy effective 2026-12-09 |
+| SRC-039 | https://miuirom.org/phones/poco-m6-5g | POCO M6 5G firmware tracker | Tracker refreshed 2026-12-22; page update 2026-11-09 | Opened secondary source; India model 23128PC33I and Android15 build listing |
+| SRC-040 | https://www.gadgets360.com/mobiles/news/poco-m6-5g-price-india-launch-specifications-features-4722391 | POCO M6 5G launch specifications — Gadgets 360 | 2023-12-22 | Opened; Dimensity6100+, 4/6/8GB variants, original Android13/MIUI14 |
+
+### Search-result-only (not opened)
+
+| ID | Exact URL | Title / evidence |
+|---|---|---|
+| SRC-041 | https://developer.android.com/ndk/guides/neuralnetworks/migration-guide | NNAPI migration; snippet says deprecated in Android15 |
+| SRC-042 | https://developer.android.com/google/play/requirements/target-sdk | Target API policy; snippet surfaced API36 minimum from 2026-08-31 |
+| SRC-043 | https://developer.android.com/guide/topics/manifest/uses-sdk-element.html | uses-sdk/API mapping; snippet includes Android17/API37 |
+| SRC-044 | https://developer.android.com/develop/ui/compose/setup | Compose setup; search snippet shows API21 template option |
+
+Search-result-only records are not opened pages, downloads or tests.

@@ -93,3 +93,17 @@ A Build-mode “success” banner is not sufficient without source review and re
 ## 6. Release acceptance
 
 Release readiness requires all relevant P10 checks to pass, no unresolved Critical/High defects, actual-device evidence, accurate limitations, complete privacy/license/SBOM documentation, reviewed signing and rollback, and explicit owner approval. Google AI Studio's Play publishing capability is not permission to release.
+
+
+## Android OS/device compatibility acceptance (JREQ-066)
+
+- API install/launch/navigation smoke tests on API 24–37.
+- Full regression on API 24, 27, 29, 30, 31, 33, 34, 35, 36 and 37.
+- API 21–23 remain a legacy lane; no release support claim unless every dependency and test supports them.
+- POCO M6 5G is the first physical-device target. Verify exact RAM/storage SKU, installed Android/API, HyperOS build, security patch and ABI.
+- Validate HyperOS permission, background-kill, auto-start, screen-off, Doze, Battery Saver, process death and reboot.
+- Prove core typed/local behavior works offline without any foundation model.
+- ML Kit GenAI custom-generation/agent support list does not list POCO M6 5G; mark Gemini Nano NOT_AVAILABLE_ON_DEVICE unless future official support and runtime checks prove otherwise.
+- Measure latency, peak RAM, storage, thermal rise and battery impact on the real POCO.
+- Add Pixel/AOSP, Samsung, Xiaomi/POCO, vivo, OPPO/realme, Motorola, tablet and foldable test lanes.
+- Skipped tests are NOT RUN; emulator success is not physical-device evidence.
