@@ -246,3 +246,17 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Fixed the GitHub Actions license-acceptance pipeline so `yes` receiving SIGPIPE does not fail the job under `pipefail`; added JNI export checks after ELF verification.
 - No model weights, tokenizer assets, Python runtime, Gradle dependency, app integration, INTERNET permission, hosted fallback or device benchmark was added.
 - Verification remains pending: corrected API24/arm64 CMake build, native model load/generation, Python bridge and device tests have not run.
+
+## 2026-12-25 — Native PoC CI SDK license-step correction
+
+- Removed the duplicate `yes | sdkmanager --licenses` pipeline after the SDK setup action had already accepted licenses; it was terminating under `pipefail` before NDK/CMake installation.
+- The workflow now proceeds directly to the pinned NDK/CMake package install. Native build result remains pending.
+
+
+## 2026-12-25 — Phase 1 hardening regression corrections
+- Added lazy public Brain API exports to reduce package initialization coupling.
+- Serialized model load/unload state transitions; model adapters still require manifest and SHA-256 verification.
+- Converted tool-handler exceptions to typed errors and added redacted in-memory outcome audit records; duplicate tool IDs remain rejected.
+- Added versioned JSON-memory schema with v0 list migration, expiry pruning, atomic replacement and rollback on failed writes; SENSITIVE records remain rejected. This is JSON storage, not SQLite and not encryption.
+- Reworked P1 report aggregation so duplicate IDs preserve the worst outcome. P1-T36 now inspects AST imports; P1-T46 reports only the implemented memory-admission boundary; P1-T50 repeats complete deterministic contract flows.
+- Added supplementary Phase 1 regression tests. Execution status is NOT RUN in the GitHub connector environment; no PASS is claimed.

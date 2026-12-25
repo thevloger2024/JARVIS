@@ -42,9 +42,9 @@ class Manifest:
 
 class Engine(Protocol):
     formats: frozenset[str]
-    templates: dict[str, str]  # tokenizer -> supported chat template
+    templates: dict[str, str]
 
-    def load(self, path: Path, backend: str) -> str: ...  # returns ACTUAL backend
+    def load(self, path: Path, backend: str) -> str: ...
     def generate(self, prompt: str, cancel: CancelToken) -> Iterator[str]: ...
     def unload(self) -> None: ...
 
@@ -62,13 +62,16 @@ class ModelManager:
         self.manifest, self.root, self.engine = manifest, Path(root), engine
         self.resources, self.requested = resources, backend
         self.backend: str | None = None
+        # Serialize state transitions so parallel requests cannot load twice.
+        self._state_lock = threading.RLock()
 
     def verify(self) -> Path:
         m = self.manifest
-        path = self.root / m.file_name
+        root = self.root.resolve()
+        path = root / m.file_name
         if not path.is_file():
             raise BrainError(Code.MODEL_MISSING, m.model_id, False)
-        if path.resolve().parent != self.root.resolve():
+        if path.resolve().parent != root:
             raise BrainError(Code.MODEL_INTEGRITY_FAILURE, "path escapes model root", False)
         if m.model_format not in self.engine.formats:
             raise BrainError(Code.UNSUPPORTED_FORMAT, m.model_format, False)
@@ -83,30 +86,38 @@ class ModelManager:
         return path
 
     def load(self) -> str:
-        if self.backend:
-            return self.backend
-        now = self.resources()
-        if now.thermal_pressure:
-            raise BrainError(Code.THERMAL_DEFERRED)
-        if now.available_ram_mb < self.manifest.estimated_ram_mb:
-            raise BrainError(Code.LOW_MEMORY)
-        path = self.verify()
-        for backend in dict.fromkeys((self.requested, "cpu")):
-            try:
-                self.backend = self.engine.load(path, backend)
+        with self._state_lock:
+            if self.backend:
                 return self.backend
-            except Exception:
-                self.engine.unload()
-        raise BrainError(Code.BACKEND_UNAVAILABLE, self.requested)
+            now = self.resources()
+            if now.thermal_pressure:
+                raise BrainError(Code.THERMAL_DEFERRED)
+            if now.available_ram_mb < self.manifest.estimated_ram_mb:
+                raise BrainError(Code.LOW_MEMORY)
+            # Every adapter load requires an existing file with matching SHA-256.
+            path = self.verify()
+            for backend in dict.fromkeys((self.requested, "cpu")):
+                try:
+                    actual = self.engine.load(path, backend)
+                    if actual not in BACKENDS:
+                        raise ValueError("adapter returned an unknown backend")
+                    self.backend = actual
+                    return actual
+                except Exception:
+                    try:
+                        self.engine.unload()
+                    except Exception:
+                        pass
+            raise BrainError(Code.BACKEND_UNAVAILABLE, self.requested)
 
     def unload(self) -> None:
-        if self.backend:
-            self.engine.unload()
-            self.backend = None
+        with self._state_lock:
+            if self.backend:
+                self.engine.unload()
+                self.backend = None
 
     def stream(self, prompt: str, cancel: CancelToken | None = None, timeout_s: float = 30.0) -> Iterator[str]:
         cancel = cancel or CancelToken()
-        # Conservative bound: UTF-8 bytes, not a tokenizer count.
         if len(prompt.encode()) > self.manifest.context_tokens:
             raise BrainError(Code.CONTEXT_BUDGET)
         if self.resources().thermal_pressure:

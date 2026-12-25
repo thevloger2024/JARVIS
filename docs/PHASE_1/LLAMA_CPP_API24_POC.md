@@ -82,3 +82,9 @@ See [PINNED_DEPENDENCIES.md](../../native/llama_cpp_poc/PINNED_DEPENDENCIES.md) 
 - PR #14 run 51748711123 reached Android SDK bootstrap but failed on `yes | sdkmanager --licenses` with exit 141 after SDK Manager accepted the licenses and closed the pipe.
 - The workflow now disables `pipefail` only for the license-acceptance pipeline, then restores it before installing NDK/CMake. Corrected configure/build has not yet run.
 - The failed run did not evaluate native C++ compilation or Android API24 compatibility.
+
+## CI SDK installation correction — 2026-12-25
+
+- Follow-up run 51748711123 passed Android SDK command-line setup, then stopped in the NDK/CMake install step because `yes | sdkmanager --licenses` returned a broken pipe under shell `pipefail` after the setup action had already accepted licenses.
+- The workflow now relies on setup-android's license acceptance and directly runs sdkmanager for the exact NDK/CMake packages; the redundant license pipe was removed.
+- No CMake configure or native compilation occurred in that run. G2 remains NOT VERIFIED pending a clean follow-up run.

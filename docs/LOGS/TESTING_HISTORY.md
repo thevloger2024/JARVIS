@@ -305,3 +305,19 @@ Result: documentation baseline only; implementation unstarted.
 - Run 51748711123 / PR #14 failed in `sdkmanager --licenses`: `yes` exited 141 after SDK Manager closed the pipe. Configure, CMake build, JNI link and ELF checks were skipped.
 - Corrected workflow: temporarily disable `pipefail` only for license acceptance, restore it before package installation; add checks for native JNI load/generate/cancel/unload exports.
 - Result for this change: NOT RUN pending PR workflow. No model artifact is approved or available, so actual model load/generation and device benchmarks remain NOT RUN. Existing 67/67 Python contract result is historical and not rerun.
+
+## P1-LLAMA-API24-CI-002 — 2026-12-25
+
+- Run 51748711123: Android SDK setup step succeeded. The NDK/CMake step failed before package installation because `yes | sdkmanager --licenses` returned Broken pipe under `set -o pipefail`; setup-android had already accepted the SDK licenses.
+- Corrective commit removes the redundant license-pipe command and directly installs the pinned NDK/CMake packages.
+- CMake configure, compile/link and ELF inspection remain NOT RUN in this attempt. Follow-up CI result pending; no API24 compatibility pass is claimed.
+
+
+## TEST-2026-12-25-PHASE1-HARDENING
+- Date: 2026-12-25 (Asia/Kolkata); exact operation time unavailable.
+- Scope: Phase 1 hardening corrections and supplementary regression tests on `fix/phase-1-hardening-regressions-2026-12-25`.
+- Tests added/changed: model load single-flight; duplicate tool registration; typed/audited tool crash; typed/audited timeout; JSON v0 migration; corrupt-file preservation; expiry pruning; SENSITIVE record rejection; memory write rollback; correction-chain deletion; AST-based import inspection; full deterministic P1-T50 repetitions.
+- Python tests: NOT RUN in this connector environment.
+- Compile/lint/type-check: NOT RUN.
+- GitHub Actions/CI: no workflow run has been verified for this branch.
+- Result: IMPLEMENTATION WRITTEN / TESTING NOT RUN. No PASS is claimed.

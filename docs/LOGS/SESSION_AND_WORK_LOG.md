@@ -264,3 +264,12 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Added JNI GGUF load/generation/cancellation/unload source, a Kotlin reference wrapper outside app source sets, bridge contract documentation, JNI export checks and correction for the `sdkmanager --licenses` SIGPIPE/pipefail issue.
 - No model/runtime was added to the app; no model was downloaded. No tests/builds/device benchmarks have been run by this session. Corrected CI is pending.
 - G3 Python embedding, G4 Kotlin↔Python typed bridge, streaming DTOs, template selection, model approval, physical-device validation and Phase 1 exit gate remain open.
+
+## SESSION-2026-12-25-PHASE1-HARDENING-RECOVERY
+- Date: 2026-12-25 (Asia/Kolkata); exact operation time unavailable from the repository connector.
+- Scope: independently reconstruct and document review-driven Phase 1 hardening corrections on a dedicated JARVIS branch because the reported local `ea3e118` commit and source diff were not available in the user's provided terminal outputs or remote Git refs.
+- Verified base: `main` at `21165182b4cdbabb326aa4efaf6743f851f8bbf4`.
+- Branch: `fix/phase-1-hardening-regressions-2026-12-25`.
+- Work: lazy exports; model load/unload serialization; typed/audited tool exceptions; JSON memory schema versioning/migration/retention/rollback; test outcome aggregation; AST import inspection; honest P1-T46 scope; expanded P1-T50 contract stress test; supplementary regression suite.
+- Test execution: NOT RUN here. The connector can edit GitHub files but did not provide a local Python test runner. Do not count tests as passed.
+- Next action: inspect branch diff, open one draft PR for review, then run the Python suite in a real execution environment before marking implementation TESTED.
