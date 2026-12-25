@@ -1,0 +1,84 @@
+# AI Brain / Local Engine / SD Storage / Device Identity / Voice Tree
+
+**Tree ID:** J37-TREE-BRAIN-STORAGE-001  
+**Status:** PLANNED; design only.  
+**Coverage:** JREQ-068–JREQ-078.
+
+- JARVIS AI SYSTEM
+  - Android Host (Kotlin / Jetpack Compose)
+    - App lifecycle / navigation / accessible UI
+    - Permission and capability center
+    - SAF card folder selector / persistent URI grant checker
+    - Android Keystore integration / installation identity
+    - Audio session / microphone indicator / focus and interruption
+    - Task scheduler / diagnostics / notifications / power manager
+  - Python Mind (project-owned orchestration)
+    - Input normalization and language routing (Hindi / English / Hinglish)
+    - Context builder / conversation policy
+    - Memory retriever / provenance and confidence filter
+    - Intent router / deterministic command handlers
+    - Planner / task graph / checkpoint / retry / cancel
+    - Model router / resource-budget request
+    - Typed tool broker / permission / approval policy
+    - Output validator / uncertainty and response formatter
+    - Experience ledger / approved correction intake
+    - Diagnostics / error classification / recovery request
+  - Local Inference Engine (native runtime adapter)
+    - Model manifest / tokenizer / chat template
+    - Artifact SHA-256 and license validation
+    - Candidate runtime adapter (LiteRT-LM or llama.cpp; not selected)
+    - CPU baseline / optional GPU / optional vendor NPU
+    - Context/KV cache / batch and thread controls
+    - Streaming / cancellation / timeout / load / unload
+    - Memory and thermal governor
+    - Offline/network deny test
+  - Memory and Learning
+    - Owner-approved facts/preferences/corrections
+    - Task/episodic history with retention
+    - Keyword/structured retrieval
+    - Optional local embedding/index adapter (not selected)
+    - Source/provenance/confidence/created/updated/expiry
+    - User inspect/edit/export/delete
+    - Experience ledger of tested lessons only
+    - No automatic private-data weight training
+  - Voice and Language
+    - Explicit push-to-talk/enrollment session
+    - Audio capture/VAD/noise handling
+    - Local ASR (runtime/model separately reviewed)
+    - Hindi/English/Roman + Devanagari Hinglish normalization
+    - Local TTS voice registry and selected voice A/B assets
+    - Speaker ID/verification profile enrollment
+    - Encrypted speaker template / portable restore gate
+    - No raw audio persisted by default
+    - Manual text/owner confirmation fallback
+    - Voice never sole sensitive-action authenticator
+  - Portable SD Data Home
+    - manifest.json / schema version / profile ID
+    - models/ / tokenizers/ / manifests/
+    - memory/snapshots/ / memory/journal/
+    - profiles/speaker/voice-profile.enc
+    - devices/device-registry.json
+    - packages/apk/ / release metadata
+    - integrity/ / SHA-256 manifest
+    - logs/redacted/ / backups/
+    - card presence/read-only/full/corrupt/replaced detection
+    - atomic staged write / journal recovery / sync state
+    - optional temporary app-private model staging
+  - Phone Identity
+    - random per-installation UUID
+    - Android Keystore device-scoped key pair
+    - public key fingerprint / owner label
+    - portable registry on SD card
+    - new phone = new installation; explicit owner trust/restore
+    - no IMEI/serial/MAC/phone number fingerprint
+  - Test and Release
+    - 50 distinct tests per phase (150 total)
+    - ≥50 repeated stress cycles for critical deterministic flows
+    - API/OEM/ABI/device matrix
+    - 4 GB RAM/MediaTek physical tests
+    - SD card removal/full/corruption/restore tests
+    - voice privacy/enrollment/restore tests
+    - network-block/no-cloud-fallback checks
+    - SBOM/license/secret scans
+    - signed APK + checksum + card package
+    - release gate / rollback / change audit
