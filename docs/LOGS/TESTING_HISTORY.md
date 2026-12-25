@@ -305,3 +305,10 @@ Result: documentation baseline only; implementation unstarted.
 - Run 51748711123: Android SDK setup step succeeded. The NDK/CMake step failed before package installation because `yes | sdkmanager --licenses` returned Broken pipe under `set -o pipefail`; setup-android had already accepted the SDK licenses.
 - Corrective commit removes the redundant license-pipe command and directly installs the pinned NDK/CMake packages.
 - CMake configure, compile/link and ELF inspection remain NOT RUN in this attempt. Follow-up CI result pending; no API24 compatibility pass is claimed.
+
+## VOICE-KIT-CONTRACT-001 — 2026-12-25
+
+- Scope: dependency-free Python Voice Kit provider/status/request/audio contracts and fail-closed policy gates.
+- Added unittest cases for absent backend, no fake audio, injected test provider, mismatched identity, network provider, unverified rights, not-ready backend, invalid requests, size/audio metadata and stop/close forwarding.
+- Automated workflow: `.github/workflows/jarvis-voice-kit.yml`. Test execution result remains PENDING until the actual GitHub Actions run is retrieved; no PASS is claimed here.
+- The fake provider is a contract-test double, not an ASSET-007 synthesis engine. Kotlin compile/JVM tests, Gradle build, real WAV validation, model load, voice-quality, offline-phone and thermal/battery tests: NOT RUN.
