@@ -31,3 +31,6 @@ class Policy:
             decision = Decision(True, "allowed")
         self.audit.append((tool_id, decision.allowed, decision.reason))
         return decision
+
+# JarvisMind components (additive re-exports).
+from .evaluator import PolicyEvaluator  # noqa: E402,F401

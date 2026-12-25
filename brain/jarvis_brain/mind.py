@@ -15,11 +15,13 @@ from jarvis_brain.domain import (
     DeviceSnapshot,
     ErrorCode,
     LanguageTag,
+    MemoryCategory,
     MindConfig,
     MindError,
     ModelRuntimeState,
     RawRequest,
     ResponsePayload,
+    RetentionPolicy,
     Severity,
     TaskStatus,
     ToolProposal,
@@ -29,7 +31,7 @@ from jarvis_brain.input import InputParser
 from jarvis_brain.knowledge import KnowledgeStore
 from jarvis_brain.language import LanguageRouter
 from jarvis_brain.learning import ExperienceLedger
-from jarvis_brain.memory import MemoryStore
+from jarvis_brain.memory.store import MemoryStore
 from jarvis_brain.models import (
     GenerationRequest,
     ModelAdapter,
@@ -39,6 +41,7 @@ from jarvis_brain.models import (
 )
 from jarvis_brain.output import OutputFormatter
 from jarvis_brain.planning import CancellationToken, IntentRouter, TaskNode, TaskPlanner
+from jarvis_brain.planning.planner import MEMORY_RECALL_PREFIXES, MEMORY_SAVE_PREFIXES
 from jarvis_brain.policy import PolicyEvaluator
 from jarvis_brain.tools import ToolBroker, build_default_broker
 
@@ -177,6 +180,31 @@ class JarvisMind:
                     sources.append(f"tool:{res.tool_id}")
                     response_text = f"Completed local command '{intent_match.intent}'."
                     return res.output
+
+                if intent_match.intent in ("memory_save", "memory_recall"):
+                    saving = intent_match.intent == "memory_save"
+                    prefixes = MEMORY_SAVE_PREFIXES if saving else MEMORY_RECALL_PREFIXES
+                    # Take the body from the original text to keep its case and script.
+                    original = parsed.bounded_text.strip()
+                    prefix = next((p for p in prefixes if original.lower().startswith(p)), "")
+                    body = original[len(prefix):].strip() if prefix else ""
+                    sources.append("local_memory")
+                    if saving:
+                        entry = self.memory.admit(
+                            content=body,
+                            category=MemoryCategory.NOTE,
+                            source="user_command",
+                            purpose="user_requested_note",
+                            retention=RetentionPolicy.UNTIL_DELETED,
+                            reviewed_by_user=True,
+                        )
+                        response_text = f"Saved to local memory: {entry.content}"
+                        return {"memory_id": entry.memory_id}
+                    found = self.memory.search(body, limit=5)
+                    response_text = (
+                        "\n".join(e.content for e in found) if found else "No matching memory found."
+                    )
+                    return {"matches": len(found)}
 
                 if intent_match.requires_model:
                     requested_backend = parsed.requested_backend or self.config.default_backend

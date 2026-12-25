@@ -31,3 +31,7 @@ def detect(text: str) -> LanguageInfo:
     else:
         label = "en" if latin else "unknown"
     return LanguageInfo(label, dev, latin)
+
+# JarvisMind components (additive re-exports).
+from .entities import extract_dates, extract_numbers  # noqa: E402,F401
+from .router import LanguageRouter  # noqa: E402,F401

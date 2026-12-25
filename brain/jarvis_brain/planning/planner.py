@@ -19,6 +19,8 @@ from jarvis_brain.domain import (
 )
 
 CHECKPOINT_SCHEMA_VERSION = "1.0.0"
+MEMORY_SAVE_PREFIXES = ("remember ", "yaad rakho ", "याद रखो ")
+MEMORY_RECALL_PREFIXES = ("recall ", "yaad karo ", "याद करो ")
 
 
 @dataclass(frozen=True)
@@ -43,6 +45,12 @@ class IntentRouter:
                 proposed_tool=None,
                 requires_model=True,
             )
+
+        # Explicit memory commands come first, so their content is never read as another command.
+        if text.startswith(MEMORY_SAVE_PREFIXES):
+            return IntentMatch(intent="memory_save", deterministic=True, confidence=0.95)
+        if text.startswith(MEMORY_RECALL_PREFIXES):
+            return IntentMatch(intent="memory_recall", deterministic=True, confidence=0.95)
 
         # Deterministic local health/status intent (English / Hindi / Hinglish)
         if any(
