@@ -91,3 +91,11 @@ Append a new row whenever the owner, a research/coding agent, the assistant, an 
 - PR #19's coding tool/model is not established from metadata. No matching Actions run was returned for its head when checked; its tests are not counted as PASS.
 - PR #22 modified Voice Kit changelog/audit/testing history; no new model/backend or synthesis proof was asserted.
 - No other MARK repository was changed. JARVIS still has exactly three phases, 78 owner requirements and 150 canonical planned tests; none was renumbered here.
+
+
+## Attribution and Python test evidence reconciliation — 2026-12-25
+
+- PR #21 author is confirmed by GitHub API as `thevloger2024`; its merger is `kgsvideo2025-star`. The PR #21 chronology row above records both separately.
+- `docs/LOGS/TESTING_HISTORY.md` separately records two local Python Mind test runs under `TEST-2026-12-25-MIND-MEMORY`: 132 tests run, OK, 1 skipped; and a follow-up run of 135 tests, OK, 1 skipped, Python 3.13 on Linux x86_64. The log does not attach these runs to a precise commit/PR or identify the operator, so this ledger does not assign them to PR #16 or #19 or name an actor.
+- PR #16's original PR description correctly said its tests/compileall/lint/CI were NOT RUN **at PR creation/merge**. The later repo-level Python run entries are separate evidence with unknown actor/commit mapping. P1-T26 remains BLOCKED and all model fakes remain contract-only.
+- PR #19 has no matching Actions run returned for its head in the workflow-run query. The independent repo-level local Python run records above exist, but are not specifically proven to validate PR #19's exact merged head.
