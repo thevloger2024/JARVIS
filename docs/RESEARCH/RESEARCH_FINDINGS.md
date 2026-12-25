@@ -46,3 +46,31 @@ SRC-018. CodeQL documents a finite set of supported languages, compiler versions
 SRC-020. The open-source supported-language page lists Java, Kotlin and Groovy plus selected structured data/build formats; recipe licensing can vary. It is a potential transformation adapter for a subset, not a universal language pack engine.
 
 All findings above are architecture/research evidence only. No dependencies, rules, parsers or models were downloaded, approved or installed.
+
+## On-device engine, portable storage and voice — 2026-12-25
+
+### F-015 LiteRT-LM Android runtime — CANDIDATE_ONLY
+Sources SRC-056/057. Official Google AI Edge docs expose an Android/JVM Kotlin API, EngineConfig model path, conversation APIs and selectable CPU/GPU/NPU backends. The supported-backend matrix is framework-level, not proof that a particular MediaTek GPU/NPU or model works. No dependency/model selected, downloaded or installed. Exact release, license, ABI, model format and physical performance still require review.
+
+### F-016 llama.cpp Android — CANDIDATE_ONLY
+Source SRC-058. Official Android guide documents an Android binding and GGUF metadata reading from ContentResolver Uri or app-private file, while inference model loading uses an app-private file path. A verified SD-to-private-cache staging workflow may be required. No model/runtime built or tested on the target phone.
+
+### F-017 SAF and removable SD storage — PLATFORM_CONSTRAINT
+Sources SRC-054/055. Android 11+ restricts selection of SD-card volume roots and protected directories in SAF. Removable app-specific files may disappear when the card is ejected; app-specific external data may be removed at uninstall. The design needs a user-selected portable archive, robust card state detection and export/restore. Do not make the card the only live database handle for a session.
+
+### F-018 MediaTek Dimensity 6100+ hardware — DEVICE_PROFILE_REFERENCE
+Source SRC-059. MediaTek's official specification lists two Cortex-A76 and six Cortex-A55 CPU cores, a Mali-G57 MC2 GPU, LPDDR4x and UFS 2.2. This is only reference information for this SoC; the owner's exact device/SoC is not yet audited and it does not guarantee an available AI NPU or a working accelerator delegate.
+
+### F-019 sherpa-onnx local speech and speaker pipeline — CANDIDATE_ONLY
+Source SRC-060. Its project documentation lists local ASR, TTS, VAD, speaker identification and speaker verification and includes Android/ARM platforms. Runtime and each exact pretrained model are separate items; Hindi/Hinglish quality, artifact licenses, model size and target-device benchmark remain unverified.
+
+### F-020 Android app installation identity — DESIGN_CONSTRAINT
+Source SRC-061. Android's official identifier guidance prefers the least restrictive/resettable identifier and advises avoiding hardware IDs such as IMEI/serial for normal app use. JARVIS will use a random installation UUID plus a device-scoped Keystore key; it will not treat hardware ID as identity.
+
+### F-021 Android Keystore for device keys — DESIGN_CANDIDATE
+Source SRC-062 (search-result evidence; page open unavailable during this session). Keep private key material within Android Keystore. Cross-device portable profile needs a separately reviewed user-unlocked export; never copy a handset-bound private key to SD.
+
+### F-022 LoRA/PEFT — TRAINING_CONSTRAINT
+Sources SRC-063/064. LoRA trains smaller update matrices while freezing the base model weights and may reduce the trainable parameter count; PEFT is not automatically memory-free. Training still requires datasets, compute, memory, evaluation, artifact versioning and rollback. Not a continuous 4 GB phone training plan.
+
+All findings are planning/research only. No model, Python runtime, speaker profile, voice asset, APK or app source has been downloaded, installed, built or tested as part of this finding set.
