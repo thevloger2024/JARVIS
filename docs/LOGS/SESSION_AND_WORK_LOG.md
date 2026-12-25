@@ -153,3 +153,8 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Recorded Kotlin/Compose host placement at `app/src/main/kotlin/<approved-package>/`.
 - Separated core JARVIS brain source from existing A-07 `toolchains/python/` fixtures.
 - No app/brain source files or runtime binaries created.
+
+## SESSION-2026-12-25-003 — Python path cross-reference completion
+
+- Added the proposed `brain/jarvis_brain/` package to FILE_TREE.md and aligned it with the three-phase plan and architecture.
+- Updated changelog, change audit and testing history. No implementation or runtime binary was added.
