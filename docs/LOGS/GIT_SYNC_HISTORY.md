@@ -188,3 +188,15 @@ Current documentation-completion sync is recorded after the commit SHA is known 
 - Runtime/model state: llama.cpp CPU/arm64 conditional PoC candidate; Chaquopy 17.2 compatibility candidate; LiteRT-LM secondary candidate; Qwen3-0.6B GGUF candidate-only. No runtime/dependency/model downloaded, installed or approved.
 - Verification: GitHub reports 1 commit and 14 changed files. No Python tests, Gradle build, CMake/NDK build, emulator/device test, inference run or benchmark executed. Phase 1 exit gate INCOMPLETE.
 - Main remains unchanged; PR is DRAFT / OPEN / NOT MERGED. No force-push or destructive operation.
+
+
+## 2026-12-25 — Phase 1 llama.cpp API-24 PoC PR #14 merge and CI correction follow-up
+
+- Repository: thevloger2024/JARVIS only.
+- PR #14: https://github.com/thevloger2024/JARVIS/pull/14 — GitHub reports CLOSED / MERGED at 2026-12-25T07:37:52Z, merger account thevloger2024, merge commit cfacca44d0712aff29f58e2f09d2bbd6bbe49608.
+- PR #14 merged head: 6012338238c5c6ff8f5ef5e0b3272157b36c722d. Scope: initial isolated native CMake/JNI API24 arm64 PoC, pinned source/toolchain, workflow and documentation/registries/logs.
+- Post-merge CI corrections were committed to the previous feature branch after the PR merge; they are not present in the merge commit. The first failed workflow runs were setup-only failures and did not reach CMake/native compilation.
+- Latest main/base SHA for follow-up: cfacca44d0712aff29f58e2f09d2bbd6bbe49608.
+- Follow-up branch: fix/llama-cpp-api24-ci-bootstrap-2026-12-25. It carries the corrected SDK setup (skip unavailable default tools package and remove duplicate yes/license pipe) plus the corresponding Phase 1/testing/audit/changelog corrections.
+- No model weights or production runtime were installed. app/, brain/, app Gradle files, manifest, minSdk and INTERNET permission were not changed by the PoC.
+- API24 native build status: NOT VERIFIED. The corrected workflow must complete its NDK/CMake install, configure, compile/link and ELF checks before any pass can be recorded.
