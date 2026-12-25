@@ -475,3 +475,8 @@ Result: documentation baseline only; implementation unstarted.
 - Kotlin compilation, Android Gradle build, Chaquopy/Kotlin↔Python binding, JNI runtime loading, model inference and physical POCO M6 5G checks: NOT RUN.
 - Additional regression assertions cover one-at-a-time native driver access under concurrent requests and rejection of a latest chat message that exceeds the prompt budget.
 - Phase 1 Gate G4 status: PARTIAL — contract scaffold only; real inference integration remains blocked.
+
+## P1-ENGINE-BRIDGE-G4 follow-up — 2026-12-25T15:20:15+05:30
+- Change: queue producer now exits its bounded put loop when either stop or cancel is signalled; native driver lock is released before unload proceeds.
+- Regression check: concurrent generation plus unload with a paused consumer and filled queue.
+- Result after patch: compileall PASS; 17/17 executed isolated unit/contract tests PASS. One live Brain/ModelManager integration case and full P1 run_report NOT RUN.

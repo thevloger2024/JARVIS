@@ -357,3 +357,8 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Added an 18-case Gate G4 test suite in `brain/tests/engine/`; 17 isolated unit/contract cases were re-run and passed, while the live `Brain`/`ModelManager` integration case and full `tests.run_report` were NOT RUN.
 - Preserved all existing GitHub Actions workflows, `native/llama_cpp_poc/`, Gradle files, `AndroidManifest.xml`, `minSdk 24`, and existing Python/Kotlin application files. No model or hosted inference route was added.
 - Added serialized native-driver access and strict prompt-budget rejection after review. No concrete native driver, Kotlin↔Python/Chaquopy binding, model weights, Android build, or device inference is included; Phase 1 exit gate remains INCOMPLETE.
+
+## 2026-12-25 — G4 queue-cancellation hardening
+
+- Follow-up review made the bounded stream producer check both its stop and cancellation events while waiting for queue capacity. This prevents unload from waiting on a native-driver lock held by a producer blocked on a full output queue.
+- Added a buffered-stream unload regression assertion to the existing concurrent-generation test. Re-run: Python compileall PASS; 17/17 executed isolated engine unit/contract tests PASS; the live Brain/ModelManager integration case and canonical P1 suite remain NOT RUN.

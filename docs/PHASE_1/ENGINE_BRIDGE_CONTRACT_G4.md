@@ -43,3 +43,9 @@
 ## Rollback
 
 Revert branch `feat/ai-engine-bridge-g4-gemini-2026-12-25` or remove the new `brain/jarvis_brain/engine/`, `brain/tests/engine/`, and `app/src/main/java/com/example/engine/` directories. Existing workflows and app behavior are unaffected.
+
+## Follow-up hardening — 2026-12-25T15:20:15+05:30
+
+- The bounded stream producer now exits its queue-backpressure loop when the cancellation event is set. This allows unload to acquire the serialized native-driver lock after a paused consumer is cancelled.
+- The concurrent-generation regression test also exercises unload while the consumer is paused and the bounded output queue has filled.
+- Re-run: compileall PASS; 17/17 executed isolated unit/contract tests PASS. The live Brain/ModelManager integration test, canonical P1 runner, Kotlin/Gradle build and device tests remain NOT RUN.

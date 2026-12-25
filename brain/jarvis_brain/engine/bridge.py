@@ -334,7 +334,7 @@ class LocalEngineBridge:
         stop_event = threading.Event()
 
         def _enqueue(item: tuple[str, object]) -> None:
-            while not stop_event.is_set():
+            while not stop_event.is_set() and not cancel_event.is_set():
                 try:
                     out_queue.put(item, timeout=0.05)
                     return

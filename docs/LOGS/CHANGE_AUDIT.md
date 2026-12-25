@@ -559,3 +559,8 @@
 - Workflow & overlap safety: Zero edits to `.github/workflows/**`, `native/llama_cpp_poc/**`, Gradle scripts, `AndroidManifest.xml`, `minSdk`, or existing Kotlin/Python application files. Five related documentation/index/status files were also aligned in this PR.
 - Verification: `cd brain && python3 -m compileall -q jarvis_brain/engine tests/engine && python3 -m unittest discover -s tests/engine -p "test_*.py" -v` → `compileall` PASS (Python 3.13.5); 17/17 isolated engine unit/contract cases PASS. The live Brain/ModelManager integration case and `tests.run_report` were NOT RUN. Android Gradle/Kotlin build and device inference NOT RUN.
 - Review note: bundle metadata referenced an older base (`39ccaec`); this branch was recreated from current main and all audit entries use the exact parent SHA above. Rollback: revert this branch/PR; existing workflows and application behavior remain untouched.
+
+### Change Audit Follow-up — 2026-12-25T15:20:15+05:30
+- Added cancellation-aware backpressure handling to the bounded stream queue. Native unload may now signal cancellation and allow a producer blocked on queue capacity to exit before the driver lock is released.
+- Added a regression assertion for unloading while a stream consumer is paused and the bounded queue has filled.
+- Revalidation: Python compileall PASS; 17/17 isolated engine unit/contract test cases PASS (Python 3.13.5). Production integration, canonical P1 runner, Kotlin/Gradle and device tests remain NOT RUN.

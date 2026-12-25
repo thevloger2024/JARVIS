@@ -291,6 +291,22 @@ class EngineBridgeTestCase(unittest.TestCase):
         self.assertTrue(all(r == "ok-thread" for r in results))
         self.assertEqual(driver.max_active_streams, 1, "native driver calls must be serialized")
 
+        # A paused consumer can leave the bounded queue full. Unload must still
+        # cancel the producer rather than wait forever for a queue slot.
+        buffered_driver = FakeHostDriver(pieces=tuple(b"x" for _ in range(200)))
+        buffered_bridge = LocalEngineBridge(driver=buffered_driver, model_root=self.root)
+        buffered_bridge.load(self._load_envelope())
+        stream = buffered_bridge.stream(EngineGenerateEnvelope(invocation_id="unload-buffered", prompt="hi"))
+        next(stream)
+        time.sleep(0.05)
+        unloaded = threading.Event()
+        unload_thread = threading.Thread(target=lambda: (buffered_bridge.unload(), unloaded.set()), daemon=True)
+        unload_thread.start()
+        unload_thread.join(timeout=0.5)
+        completed_before_consumer_close = unloaded.is_set()
+        stream.close()
+        self.assertTrue(completed_before_consumer_close, "unload must cancel a producer blocked on a full queue")
+
     def test_integration_with_jarvis_brain_offline_only(self) -> None:
         driver = FakeHostDriver(pieces=("नमस्ते ".encode("utf-8"), "दुनिया".encode("utf-8")))
         bridge = LocalEngineBridge(driver=driver, model_root=self.root)
