@@ -126,3 +126,22 @@ Search-result-only records are not opened pages, downloads or tests.
 | SRC-052 | https://developer.android.com/training/data-storage/room | Save data using Room — Android Developers | Search result only; page open unavailable in this session |
 
 Counts for this research group: 9 distinct URLs recorded; 7 opened pages; 2 search-only references; 0 downloads; 0 dependency installations; 0 source-code executions; 0 Android builds or device tests. Search snippets do not count as opened pages.
+
+
+## Local AI engine, SD portability, identity and voice sources — added 2026-12-25
+
+| ID | Publisher / source | Exact URL | Evidence state in this session | Use in JARVIS research |
+|---|---|---|---|---|
+| SRC-054 | Android Developers — shared documents/files and SAF directory picker | https://developer.android.com/training/data-storage/shared/documents-files | Search result excerpt only; page open was unavailable. Publication date not stated; accessed 2026-12-25 (Asia/Kolkata). | Android 11+ directory-selection restrictions; user-selected SD subfolder and SAF design |
+| SRC-055 | Android Developers — app-specific files and removable storage | https://developer.android.com/training/data-storage/app-specific | Search result excerpt only. Publication date not stated; accessed 2026-12-25 (Asia/Kolkata). | Removable storage may be unavailable when ejected; app-specific data deletion/uninstall lifecycle |
+| SRC-056 | Google AI Edge — LiteRT-LM Android Kotlin API | https://developers.google.com/edge/litert-lm/android | Official page opened; current page observed 2026-12-25. | Kotlin Engine/Conversation API, model path, CPU/GPU/NPU selection and model-dependent tool/multimodal features |
+| SRC-057 | Google AI Edge — LiteRT-LM overview | https://developers.google.com/edge/litert-lm/overview | Official page opened; current page observed 2026-12-25. | Cross-platform runtime and general backend/model support; not a guarantee for any one device |
+| SRC-058 | ggml-org — llama.cpp Android guide | https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md | Project documentation opened; current branch page observed 2026-12-25. | Android binding, GGUF metadata from ContentResolver Uri, model load from app-private path |
+| SRC-059 | MediaTek — Dimensity 6100+ product specifications | https://www.mediatek.com/products/smartphones/mediatek-dimensity-6100plus | Official search result excerpt only; page not separately opened. Publication date not stated; accessed 2026-12-25 (Asia/Kolkata). | Example CPU/GPU/memory profile for this exact SoC only; not an audit of owner's phone |
+| SRC-060 | k2-fsa — sherpa-onnx README / Android and local speech support | https://github.com/k2-fsa/sherpa-onnx/blob/master/README.md | Project documentation opened; current branch page observed 2026-12-25. | Local ASR, TTS, VAD, speaker identification/verification and Android platform support |
+| SRC-061 | Android Developers — best practices for unique identifiers | https://developer.android.com/identity/user-data-ids | Official search result excerpt only; page open unavailable. Publication date not stated; accessed 2026-12-25 (Asia/Kolkata). | Prefer resettable identifiers; avoid IMEI and serial for app identity |
+| SRC-062 | Android Developers — Android Keystore system | https://developer.android.com/privacy-and-security/keystore | Official search result excerpt only; page open unavailable. Publication date not stated; accessed 2026-12-25 (Asia/Kolkata). | Device-scoped protected key material; portable restore must not copy private Keystore keys |
+| SRC-063 | Hugging Face PEFT — LoRA conceptual guide | https://huggingface.co/docs/peft/main/conceptual_guides/lora | Official project documentation opened; current page observed 2026-12-25. | LoRA trains smaller update matrices while base weights remain frozen; adapter lifecycle and merge/unmerge |
+| SRC-064 | Hugging Face PEFT — memory-efficient training | https://huggingface.co/docs/peft/main/developer_guides/memory_efficient_training | Official project documentation opened; current page observed 2026-12-25. | PEFT still has memory requirements; training is not automatically suitable for a 4 GB phone |
+
+Evidence rule: “Opened” means the source page was retrieved, not that a model or tool was downloaded or tested. Search-result-only rows are not treated as fully inspected specifications. No model, runtime, voice asset, APK or package was downloaded during this research.
