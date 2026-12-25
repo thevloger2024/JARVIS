@@ -266,3 +266,13 @@ Current documentation-completion sync is recorded after the commit SHA is known 
 - Documentation commits recorded on the branch: `5bf2515bb43dc58ed58e1b09b9678946823324be` (17 files: plan/tree/requirements/architecture/Code Studio/Git/security/research alignment) and `fcd8c2ee2f950bb02df86e7c46d56c95e1c40aca` (14 files: subsystem tree, research and audit alignment).
 - PR has not yet been opened at the time of this entry. Branch will be verified and presented for review; main remains unchanged.
 - No app source, build configuration, Android manifest, INTERNET permission, dependencies, model assets or other MARK repositories changed. No force-push/reset/direct-main write.
+
+
+## 2026-12-25 — PR #23–#25 merge-state reconciliation and G3 audit branch
+
+- PR #23: merged 2026-12-25T08:12:21Z; author/merger identity `thevloger2024`; head `9be6a8b3109a99c7127d5ef39f4f78532b85100e`; merge commit `a11f6bd4b902d993fde172bce9d62116332dd6b8`.
+- PR #24: merged 2026-12-25T09:04:06Z; author/merger identity `kgsvideo2025-star`; head `fe45c39436717d585e8661ab2cfbeb3cb3794bf9`; merge commit `b3fde046bc9af851045985a4db61350a7a215d93`.
+- PR #25: merged 2026-12-25T09:06:42Z; author/merger identity `thevloger2024`; head `043a2ac1940f8396a2ebad831f804d246bd4beaa`; merge commit `ff922de0f6fee19dbea53483e300b556b211d915`.
+- This supersedes the older PR #23 “OPEN / DRAFT” snapshot and the earlier statement that PR #25 had not yet opened/merged.
+- Created docs-only branch `docs/g3-blocked-attempt-pr24-25-ledger-reconciliation-2026-12-25` from main `ff922de0f6fee19dbea53483e300b556b211d915`; no force-push, reset, direct-main write or other-MARK operation.
+- The branch reconciles current requirement/tree totals, PR attribution, the owner-supplied G3 blocked report and official Chaquopy/AGP/ABI research. No app source/build config changed.
