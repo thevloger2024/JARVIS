@@ -45,9 +45,9 @@
 
 ## Coverage and status
 
-The coverage matrix maps all **67 unique requirements (JREQ-001–JREQ-067)** to a canonical tree or evidence document. This is a living crosswalk, not a claim that every future feature is already discovered or implemented.
+The coverage matrix maps all **78 unique requirements (JREQ-001–JREQ-078)** to a canonical tree or evidence document. This is a living crosswalk, not a claim that every future feature is already discovered or implemented.
 
-Current dedicated subsystem tree count: **29**.
+Current dedicated subsystem tree count: **30**.
 
 ## Change rule
 
