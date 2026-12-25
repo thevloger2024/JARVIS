@@ -90,3 +90,8 @@ Google AI Studio remains ON HOLD for this owner under the existing 18+ eligibili
 ## Reusable SDK integration
 
 The shared Python/Kotlin Voice Kit and language-neutral provider contract are implemented under `voice-kit/` and documented in [Reusable AI Voice Module](UNIVERSAL_VOICE_MODULE.md). AI applications pass generated response text through this SDK and inject an approved local provider. This keeps model/reasoning code separate from speech synthesis. The SDK does not add a TTS model or bypass the ASSET-007 rights, offline and no-fallback requirements.
+
+
+## External voice clone note — 2026-12-25 (JREQ-082)
+
+The owner later authorized creation of a private HeyGen Instant Voice Clone named **JARVIS Original Female Voice**; the selected clone returned ACTIVE in the HeyGen workspace and an exact-voice sample was generated. This external clone is tracked separately as ASSET-013. It is not a local model, does not change ASSET-007, and is not wired into the Android Main Assistant. The optional HeyGen adapter is disabled by default; no external response text may be transmitted until the route and data sharing are explicitly approved. Never commit the private voice ID, API key, raw recording or generated private audio.
