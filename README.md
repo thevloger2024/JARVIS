@@ -86,3 +86,13 @@ The project has exactly three top-level phases and no fourth phase:
 - [AI Brain / Engine / SD Storage Tree](docs/TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md)
 
 SD-card capacity and the exact physical profile (handset/SKU, SoC, physical RAM, Android/API, ABI and available storage) remain unaudited. The owner-described 4 GB MediaTek-class phone and the repository's POCO M6 5G priority target must not be assumed to be identical until the device audit confirms the relationship. No feature/model scope is reduced based on assumptions. All 150 phase tests remain NOT RUN.
+
+
+## Phase-by-phase implementation work packages
+
+Each of the exactly three phases now has a dedicated tool-neutral engineering work package with scope, sequence, safety boundaries, acceptance gates and links to its canonical 50-test inventory:
+- [Phase 1 — Python Mind + Local AI Engine](docs/PHASES/PHASE_1_IMPLEMENTATION_WORK_PACKAGE.md)
+- [Phase 2 — Native Android + SD Card + Voice/Device Identity](docs/PHASES/PHASE_2_IMPLEMENTATION_WORK_PACKAGE.md)
+- [Phase 3 — Full Integration + Cross-Device Verification + Release](docs/PHASES/PHASE_3_IMPLEMENTATION_WORK_PACKAGE.md)
+
+These are not Google AI Studio prompts and do not change the ON HOLD decision under SRC-053. No code, model, APK or test implementation is implied.
