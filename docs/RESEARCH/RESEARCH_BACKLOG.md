@@ -32,3 +32,10 @@ Status: OPEN; priority Android-first.
 - State: IN_PROGRESS.
 - Completed setup: immutable llama.cpp source commit, NDK r30, CMake 3.22.1 and CPU-only flags recorded; isolated API24 arm64 JNI CMake recipe and CI workflow added.
 - Remaining exit evidence: CI configure/build/ELF64 AArch64 pass, complete transitive notices/SBOM, and subsequent physical-device/runtime tests. No pass claimed yet.
+
+
+## RQ-018 status checkpoint — 2026-12-25
+
+- State: IN_PROGRESS.
+- Completed setup: immutable llama.cpp source commit, NDK r30, CMake 3.22.1 and CPU-only flags recorded; isolated API24 arm64 CMake/JNI build recipe and CI workflow added.
+- Remaining exit evidence: CI configure/build/ELF64 AArch64 pass, complete transitive notices/SBOM, and subsequent physical-device/runtime tests. No pass claimed yet.
