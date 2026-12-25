@@ -321,3 +321,11 @@ Result: documentation baseline only; implementation unstarted.
 - Compile/lint/type-check: NOT RUN.
 - GitHub Actions/CI: no workflow run has been verified for this branch.
 - Result: IMPLEMENTATION WRITTEN / TESTING NOT RUN. No PASS is claimed.
+
+## VOICE-KIT-CONTRACT-001 — 2026-12-25
+
+- Scope: dependency-free Python Voice Kit provider/status/request/audio contracts and fail-closed policy gates.
+- Added unittest cases for absent backend, test provider response, mismatched identity, network provider, unverified rights, not-ready backend, invalid requests, size/audio metadata and stop/close forwarding.
+- Local Python compile check: PASS. Local contract suite: 9/9 PASS (0.001s) using a fake provider; this verifies SDK contracts only, not ASSET-007 audio synthesis.
+- Automated workflow: `.github/workflows/jarvis-voice-kit.yml`; GitHub Actions result is pending until retrieved.
+- Kotlin compile/JVM tests, Gradle build, real WAV validation, model load, voice-quality, offline-phone and thermal/battery tests: NOT RUN.
