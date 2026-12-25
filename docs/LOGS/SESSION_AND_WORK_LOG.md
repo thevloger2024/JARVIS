@@ -109,3 +109,20 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - AI Studio prompt set to ON HOLD due 18+ service eligibility; tool-neutral Android implementation contract is the alternative.
 - Tests/installations: no Python fixture execution; no Gradle/Android build; no emulator/POCO ADB/physical tests; no local model/runtime/compiler/sandbox install.
 - Main was not modified directly. No other MARK repository was accessed.
+
+
+## SESSION-2026-12-25-003 — Research and plan for the JARVIS AI mind, local engine, SD portability and voice/device memory
+
+- Date: 2026-12-25 (Asia/Kolkata); exact per-action timestamps not captured.
+- Repository: thevloger2024/JARVIS only. Feature branch: plan/three-phase-engine-sd-card-voice-2026-12-25. Base main SHA: 51d8aeb788ce85bb493744ac7aedd793e8349cbb.
+- Owner scope: research how an AI mind/engine is built; put the mind in Python; preserve the full scope; support SD-card model/memory portability and APK copy; recognize each phone; enroll owner voice once; retain owner-provided and two Hugging Face voice asset slots; learn through use; exactly three phases and at least 50 tests per phase.
+- New docs: PHASES/THREE_PHASE_MASTER_PLAN.md; RESEARCH/ON_DEVICE_AI_ENGINE_SD_CARD_VOICE_RESEARCH.md; TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md.
+- Architecture decision: Python owns the orchestrator/brain; local model weights run through a separate native inference adapter; Kotlin/Compose owns Android OS and UI integration.
+- Research candidates: LiteRT-LM and llama.cpp for local LLM inference; sherpa-onnx for ASR/TTS/VAD/speaker ID. No candidate was installed or approved.
+- SD architecture: SAF-selected child folder; card is portable durable archive for model/memory/profile/release data; internal cache may be used only for active work and must display unsynced state if card absent. Capacity remains UNKNOWN; no model size or feature scope was reduced.
+- Identity/voice: random per-installation UUID + Keystore-scoped keys, no IMEI/serial; one-time encrypted speaker template, no raw audio retention by default, manual fallback and no voice-only authorization.
+- Learning: source-linked approved memory and tested experience first; no automatic private-data weight training. LoRA remains optional separate offline research.
+- New requirements: JREQ-068–JREQ-078. New source entries: SRC-054–SRC-065.
+- Phase test inventory: 150 defined cases, none run. No application source/build/APK, local model/runtime or voice profile exists from this work.
+- No other MARK repository was modified; no external repository implementation/assets/data were copied.
+- Google AI Studio stays ON HOLD under SRC-053; no prompts or access workarounds produced.
