@@ -86,3 +86,12 @@ Record changed paths/JREQ IDs; dependency/source/license evidence; commands/envi
 - LiteRT-LM remains secondary; Kotlin metadata and exact AAR compatibility must be checked against the current Kotlin 2.2.10 project.
 - Qwen3-0.6B GGUF remains MODEL-CAND-006 / candidate-only. No exact artifact revision/hash is approved, and no model has been downloaded or installed.
 - No code, Gradle configuration, manifest permission, dependency, model or runtime changed in this review. No tests/builds/benchmarks ran; Phase 1 exit gate remains INCOMPLETE.
+
+
+## Native runtime proof-of-build checkpoint — 2026-12-25
+
+- G1/G2 work is isolated in branch poc/llama-cpp-android-api24-2026-12-25 and documented in [LLAMA_CPP_API24_POC.md](../PHASE_1/LLAMA_CPP_API24_POC.md).
+- Exact llama.cpp source, NDK r30, CMake 3.22.1, API24 and arm64-v8a are pinned. A CMake FetchContent project, compile/link-only JNI probe and PR workflow have been added under native/llama_cpp_poc/.
+- This is not application integration: app Gradle files, manifest, minSdk, ABIs, Kotlin sources and the Python brain are untouched.
+- G2 remains NOT RUN until the PR workflow provides actual configure/build/ELF evidence. G1 transitive SBOM/license review is still incomplete. G3/G4 Python embedding and bridge work must wait for G1/G2 results.
+- No model weights, tokenizer, model asset, inference call, network permission, hosted fallback or production runtime selection was added.
