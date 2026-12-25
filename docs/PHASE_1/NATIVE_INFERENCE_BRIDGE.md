@@ -46,3 +46,11 @@ The PR workflow must compile/link the pinned source for API 24 / arm64-v8a and v
 - Shared-library SHA-256: `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`; artifact ID `17834667204`.
 - This remains outside the app source sets. No APK integration or Android device load has been performed. No approved GGUF model exists, so actual model loading and generation are NOT RUN.
 - Python manifest/hash validation is a required host precondition but is not yet wired into this JNI wrapper. Android SAF staging, typed Kotlin↔Python DTO bridge, token streaming and physical-device cancellation/thread tests remain NOT IMPLEMENTED / NOT TESTED.
+
+
+## CI compile/export evidence — PR #17 (2026-12-25)
+
+- Run 51750341580 completed SUCCESS at 2026-12-25T07:53:07Z. Android API24 / arm64-v8a native C++ build and JNI link passed; ELF64/AArch64 verified.
+- `llvm-nm -D --defined-only` asserted all four JNI exports: nativeLoad, nativeGenerate, nativeCancel and nativeUnload.
+- Temporary shared library SHA-256: `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`; evidence artifact ID `17834667204`.
+- No Android APK/package was built and the Kotlin wrapper remains outside `app/src`. No target-device JNI load test, GGUF model load, actual generation, token stream, cancellation race test or Python/Chaquopy bridge test was executed. The model integrity check is a required caller-side precondition, not implemented in this native wrapper.
