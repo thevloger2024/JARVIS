@@ -346,3 +346,14 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - **Changes:** docs-only isolated branch `docs/g3-blocked-attempt-pr24-25-ledger-reconciliation-2026-12-25`; reconciles the stale 78-requirement summaries, adds PR23–25 current merge chronology, logs the blocked G3 attempt and publishes the ABI/version gate. No source code or app build configuration altered.
 - **Verification:** all source reads came from connected GitHub API; no Python tests, Gradle build, lint, APK packaging, emulator or device test was executed by this maintainer session. No PASS is claimed.
 - **Safety:** no model weights, secrets, private audio, voice keys, GitHub token, INTERNET permission or other MARK repository used. No direct main writes, force-push or reset.
+
+
+### PR #26 opened — documentation-only G3/ledger sync
+
+- **Time:** 2026-12-25T14:43:29+05:30 (Asia/Kolkata).
+- **PR:** [#26 — docs: reconcile G3 blocker, PR activity and current 81-requirement baseline](https://github.com/thevloger2024/JARVIS/pull/26).
+- **Branch:** `docs/g3-blocked-attempt-pr24-25-ledger-reconciliation-2026-12-25`.
+- **Base:** main `ff922de0f6fee19dbea53483e300b556b211d915`.
+- **Head at opening:** `c42bb22957920d90424fc209a755a7a6319d03d9`.
+- **Compare:** 12 commits ahead / 0 behind; 12 docs-only files changed.
+- The PR description was corrected to spell the repository owner as `thevloger2024`. PR is OPEN / NOT MERGED. No app implementation or test PASS is claimed.
