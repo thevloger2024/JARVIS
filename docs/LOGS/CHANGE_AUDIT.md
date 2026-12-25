@@ -517,3 +517,15 @@
 - **Boundary:** No Android source, Python brain, Gradle, manifest, minSdk, INTERNET permission, dependency, toolchain, model, voice, user data or other MARK repository changed. No Termux code or assets copied.
 - **Verification:** Markdown/path/content review is pending final branch verification. No Android build, app tests, Git-engine tests or physical-device tests were run. New DEV-GIT-T01–T36 remain NOT RUN.
 - **Rollback:** revert or close the dedicated documentation PR/branch; no force-push, reset, direct main write or destructive operation.
+### Verification Addendum — Hindi Piper Model Installer
+- Added `voice-kit/python/scripts/install_hindi_rohan_model.py` for explicit local installation of the official Piper Hindi Rohan medium ONNX voice, JSON config and MODEL_CARD.
+- Integrity checks use source-published file sizes and MD5 values. Model weights are downloaded only when the owner runs the installer; no weights or private audio are committed.
+- License review caveat: repository metadata shows MIT, while the model card points to the IndicTTS dataset license. Rights gate must remain false until intended-use terms are reviewed.
+- PR #24 updated on its existing feature branch; installer execution and speech synthesis remain NOT RUN.
+
+## AUDIT-2026-12-25-PIPER-VOICE-BACKEND
+- Repository: `thevloger2024/JARVIS`; feature branch: `feat/universal-local-tts-backend-2026-12-25`; base: main `989f30519d2cdfb1d472f0d06afda84136cf25b0`.
+- Added offline Python Piper CLI adapter, package export, four adapter contract tests, provider contract and setup documentation.
+- Security/rights boundary: no model weights or executable committed; no automatic download/network access; caller must provide local ONNX model/config and only assert rights after independent review. No ASSET-007 likeness claim.
+- Verification at audit time: tests NOT RUN in this GitHub connector session; GitHub Actions pending. Android integration and device synthesis NOT RUN.
+- Rollback: revert this feature branch/PR only; do not reset or force-push main.

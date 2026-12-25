@@ -423,3 +423,20 @@ Result: documentation baseline only; implementation unstarted.
 - Manual structural check: feature state is PLANNED; the 36 new acceptance tests are explicitly NOT RUN.
 - Not run: Android Gradle build, Kotlin tests, Python suite, Git engine tests, GitHub auth/remote operations, sandbox adversarial tests, emulator/device/POCO tests, resource/battery benchmarks.
 - No test is marked PASS by this documentation change. Existing app/runtime state is unchanged.
+### TEST-2026-12-25-PIPER-HINDI-MODEL-INSTALLER
+- Added an explicit downloader for `hi_IN-rohan-medium.onnx`, its JSON config and MODEL_CARD, with expected byte-count and MD5 integrity checks.
+- The script has not been executed in this environment; network download, checksum validation, ONNX load, Piper synthesis and audio listening are NOT RUN.
+- Expected command: `cd voice-kit/python && python scripts/install_hindi_rohan_model.py --output models/hi_IN-rohan-medium`.
+- No model-install or speech-quality PASS is claimed.
+
+## TEST-2026-12-25-PIPER-ADAPTER
+- Added four unittest cases covering missing model readiness, rights fail-closed behavior, language/model mismatch and unsupported pitch.
+- Expected command: `cd voice-kit/python && python -m compileall -q jarvis_voice tests && python -m unittest discover -s tests -v`.
+- Execution environment in this connector session: no repository checkout or Python test runner available. Result: NOT RUN; no PASS claimed.
+- Not covered yet: actual Piper executable/model inference, Hindi/English speech quality, WAV playback, cancellation on device, Android runtime, offline network audit, target-phone RAM/thermal/battery.
+
+
+## VOICE-PIPER-CI-001 — 2026-12-25
+- GitHub Actions run `51753241949`: SUCCESS; job `python-contract-tests` completed successfully on the feature branch.
+- Tested head at run time: `5d0cb227deaad3a7e98b67db082e3c8bbf059aad`; Python 3.12; compileall and the complete then-current Voice Kit unittest discovery command passed (the 9 existing SDK tests plus 4 Piper adapter tests).
+- The Hindi model installer and subsequent documentation/log updates were added after this run. Those later changes were not covered by run `51753241949`; installer execution, network download/checksum verification, ONNX load, real Piper synthesis, Android integration and phone playback remain NOT RUN.
