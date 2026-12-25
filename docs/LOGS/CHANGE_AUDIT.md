@@ -260,3 +260,8 @@
 - Clarified Android host path and distinguished it from existing A-07 `toolchains/python/` fixtures.
 - No implementation source, dependency or runtime binary added.
 - Validation status: documentation-only; app build and phase tests remain NOT RUN.
+
+## CHANGE-AUDIT-2026-12-25-017 — Python brain path in file tree
+
+- Added the Python mind package layout and Android app host mapping to docs/TREES/FILE_TREE.md.
+- This is a proposed logical path only. App code and Phase 1 tests have not been created or run.
