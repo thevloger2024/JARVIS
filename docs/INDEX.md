@@ -20,8 +20,6 @@ All documents are planning, research, governance or operational records unless t
 
 ## Main Assistant Voice
 - [Main Assistant Voice Module — ASSET-007](VOICE/MAIN_ASSISTANT_VOICE_MODULE.md)
-- [Optional HeyGen multilingual cloud voice module — JREQ-082 (disabled by default)](../voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md)
-- [Optional HeyGen multilingual cloud voice module — JREQ-082 (disabled by default)](../voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md)
 - [Reusable AI Voice Module — ASSET-007 SDK/provider contract](VOICE/UNIVERSAL_VOICE_MODULE.md)
 - [Voice Kit SDK and integration guide](../voice-kit/README.md)
 
@@ -55,7 +53,7 @@ All documents are planning, research, governance or operational records unless t
 
 ## Trees and coverage
 - [Tree index — 31 subsystem trees](TREES/00_TREE_INDEX.md)
-- [Requirement coverage matrix — JREQ-001 through JREQ-082](TREES/SYSTEM_COVERAGE_MATRIX.md)
+- [Requirement coverage matrix — JREQ-001 through JREQ-081](TREES/SYSTEM_COVERAGE_MATRIX.md)
 - [Combined system/UI specification](TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
 - [Page tree](TREES/PAGE_TREE.md)
 - [Bottom navigation tree](TREES/BOTTOM_NAVIGATION_TREE.md)
