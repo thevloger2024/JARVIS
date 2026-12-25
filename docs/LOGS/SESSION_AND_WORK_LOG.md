@@ -256,6 +256,16 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - No production app integration, Gradle or manifest change, minSdk/ABI change, Python bridge, model weights, inference or other-MARK change.
 - CI native build and full G1/G2 acceptance remain pending. No tests or physical-device measurements were run. Phase 1 remains INCOMPLETE.
 
+
+## SESSION-2026-12-25-012 — G2 API24 llama.cpp JNI build proof
+
+- Repository: thevloger2024/JARVIS only; main base after PR #15: 48ad1c9131af1ecee7798fdd288d258399dddcc9.
+- Verified the final corrected Actions run 51749129194 for PR #15 head a31277e90bb669d3fcbba74d6a55b4317dc6cddf. Job 159977696303 completed successfully at 2026-12-25T07:43:39Z (13:13:39 IST).
+- Android SDK setup, NDK r30 30.0.16248370, CMake 3.22.1, toolchain report, Android API24/arm64-v8a CMake configure, 80/80 native build actions, JNI link and ELF64/AArch64 checks all passed.
+- Shared library SHA-256: 9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386. Artifact ID 17834188810 preserves the ELF header and checksum text (short retention).
+- Updated Phase 1 PoC, research/backlog, tool/dependency/SBOM and operational logs to distinguish G2 compile/link PASS from device/runtime/inference NOT RUN.
+- No production app Gradle/manifest/minSdk/permissions/ABI set, Python Brain, voice assets, model weights or other MARK repository was modified by the PoC.
+- G1 remains PARTIAL because transitive/vendor license/SBOM is incomplete; G3 Chaquopy embedding and G4 bridge remain not started. No physical device test or model inference is claimed.
 ## SESSION-2026-12-25-012 — Reusable AI Voice Kit
 
 - Repository: `thevloger2024/JARVIS` only; base main SHA `48ad1c9131af1ecee7798fdd288d258399dddcc9`; working branch `feat/reusable-voice-kit-asset007-2026-12-25`.

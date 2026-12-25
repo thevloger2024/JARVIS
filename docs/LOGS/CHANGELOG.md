@@ -252,6 +252,13 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Removed the duplicate `yes | sdkmanager --licenses` pipeline after the SDK setup action had already accepted licenses; it was terminating under `pipefail` before NDK/CMake installation.
 - The workflow now proceeds directly to the pinned NDK/CMake package install. Native build result remains pending.
 
+
+## 2026-12-25 — llama.cpp API24 arm64 JNI PoC build verified
+
+- Corrected GitHub Actions workflow completed successfully: run 51749129194, job 159977696303.
+- Pinned llama.cpp source configured at Android API24 / arm64-v8a, 80/80 Ninja actions completed, native llama.cpp and JNI shared libraries linked, and ELF64/AArch64 verification passed.
+- Recorded temporary native library SHA-256 and CI evidence artifact in Phase 1 PoC/test/SBOM/audit records.
+- This is a compile/link proof only. No phone install, model load, inference, quality/performance benchmark or production approval. G1 transitive SBOM/license review remains open; Phase 1 incomplete.
 ## 2026-12-25 — Reusable AI Voice Kit (JREQ-080)
 
 - Added a language-neutral provider contract plus dependency-free Python and Kotlin SDK facades for AI-generated text-to-speech requests using ASSET-007 by default.

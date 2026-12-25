@@ -96,6 +96,13 @@ Record changed paths/JREQ IDs; dependency/source/license evidence; commands/envi
 - G2 remains NOT RUN until the PR workflow provides actual configure/build/ELF evidence. G1 transitive SBOM/license review is still incomplete. G3/G4 Python embedding and bridge work must wait for G1/G2 results.
 - No model weights, tokenizer, model asset, inference call, network permission, hosted fallback or production runtime selection was added.
 
+
+## Superseding G2 native build evidence — 2026-12-25
+
+- G2 (llama.cpp CPU + JNI compile/link at Android API24 / arm64-v8a) is now **PASS** based on GitHub Actions run 51749129194. The pinned source configured, 80/80 Ninja actions completed, both native shared libraries linked and ELF64/AArch64 assertions passed.
+- Exact CI/build details, ELF digest and limitations: [LLAMA_CPP_API24_POC.md](../PHASE_1/LLAMA_CPP_API24_POC.md).
+- G1 remains PARTIAL while transitive/vendor license and SBOM review is outstanding. G3 Chaquopy embedding and G4 typed bridge remain not started. G5 approved model and G8 physical target remain blocked.
+- This success does not mean Android app packaging, real phone loading, model inference or Phase 1 exit acceptance is complete. Do not mark P1-T01–P1-T50 as passed based on this CI workflow.
 ## Native inference source checkpoint — 2026-12-25
 
 - The isolated `native/llama_cpp_poc/` target now contains JNI source for GGUF model loading, CPU context creation, prompt tokenization/evaluation, sampling/token decoding, cooperative cancellation and unload.

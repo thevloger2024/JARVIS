@@ -4,7 +4,7 @@
 **Base main:** 2d0b8b2b442070e31c3b59dfdbce2f6ff8b4e1e9  
 **Branch:** poc/llama-cpp-android-api24-2026-12-25  
 **Scope:** Runtime research review gates G1 and G2 only.  
-**Status:** SOURCE AND TOOLCHAIN PINNED; ISOLATED BUILD RECIPE / CI ADDED; BUILD NOT YET VERIFIED.
+**Status:** G2 API-24 / arm64-v8a JNI BUILD VERIFIED IN CI; G1 TRANSITIVE SBOM AND DEVICE RUNTIME STILL PENDING.
 
 ## Objective
 
@@ -36,7 +36,7 @@ See [PINNED_DEPENDENCIES.md](../../native/llama_cpp_poc/PINNED_DEPENDENCIES.md) 
 | Gate | Required evidence | Current status |
 |---|---|---|
 | G1 — repository/toolchain pin | Full source SHA, release channel, root license, NDK/CMake pins and build flags | PARTIALLY COMPLETE — source/tool versions recorded; transitive SBOM/license scan still pending |
-| G2 — API24 native arm64 build | CMake configure, compile/link, ELF64 AArch64 verification from CI | NOT RUN — workflow added; PR CI result pending |
+| G2 — API24 native arm64 build | CMake configure, compile/link, ELF64 AArch64 verification from CI | **PASS** — run 51749129194; all steps successful; ELF64/AArch64 verified |
 | G3 — Python embedding | Chaquopy 17.2, Python 3.11, brain/jarvis_brain sourceSets and clean Gradle build | NOT STARTED |
 | G4 — bridge contract | Typed DTOs, worker dispatch, stream ordering, UTF-8, cancellation, timeout and thread-safety tests | NOT STARTED |
 | G5 — model approval | Owner-approved immutable model artifact and hash after device audit | BLOCKED |
@@ -88,3 +88,16 @@ See [PINNED_DEPENDENCIES.md](../../native/llama_cpp_poc/PINNED_DEPENDENCIES.md) 
 - Follow-up run 51748711123 passed Android SDK command-line setup, then stopped in the NDK/CMake install step because `yes | sdkmanager --licenses` returned a broken pipe under shell `pipefail` after the setup action had already accepted licenses.
 - The workflow now relies on setup-android's license acceptance and directly runs sdkmanager for the exact NDK/CMake packages; the redundant license pipe was removed.
 - No CMake configure or native compilation occurred in that run. G2 remains NOT VERIFIED pending a clean follow-up run.
+
+
+## Final G2 CI evidence — 2026-12-25 (supersedes earlier pending snapshots)
+
+- PR: #15, merged into main by GitHub identity thevloger2024 at 2026-12-25T07:40:49Z (13:10:49 IST); merge commit 48ad1c9131af1ecee7798fdd288d258399dddcc9.
+- Workflow: [run 51749129194](https://github.com/thevloger2024/JARVIS/actions/runs/51749129194), head commit a31277e90bb669d3fcbba74d6a55b4317dc6cddf; completed SUCCESS at 2026-12-25T07:43:39Z (13:13:39 IST).
+- Job: 159977696303 — SUCCESS. Android SDK setup, NDK/CMake install, toolchain report, API-24 arm64 configure, JNI compile/link, ELF verification and evidence artifact upload all completed successfully.
+- Build output: JNI probe and upstream llama.cpp linked successfully; Ninja completed 80/80 build actions.
+- ELF evidence: Class ELF64; Type DYN (shared object); Machine AArch64. `llvm-readelf` checks for ELF64 and AArch64 both succeeded.
+- Temporary library SHA-256: `9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386`.
+- Evidence artifact: `jarvis-llama-cpp-api24-arm64-poc`, artifact ID 17834188810, ZIP digest `7cb583187d9a83348a06f8f01ee5298cfe06198141aa6596ad5f7d5d44f5b4b0`, retained until 2027-01-01T07:43:35Z.
+- **G2 PASS is limited to compile/link and ELF architecture verification.** No Android app packaging, device load, model load, prompt inference, offline phone test, RAM/latency/thermal/battery benchmark or POCO test occurred.
+- G1 remains partially complete because the transitive/vendor license/SBOM review is not complete. llama.cpp remains a PoC candidate, not production-approved. No model has been approved or downloaded.
