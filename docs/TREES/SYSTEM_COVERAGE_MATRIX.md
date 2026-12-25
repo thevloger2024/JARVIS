@@ -1,6 +1,6 @@
 # JARVIS System Coverage / Requirement-to-Tree Crosswalk
 Status: DOCUMENTATION BASELINE — all product features remain PLANNED unless implementation and test evidence are linked.
-Scope: all 66 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md, mapped to canonical tree/design documents.
+Scope: all 78 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md, mapped to canonical tree/design documents.
 
 ## Requirement crosswalk
 
