@@ -3,13 +3,19 @@
 Repository: https://github.com/thevloger2024/JARVIS  
 MARK: 37  
 Priority: Native Android first; Windows later.  
-Project state: PLANNING / DOCUMENTATION BASELINE.
+Project state: NATIVE ANDROID BASELINE IMPLEMENTED (0 local LLM models installed; 0 code-execution runtimes installed).
 
-## Current truth
+## Native Android application
 
-JARVIS is an independent Android-first personal AI project. This repository contains the owner requirements, architecture, system/UI trees, Native Android implementation plan, coding-agent design, research, registries and operational governance.
+This repository now includes a native Kotlin + Jetpack Compose (Material 3) Android app (`app/`, `applicationId = com.aistudio.jarvis.m37kvr`, `minSdk = 24`, `compileSdk = 36`, `targetSdk = 36`) following the JARVIS planning baseline:
+- **Offline-only manifest:** `android.permission.INTERNET` is intentionally omitted (no hosted AI inference, no Firebase, no telemetry, no silent cloud fallback).
+- **Primary navigation:** Home, Assistant, Agents (22 specialists + 3 supervisory contracts), Activity (Tasks, Alerts, Audit trail), and More (Code Studio A-07, Phone & Device, Memory, Models, Voice, Power, Diagnostics, Repository Snapshot, Private Vault, Settings).
+- **Local storage & security:** Local SQLite (`jarvis_local.db`), DataStore preferences, bundled 65-entry `language-packs.json`, and Android Keystore AES-256-GCM encryption for the Private Vault.
+- **Restrained Liquid Glass UI:** Light & Dark mineral palettes with locally bundled `Plus Jakarta Sans`, `Noto Sans Devanagari`, and `JetBrains Mono` fonts.
 
-**It is not yet an Android application.** No Android source, manifest, Gradle build, APK/AAB, installed local model, live agent, microphone/notification service, permission integration, self-repair or reboot implementation is claimed.
+## Original documentation baseline
+
+JARVIS is an independent Android-first personal AI project. This repository retains the owner requirements, architecture, system/UI trees, Native Android implementation plan, coding-agent design, research, registries and operational governance. No installed local LLM, microphone background service, code-execution sandbox, self-repair or remote Git sync is claimed.
 
 ## Non-negotiable rules
 

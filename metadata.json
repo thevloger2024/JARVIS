@@ -1,0 +1,5 @@
+{
+  "name": "JARVIS",
+  "description": "Local-first, privacy-focused personal AI workspace with Hindi, English, and Hinglish support, 22-agent directory, 65-language Code Studio catalog, device audit, power modes, and encrypted local Vault.",
+  "requestFramePermissions": []
+}

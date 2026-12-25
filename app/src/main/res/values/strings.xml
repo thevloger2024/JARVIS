@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">JARVIS</string>
+    <string name="app_subtitle">MARK 37 · Local Workspace</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_assistant">Assistant</string>
+    <string name="nav_agents">Agents</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_more">More</string>
+    <string name="offline_badge">Offline · Local Only</string>
+    <string name="command_placeholder">Type a command (EN / हिंदी / Hinglish)…</string>
+    <string name="privacy_promise">No hosted AI inference, no cloud fallback, no telemetry. All data stays on this device.</string>
+    <string name="vault_locked_title">Private Vault is Locked</string>
+    <string name="vault_unlock_button">Unlock Vault</string>
+</resources>
