@@ -231,3 +231,10 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Added Phase 1 PoC note and updated index, research source/register/backlog, tool/dependency/SBOM/model registers and append-only logs.
 - No app Gradle/manifest/Kotlin changes, no minSdk or ABI change, no Python bridge, no model weights and no runtime dependency selection.
 - Verification status: build workflow added; configure/build/test has not yet run. Phase 1 remains INCOMPLETE.
+
+
+## 2026-12-25 — Native PoC CI setup correction
+
+- First PR CI run failed before native configuration because the Android setup action's default tools SDK package is no longer available.
+- Updated setup action configuration to skip additional default packages; the next step installs only the pinned NDK/CMake versions.
+- Native API24 compatibility remains untested until the follow-up configure/build completes.
