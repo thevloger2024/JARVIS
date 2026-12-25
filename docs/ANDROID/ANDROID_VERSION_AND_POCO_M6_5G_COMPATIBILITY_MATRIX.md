@@ -134,3 +134,14 @@ Use feature-level statuses: `NOT_TESTED`, `PASS`, `FAIL`, `BLOCKED`, `NOT_AVAILA
 ## 8. Truth status
 
 Planning/research only. No JARVIS Android source, manifest, APK, local model/runtime, ML Kit integration, emulator run, POCO installation, ADB audit or thermal/battery benchmark was created or performed.
+
+
+## 9. Coding runtime compatibility (JREQ-067)
+
+- Python/Chaquopy 17.2.0 candidate requires minSdk 24 in the reviewed documentation. Python 3.12+ is 64-bit only; POCO's actual ABI must be read from the handset before packaging.
+- First candidate ABI is arm64-v8a; x86_64 is a separate emulator candidate. Neither is confirmed as the connected phone's installed ABI by this document.
+- API 21–23 devices may retain editor/source/explanation features if the app core/dependencies allow, but the proposed Python runtime must remain disabled below API24.
+- Per-runtime availability is a runtime capability result, not an Android-version-only assumption. Check API, ABI, native-library support, RAM, free storage, CPU/accelerator, license, sandbox proof and OEM lifecycle.
+- App size, interpreter cold/warm start, peak RAM, thermal rise and battery delta must be measured on each device tier.
+- POCO M6 5G remains first physical target; additional Pixel/AOSP, Samsung, Xiaomi/POCO, vivo, OPPO/realme, Motorola, tablets and foldables are retained in the compatibility strategy.
+- Current truth: no Python APK, QuickJS integration, SQL lab, local compiler or physical-device runtime test has been produced.

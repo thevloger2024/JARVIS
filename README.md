@@ -7,7 +7,7 @@ Project state: PLANNING / DOCUMENTATION BASELINE.
 
 ## Current truth
 
-JARVIS is an independent Android-first personal AI project. This repository contains the owner requirements, architecture, system/UI trees, Google AI Studio Android build plan, coding-agent design, research, registries and operational governance.
+JARVIS is an independent Android-first personal AI project. This repository contains the owner requirements, architecture, system/UI trees, Native Android implementation plan, coding-agent design, research, registries and operational governance.
 
 **It is not yet an Android application.** No Android source, manifest, Gradle build, APK/AAB, installed local model, live agent, microphone/notification service, permission integration, self-repair or reboot implementation is claimed.
 
@@ -34,22 +34,28 @@ JARVIS is an independent Android-first personal AI project. This repository cont
 5. [Master plan](docs/MASTER_PLAN.md)
 6. [Requirements](docs/REQUIREMENTS.md)
 7. [Architecture](docs/ARCHITECTURE.md)
-8. [System tree index — 28 subsystem trees](docs/TREES/00_TREE_INDEX.md)
-9. [Coverage matrix — JREQ-001 through JREQ-065](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
+8. [System tree index — 29 subsystem trees](docs/TREES/00_TREE_INDEX.md)
+9. [Coverage matrix — JREQ-001 through JREQ-067](docs/TREES/SYSTEM_COVERAGE_MATRIX.md)
 
-## Google AI Studio Android build plan
+## Native Android implementation (Google AI Studio on hold)
 
 - [Complete Android app master plan](docs/ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md)
-- [Copy-paste Google AI Studio starter prompt — P1 only](docs/ANDROID/GOOGLE_AI_STUDIO_MASTER_BUILD_PROMPT.md)
+- [Google AI Studio prompt status — ON HOLD (18+ eligibility)](docs/ANDROID/GOOGLE_AI_STUDIO_MASTER_BUILD_PROMPT.md)
 - [Phase and screen acceptance matrix](docs/ANDROID/ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md)
 - [Android implementation / AI Studio delivery tree](docs/TREES/ANDROID_IMPLEMENTATION_TREE.md)
 - [Target-device audit](docs/ANDROID/DEVICE_AUDIT_TEMPLATE.md)
 - [Android permission matrix](docs/ANDROID/PERMISSION_MATRIX.md)
 - [Android lifecycle/background plan](docs/ANDROID/ANDROID_LIFECYCLE_AND_BACKGROUND_PLAN.md)
 
-## Coding / Development agent
+## Coding Studio, runtimes and language bundles
 
 - [A-07 Coding Agent and Learning Plan](docs/CODING/CODING_AGENT_AND_LEARNING_PLAN.md)
+- [Android Runtime and Language Pack Plan](docs/CODING/ANDROID_RUNTIME_AND_LANGUAGE_PACK_IMPLEMENTATION_PLAN.md)
+- [65-language Toolchain Bundle Matrix](docs/CODING/ANDROID_LANGUAGE_TOOLCHAIN_BUNDLE_MATRIX.md)
+- [Tool and Feature Implementation Map](docs/CODING/TOOL_AND_FEATURE_IMPLEMENTATION_MAP.md)
+- [Python Android Runtime Integration](docs/CODING/PYTHON_ANDROID_RUNTIME_INTEGRATION.md)
+- [Native Code Studio contract](docs/CODING/NATIVE_ANDROID_CODE_STUDIO_IMPLEMENTATION_SPEC.md)
+- [Toolchain source bundles](toolchains/README.md)
 - [Language Pack Catalog](docs/CODING/LANGUAGE_PACK_CATALOG.md)
 - [Language Pack Specification Template](docs/CODING/LANGUAGE_PACK_SPEC_TEMPLATE.md)
 - [Coding Experience Ledger Template](docs/CODING/CODING_EXPERIENCE_LEDGER_TEMPLATE.md)
@@ -69,4 +75,4 @@ JARVIS is an independent Android-first personal AI project. This repository cont
 
 ## Current evidence limits
 
-All 28 subsystem trees and 65 unique owner requirements are planning/design records. No Android app source/build/APK/AAB, runtime, model, compiler pack or actual app test result exists. Google AI Studio was researched for this plan; it has not been used to generate JARVIS application code in this change. All features remain PLANNED until code and evidence establish a higher state.
+All 29 subsystem trees and 67 unique owner requirements are planning/design records. No Android app source/build/APK/AAB, runtime, model, compiler pack or actual app test result exists. Google AI Studio prompt/use is on hold because the service is 18+ (SRC-053); no JARVIS application code has been generated. All features remain PLANNED until code and evidence establish a higher state.

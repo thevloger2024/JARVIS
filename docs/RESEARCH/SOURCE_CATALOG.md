@@ -102,3 +102,27 @@ These sources inform the proposed development workflow and Android constraints o
 | SRC-044 | https://developer.android.com/develop/ui/compose/setup | Compose setup; search snippet shows API21 template option |
 
 Search-result-only records are not opened pages, downloads or tests.
+
+
+## Android coding runtime and language-pack research — 2026-12-25
+
+### Successfully opened official / primary sources
+
+| ID | Exact URL | Title / publisher | Date/version observed | Evidence |
+|---|---|---|---|---|
+| SRC-045 | https://www.chaquo.com/chaquopy/doc/current/android.html | Chaquopy 17.2 Gradle plugin documentation | Current docs viewed 2026-12-25; plugin 17.2.0 | Opened; Python versions, minSdk 24, supported ABIs, buildPython requirement, source directories and package-at-build-time documented |
+| SRC-046 | https://chaquo.com/chaquopy/license/ | Chaquopy licensing | Current page viewed 2026-12-25 | Opened; current Chaquopy releases are free/open-source; older versions must be avoided |
+| SRC-047 | https://developer.android.com/studio/projects/add-native-code.html | Add C and C++ code to your project — Android Developers | Current page viewed 2026-12-25 | Opened; NDK/CMake compile native libraries at build time and Gradle packages them; JNI call path |
+| SRC-048 | https://www.bellard.org/quickjs/quickjs.html | QuickJS JavaScript Engine | Release 2026-06-04 | Opened; ES2025 support summary, embedding model and MIT license; Android/ABI compatibility not established |
+| SRC-049 | https://developer.android.com/guide/topics/manifest/service-element | Android service manifest element — Android Developers | Current page viewed 2026-12-25 | Opened; isolatedProcess service uses a separate isolated process with no permissions of its own |
+| SRC-050 | https://support.google.com/googleplay/android-developer/answer/16559646 | Device and Network Abuse — Google Play | Current policy page viewed 2026-12-25 | Opened; executable-code download / interpreted-runtime policy constraints |
+| SRC-053 | https://support.google.com/googleone/answer/16105039?hl=en-IN | Google One benefit restrictions — Google | Current help page viewed 2026-12-25 | Opened; Google AI Studio is available to users aged 18 or older |
+
+### Search-result-only sources (not counted as opened pages)
+
+| ID | Exact URL | Title / publisher | Evidence |
+|---|---|---|---|
+| SRC-051 | https://developer.android.com/privacy-and-security/risks/dynamic-code-loading | Dynamic Code Loading — Android Developers | Search result only; page open unavailable in this session |
+| SRC-052 | https://developer.android.com/training/data-storage/room | Save data using Room — Android Developers | Search result only; page open unavailable in this session |
+
+Counts for this research group: 9 distinct URLs recorded; 7 opened pages; 2 search-only references; 0 downloads; 0 dependency installations; 0 source-code executions; 0 Android builds or device tests. Search snippets do not count as opened pages.

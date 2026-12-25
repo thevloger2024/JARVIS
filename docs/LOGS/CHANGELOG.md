@@ -100,3 +100,16 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Recorded that the reviewed ML Kit GenAI custom-generation/agent list does not name POCO M6 5G; Gemini Nano must not be assumed available.
 - Added JREQ-066, SRC-032–SRC-044 and RS-20261225-006; linked the canonical matrix from requirements, Android master plan, device docs, acceptance matrix and tree/index.
 - Planning/research only: no APK, Android source, dependency, local model/runtime, ADB audit, emulator run, POCO installation or benchmark was made.
+
+
+## 2026-12-25 — Android Coding Studio, tool adapters and 65 language bundles (JREQ-067)
+
+- Added a native Android Coding Studio plan covering project workspaces, editor, language pack catalog, diagnostics, Run/Test Center, Tutor, package/license/SBOM center and verified learning.
+- Added a per-feature/tool adapter map and 29th subsystem tree for Code Studio execution/runtime.
+- Added a 65-entry machine-readable language/format catalog, alongside a human-readable Android toolchain matrix. All entries are L0 / not installed / not verified.
+- Added Python/Chaquopy 17.2.0 + Python 3.13 candidate metadata, module Gradle template, empty third-party requirements lock, Python standard-library probe and host-side unittest fixture. These are not a Python runtime installation or APK.
+- Added QuickJS JavaScript candidate, TypeScript transpiler requirement, disposable SQLite SQL lab, NDK/CMake build-host-only strategy and source-only/build-host mappings for remaining languages.
+- Added a tool policy broker and isolated execution worker candidate with typed allowlist, explicit approval, network denial, resource budgets, cancellation and cleanup tests.
+- Added JREQ-067 and updated requirements, tree, feature, action, architecture, onboarding, index, research, tools, dependency and network registries.
+- Replaced the Google AI Studio starter prompt with an ON HOLD notice: official Google help lists AI Studio as 18+ (SRC-053). Tool-neutral native Android specs remain available.
+- No Android app module, Python interpreter, runtime binary, compiler, model, sandbox, APK/AAB or dependency was installed/built. No host fixture, Gradle, emulator, or POCO tests were run.

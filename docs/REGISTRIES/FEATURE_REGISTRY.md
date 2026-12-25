@@ -28,3 +28,19 @@ All capabilities are PLANNED until code and tests prove otherwise.
 
 
 | Android app / AI Studio workflow | Native Kotlin/Jetpack Compose app, phased AI Studio generation, local-first data/AI, permission-aware services and reviewed GitHub branch delivery | Clean build, source/diff review, no-cloud network test, P1–P10 acceptance matrix and actual-device evidence |
+
+
+## Android Coding Studio / execution adapters — JREQ-067
+
+| Feature | Planned capability | Verification required |
+|---|---|---|
+| Native Code Studio | Project home, scoped file browser, multi-tab editor, diff/undo and Run Center | Compose UI/navigation/accessibility tests |
+| Language Pack Manager | Versioned manifests, source/license, API/ABI, toolchain and capability states | Manifest schema, signature/hash and SBOM tests |
+| Parser / LSP | Syntax, diagnostics, completion, symbols and navigation where a server exists | Per-language grammar/LSP fixture tests |
+| Quality adapters | Formatter, linter, type checker and static analysis | Version-specific output corpus and false-positive review |
+| Runtime bundles | Python/Chaquopy candidate, QuickJS JS candidate, disposable SQL lab; other languages mapped as build-host/source-only | Per-runtime package, ABI, sandbox and POCO test |
+| Execution Broker | Typed allowlisted actions, isolated worker, timeout, cancel, output cap and network denial | Adversarial isolation, quota, cancellation and no-network tests |
+| Tutor / learning | Hindi/English/Hinglish lessons and evidence-backed language/version profile | Lesson corpus, verified-task provenance and owner review |
+| Package / license center | Tool versions, SBOM, licenses, checksums, CVE and rollback | SBOM, license and update integrity checks |
+
+A catalog entry or pack manifest does not mean a runtime is installed. Python and other tool adapters stay NOT_INSTALLED until built, tested and approved.

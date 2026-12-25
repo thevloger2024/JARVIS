@@ -19,3 +19,9 @@ For every dependency: exact version/commit, maintainer, license, transitive depe
 | TOOL-011 | OpenRewrite | Java/Kotlin/Groovy transformations and selected data/build formats | No | SRC-020; license and recipe compatibility review required | RESEARCH_ONLY |
 
 No candidate above is approved, pinned, downloaded or installed.
+
+| TOOL-012 | Chaquopy Gradle plugin and Python runtime | 17.2.0 / Python 3.13 candidate | No | SRC-045–SRC-046; MIT SDK license, Python PSF-2.0 license; minSdk24; arm64-v8a/x86_64 candidates | RESEARCHED_CANDIDATE_NOT_INSTALLED |
+| TOOL-013 | QuickJS JavaScript engine | 2026-06-04 candidate | No | SRC-048; MIT; Android build, ABI, memory and host bridge not validated | RESEARCH_ONLY |
+| TOOL-014 | Android NDK / CMake / JNI | Version not selected | No | SRC-047; use only for app-owned native libraries built by Gradle | RESEARCH_ONLY |
+| TOOL-015 | Isolated code-execution worker | Service candidate with isolatedProcess=true | No | SRC-049; service is a no-permission isolated process; runtime compatibility and sandbox adversarial tests not run | DESIGN_ONLY |
+| TOOL-016 | SQLite / Room for local coding data | Version not selected | No | SRC-052 search result only; user SQL lab must be a separate disposable DB | RESEARCH_REQUIRED |

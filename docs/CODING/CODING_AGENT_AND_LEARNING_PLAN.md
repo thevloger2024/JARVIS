@@ -143,3 +143,13 @@ No phase is complete merely because a document exists.
 ## 13. References
 
 See [SOURCE_CATALOG.md](../RESEARCH/SOURCE_CATALOG.md) entries SRC-015–SRC-020 and [LANGUAGE_PACK_CATALOG.md](LANGUAGE_PACK_CATALOG.md).
+
+## 14. Android runtime packaging and Code Studio implementation — JREQ-067
+
+The canonical implementation plan is [Android Runtime and Language Pack Plan](ANDROID_RUNTIME_AND_LANGUAGE_PACK_IMPLEMENTATION_PLAN.md). It is supported by the [Tool-neutral Native Android Code Studio Contract](NATIVE_ANDROID_CODE_STUDIO_IMPLEMENTATION_SPEC.md), [Tool and Feature Map](TOOL_AND_FEATURE_IMPLEMENTATION_MAP.md), [Language Bundle Matrix](ANDROID_LANGUAGE_TOOLCHAIN_BUNDLE_MATRIX.md), [Python Integration Plan](PYTHON_ANDROID_RUNTIME_INTEGRATION.md) and [Coding Execution Runtime Tree](../TREES/CODING_EXECUTION_RUNTIME_TREE.md).
+
+The first runtime experiment is Python with Chaquopy. Its app package must be produced by the Android Gradle build; a Python executable is not committed to Git. A small pack manifest, Gradle template, source probe and test fixture are present under toolchains/python/. They are candidate inputs, not an installed runtime.
+
+The model may request a typed tool action, but the policy broker alone can authorize it. User code must not execute in the main app process. The Android isolated-process service is only a candidate until the runtime can be proven to work there without access to private app data, Vault, credentials, permissions or network.
+
+Every language row has an explicit mode: interpreter, compiler, transpiler, query engine, formatting/static analysis, build-host-only or source-only. Unsupported capabilities must stay disabled. App-side pip/npm/cargo and executable downloads are prohibited by default.

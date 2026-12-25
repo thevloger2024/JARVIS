@@ -20,3 +20,11 @@ For every future tool record exact product/version, official source, purpose, co
 
 These are public research references, not selected or installed dependencies.
 | T-012 | Google AI Studio Build mode | Future development-time native Android code generation, emulator preview, GitHub branch sync or ZIP export | Official docs and codelab reviewed 2026-12-24; no JARVIS app generated in this task | RESEARCHED_FOR_PLAN_ONLY |
+
+
+| T-013 | Chaquopy 17.2.0 / Python 3.13 | Candidate Android Python runtime packaged by Gradle; source/tool versions, ABI, minSdk and package licenses must be pinned | Research only; SRC-045–SRC-046; NOT INSTALLED |
+| T-014 | QuickJS 2026-06-04 | Candidate embeddable JavaScript engine; NDK/ABI/bridge/sandbox proof required | Research only; SRC-048; NOT INSTALLED |
+| T-015 | Android NDK / CMake / JNI | Build-host tooling for app-owned native C/C++ libraries, not a general user-code compiler | Design reference; SRC-047; NOT INSTALLED |
+| T-016 | Android isolatedProcess service | Candidate no-permission worker boundary for code execution | API behavior opened; sandbox proof NOT RUN; SRC-049 |
+| T-017 | SQLite / Room | Candidate disposable SQL lab and app-owned local data abstraction | Room record search-only; SRC-052; not selected for user SQL runtime |
+| T-018 | Google AI Studio | Development service with 18+ availability requirement | AGE-GATED; no prompt/use instructions in this project change; SRC-053 |

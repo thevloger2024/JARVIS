@@ -99,3 +99,16 @@ Every screen also needs loading, empty, error, offline, permission-required, lim
 - Experience: per-language/version skill profile, verified task evidence, known limitations and owner-controlled export/delete.
 
 No screen can show a pack as installed or VERIFIED unless its actual manifest, toolchain and tests support that state.
+
+## 16. Code Studio runtime and bundle screens — PLANNED (JREQ-067)
+
+- **Project Home:** create/open/import a scoped workspace, choose a starter template, inspect files and detected language/version.
+- **Native Editor:** tabs, file explorer, line numbers, selection, undo/redo, find/replace, save state and accessible keyboard flow.
+- **Pack Catalog:** search/filter language, dialect, version, parser/LSP/runtime/formatter/compiler/test support, L0–L5 state, size, license, compatibility, source and install state.
+- **Pack Detail:** manifest, dependencies, ABIs, minimum API, permissions, offline policy, package size, checksums, SBOM, approval and rollback.
+- **Diagnostics:** parser/compiler/linter/type-check/test output with source locations and exact tool versions.
+- **Run Center:** explicit Run/Stop/Cancel, execution scope, permission/network state, resource budget, bounded output and exit status.
+- **Tutor & Lessons:** Hindi/English/Hinglish, skill level, example, exercise, hint, solution and verified progress.
+- **Toolchain/License Center:** build versions, updates, CVEs, licenses, dependency inventory and integrity.
+
+Execution-related controls remain unavailable until the selected pack is installed and its sandbox profile is VERIFIED. The editor and source-explanation areas must still work in no-runtime mode.

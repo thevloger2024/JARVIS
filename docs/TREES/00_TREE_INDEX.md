@@ -36,7 +36,8 @@
 | 25 | A-07 Coding Agent | [CODING_AGENT_TREE.md](CODING_AGENT_TREE.md) | Project discovery, code authoring, sandbox and review |
 | 26 | Language Pack Manager | [CODING_LANGUAGE_PACK_TREE.md](CODING_LANGUAGE_PACK_TREE.md) | Extensible language/version packs and toolchain lifecycle |
 | 27 | Coding Experience / Tutor | [CODING_EXPERIENCE_TREE.md](CODING_EXPERIENCE_TREE.md) | Curriculum, verified growth and multilingual tutor |
-| 28 | Android implementation / AI Studio delivery | [ANDROID_IMPLEMENTATION_TREE.md](ANDROID_IMPLEMENTATION_TREE.md) | Native app layers, AI Studio generation, GitHub sync, tests and release |
+| 28 | Android implementation / developer workflow | [ANDROID_IMPLEMENTATION_TREE.md](ANDROID_IMPLEMENTATION_TREE.md) | Native app layers, tool-neutral development, tests and release (AI Studio workflow on hold) |
+| 29 | Coding execution / runtime | [CODING_EXECUTION_RUNTIME_TREE.md](CODING_EXECUTION_RUNTIME_TREE.md) | Native Coding Studio, language toolchain bundles, policy broker and isolated execution |
 
 ## Combined A-07 overview
 
@@ -44,9 +45,9 @@
 
 ## Coverage and status
 
-The coverage matrix maps all **66 unique requirements (JREQ-001–JREQ-066)** to a canonical tree or evidence document. This is a living crosswalk, not a claim that every future feature is already discovered or implemented.
+The coverage matrix maps all **67 unique requirements (JREQ-001–JREQ-067)** to a canonical tree or evidence document. This is a living crosswalk, not a claim that every future feature is already discovered or implemented.
 
-Current dedicated subsystem tree count: **28**.
+Current dedicated subsystem tree count: **29**.
 
 ## Change rule
 

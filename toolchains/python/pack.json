@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "packId": "LANG-PYTHON",
+  "language": "Python",
+  "dialects": ["CPython-compatible Python"],
+  "state": "RESEARCHED_CANDIDATE_NOT_INSTALLED",
+  "capabilityLevel": "L0",
+  "executionModel": "INTERPRETER",
+  "toolchain": {
+    "name": "Chaquopy",
+    "gradlePluginId": "com.chaquo.python",
+    "version": "17.2.0",
+    "license": "MIT",
+    "sourceUrl": "https://www.chaquo.com/chaquopy/doc/current/android.html",
+    "licenseUrl": "https://chaquo.com/chaquopy/license/",
+    "pythonVersionCandidate": "3.13",
+    "supportedPythonVersionsInReviewedDocs": ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"],
+    "androidGradlePluginCompatibilityInReviewedDocs": "7.3.x through 9.5.x",
+    "requiresBuildMachinePython": true,
+    "buildMachinePythonMajorMinorMustMatchAppPython": true
+  },
+  "android": {
+    "minimumSdkCandidate": 24,
+    "abiCandidates": ["arm64-v8a", "x86_64"],
+    "abiAuditRequiredBeforeEnablement": true,
+    "python32BitSupport": false,
+    "notes": "Python 3.12 and newer are 64-bit only in the reviewed Chaquopy docs."
+  },
+  "packaging": {
+    "sourcePathInThisRepository": "toolchains/python/src/main/python",
+    "defaultAndroidModuleSourcePath": "app/src/main/python",
+    "copyOrMapSourcePathOnlyAfterAppModuleExists": true,
+    "requirementsFile": "toolchains/python/requirements-android.lock",
+    "pipRunsAtBuildTimeOnly": true,
+    "runtimePackageInstallAllowed": false,
+    "externalPackagesInitially": [],
+    "runtimeBinariesCommittedToGit": false
+  },
+  "security": {
+    "runInMainAppProcess": false,
+    "isolatedWorkerRequired": true,
+    "isolatedWorkerProofStatus": "NOT_TESTED",
+    "network": "DENY",
+    "androidPermissions": [],
+    "vaultAccess": false,
+    "credentialAccess": false,
+    "arbitraryShell": false,
+    "nativeExtensionAllowlist": []
+  },
+  "evidence": {
+    "sources": ["SRC-045", "SRC-046"],
+    "checksum": "NOT_RECORDED",
+    "build": "NOT_RUN",
+    "emulatorTest": "NOT_RUN",
+    "pocoPhysicalDeviceTest": "NOT_RUN",
+    "ownerApproval": "PENDING"
+  }
+}

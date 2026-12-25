@@ -58,3 +58,21 @@ Never infer success from a tap, bypass OS permission UI, invoke an action absent
 | ACT-CODE-011 | Language Packs | Request new language/toolchain evaluation | Research and license review before installation | Low |
 
 These IDs are design references only. No actions are implemented.
+
+## Coding Studio toolchain actions — PLANNED (JREQ-067)
+
+| Action ID | Area | Action | Preconditions / boundary | Risk / audit |
+|---|---|---|---|---|
+| ACT-CODE-012 | Project Home | Create/open/import scoped workspace | SAF picker or user-selected folder; path scope fixed | Medium |
+| ACT-CODE-013 | Editor | Save / undo / redo / find | Workspace write boundary; crash-safe state | Low |
+| ACT-CODE-014 | Pack Catalog | Inspect pack manifest and capabilities | Show exact version, source, license and L0–L5 evidence | Low |
+| ACT-CODE-015 | Pack Manager | Request pack enablement | Research, owner approval, SBOM, size and compatibility check | High |
+| ACT-CODE-016 | Diagnostics | Format / lint / type-check | Exact installed adapter, pinned version and workspace limits | Medium |
+| ACT-CODE-017 | Run Center | Run approved language task | Verified isolated worker, typed action, explicit Run, network deny, quotas | High |
+| ACT-CODE-018 | Run Center | Stop / cancel task | Job ID and worker ownership verified; clean temp workspace | Medium |
+| ACT-CODE-019 | Test Center | Run language tests | Test adapter present; isolated fixture/test data only | High |
+| ACT-CODE-020 | Toolchain Center | View SBOM / license / CVE details | Signed or checksum-verified local manifest | Low |
+| ACT-CODE-021 | Tutor | Run exercise / submit answer | Versioned lesson and safe fixture; no private-code auto-training | Low |
+| ACT-CODE-022 | Experience | Approve verified skill evidence | Reproducible result, source provenance and owner review | Medium |
+
+No Run, Install or Update action is enabled merely because a row exists in the language catalog.

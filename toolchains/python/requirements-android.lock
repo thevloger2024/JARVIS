@@ -1,0 +1,3 @@
+# Intentionally empty for the first Python standard-library-only spike.
+# Do not add packages until version, wheel/ABI, license, transitive dependencies,
+# checksum, vulnerability status, app-size and offline tests are recorded.

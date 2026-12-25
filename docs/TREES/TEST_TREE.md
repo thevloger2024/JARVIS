@@ -83,3 +83,24 @@ Every test record must include exact language/version, pack ID, toolchain, envir
 - Test ZIP export fallback with clean local Git status before applying files; preserve unknown local changes.
 - Verify that AI Studio generation itself did not add an API key, OAuth client, google-services.json, hidden remote inference call or telemetry service.
 - Mark NOT RUN when build/emulator/device tools are not used; a prompt or plan is never a test result.
+
+
+## Android Coding Studio / language toolchain tests — PLANNED (JREQ-067)
+
+- Pack schema: reject missing version, source, license, hash, ABI, API, execution model or capability flags.
+- Pack integrity: tampered manifest, checksum mismatch, unsigned/unknown toolchain and rollback tests.
+- Feature binding: every editor/catalog/run/install control maps to a real service and stable action ID; unavailable capabilities stay disabled.
+- Python: clean Gradle build, packaged interpreter, standard-library version/platform probe, repeated start/stop, timeout, cancel, output cap, temp cleanup and POCO APK-size/RAM/thermal/battery evidence.
+- ABI/API: POCO actual ABI and API audit; emulator x86_64 separately; run minSdk/API matrix and fail closed on unsupported ABI.
+- Sandbox: isolated-process proof; path traversal, symlink, environment, secret/Vault isolation, permission checks, network denial, native library loading, process kill, memory/CPU/time/disk quotas and output truncation.
+- JavaScript: QuickJS ES version corpus, host-bridge denial, memory/time limits and ABI-specific build proof.
+- TypeScript: transpiler plus JS runtime, exact TS version, diagnostics and execution corpus.
+- SQL: disposable database only; production Room/SQLite path access denied; query time/row/output limits; rollback.
+- Native C/C++: build-host NDK/CMake tests for JARVIS-owned JNI libraries; no arbitrary runtime .so loading.
+- Other language families: tests scoped to the exact advertised capability (source-only, parse, format, build-host or runtime); never infer execution from syntax highlighting.
+- Package safety: no app-side pip/npm/cargo or arbitrary executable downloads; SBOM/license/CVE and lockfile checks.
+- Offline: block network and prove no hosted model/runtime/package fallback.
+- POCO: exact SKU, RAM/storage, OS/HyperOS, API, ABI, cold/warm latency, peak RAM, disk, thermal and battery.
+- Learning: no skill level increase unless exact test and review evidence exists; no cross-language/version transfer.
+
+Every result records pack ID, language/version, tool versions, device/API/ABI, exact command, exit code, evidence URI, timestamp and NOT RUN/BLOCKED/FAIL/PASS state.

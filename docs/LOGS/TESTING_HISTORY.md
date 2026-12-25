@@ -143,3 +143,14 @@ Result: documentation baseline only; implementation unstarted.
 - PR state at verification: OPEN / NOT MERGED; 20 changed files at creation. Main SHA remained `e76ea52c3835f7bcab88f6cac1624f60426fcc39`.
 - Relative Markdown link scan across all 20 changed files: NOT RUN in this verification.
 - Android build/lint/unit/UI/integration/emulator tests, POCO ADB audit/install, physical device benchmark, battery/thermal/local-model tests: NOT RUN. No application test PASS is claimed.
+
+
+## DOC-VERIFY-2026-12-25-012 — Android Coding Studio / toolchain documentation checkpoint
+
+- Feature branch: feature/android-code-tools-language-packs-2026-12-25; base main SHA d9fd3862219c3c030c02337705ba095457a55b22.
+- New implementation docs: Android runtime plan, language/toolchain matrix, tool-feature map, Python integration plan, native Code Studio contract and execution/runtime tree.
+- Language catalog: 65 machine-readable pack IDs generated from the human matrix; all L0, runtimeInstalled=false, verified=false, ownerApproval=PENDING.
+- Python artifacts: pack manifest, Chaquopy Gradle module template, empty third-party requirements lock, Python probe and standard-library unittest fixture are present as source/config only.
+- Docs structure: JREQ-067 and 29th tree added; index and docs link validation still pending final post-commit checks.
+- Host Python fixture: NOT RUN. Chaquopy/Gradle build: NOT RUN. Android build/lint/unit/UI/integration tests: NOT RUN. Emulator tests: NOT RUN. POCO ADB/device runtime, ABI, app-size, RAM, thermal and battery tests: NOT RUN.
+- No runtime/compiler/parser/LSP/model or Android app source was installed or created. This is documentation and candidate packaging metadata only.

@@ -58,3 +58,17 @@ Each service must define API/events, owning layer, data classification, allowed 
 ## Coding runtime constraints
 
 The coding runtime is local-first. Model inference and code execution are separate capabilities: an installed compiler does not provide the AI reasoning model, and a code model does not prove that a compiler/test runner exists. Each adapter needs exact version, license, source, network, resource budget, sandbox policy and tests. All toolchains are PLANNED / NOT INSTALLED until separately approved.
+
+## Android Coding Studio and toolchain runtime services — JREQ-067
+
+- WorkspaceRepository: user-selected project roots and scoped file descriptors only.
+- LanguageDetector: file/project markers plus advisory heuristic; user override always available.
+- LanguagePackRegistry: schema validation, signature/hash, version, license, ABI/API and truthful capability flags.
+- Parser/Lsp/Formatter/Linter/TypeChecker/Build/Test/Debug adapters: independent typed interfaces; no inference from a language-family label.
+- ToolPolicyBroker: action allowlist, workspace authorization, risk classification, explicit Run/Install approvals, network default deny and quotas.
+- ExecutionBroker: immutable task snapshot, isolated worker candidate, structured IPC, bounded output, timeout, cancellation and cleanup.
+- Runtime adapters: Python/Chaquopy candidate; QuickJS candidate; disposable SQLite SQL lab; all remaining entries build-host-only or source-only until independently proven.
+- Package/License/SBOM service: exact version/source/license/hash/CVE/dependency graph and rollback records.
+- VerifiedLearningLedger: language/version-specific test evidence only; no automatic fine-tuning on private code.
+
+Do not execute user source in the main app process. android:isolatedProcess=true is only a candidate boundary until it passes adversarial tests with the actual interpreter and ABI.

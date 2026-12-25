@@ -75,3 +75,32 @@ JARVIS/
 - Keep unit, instrumented, integration, documentation and release validation separate.
 - Windows companion source is a later, separately planned platform tree after Android acceptance; no Windows implementation is implied here.
 Related: [Architecture](../ARCHITECTURE.md), [Build/release tree](BUILD_RELEASE_DELIVERY_TREE.md), [Governance/isolation tree](PROJECT_GOVERNANCE_ISOLATION_TREE.md).
+
+
+## Toolchain bundle source layout (metadata and fixtures only)
+
+~~~text
+toolchains/
+├── README.md
+├── catalog/
+│   └── language-packs.json
+└── python/
+    ├── README.md
+    ├── pack.json
+    ├── chaquopy-app-module.gradle.kts
+    ├── requirements-android.lock
+    ├── src/main/python/jarvis_python_probe.py
+    └── tests/test_python_probe.py
+
+docs/CODING/
+├── ANDROID_RUNTIME_AND_LANGUAGE_PACK_IMPLEMENTATION_PLAN.md
+├── ANDROID_LANGUAGE_TOOLCHAIN_BUNDLE_MATRIX.md
+├── TOOL_AND_FEATURE_IMPLEMENTATION_MAP.md
+├── PYTHON_ANDROID_RUNTIME_INTEGRATION.md
+└── NATIVE_ANDROID_CODE_STUDIO_IMPLEMENTATION_SPEC.md
+
+docs/TREES/
+└── CODING_EXECUTION_RUNTIME_TREE.md
+~~~
+
+These paths store source metadata, recipes and fixtures only. No interpreter/compiler binaries, SDK installations, model weights, wheels or generated APKs are committed by the plan.

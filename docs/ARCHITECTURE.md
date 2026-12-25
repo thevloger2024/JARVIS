@@ -44,9 +44,20 @@ Before coding: confirm device/OS audit; choose package and build toolchain; appr
 
 A-07 sits above modular Language Pack and tool adapters. It uses project discovery, language/version detection, code planning, local code-model inference (model not selected), parser/LSP navigation, approved compiler/interpreter/test tools, an isolated code sandbox, diff review and an evidence-backed tutor/experience service. Code generation and code execution are separate trust boundaries. The toolchain is deny-by-default for network access and has no access to Vault/credentials. See the three coding trees and docs/CODING. No coding implementation, model or toolchain is installed.
 
-## Native Android / Google AI Studio development architecture — PLANNED
+## Native Android development architecture — PLANNED (Google AI Studio workflow on hold)
 - The app is a native Kotlin + Jetpack Compose Android product. Google AI Studio Build mode is a development-time authoring, generation and preview tool; it is not a runtime service inside the installed APK.
-- Source flow: owner-approved phase → AI Studio Android generation → full source/manifest/Gradle/dependency review → emulator preview → reviewed GitHub sync to a dedicated JARVIS branch or ZIP export/local Git import → clean Android Studio/Gradle build and tests → PR review.
+- Source flow: owner-approved phase → eligible and authorized native Android development environment → full source/manifest/Gradle/dependency review → emulator preview → reviewed GitHub sync to a dedicated JARVIS branch or ZIP export/local Git import → clean Android Studio/Gradle build and tests → PR review.
 - The app uses local-first repositories, project-owned orchestration and on-device model adapters. Hosted Gemini inference, Firebase AI Logic, cloud Auth/Firestore, Cloud Run, analytics and silent telemetry are not part of the initial architecture.
-- Code-generation and execution remain separate trust boundaries. AI Studio must not receive permission to sync directly to main or silently install unreviewed dependencies.
+- Code-generation and execution remain separate trust boundaries. No development tool may sync directly to main or silently install unreviewed dependencies. Google AI Studio prompts/use are on hold because its official age requirement is 18+ (SRC-053).
 - The detailed stage gates are in [Google AI Studio Android App Master Plan](ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md) and the [acceptance matrix](ANDROID/ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md).
+
+
+## Android Coding Studio and runtime bundle architecture — JREQ-067
+
+The Coding Studio is a dedicated native app feature, not a single shell command panel. It includes a scoped workspace, editor, per-language pack registry, diagnostics, local coding agent/tutor, Run/Test Center, package/license/SBOM center and verified experience ledger.
+
+Tool flow: UI action → typed request → workspace and pack validation → owner approval where required → ToolPolicyBroker → isolated ExecutionBroker worker → bounded output/diagnostics → result validation → local audit. The local coding model proposes source/patches but does not own direct shell, file, network, Vault or credential access.
+
+The runtime registry must distinguish source-only, parse/format/static-analysis, build-host, interpreter, compiler, transpiler and query-engine capability. The first Android interpreter candidate is Python via Chaquopy 17.2.0 / Python 3.13, packaged into the APK at build time. JavaScript/QuickJS and disposable SQL are separate spikes. C/C++ NDK builds are for JARVIS-owned native libraries at developer build time, not arbitrary phone compilation.
+
+All catalog packs remain L0 until exact tool/version/license/API/ABI, package, sandbox, security and language test evidence exists. The machine-readable catalog is toolchains/catalog/language-packs.json. POCO M6 5G is the first physical-device validation target.

@@ -1076,3 +1076,34 @@ AI Studio output must be inspected and delivered to a dedicated JARVIS branch. I
 
 ## 26.5 Current truth
 No Android source, AndroidManifest, Gradle wrapper/build, package ID, APK/AAB, app model, Firebase project integration, installed dependency, permission integration, emulator test or actual-device test was generated or executed in this planning task. The historical vivo T1x Android 13 reference remains unverified for current JARVIS. Owner device audit, package/toolchain approval and screen review remain open.
+
+
+---
+
+# 27. Android Coding Studio, tools and language runtime bundles — 2026-12-25
+
+This checkpoint supersedes earlier counts and tool status above. Current target: 29 dedicated subsystem trees and 67 requirements (JREQ-001–JREQ-067). The canonical execution/runtime tree is CODING_EXECUTION_RUNTIME_TREE.md.
+
+## 27.1 Product scope
+- Native Code Studio project home, workspace picker, editor/tabs, pack catalog, pack details, diagnostics, Run/Test Center, Tutor and toolchain/license/SBOM center.
+- A-07 local coding agent handles explanation, source drafting, patch generation, debugging and test suggestions. A separate execution broker runs approved tools only.
+- All visible actions use stable ACT-CODE IDs and typed service contracts. Unsupported actions remain disabled with a reason; no placeholder success states.
+
+## 27.2 Language and tool bundle architecture
+The human-readable matrix is ANDROID_LANGUAGE_TOOLCHAIN_BUNDLE_MATRIX.md; the structured 65-pack catalog is toolchains/catalog/language-packs.json. Every entry starts L0 / CATALOG_ONLY / NOT_INSTALLED / NOT_VERIFIED. Capabilities are independent: edit, explain, generate, parse, complete, format, lint, type-check, build, run, test, debug and package.
+
+## 27.3 First Android runtime candidates
+- Python: Chaquopy 17.2.0 and Python 3.13 candidate. Gradle packages the interpreter into the APK; Git stores the pack manifest, integration template, source probe and test fixture, not runtime binaries. See PYTHON_ANDROID_RUNTIME_INTEGRATION.md.
+- JavaScript: QuickJS candidate; NDK/ABI and host bridge security still need proof. TypeScript additionally needs a separate transpiler.
+- SQL: dedicated disposable SQLite lab; never connect user SQL to JARVIS's production DB.
+- C/C++: NDK/CMake developer build of JARVIS-owned JNI/native libraries; not an on-device arbitrary compiler.
+- Remaining catalog: build-host-only, source-only or parser/static tooling until a separately approved runtime exists.
+
+## 27.4 Security and distribution
+No execution in the main app process. Typed allowlisted actions, explicit Run, bounded workspace snapshots, isolated worker proof, network denial, CPU/RAM/storage/time/output limits, cancellation and cleanup are mandatory. No arbitrary pip/npm/cargo installs or executable code downloads at app runtime. Every dependency needs source/version/license/hash/SBOM/CVE and rollback evidence.
+
+## 27.5 Google AI Studio eligibility status
+Google's official help page marks AI Studio as 18+. Its prompt and direct usage flow are on hold for this teen owner; do not bypass this eligibility or use another person's account. The app architecture and implementation specs are tool-neutral and do not require AI Studio. See SRC-053.
+
+## 27.6 Truth state
+No Android app module, Python APK runtime, compiler, QuickJS runtime, SQL lab, local code model, isolated worker or device test was implemented in this documentation update. All packs remain L0/research candidate until reproducible app/device evidence is recorded.

@@ -83,3 +83,6 @@ The trees also explicitly cover device/capability adapters, contact/call/message
 - Cross-check the matrix whenever a requirement, tree, feature, tool, permission, model or test is added/removed.
 
 | JREQ-066 | Broad Android API 21–37 compatibility, with POCO M6 5G as first physical target; feature-level local-AI/OEM capability and fallback | ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md; DEVICE_COMPATIBILITY.md; DEVICE_AUDIT_TEMPLATE.md; ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md; ANDROID_IMPLEMENTATION_TREE.md | PLANNED / research captured; device tests NOT RUN |
+
+
+| JREQ-067 | Native Android Coding Studio: editor/workspace, all language pack contracts, Python/Chaquopy runtime candidate, JS/SQL/NDK strategies, local code tools, safe execution and reproducible per-pack evidence | CODING_EXECUTION_RUNTIME_TREE.md; ANDROID_RUNTIME_AND_LANGUAGE_PACK_IMPLEMENTATION_PLAN.md; ANDROID_LANGUAGE_TOOLCHAIN_BUNDLE_MATRIX.md; TOOL_AND_FEATURE_IMPLEMENTATION_MAP.md; PYTHON_ANDROID_RUNTIME_INTEGRATION.md; NATIVE_ANDROID_CODE_STUDIO_IMPLEMENTATION_SPEC.md; toolchains/python/pack.json; TOOL_REGISTRY.md; TOOL_DEPENDENCY_REGISTRY.md | PLANNED / Python and other engines are candidates only |
