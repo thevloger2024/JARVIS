@@ -462,3 +462,12 @@ Result: documentation baseline only; implementation unstarted.
 - **Test transport:** fake HTTP responses only. No credentials or live provider call used.
 - **NOT RUN:** real HeyGen API synthesis, billing/quota/rate-limit behavior against service, full language support on the owner's exact private clone, generated audio quality/listening review, signed URL expiry/download, Android Kotlin integration, Gradle build/lint, INTERNET permission review, physical-device playback, battery/network/privacy retention tests.
 - **Result scope:** adapter's local unit contract only. Does not prove JARVIS Android integration or universal language support; cloud route remains unapproved and disabled by default.
+
+
+## HEYGEN-CLOUD-ADAPTER-CI-001 — PR #28 (2026-12-25)
+
+- GitHub Actions workflow [51764561692](https://github.com/thevloger2024/JARVIS/actions/runs/51764561692), job `160027352069`, completed SUCCESS for merged PR #28 head `0169eb4d1c0cc09c2e7528000747d467b106e2c3` at 2026-12-25T09:40:31Z.
+- Job steps: checkout, Python setup, Voice Kit compileall and provider contract tests all completed SUCCESS.
+- Compile command: `python -m compileall -q voice-kit/python/jarvis_voice voice-kit/python/tests` — PASS.
+- Full suite: `python -m unittest discover -s voice-kit/python/tests -v` — **26/26 PASS**, including all eight HeyGen adapter fake-transport tests, five existing IndicF5 guard tests, four Piper adapter tests and nine VoiceKit contract tests.
+- This validates Python contracts and mocked transport only. No live HeyGen API call, generated audio, exact-clone multilingual quality, Android/Gradle build, or device playback was included.
