@@ -48,3 +48,6 @@ This entry is a research candidate, not a selection or authorization to download
 
 
 Runtime research addendum (2026-12-25): RUNTIME-CAND-002 now has an isolated build-only source pin at llama.cpp commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009 (b13709 pre-release). The pin is not a production selection or installed runtime. Model inventory remains zero approved/installed; no model weights were fetched by the PoC.
+
+
+Runtime research addendum (2026-12-25): RUNTIME-CAND-002 now has an isolated build-only source pin at llama.cpp commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009 (b13709 pre-release). The pin is not a production selection or installed runtime. Model inventory remains zero approved/installed; no model weights were fetched by the PoC.
