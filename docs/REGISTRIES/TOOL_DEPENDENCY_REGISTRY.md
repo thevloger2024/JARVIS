@@ -27,4 +27,7 @@ No candidate above is approved, pinned, downloaded or installed.
 | TOOL-016 | SQLite / Room for local coding data | Version not selected | No | SRC-052 search result only; user SQL lab must be a separate disposable DB | RESEARCH_REQUIRED |
 
 
-| TOOL-017 | llama.cpp native CPU library | Isolated JNI compile/link proof only; no app integration | Commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009; NDK 30.0.16248370; CMake 3.22.1 | SRC-074–SRC-079; root MIT license checked; transitive SBOM/build not complete | POC_PINNED_NOT_BUILT; NOT APPROVED FOR PRODUCTION |
+| TOOL-017 | llama.cpp native CPU library | Isolated JNI compile/link proof only; no app integration | Commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009; NDK 30.0.16248370; CMake 3.22.1 | SRC-074–SRC-079; root MIT license checked; transitive SBOM/build not complete | POC_BUILT_API24_ARM64_COMPILE_LINK_VERIFIED; NOT APPROVED FOR PRODUCTION |
+
+
+TOOL-017 evidence addendum (2026-12-25): GitHub Actions run 51749129194 passed Android API-24 / arm64-v8a CMake configure, native library/JNI compile-link and ELF64/AArch64 verification. This is isolated build evidence only; llama.cpp remains unapproved for app integration. Transitive license/SBOM and physical device evidence remain open.
