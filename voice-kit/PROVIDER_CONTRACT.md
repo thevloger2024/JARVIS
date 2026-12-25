@@ -19,8 +19,17 @@ VoiceRequest has `text`, `language` (auto, hi-IN, en-IN, hi-Latn-IN, hinglish), 
 
 Reject a provider if its voice identity mismatches, it is not ready, it depends on network/hosted inference, or rights are not verified. Bound all text/audio sizes and validate output metadata. Never replace the selected identity with system TTS, cloud TTS or another voice.
 
+## IndicF5 reference-audio adapter
+
+The Python SDK exports `IndicF5Backend` for Hindi synthesis conditioned on a local speaker-reference WAV and the exact transcript of that reference. It loads a previously downloaded official AI4Bharat/IndicF5 model folder with `local_files_only=True`, and uses the reference audio on every generation. It does not download model weights or send audio/text to a hosted service.
+
+The adapter is fail-closed by default. Both `speaker_permission_verified=True` and `model_license_accepted=True` are required, in addition to a valid local model, reference audio, exact reference transcript and installed local runtime dependencies. The current adapter supports Hindi output only; non-default rate/pitch and English-only requests are rejected. Reference audio and generated WAVs must remain local/private unless separate sharing permission is explicitly obtained.
+
+The upstream model card lists Hindi support and MIT licensing, requires the reference transcript alongside the reference audio, and says speakers must explicitly permit cloning. Review current terms and the official model card before use: https://huggingface.co/ai4bharat/IndicF5. The upstream installation guide documents Python 3.10. The SDK package supports Python 3.10+.
+
 ## Piper CLI adapter
-The Python SDK exports `PiperCliBackend`, an offline adapter for a separately installed Piper executable and a caller-supplied ONNX voice model with matching `.onnx.json` config. It supports one model language per backend instance (`hi-IN` or `en-IN`); use separate instances for separate models. `auto` selects Hindi for Devanagari text and Indian English otherwise. `hinglish` uses the configured model language and does not translate or guarantee code-switching quality. Non-default pitch is rejected because this adapter does not implement pitch control. It never downloads model files or contacts a hosted service. Model weights, licenses and runtime binaries remain outside Git. The adapter is a Python backend, not an Android runtime integration.
+
+The Python SDK exports `PiperCliBackend`, an offline adapter for a separately installed Piper executable and a caller-supplied ONNX voice model with matching `.onnx.json` config. It supports one model language per backend instance (`hi-IN` or `en-IN`); use separate instances for separate models. `auto` selects Hindi for Devanagari text and Indian English otherwise. `hinglish` uses the configured model language and does not translate or guarantee code-switching quality. Non-default pitch is rejected because this adapter does not implement pitch control. It never downloads model files or contacts a hosted service. Model weights, licenses and runtime binaries remain outside Git. Piper Rohan is a generic alternative and must never be substituted for ASSET-007.
 
 ## Integration
 1. AI produces response text.
@@ -29,4 +38,4 @@ The Python SDK exports `PiperCliBackend`, an offline adapter for a separately in
 4. Play returned audio in the caller's audio lifecycle.
 5. If unavailable, keep the text response and show the reason; do not change voice.
 
-ASSET-007's encrypted source recording and private unlock key are not part of this SDK. A sample recording is not a trained TTS model. The Piper backend is a separate generic voice option and does not reproduce ASSET-007. Do not train/clone or redistribute a speaker likeness without verified permission.
+ASSET-007 is a speaker reference, not itself a trained TTS model. Do not train/clone or redistribute a speaker likeness without verified permission. Do not publish private reference audio, unlock keys, or generated private voice profiles in a public repository.

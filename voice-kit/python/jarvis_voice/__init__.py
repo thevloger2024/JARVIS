@@ -4,10 +4,10 @@ from .contracts import (
     VoiceRequest, VoiceStatus, VoiceUnavailableError,
 )
 from .kit import VoiceKit
-from .backends import PiperCliBackend
+from .backends import IndicF5Backend, PiperCliBackend
 
 __all__ = [
     "DEFAULT_VOICE_ASSET_ID", "SUPPORTED_LANGUAGES", "VoiceAudio",
     "VoiceBackend", "VoiceKit", "VoiceRequest", "VoiceStatus",
-    "VoiceUnavailableError", "PiperCliBackend",
+    "VoiceUnavailableError", "IndicF5Backend", "PiperCliBackend",
 ]
