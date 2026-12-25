@@ -390,3 +390,9 @@
 - Confirmed from job steps/logs that NDK/CMake installation, CMake configure, JNI linking and ELF verification were skipped; no native compilation was attempted.
 - Updated the workflow with packages: '' so explicit NDK/CMake installation is handled by the next step. Follow-up run is pending.
 - This correction does not alter the app, permissions, minSdk, ABI set or runtime/model approval. API24 build status remains NOT VERIFIED.
+
+
+### Change Audit Addendum — second CI setup correction for CHG-P1-LLAMA-API24-POC-20261225
+- Run 51748711123 passed Android SDK command-line setup but failed before NDK/CMake installation because the redundant `yes | sdkmanager --licenses` pipeline exited with Broken pipe under `pipefail` after the setup action had already accepted SDK licenses.
+- Removed the redundant license-pipe command; kept direct installation of the exact NDK r30 and CMake 3.22.1.
+- No native configure/build ran, so G2 is still NOT VERIFIED. No production app/runtime/model setting changed.
