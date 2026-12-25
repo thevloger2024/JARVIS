@@ -1,6 +1,6 @@
 # JARVIS System Coverage / Requirement-to-Tree Crosswalk
 Status: DOCUMENTATION BASELINE — all product features remain PLANNED unless implementation and test evidence are linked.
-Scope: all 66 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md, mapped to canonical tree/design documents.
+Scope: all 78 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md, mapped to canonical tree/design documents.
 
 ## Requirement crosswalk
 
@@ -86,3 +86,16 @@ The trees also explicitly cover device/capability adapters, contact/call/message
 
 
 | JREQ-067 | Native Android Coding Studio: editor/workspace, all language pack contracts, Python/Chaquopy runtime candidate, JS/SQL/NDK strategies, local code tools, safe execution and reproducible per-pack evidence | CODING_EXECUTION_RUNTIME_TREE.md; ANDROID_RUNTIME_AND_LANGUAGE_PACK_IMPLEMENTATION_PLAN.md; ANDROID_LANGUAGE_TOOLCHAIN_BUNDLE_MATRIX.md; TOOL_AND_FEATURE_IMPLEMENTATION_MAP.md; PYTHON_ANDROID_RUNTIME_INTEGRATION.md; NATIVE_ANDROID_CODE_STUDIO_IMPLEMENTATION_SPEC.md; toolchains/python/pack.json; TOOL_REGISTRY.md; TOOL_DEPENDENCY_REGISTRY.md | PLANNED / Python and other engines are candidates only |
+
+
+| JREQ-068 | Exactly three top-level phases | PHASES/THREE_PHASE_MASTER_PLAN.md; MASTER_PLAN.md | PLANNED |
+| JREQ-069 | Python Mind separate from model/runtime/Android host | AI_BRAIN_ENGINE_STORAGE_TREE.md; ARCHITECTURE.md | PLANNED |
+| JREQ-070 | Local inference only; no hosted inference/fallback | AI_BRAIN_ENGINE_STORAGE_TREE.md; NETWORK_MCP_TOOL_TREE.md; AI_MODEL_REGISTRY.md | PLANNED |
+| JREQ-071 | SD-card portable data home and complete-scope storage lifecycle | AI_BRAIN_ENGINE_STORAGE_TREE.md; THREE_PHASE_MASTER_PLAN.md; DATABASE_SCHEMA.md | PLANNED |
+| JREQ-072 | APK copy in repository and SD with Android installer workflow | THREE_PHASE_MASTER_PLAN.md; BUILD_RELEASE_DELIVERY_TREE.md; RELEASE_CHECKLIST.md | PLANNED |
+| JREQ-073 | App-generated UUID and Keystore key; no hardware ID | AI_BRAIN_ENGINE_STORAGE_TREE.md; SECURITY_PRIVACY_TREE.md; DATABASE_SCHEMA.md | PLANNED |
+| JREQ-074 | One-time encrypted speaker profile and no repeated normal-use voice tests | VOICE_LANGUAGE_AUDIO_TREE.md; VOICE_AND_LANGUAGE_PLAN.md; PERMISSION_MATRIX.md | PLANNED |
+| JREQ-075 | Owner voice and two Hugging Face voice asset intake slots | VOICE_AND_LANGUAGE_PLAN.md; SOURCE_CATALOG.md; ASSET_LICENSE_REGISTER.md | PLANNED / asset provenance pending |
+| JREQ-076 | Reviewed memory/experience learning; no private-data auto training | MEMORY_KNOWLEDGE_TREE.md; CODING_EXPERIENCE_TREE.md; AI_BRAIN_ENGINE_STORAGE_TREE.md | PLANNED |
+| JREQ-077 | At least 50 tests per phase; repeated critical stress cycles | PHASES/THREE_PHASE_MASTER_PLAN.md; TEST_TREE.md; TEST_STRATEGY.md | PLANNED / all tests NOT RUN |
+| JREQ-078 | 4 GB MediaTek physical audit and capability-based OEM/API support | ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md; DEVICE_AUDIT_TEMPLATE.md; AI_BRAIN_ENGINE_STORAGE_TREE.md | PLANNED |

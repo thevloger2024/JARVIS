@@ -87,3 +87,15 @@ Rules:
 - Reject remote inference, Firebase AI Logic, Firebase Auth/Firestore, telemetry and unexpected network routes in the initial local-first app.
 - No phase is complete because a generation message or emulator preview says success; exported source must build and tests must pass.
 - Record the AI Studio session, generated source state, changed files, tool versions where available, exact branch/commit, tests, remaining limitations and rollback.
+
+
+## SD-card and portable APK delivery — PLANNED (2026-12-25)
+
+- Reproducible native Android build from clean JARVIS checkout.
+- Versioned signed APK plus signing certificate fingerprint and SHA-256 metadata.
+- Repository release artifact and SD-card package copy must be byte-identical by hash.
+- SD manifest records app version, minimum Android/API and ABI compatibility, byte size, signer fingerprint, release ref and integrity status.
+- Install on every phone through Android's system package installer; app data, Keystore keys and permissions are per-device.
+- Keep Phase 2 test/debug builds separate from the final Phase 3 release APK.
+- Do not publish a placeholder APK or copy a stale/unsigned build.
+- Include portable memory backup/restore guide, model/voice provenance, card capacity requirements, test report and rollback notes.

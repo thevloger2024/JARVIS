@@ -219,3 +219,49 @@
 - Google AI Studio prompts/use are on hold due official 18+ eligibility (SRC-053); a tool-neutral native Android implementation contract replaces access-specific instructions.
 - Validation at this stage: blobs created but commit, PR and post-commit recursive-tree/index/link validation pending. No Android app tests or device tests were run.
 - No other MARK repository was accessed or modified. No main write, force-push or reset.
+
+
+## CHANGE-AUDIT-2026-12-25-013 — Three-phase AI brain / SD / voice planning update
+
+- Repository: thevloger2024/JARVIS only.
+- Feature branch: plan/three-phase-engine-sd-card-voice-2026-12-25.
+- Base: main at 51d8aeb788ce85bb493744ac7aedd793e8349cbb; main was not modified directly.
+- Scope: exactly three phases; Python brain vs local inference engine vs Kotlin Android host; 4 GB MediaTek resource plan; SAF/removable storage; portable memory/model archive; APK copy/install; installation UUID/Keystore identity; voice enrollment and asset intake; memory/retrieval vs LoRA training; 50+ tests per phase.
+- Added: docs/PHASES/THREE_PHASE_MASTER_PLAN.md, docs/RESEARCH/ON_DEVICE_AI_ENGINE_SD_CARD_VOICE_RESEARCH.md, docs/TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md.
+- Updated: MASTER_PLAN, ARCHITECTURE, Android master/acceptance plans, README, documentation index, AI-agent route, subsystem tree index, system coverage matrix, owner requirements, requirements summary, model/tool/permission registries, source catalog, research register/findings/accepted findings/session/artifact index, voice/memory/database/permission plans.
+- New owner requirement range: JREQ-068–JREQ-078. New dedicated subsystem tree count: 30. Requirements target count: 78.
+- No code, dependency, model, APK, private voice sample, credentials or runtime binary added. No other MARK repository was read or modified for implementation reuse.
+- Exact file-level GitHub commit SHAs are in the feature-branch history; final PR head will be recorded after structural validation.
+
+
+## CHANGE-AUDIT-2026-12-25-014 — Post-change validation correction
+
+- Corrected one relative compatibility-matrix link found during the cross-document link audit.
+- Verified the feature-branch tree was not truncated and the three new planning artifacts exist.
+- Verified exact counts: 30 dedicated trees, 78 unique requirements and 150 unique planned phase test IDs (50 per phase).
+- Verified the new roadmap exposes exactly three top-level phases; older milestone labels are explicitly subtasks only.
+- Verified main remains unchanged from the feature branch base.
+- App/runtime/model/voice/APK and physical-device implementation status remains NOT BUILT / NOT RUN; no application PASS is claimed.
+
+
+## CHANGE-AUDIT-2026-12-25-015 — Draft PR opened
+
+- Draft PR: https://github.com/thevloger2024/JARVIS/pull/7.
+- Base: main; base SHA: 51d8aeb788ce85bb493744ac7aedd793e8349cbb.
+- Head branch at PR creation: plan/three-phase-engine-sd-card-voice-2026-12-25; head SHA: 6eb8dd283a5eddff6cbed99cf6d7e135d5fdd228.
+- PR state: OPEN / DRAFT / NOT MERGED. Merge was not attempted.
+- PR summary: 42 changed files; documentation-only; 78 requirements; 30 trees; 150 planned tests.
+- Main remains unchanged. Owner review is required before any merge.
+
+
+## CHANGE-AUDIT-2026-12-25-016 — Canonical Python Mind source path
+
+- Updated FILE_TREE.md, THREE_PHASE_MASTER_PLAN.md and ARCHITECTURE.md to specify `brain/jarvis_brain/` as the Python brain source root.
+- Clarified Android host path and distinguished it from existing A-07 `toolchains/python/` fixtures.
+- No implementation source, dependency or runtime binary added.
+- Validation status: documentation-only; app build and phase tests remain NOT RUN.
+
+## CHANGE-AUDIT-2026-12-25-017 — Python brain path in file tree
+
+- Added the Python mind package layout and Android app host mapping to docs/TREES/FILE_TREE.md.
+- This is a proposed logical path only. App code and Phase 1 tests have not been created or run.

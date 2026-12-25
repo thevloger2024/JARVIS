@@ -169,3 +169,20 @@ This section supersedes the older current-state snapshot in section 7 where coun
 - Python/Chaquopy 17.2.0 + Python 3.13 is a candidate. Git contains its manifest/template/fixtures, not the Python runtime binary. APK packaging and POCO validation are still pending.
 - Google AI Studio is an 18+ service (SRC-053). Its prompt and direct use are ON HOLD for this teen owner. Do not provide access steps, bypass age eligibility or use another person's account. Use the tool-neutral native Android implementation contract instead.
 - No Android app module, APK/AAB, runtime, compiler, model or execution sandbox is currently claimed built/installed by the documentation branch.
+
+
+## 12. Three-phase AI brain / SD portability / voice task route — 2026-12-25
+
+This is the current superseding owner scope; it preserves the older history above while updating the current state.
+
+Before any implementation in this area, read:
+1. [Exactly three-phase master plan](PHASES/THREE_PHASE_MASTER_PLAN.md) — sole top-level delivery structure, 150 planned test cases, card layout, APK rules, voice/device identity and test gates.
+2. [On-device AI engine, SD and voice research](RESEARCH/ON_DEVICE_AI_ENGINE_SD_CARD_VOICE_RESEARCH.md) — current research sources and candidate limitations.
+3. [AI Brain / engine / SD storage tree](TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md) — canonical subsystem map.
+4. [AI Model Registry](REGISTRIES/AI_MODEL_REGISTRY.md), [Tool Research Register](REGISTRIES/TOOL_RESEARCH_REGISTER.md), [Source Catalog](RESEARCH/SOURCE_CATALOG.md), [Voice plan](VOICE/VOICE_AND_LANGUAGE_PLAN.md), [Memory tree](TREES/MEMORY_KNOWLEDGE_TREE.md), [Database schema](DATA/DATABASE_SCHEMA.md), [Permission Registry](REGISTRIES/PERMISSION_REGISTRY.md), and [Android Permission Matrix](ANDROID/PERMISSION_MATRIX.md).
+
+Current correction: 30 dedicated trees and 78 owner requirements (JREQ-001–JREQ-078). There are exactly three phases: Phase 1 Python Mind + Local AI Engine; Phase 2 Native Android + SD-Card Portability + Voice/Device Identity; Phase 3 Full Integration + Cross-Device Verification + Release. Older P0–P10 labels are work-items only. No fourth phase.
+
+No owner voice asset or the two Hugging Face TTS voice models were identified in the current tracked JARVIS tree. Do not guess them or substitute other voices. SD-card capacity and exact phone/SoC/ABI remain unaudited. No features/models are removed due to these unknowns.
+
+Google AI Studio remains ON HOLD under SRC-053 eligibility rules. Do not create or use an AI Studio prompt/access workflow. Use the tool-neutral native implementation contract. Current work is documentation/research only; no app source, APK or phase tests are claimed complete.

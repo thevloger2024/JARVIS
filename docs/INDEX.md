@@ -47,8 +47,8 @@ All documents are planning, research, governance or operational records unless t
 - [Toolchain source and bundle registry](../toolchains/README.md)
 
 ## Trees and coverage
-- [Tree index — 29 subsystem trees](TREES/00_TREE_INDEX.md)
-- [Requirement coverage matrix — JREQ-001 through JREQ-067](TREES/SYSTEM_COVERAGE_MATRIX.md)
+- [Tree index — 30 subsystem trees](TREES/00_TREE_INDEX.md)
+- [Requirement coverage matrix — JREQ-001 through JREQ-078](TREES/SYSTEM_COVERAGE_MATRIX.md)
 - [Combined system/UI specification](TREES/JARVIS_COMPLETE_SYSTEM_TREES_AND_UI_PLAN.md)
 - [Page tree](TREES/PAGE_TREE.md)
 - [Bottom navigation tree](TREES/BOTTOM_NAVIGATION_TREE.md)
@@ -134,3 +134,9 @@ All documents are planning, research, governance or operational records unless t
 - [Git sync history](LOGS/GIT_SYNC_HISTORY.md)
 - [Release history](LOGS/RELEASE_HISTORY.md)
 - [Version history pointer](LOGS/VERSION_HISTORY.md)
+
+
+## Three-phase AI brain / engine / portability plan
+- [Exactly three-phase master plan — Python Mind, local inference, Android, SD card, device identity, voice and 150 tests](PHASES/THREE_PHASE_MASTER_PLAN.md)
+- [On-device AI engine, memory, SD-card, identity and voice research](RESEARCH/ON_DEVICE_AI_ENGINE_SD_CARD_VOICE_RESEARCH.md)
+- [AI Brain / local engine / SD storage / identity / voice tree](TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md)

@@ -31,3 +31,14 @@ All requirements remain PLANNED unless the registries and test evidence explicit
 
 
 | JREQ-067 | Native Android Coding Studio with extensible language packs, bundled/reproducible runtimes, tool-feature adapters, safe sandboxed execution and truthful per-language capability levels; Python prioritized on POCO M6 5G | Pack manifest/catalog, Gradle/APK build, isolated worker security suite, ABI/API tests, language-specific L3 evidence, SBOM/license/network audit and POCO resource tests |
+
+
+| JREQ-068–069 | Exactly three delivery phases; Python mind/orchestrator separated from foundation model, native inference runtime and Android host | Three-phase master plan and clean layer contracts |
+| JREQ-070–071 | Local-only inference; SD-card portable data home for full approved scope and safe memory/model/voice/device archive | Network-block tests; SAF/card integrity, ejection, capacity and restore evidence |
+| JREQ-072–073 | Signed APK release copy on SD/repository; installation recognition using resettable app UUID and Keystore public fingerprint only | APK version/signature/hash tests; no hardware-ID use; new-phone trust/restore tests |
+| JREQ-074–075 | One-time encrypted owner speaker enrollment; preserve three voice asset intake slots pending exact provenance | Enrollment/privacy/restore tests; exact voice asset license/hash/device evidence |
+| JREQ-076 | Improve via reviewed persistent memory and tested experience records, not automatic private-data weight training | Memory/learning evidence, consent/deletion and offline adapter approval |
+| JREQ-077 | At least 50 distinct test cases per phase plus repeat/stress runs for critical flows | Three separately evidenced test reports; NOT RUN never counts as PASS |
+| JREQ-078 | 4 GB MediaTek target measurement and capability-based multi-Android compatibility | Physical audit, API/OEM/ABI tests and RAM/thermal/battery evidence |
+
+The canonical owner register contains 78 unique requirements, JREQ-001 through JREQ-078. The canonical tree crosswalk is SYSTEM_COVERAGE_MATRIX.md. All newly added items remain PLANNED until implementation and test evidence exist.

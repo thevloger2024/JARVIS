@@ -8,3 +8,10 @@ As of 2026-12-24:
 - Models installed or approved: 0.
 
 References to public web pages, model cards or repositories are catalog entries, not downloaded artifacts. Any future download must record exact URL, artifact name/version, license, size, SHA-256, download timestamp, tool, destination, transformation/quantization, security scan and owner approval before use.
+
+
+## 2026-12-25 — AI brain / engine / storage research
+- [Research report](ON_DEVICE_AI_ENGINE_SD_CARD_VOICE_RESEARCH.md)
+- [Three-phase master plan and 150-test acceptance map](../PHASES/THREE_PHASE_MASTER_PLAN.md)
+- [AI brain / local engine / SD storage tree](../TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md)
+- Source IDs SRC-054–SRC-065; session RS-20261225-001.

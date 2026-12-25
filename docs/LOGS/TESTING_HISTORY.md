@@ -154,3 +154,45 @@ Result: documentation baseline only; implementation unstarted.
 - Docs structure: JREQ-067 and 29th tree added; index and docs link validation still pending final post-commit checks.
 - Host Python fixture: NOT RUN. Chaquopy/Gradle build: NOT RUN. Android build/lint/unit/UI/integration tests: NOT RUN. Emulator tests: NOT RUN. POCO ADB/device runtime, ABI, app-size, RAM, thermal and battery tests: NOT RUN.
 - No runtime/compiler/parser/LSP/model or Android app source was installed or created. This is documentation and candidate packaging metadata only.
+
+
+## DOC-VERIFY-2026-12-25-013 — Three-phase brain / SD / voice documentation checks
+
+- Feature branch: plan/three-phase-engine-sd-card-voice-2026-12-25; base main SHA 51d8aeb788ce85bb493744ac7aedd793e8349cbb.
+- New planning artifacts: three-phase master plan (150 distinct test cases), on-device AI/SD/identity/voice research report and dedicated AI brain/engine/storage subsystem tree.
+- Requirement register and coverage matrix additions: JREQ-068–JREQ-078; structural validation is pending the post-commit recursive tree and cross-document audit.
+- Research source additions: SRC-054–SRC-065; source snippets versus opened pages are separately marked.
+- Runtime status: LiteRT-LM, llama.cpp and sherpa-onnx remain candidates only. No model/runtime was downloaded, installed, built or benchmarked.
+- SD/voice/device state: no SD card audit, actual SoC/ABI audit, speaker enrollment, voice asset intake or APK build was performed.
+- Phase test plans: P1-T01–P1-T50, P2-T01–P2-T50 and P3-T01–P3-T50 are test definitions only. All 150 are NOT RUN. The ≥50 critical-flow stress repetition requirement is also NOT RUN.
+- Android Gradle build, lint, JVM/unit, UI, instrumentation, emulator, network-blocked inference, ADB/physical device, 4 GB RAM, SD-card eject/restore, voice accuracy and APK signature/release tests: NOT RUN.
+- Documentation correctness checks are not Android application tests. No zero-defect claim is made.
+
+
+## DOC-VERIFY-2026-12-25-014 — Three-phase plan structural and documentation-link verification
+
+- Verified feature branch snapshot: plan/three-phase-engine-sd-card-voice-2026-12-25, content head at check: 80a89f878aae841beb8ae176e74e7b6b344a2dda; base main: 51d8aeb788ce85bb493744ac7aedd793e8349cbb.
+- Recursive repository tree: PASS; 150 entries reported, truncated=false; all three new planning artifacts and their required registers/logs exist.
+- Owner requirement register: PASS; 78 unique IDs, JREQ-001–JREQ-078.
+- System coverage matrix: PASS; 78 unique requirement IDs.
+- Dedicated subsystem tree index: PASS; 30 rows, numbered 01–30.
+- Phase test inventory: PASS as documentation count; 50 distinct P1-T01–P1-T50, 50 P2-T01–P2-T50 and 50 P3-T01–P3-T50; exactly three phase headings. All 150 remain NOT RUN.
+- Roadmap: PASS; exactly three top-level Phase headings and no old P0 top-level sequence.
+- README and docs index: PASS; all three new planning artifacts linked.
+- Relative Markdown link audit: 40 current/changed planning and registry documents checked in four batches. One incorrect relative compatibility-matrix path was identified and corrected; subsequent batches reported zero broken links.
+- Main branch: unchanged at base SHA during this branch work.
+- Android app build, Gradle, lint, JVM, unit, UI, instrumentation, emulator, ADB/physical device, 4 GB RAM, SD-card, model, ASR/TTS, speaker recognition, APK signature and release tests: NOT RUN. Documentation validation is not application validation.
+- No app code, runtime, model, APK, private audio or voice template is claimed built/installed.
+
+
+## DOC-VERIFY-2026-12-25-015 — Source-path documentation update
+
+- Confirmed the core Python Mind source path is consistently specified as `brain/jarvis_brain/` in the file tree and three-phase plan; Architecture links to both.
+- Confirmed `toolchains/python/` is explicitly reserved for A-07 coding-language pack/runtime fixtures.
+- This is a document-content check only. No Python module, Android source, runtime or APK was created or tested.
+
+## DOC-VERIFY-2026-12-25-016 — Canonical source path cross-check
+
+- Confirmed THREE_PHASE_MASTER_PLAN.md, ARCHITECTURE.md and FILE_TREE.md identify `brain/jarvis_brain/` as the Python Mind source path.
+- Confirmed `toolchains/python/` remains separate A-07 coding-toolchain material.
+- No source module or runtime build exists; implementation and app tests remain NOT RUN.

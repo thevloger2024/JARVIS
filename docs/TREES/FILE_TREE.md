@@ -51,7 +51,7 @@ JARVIS/
 │   ├── MODEL_MANIFEST.md
 │   └── checksums/                 # large weights outside Git unless approved
 ├── docs/
-│   ├── TREES/                     # 28 dedicated subsystem trees + index + crosswalk + combined specification
+│   ├── TREES/                     # 30 dedicated subsystem trees + index + crosswalk + combined specification
 │   ├── CODING/                    # A-07 coding plan, language catalog and experience templates
 │   ├── ANDROID/                   # Device audit, permission/lifecycle plans and Google AI Studio app plan/prompt/acceptance matrix
 │   ├── ANDROID/ DATA/ SECURITY/ VOICE/ POWER/ RECOVERY/
@@ -104,3 +104,32 @@ docs/TREES/
 ~~~
 
 These paths store source metadata, recipes and fixtures only. No interpreter/compiler binaries, SDK installations, model weights, wheels or generated APKs are committed by the plan.
+
+
+## Dedicated Python Mind source root — canonical placement (JREQ-069)
+
+The project-owned JARVIS AI brain source must live at this repository path:
+
+- `brain/pyproject.toml`
+- `brain/README.md`
+- `brain/jarvis_brain/__init__.py`
+- `brain/jarvis_brain/input/` — typed request parsing and normalization
+- `brain/jarvis_brain/language/` — Hindi / English / Hinglish routing
+- `brain/jarvis_brain/context/` — bounded conversation/context assembly
+- `brain/jarvis_brain/planning/` — intent, task graphs, checkpoints and cancellation
+- `brain/jarvis_brain/policy/` — permissions, approvals and risk boundaries
+- `brain/jarvis_brain/models/` — runtime-neutral model interfaces and manifest checks
+- `brain/jarvis_brain/tools/` — typed tool contracts and broker client
+- `brain/jarvis_brain/memory/` — source-linked memory and retrieval interfaces
+- `brain/jarvis_brain/learning/` — verified experience ledger; no automatic weight training
+- `brain/jarvis_brain/output/` — response validation and formatting
+- `brain/jarvis_brain/diagnostics/` — health, error classes and recovery requests
+- `brain/tests/unit/`, `brain/tests/contract/`, `brain/tests/integration/`
+
+The Android host remains in `app/src/main/kotlin/<approved-package>/`. Its local inference adapter is in the app's `ai/runtime/` package and may use the approved native runtime after Phase 1 benchmarking. Python runtime packaging/bridge configuration is part of the app build and is not a separate standalone app.
+
+**Important distinction:** `toolchains/python/` is the existing A-07 coding-language-pack / Python runtime candidate fixture. It is NOT the location of JARVIS's core Python brain. Model weights and large voice/model assets are not committed to Git; they are stored as licensed, verified portable assets on the owner-selected SD archive. Python brain source and tests remain in Git.
+
+Phase 1 tests live under `brain/tests/`. Android tests live under `app/src/test/` and `app/src/androidTest/`. The 150 test IDs and acceptance cases remain in `docs/PHASES/THREE_PHASE_MASTER_PLAN.md`.
+
+These are proposed locations, not a claim that the directories or source modules have already been created.

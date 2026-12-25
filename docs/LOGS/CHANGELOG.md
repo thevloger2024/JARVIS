@@ -113,3 +113,29 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Added JREQ-067 and updated requirements, tree, feature, action, architecture, onboarding, index, research, tools, dependency and network registries.
 - Replaced the Google AI Studio starter prompt with an ON HOLD notice: official Google help lists AI Studio as 18+ (SRC-053). Tool-neutral native Android specs remain available.
 - No Android app module, Python interpreter, runtime binary, compiler, model, sandbox, APK/AAB or dependency was installed/built. No host fixture, Gradle, emulator, or POCO tests were run.
+
+
+## 2026-12-25 — Python Mind, Local Engine, SD portability, identity and voice plan
+
+- Added the exactly three-phase master plan; no fourth phase is permitted. Existing P0–P10 references are sub-work items only.
+- Added on-device AI / SD-card / device identity / voice research report and a dedicated brain-engine-storage tree.
+- Registered JREQ-068–JREQ-078; owner register and system coverage matrix now target 78 requirements.
+- Added research source records SRC-054–SRC-065 and runtime/speech candidate entries. LiteRT-LM, llama.cpp and sherpa-onnx remain candidates only; installed/verified AI model count remains zero.
+- Specified the SD-card portable archive, SAF constraints, memory snapshot/journal, APK copy, app installation UUID, Keystore public fingerprint, one-time encrypted speaker profile, user-controlled portable restore, and usage-based memory versus model training.
+- Added 150 distinct planned phase test cases plus ≥50 stress repetitions for critical deterministic flows. All are NOT RUN.
+- Google AI Studio remains ON HOLD under SRC-053; no AI Studio prompts/access workflow were created. No app source, APK, runtime or voice asset was built/downloaded/installed.
+
+
+## 2026-12-25 — Canonical source-code placement clarified
+
+- Defined `brain/jarvis_brain/` as the source-of-truth location for the core Python Mind and `brain/tests/` for Phase 1 tests.
+- Defined native Android host placement at `app/src/main/kotlin/<approved-package>/` and the local inference adapter boundary under app `ai/runtime/`.
+- Clarified that existing `toolchains/python/` is for A-07 coding-language runtime/pack fixtures, not the core JARVIS mind.
+- Reaffirmed that model weights and large licensed voice/model assets stay outside Git in the verified portable SD-card archive.
+- Documentation/design only; no source module or runtime was created.
+
+## 2026-12-25 — Python Mind location added to proposed file tree
+
+- Added the explicit `brain/jarvis_brain/` package and `brain/tests/` paths to FILE_TREE.md.
+- Reinforced the distinction from `toolchains/python/`, which remains the A-07 language-pack fixture location.
+- No implementation source directories or runtime binaries were created.

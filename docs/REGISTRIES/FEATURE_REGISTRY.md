@@ -27,7 +27,7 @@ All capabilities are PLANNED until code and tests prove otherwise.
 | Coding Experience | Local per-language/version evidence ledger and approved retrieval learning | Repeated verified tasks, source provenance, privacy and no unapproved model training |
 
 
-| Android app / AI Studio workflow | Native Kotlin/Jetpack Compose app, phased AI Studio generation, local-first data/AI, permission-aware services and reviewed GitHub branch delivery | Clean build, source/diff review, no-cloud network test, P1–P10 acceptance matrix and actual-device evidence |
+| Android app / tool-neutral native workflow | Native Kotlin/Jetpack Compose app, local-first data/AI, permission-aware services and reviewed JARVIS feature-branch delivery; Google AI Studio prompt/use remains ON HOLD under SRC-053 | Clean build, source/diff review, no-cloud network test, exactly three-phase acceptance matrix and actual-device evidence |
 
 
 ## Android Coding Studio / execution adapters — JREQ-067
@@ -44,3 +44,20 @@ All capabilities are PLANNED until code and tests prove otherwise.
 | Package / license center | Tool versions, SBOM, licenses, checksums, CVE and rollback | SBOM, license and update integrity checks |
 
 A catalog entry or pack manifest does not mean a runtime is installed. Python and other tool adapters stay NOT_INSTALLED until built, tested and approved.
+
+
+## AI brain / SD portability / identity / voice feature groups — JREQ-068–JREQ-078
+
+| Feature | Planned capability | Verification required |
+|---|---|---|
+| Python Mind | Intent, context, planner, tool policy, memory retrieval and experience ledger | Python contract/integration/offline tests |
+| Local AI Engine | Runtime adapter, model manifests, tokenizer, resource governor and lazy load/unload | Model hash/license, offline inference and 4 GB device metrics |
+| SD Portable Home | Model archive, memory snapshots/journal, voice/device profile, APK and integrity manifest | SAF, full/eject/read-only/corrupt/recovery and cross-device tests |
+| Device Recognition | Random installation UUID, Keystore device key and portable public fingerprint registry | UUID lifecycle and no-hardware-ID source audit |
+| Owner Voice Memory | One-time speaker enrollment, encrypted profile and manual fallback | Enrollment/privacy/no-repeat/restore and speaker error-rate tests |
+| Assistant Voice Assets | Owner voice + two Hugging Face TTS voices, exact provenance and licenses | Asset intake, checksum, license and offline Android TTS tests |
+| Usage Learning | Approved memory + tested experience records, no automatic private-data fine-tuning | Provenance/consent/delete/rollback and learning validation |
+| APK Portability | Signed APK in release artifact and SD card package | Version/signature/hash match and Android system installer workflow |
+| Three-Phase Testing | 50 distinct test cases in each phase plus critical stress repetitions | Three separate evidence-backed phase test reports |
+
+All rows are PLANNED. No engine, model, speaker profile, voice asset, app module or APK is implemented by this registry update.

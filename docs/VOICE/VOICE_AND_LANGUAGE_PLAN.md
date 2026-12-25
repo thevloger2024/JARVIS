@@ -15,3 +15,14 @@ Tests: Hindi, English, Roman Hinglish, Devanagari Hinglish, code-switch, Indian 
 3. P6 adds visible push-to-talk with a selected local ASR/TTS pair only after artifact/license/resource review and an offline/device test.
 4. Wake-word is a later opt-in experiment. It needs a dedicated lifecycle/foreground-service review and measured idle/active battery cost; it is never assumed to run without restriction.
 5. AI Studio is a development-time authoring tool, not the installed speech/AI runtime. No Gemini/Firebase inference.
+
+
+## Owner voice enrollment and supplied voice assets — 2026-12-25 (JREQ-074–JREQ-075)
+
+- Add one visible, consent-based owner speaker-enrollment flow in Phase 2. Save a compact encrypted speaker template/profile for local speaker identification; do not retain the raw enrollment audio by default.
+- Normal use must reuse the saved profile without recurring voice calibration/tests. Offer manual typed/owner-confirmed fallback. Re-enroll only if the profile is missing/corrupt, the user explicitly requests it, confidence is low, or microphone/device conditions materially change.
+- Speaker identification is for personalization/convenience and must never be the sole authenticator for sensitive actions. Use Android credentials/biometric confirmation and app policy where sensitive actions require it.
+- A device-bound Keystore key cannot be copied to another phone. Portable voice restore needs a separately reviewed encrypted export/unlock flow; never export a Keystore private key or store a secret on the SD card.
+- sherpa-onnx is a candidate local speech runtime with ASR/TTS/VAD/speaker identification capabilities; exact model artifacts, Hindi/English/Hinglish coverage, licenses, size and target-device performance remain unverified.
+- The previously mentioned owner voice and two Hugging Face TTS voices are retained as three pending asset intake slots. The current JARVIS tracked tree did not identify those exact files/models; do not invent names/URLs or substitute voices. Each requires exact creator, source/model ID, revision, license/redistribution permission, checksum, size, language and Android compatibility before inclusion.
+- This is planning only. No voice model or user voice profile is installed or saved in Git.

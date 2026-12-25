@@ -72,3 +72,15 @@ The coding runtime is local-first. Model inference and code execution are separa
 - VerifiedLearningLedger: language/version-specific test evidence only; no automatic fine-tuning on private code.
 
 Do not execute user source in the main app process. android:isolatedProcess=true is only a candidate boundary until it passes adversarial tests with the actual interpreter and ABI.
+
+
+## Python Mind, local inference and portable storage services — PLANNED (2026-12-25)
+
+- Python Brain Service: typed input, language routing, context, intent, planner, memory retrieval, permission policy, task checkpoints, tool broker, output validation and verified-learning ledger.
+- Model Runtime Adapter: candidate LiteRT-LM / llama.cpp, tokenizer/template validation, model load/unload, resource scheduling, streaming, cancellation and CPU-first capability selection.
+- Python/Native Bridge: narrow typed request/response contract; no arbitrary shell, app permission, credential, Vault or unrestricted file access.
+- SD Archive Service: SAF-selected folder, URI grant lifecycle, versioned manifest, encrypted journal/snapshot, checksum, card-health/eject/full/read-only/corrupt handling and restore.
+- Device Identity Service: random per-installation UUID and Keystore-scoped key; portable registry exposes only the approved public fingerprint and label.
+- Voice Profile Service: explicit one-time enrollment, encrypted speaker template, local identification, manual fallback and deletion/re-enrollment controls.
+- Learning Service: owner-approved memory and reproducible experience records; model-weight training is separate and never automatic.
+- All items remain PLANNED; exact runtime/model/voice versions and physical-device tests are outstanding.

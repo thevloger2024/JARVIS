@@ -109,3 +109,52 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - AI Studio prompt set to ON HOLD due 18+ service eligibility; tool-neutral Android implementation contract is the alternative.
 - Tests/installations: no Python fixture execution; no Gradle/Android build; no emulator/POCO ADB/physical tests; no local model/runtime/compiler/sandbox install.
 - Main was not modified directly. No other MARK repository was accessed.
+
+
+## SESSION-2026-12-25-003 — Research and plan for the JARVIS AI mind, local engine, SD portability and voice/device memory
+
+- Date: 2026-12-25 (Asia/Kolkata); exact per-action timestamps not captured.
+- Repository: thevloger2024/JARVIS only. Feature branch: plan/three-phase-engine-sd-card-voice-2026-12-25. Base main SHA: 51d8aeb788ce85bb493744ac7aedd793e8349cbb.
+- Owner scope: research how an AI mind/engine is built; put the mind in Python; preserve the full scope; support SD-card model/memory portability and APK copy; recognize each phone; enroll owner voice once; retain owner-provided and two Hugging Face voice asset slots; learn through use; exactly three phases and at least 50 tests per phase.
+- New docs: PHASES/THREE_PHASE_MASTER_PLAN.md; RESEARCH/ON_DEVICE_AI_ENGINE_SD_CARD_VOICE_RESEARCH.md; TREES/AI_BRAIN_ENGINE_STORAGE_TREE.md.
+- Architecture decision: Python owns the orchestrator/brain; local model weights run through a separate native inference adapter; Kotlin/Compose owns Android OS and UI integration.
+- Research candidates: LiteRT-LM and llama.cpp for local LLM inference; sherpa-onnx for ASR/TTS/VAD/speaker ID. No candidate was installed or approved.
+- SD architecture: SAF-selected child folder; card is portable durable archive for model/memory/profile/release data; internal cache may be used only for active work and must display unsynced state if card absent. Capacity remains UNKNOWN; no model size or feature scope was reduced.
+- Identity/voice: random per-installation UUID + Keystore-scoped keys, no IMEI/serial; one-time encrypted speaker template, no raw audio retention by default, manual fallback and no voice-only authorization.
+- Learning: source-linked approved memory and tested experience first; no automatic private-data weight training. LoRA remains optional separate offline research.
+- New requirements: JREQ-068–JREQ-078. New source entries: SRC-054–SRC-065.
+- Phase test inventory: 150 defined cases, none run. No application source/build/APK, local model/runtime or voice profile exists from this work.
+- No other MARK repository was modified; no external repository implementation/assets/data were copied.
+- Google AI Studio stays ON HOLD under SRC-053; no prompts or access workarounds produced.
+
+
+## SESSION-2026-12-25-003 — Documentation validation checkpoint
+
+- Current verified branch snapshot before this checkpoint: 80a89f878aae841beb8ae176e74e7b6b344a2dda; base main remained 51d8aeb788ce85bb493744ac7aedd793e8349cbb.
+- Recursive tree was complete (not truncated) and all three new plans/trees were present.
+- Structural counts: 30 subsystem trees; 78 unique requirement IDs; 150 planned tests (50 in each of exactly three phases).
+- Relative Markdown link review covered 40 current/changed planning and registry files. One bad relative compatibility-matrix link was corrected; later reviewed batches had no broken links.
+- This checkpoint validates documentation structure only. All app builds, feature tests, device tests, voice tests, storage tests and APK signing/release remain NOT RUN.
+
+
+## SESSION-2026-12-25-003 — Draft review PR
+
+- Draft PR #7: https://github.com/thevloger2024/JARVIS/pull/7.
+- PR base main SHA: 51d8aeb788ce85bb493744ac7aedd793e8349cbb.
+- PR head at creation: 6eb8dd283a5eddff6cbed99cf6d7e135d5fdd228.
+- PR opened as DRAFT / OPEN / NOT MERGED. No main-branch changes and no merge performed.
+- Review scope: 42 documentation changes, exactly three phases, JREQ-068–JREQ-078, 30 subsystem trees, 150 planned test cases, and linked research logs.
+- No Android code build, model/runtime build, APK build, audio asset import, SD-card test or physical-device test is claimed.
+
+
+## SESSION-2026-12-25-003 — Canonical Python Mind source placement
+
+- Added the exact source layout `brain/jarvis_brain/` and Phase 1 tests under `brain/tests/`.
+- Recorded Kotlin/Compose host placement at `app/src/main/kotlin/<approved-package>/`.
+- Separated core JARVIS brain source from existing A-07 `toolchains/python/` fixtures.
+- No app/brain source files or runtime binaries created.
+
+## SESSION-2026-12-25-003 — Python path cross-reference completion
+
+- Added the proposed `brain/jarvis_brain/` package to FILE_TREE.md and aligned it with the three-phase plan and architecture.
+- Updated changelog, change audit and testing history. No implementation or runtime binary was added.

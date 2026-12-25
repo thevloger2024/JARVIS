@@ -14,3 +14,13 @@ Every future entry needs exact name/version/commit, URL, author, file/checksum, 
 | MODEL-CAND-005 | Local code-capable model | Code generation, explanation and repair | Not selected | Unknown | Unknown | RESEARCH_REQUIRED; NOT APPROVED |
 
 MODEL-CAND-005 is a research placeholder, not a named model or recommendation. Must be evaluated for offline behavior, Android ABI/runtime, quantization, license, context, tool use, code quality, RAM/storage/latency/battery, privacy, security and target-device evidence before any approval.
+
+## Additional runtime / voice candidates — 2026-12-25
+
+| ID | Candidate | Role | Version | Size | License | Status |
+|---|---|---|---|---|---|---|
+| RUNTIME-CAND-001 | LiteRT-LM | Android local inference runtime; not a model | Current official Kotlin API reviewed 2026-12-25; pin exact package only after build review | Runtime/package size not measured | Exact shipped artifact/dependency notices to review | CANDIDATE_ONLY; SRC-056/057 |
+| RUNTIME-CAND-002 | llama.cpp Android binding | Local inference runtime; not a model | Current Android guide reviewed 2026-12-25; pin exact commit/release before build | Depends on ABI/build options; not measured | Exact source/dependency notices to review | CANDIDATE_ONLY; SRC-058 |
+| VOICE-RUNTIME-CAND-001 | sherpa-onnx | Local speech runtime; not a speaker/ASR/TTS model | Exact release/commit not pinned | Artifact/model-dependent | Exact Android binary and individual model licenses to review | CANDIDATE_ONLY; SRC-060 |
+
+No new foundation model is selected. Installed/verified model count remains **0**. All previous candidates retain their existing states. A runtime, ASR model, TTS voice, speaker-identification model, embedding model and LLM are separate artifacts. No owner-provided voice asset or the two described Hugging Face voice assets were identified in the current tracked JARVIS tree; preserve pending intake slots and do not invent asset IDs or URLs.
