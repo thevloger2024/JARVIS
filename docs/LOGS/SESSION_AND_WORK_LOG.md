@@ -323,3 +323,13 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Updated native bridge/PoC, Phase 1 work package/architecture audit, testing history, tool registries, dependency SBOM and append-only logs.
 - Opened draft PR #23, branch `docs/activity-ledger-pr17-22-native-ci-voice-evidence-2026-12-25`, opening head `8cdd15d60d3a7db9493fc378db6a71b478da6049`, compare 17 ahead / 0 behind / 13 files.
 - This is docs-only. No app or brain implementation changed in this PR; no model, voice key, cloud route or permission was added. Other MARK repos untouched.
+
+
+## SESSION-2026-12-25-015 — JREQ-081 Termux-inspired Developer Environment
+
+- **Date/time:** 2026-12-25T14:35:56+05:30 (Asia/Kolkata).
+- **Repository:** `thevloger2024/JARVIS` only. Branch: `research/termux-style-git-environment-2026-12-25`. Branch base main SHA: `a11f6bd4b902d993fde172bce9d62116332dd6b8`.
+- Researched Termux execution/filesystem model, Android SAF, isolated process services, JGit, GitHub App/OAuth authentication and Git pull/push semantics; source records SRC-080–SRC-089 and research session RS-20261225-005.
+- Added JREQ-081, the Termux-inspired Developer Environment + Git plan, dedicated system tree, architecture and Code Studio integration contract, Git safety policy, research findings, feature/crosswalk and relevant page/action/service/security/test tree updates.
+- Design choice: private app worktree; typed allowlisted commands; JGit-first evaluation with native Git secondary; JARVIS-only remote; GitHub App least-privilege short-lived auth; fetch/pull preview and owner approval; no arbitrary shell/root/package manager/other MARK repos.
+- No code, dependency, model, Termux package, token, manifest permission or runtime installed/changed. No app/device/Git remote tests run; all 36 acceptance tests remain NOT RUN.

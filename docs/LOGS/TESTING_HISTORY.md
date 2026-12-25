@@ -414,3 +414,12 @@ Result: documentation baseline only; implementation unstarted.
 - Voice Kit PR #18 workflow run 51750440959: SUCCESS; CPython 3.12.16 compileall and 9/9 fake-provider contract tests. Not real TTS or Android playback.
 - PR #19 exact head had no corresponding Actions run returned in the checked workflow list. Separate repo test history records Python 3.13 Linux runs of 132 tests OK/1 skipped and 135 tests OK/1 skipped but does not provide exact commit/operator attribution; do not attribute to PR #19.
 - No new code tests were executed by this documentation sync. No new tests marked PASS by this record.
+
+
+## DOC-JREQ081-TERMUX-ENVIRONMENT-RESEARCH — 2026-12-25T14:35:56+05:30
+
+- Scope: documentation-only research and planning for JREQ-081 in `thevloger2024/JARVIS`.
+- Research/source ledger: RS-20261225-005; SRC-080–SRC-089; plan acceptance cases DEV-GIT-T01 through DEV-GIT-T36.
+- Manual structural check: feature state is PLANNED; the 36 new acceptance tests are explicitly NOT RUN.
+- Not run: Android Gradle build, Kotlin tests, Python suite, Git engine tests, GitHub auth/remote operations, sandbox adversarial tests, emulator/device/POCO tests, resource/battery benchmarks.
+- No test is marked PASS by this documentation change. Existing app/runtime state is unchanged.

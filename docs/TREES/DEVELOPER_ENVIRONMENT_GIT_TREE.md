@@ -68,9 +68,9 @@ CODE STUDIO / DEVELOPER ENVIRONMENT
 
 ## UI actions
 
-- `ACT-CODE-017`: open/close Developer Environment; show real availability and workspace.
-- `ACT-CODE-018`: submit a typed allowlisted workspace command.
-- `ACT-CODE-019`: cancel a running command and verify cleanup.
+- `ACT-CODE-023`: open/close Developer Environment; show real availability and workspace.
+- `ACT-CODE-024`: submit a typed allowlisted workspace command.
+- `ACT-CODE-025`: cancel a running command and verify cleanup.
 - Reuse `ACT-GIT-001` for read-only status/fetch preview/diff; `ACT-GIT-002` for branch/commit/push/PR; `ACT-GIT-003` for pull preview/integration and conflict resolution. Do not create duplicate Git action IDs.
 
 ## Git state guarantees

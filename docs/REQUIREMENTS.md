@@ -41,7 +41,7 @@ All requirements remain PLANNED unless the registries and test evidence explicit
 | JREQ-077 | At least 50 distinct test cases per phase plus repeat/stress runs for critical flows | Three separately evidenced test reports; NOT RUN never counts as PASS |
 | JREQ-078 | 4 GB MediaTek target measurement and capability-based multi-Android compatibility | Physical audit, API/OEM/ABI tests and RAM/thermal/battery evidence |
 
-The canonical owner register contains 78 unique requirements, JREQ-001 through JREQ-078. The canonical tree crosswalk is SYSTEM_COVERAGE_MATRIX.md. All newly added items remain PLANNED until implementation and test evidence exist.
+The canonical owner register contains 81 unique requirements, JREQ-001 through JREQ-081. The canonical tree crosswalk is SYSTEM_COVERAGE_MATRIX.md. All newly added items remain PLANNED until implementation and test evidence exist.
 
 ---
 

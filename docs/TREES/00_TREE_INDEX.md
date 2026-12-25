@@ -66,4 +66,4 @@ A documentation validator should check: every linked tree exists; requirement ID
 
 The only top-level delivery phases are listed in [PHASES/THREE_PHASE_MASTER_PLAN.md](../PHASES/THREE_PHASE_MASTER_PLAN.md): Phase 1 — Python Mind + Local AI Engine; Phase 2 — Native Android + SD-Card Portability + Voice/Device Identity; Phase 3 — Full Integration + Cross-Device Verification + Release. Older milestone labels are sub-work items only, not additional phases.
 
-The coverage matrix now maps **78 unique owner requirements (JREQ-001–JREQ-078)**. Dedicated subsystem tree count is **30**. This remains a planning map, not implementation proof.
+The coverage matrix now maps **81 unique owner requirements (JREQ-001–JREQ-081)**. Dedicated subsystem tree count is **31**. This remains a planning map, not implementation proof.
