@@ -38,7 +38,7 @@
 | PR | Purpose | Merged time (UTC) | GitHub merge identity | Merge commit | Merged head |
 |---|---|---|---|---|---|
 | #13 | Offline inference blueprint maintainer review (documentation only) | 2026-12-25T07:26:46Z | `thevloger2024` | `2d0b8b2b442070e31c3b59dfdbce2f6ff8b4e1e9` | `24491228bf4d47896eb4c1f4edfde1d5770c4d8c` |
-| #14 | Isolated llama.cpp API24 / arm64 JNI PoC | 2026-12-25T07:37:52Z | `thevloger2024` | `cfacca44d0712aff29f58e2f09d2bbd6bbe49608` | `6012338238c5c6ff8f5ef5e0b32729e868e261a` |
+| #14 | Isolated llama.cpp API24 / arm64 JNI PoC | 2026-12-25T07:37:52Z | `thevloger2024` | `cfacca44d0712aff29f58e2f09d2bbd6bbe49608` | `6012338238c5c6ff8f5ef5e0b3272157b36c722d` |
 | #15 | Android SDK CI bootstrap corrections | 2026-12-25T07:40:49Z | `thevloger2024` | `48ad1c9131af1ecee7798fdd288d258399dddcc9` | `a31277e90bb669d3fcbba74d6a55b4317dc6cddf` |
 
 ## Test and implementation boundary
