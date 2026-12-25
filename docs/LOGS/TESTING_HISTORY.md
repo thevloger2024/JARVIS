@@ -224,3 +224,12 @@ Result: documentation baseline only; implementation unstarted.
 - README: 46 relative links, zero missing targets; current count paragraph says 30 trees / 78 requirements.
 - GitHub CI: zero check runs and zero status contexts at inspection.
 - All 150 phase tests and every Android app/device/model/voice/SD/APK test remain NOT RUN.
+
+
+## DOC-VERIFY-2026-12-25-020 — Three-phase implementation work-package documentation
+
+- Added three phase-specific work packages and linked them from the master plan, documentation index, README and proposed file tree.
+- The canonical master plan retains exactly three phases and 150 planned test IDs (50 each for P1, P2 and P3). New documents reference rather than replace or renumber those lists.
+- Reviewed that each package states its scope, sequence, project/security boundaries, acceptance gate and evidence/reporting requirements.
+- Documentation review only. No Python package tests, Android build/lint/unit/UI/instrumentation, model/runtime, emulator/ADB/physical-device, SD-card/voice or APK signing/release tests were run.
+- All 150 canonical phase tests remain NOT RUN. No implementation PASS is claimed.
