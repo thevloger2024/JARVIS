@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile SDK and tests
-        run: python -m compileall -q voice-kit/python/jarvis_voice voice-kit/python/tests
+        run: python -m compileall -q voice-kit/python/jarvis_voice voice-kit/python/examples voice-kit/python/tests
       - name: Run provider contract tests
         env:
           PYTHONPATH: voice-kit/python

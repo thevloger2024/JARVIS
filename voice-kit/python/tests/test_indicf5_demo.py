@@ -1,8 +1,9 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
 
-from jarvis_voice.demo import read_reference_transcript, write_wav_atomically
+from jarvis_voice.demo import enable_local_only_mode, read_reference_transcript, write_wav_atomically
 
 
 def fake_wav() -> bytes:
@@ -64,6 +65,18 @@ class IndicF5DemoHelperTests(unittest.TestCase):
                     fake_wav(),
                     max_audio_bytes=45,
                 )
+
+    def test_local_only_mode_sets_offline_flags(self):
+        with unittest.mock.patch.dict(os.environ, {}, clear=False):
+            enable_local_only_mode()
+            self.assertEqual(os.environ["HF_HUB_OFFLINE"], "1")
+            self.assertEqual(os.environ["TRANSFORMERS_OFFLINE"], "1")
+            self.assertEqual(os.environ["HF_HUB_DISABLE_TELEMETRY"], "1")
+
+    def test_output_must_use_wav_extension(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(ValueError):
+                write_wav_atomically(Path(directory) / "output.mp3", fake_wav())
 
 
 if __name__ == "__main__":
