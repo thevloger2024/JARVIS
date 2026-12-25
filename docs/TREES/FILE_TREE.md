@@ -51,7 +51,7 @@ JARVIS/
 │   ├── MODEL_MANIFEST.md
 │   └── checksums/                 # large weights outside Git unless approved
 ├── docs/
-│   ├── TREES/                     # 28 dedicated subsystem trees + index + crosswalk + combined specification
+│   ├── TREES/                     # 30 dedicated subsystem trees + index + crosswalk + combined specification
 │   ├── CODING/                    # A-07 coding plan, language catalog and experience templates
 │   ├── ANDROID/                   # Device audit, permission/lifecycle plans and Google AI Studio app plan/prompt/acceptance matrix
 │   ├── ANDROID/ DATA/ SECURITY/ VOICE/ POWER/ RECOVERY/
