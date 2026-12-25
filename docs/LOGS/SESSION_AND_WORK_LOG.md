@@ -158,3 +158,23 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 
 - Added the proposed `brain/jarvis_brain/` package to FILE_TREE.md and aligned it with the three-phase plan and architecture.
 - Updated changelog, change audit and testing history. No implementation or runtime binary was added.
+
+
+## SESSION-2026-12-25-004 — Resume after reported network interruption
+
+- Resumed MARK 37 from the live repository state rather than relying on previous chat assumptions.
+- Repository: `thevloger2024/JARVIS` only; branch: `plan/three-phase-engine-sd-card-voice-2026-12-25`; inspected branch HEAD: `519511b12e24734856de75414b516b5db134fda4`; base main SHA: `51d8aeb788ce85bb493744ac7aedd793e8349cbb`.
+- Confirmed PR #7 is OPEN / ready for review / NOT MERGED. Main was not modified.
+- Reconciled README's stale 29-tree / 67-requirement statement with the current 30-tree / 78-requirement registers and clarified the unaudited relationship between the owner-described 4 GB MediaTek handset and POCO M6 5G priority target.
+- Rechecked 30 trees, 78 requirements, 78 coverage rows and 150 planned tests. All phase tests remain NOT RUN.
+- Reviewed local inference runtime, SAF/removable-storage, installation identity, Keystore, voice and retrieval/training research records. LiteRT-LM, llama.cpp and sherpa-onnx remain candidates only; no model/runtime/voice asset was installed.
+- GitHub check runs/statuses were absent at inspection. Codex review was unable to complete due to its usage limit. No review pass is claimed.
+- No Android app source, APK, model, runtime, voice asset, private audio, credential or other MARK project was changed. Google AI Studio remains ON HOLD under SRC-053.
+
+
+## SESSION-2026-12-25-005 — Post-merge recovery reconciliation
+
+- Current main head verified as `a090fbaa29e4d4ad1631780588bfdfdd9f341168`; PR #7 is merged.
+- GitHub reports merge time `2026-12-25T04:46:33Z` and merging account `thevloger2024`. No merge command was issued in this session.
+- The README and log correction commit `c941fd74a840e035f26acfe6b0565f91ebd8ba9b` was created after the merge and is not on main; a new branch from the actual current main head carries the correction for separate review.
+- No implementation state changed: JARVIS remains documentation/planning only; no app build, runtime/model install, voice asset, APK or phase test was produced.

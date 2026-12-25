@@ -265,3 +265,26 @@
 
 - Added the Python mind package layout and Android app host mapping to docs/TREES/FILE_TREE.md.
 - This is a proposed logical path only. App code and Phase 1 tests have not been created or run.
+
+
+## CHANGE-AUDIT-2026-12-25-018 — Network-interruption recovery and README status alignment
+
+- Repository: `thevloger2024/JARVIS` only.
+- Branch: `plan/three-phase-engine-sd-card-voice-2026-12-25`; verified pre-change HEAD: `519511b12e24734856de75414b516b5db134fda4`.
+- Base main SHA remains `51d8aeb788ce85bb493744ac7aedd793e8349cbb`; no direct main write or merge was performed.
+- Resume procedure: verified the live branch ref, current PR, recent commits, recursive repository tree and the project-specific operating rules before continuing. No previous work was recreated.
+- Corrected stale README wording (29 trees / 67 requirements) to current counts (30 trees / 78 requirements) and clarified that the owner-described 4 GB MediaTek phone and POCO M6 5G priority target must be physically reconciled rather than assumed identical.
+- Current structural inventory: 30 subsystem tree rows; 78 owner requirement rows; 78 coverage-matrix rows; 150 distinct planned phase test IDs (50 per phase); exactly three phase headings.
+- PR #7: OPEN, not a draft, NOT MERGED. GitHub check-runs and commit-status collections were empty at inspection. The Codex review bot stated its review could not complete because of usage limits; this is not a successful review and no code-review approval is inferred.
+- Scope of this correction: README and append-only operational logs only. No app code, dependency, model, APK, speaker data, credential, workflow or other MARK repository was touched.
+- Owner review is still required before merge under project policy. No force push, reset or destructive operation.
+
+
+## CHANGE-AUDIT-2026-12-25-019 — Reconcile PR #7 merge and carry post-merge documentation fix
+
+- GitHub records PR #7 as merged at `2026-12-25T04:46:33Z`, by account `thevloger2024`, with merge commit `a090fbaa29e4d4ad1631780588bfdfdd9f341168`.
+- Merge commit parents: original main base `51d8aeb788ce85bb493744ac7aedd793e8349cbb` and PR head `519511b12e24734856de75414b516b5db134fda4`.
+- The post-merge documentation correction commit `c941fd74a840e035f26acfe6b0565f91ebd8ba9b` has parent `519511b12e24734856de75414b516b5db134fda4` and was created at `2026-12-25T04:49:06Z`; it is therefore not contained in merge commit `a090fbaa...`.
+- This follow-up uses a fresh branch from the current main head `a090fbaa...`; it carries only README count/device-audit corrections and append-only logs. No direct main write or merge is performed.
+- The earlier statement that PR #7 remained open is superseded by this verified merge record. This agent did not invoke a merge action; GitHub records the merging account shown above.
+- Owner review is required for the follow-up PR. No force push, reset or destructive operation.
