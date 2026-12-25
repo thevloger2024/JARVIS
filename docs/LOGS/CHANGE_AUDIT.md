@@ -437,6 +437,19 @@
 - Verification: GitHub contents writes succeeded. Python test/build/lint execution NOT RUN in this connector environment. No CI result is claimed.
 - No main merge, force-push, reset, release or changes to any other MARK repository.
 
+
+### Change Audit Evidence Addendum — CHG-P1-LLAMA-API24-POC-20261225
+- GitHub Actions run 51749129194, job 159977696303, head a31277e90bb669d3fcbba74d6a55b4317dc6cddf; completed SUCCESS at 2026-12-25T07:43:39Z (13:13:39 IST).
+- NDK 30.0.16248370; CMake 3.22.1; Ninja; Android API24 / arm64-v8a. CMake configure PASS; 80/80 Ninja actions; llama.cpp + JNI compile/link PASS; ELF64/AArch64 verification PASS.
+- Temporary `libjarvis_llama_cpp_poc.so` SHA-256: 9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386. Evidence artifact ID 17834188810; ZIP digest 7cb583187d9a83348a06f8f01ee5298cfe06198141aa6596ad5f7d5d44f5b4b0.
+- G2 is PASS for compile/link only. No application packaging, device loading, model inference, phone performance or battery/thermal test ran. G1 transitive/vendor license SBOM remains incomplete; production runtime remains unapproved.
+- PR #13 merged 07:26:46Z; PR #14 merged 07:37:52Z; PR #15 merged 07:40:49Z on 2026-12-25. GitHub merge identity for each is `thevloger2024`; merge hashes and IST conversions are in ACTOR_ACTIVITY_LEDGER.md.
+- PR #16 (Python Mind hardening) was separately merged at 2026-12-25T07:46:21Z by GitHub identity thevloger2024, merge commit 39ccaec0340e3786c4502cd01d589f61412d3ee3. This assistant inspected its PR summary/patches and recorded attribution, but did not author or execute its Python changes. PR description says Python tests/compileall/lint/CI NOT RUN.
+
+### Documentation sync audit — actor/activity and CI evidence
+- Added an append-only ACTOR_ACTIVITY_LEDGER.md and indexed it. It records user-supplied Gemini report, Gemini's stated research-only role, assistant-authored PR13–15 work, GitHub merge metadata, hosted CI activity and PR16 attribution uncertainty.
+- Updated native PoC G2 status, research/backlog, tool/dependency/SBOM and Phase 1 work-package records with the successful build evidence.
+- This documentation change does not alter app/, brain/, production Gradle/manifest/minSdk/permissions, model or voice assets, or any other MARK repository.
 ### Change Audit — CHG-VOICE-KIT-JREQ-080-20261225
 
 - Date: 2026-12-25 (Asia/Kolkata). Repository: `thevloger2024/JARVIS` only. Branch: `feat/reusable-voice-kit-clean-2026-12-25`.

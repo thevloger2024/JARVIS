@@ -202,6 +202,14 @@ Current documentation-completion sync is recorded after the commit SHA is known 
 - API24 native build status: NOT VERIFIED. The corrected workflow must complete its NDK/CMake install, configure, compile/link and ELF checks before any pass can be recorded.
 
 
+## 2026-12-25 — Independent PR #16 merge and G2 evidence/activity ledger follow-up
+
+- **PR #16** — `MARK 37 Phase 1 — Python Mind Hardening & Regression Corrections`. GitHub reports PR author `thevloger2024`; created 2026-12-25T07:45:54Z, merged 2026-12-25T07:46:21Z (13:16:21 IST), merger identity `thevloger2024`; merge commit `39ccaec0340e3786c4502cd01d589f61412d3ee3`; head `84c5b288a209d5997e22513dc5a7c6680bb21b94`. The exact coding model/tool is not declared in the PR and is not guessed. The PR description states Python tests, compileall, lint/type checks and CI were NOT RUN.
+- The main branch now includes PR #16 changes. This documentation follow-up was therefore created fresh from latest main SHA `39ccaec0340e3786c4502cd01d589f61412d3ee3`, avoiding a stale branch based on prior main `48ad1c9131af1ecee7798fdd288d258399dddcc9` and preserving all independent Brain changes.
+- Reconciled G2 evidence from successful GitHub Actions run `51749129194`: compile/link PASS for Android API24 / arm64-v8a; 80/80 Ninja actions; ELF64/AArch64. Temporary library SHA-256 `9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386`; artifact ID `17834188810`.
+- Added [ACTOR_ACTIVITY_LEDGER.md](ACTOR_ACTIVITY_LEDGER.md) and updated Phase 1 PoC status, work package, research/backlog, tool/dependency/SBOM, testing/audit/changelog/session logs. No existing PR #16 Brain code or tests were overwritten.
+- Follow-up documentation branch: `docs/jarvis-activity-ledger-g2-evidence-2026-12-25`, base `39ccaec0340e3786c4502cd01d589f61412d3ee3`. Branch commits and PR metadata will be recorded once the final diff is checked and the PR is opened.
+- Scope: documentation, status, attribution and test evidence only; no runtime integration, model weights, app Gradle, manifest, minSdk or permission changes. Only JARVIS changed.
 ## 2026-12-25 — PR #13–#15 merge and G2 native build verification chronology
 
 - **PR #13** — offline inference blueprint maintainer review. GitHub reports merged at 2026-12-25T07:26:46Z (12:56:46 IST), merger identity thevloger2024, merge commit `2d0b8b2b442070e31c3b59dfdbce2f6ff8b4e1e9`, head `24491228bf4d47896eb4c1f4edfde1d5770c4d8c`.

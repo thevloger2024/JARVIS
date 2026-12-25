@@ -13,6 +13,7 @@
 | ACT-GPT | ChatGPT GPT-6 maintainer in this conversation, using the connected GitHub integration | Reviewed the supplied report against live repository/upstream sources; authored the documented review, isolated native PoC/CI corrections, code/doc commits, PR descriptions and audit records. Does not claim to have run commands on the owner's laptop or physical phone. |
 | ACT-CI | GitHub Actions hosted runner / workflow | Executed the pinned Android SDK, NDK, CMake, Ninja, JNI compile/link and ELF verification workflow; generated the evidence artifact. |
 | ACT-UPSTREAM | Upstream project/tool maintainers and Android SDK publishers | Supplied the pinned llama.cpp source/API/license and Android NDK/CMake packages. They did not author JARVIS-specific code or logs. |
+| ACT-PR16 | PR #16 GitHub author identity `thevloger2024` | PR author/commit metadata identifies this GitHub account. The PR description names code/doc changes, but does not identify the actual coding model or tool; do not guess it. |
 
 ## Chronology
 
@@ -31,6 +32,8 @@
 | 2026-12-25T07:40:49Z | 2026-12-25 13:10:49 IST | ACT-OWNER (GitHub merge metadata) | PR #15 recorded merged. | `merged_by.login=thevloger2024`; merge commit `48ad1c9131af1ecee7798fdd288d258399dddcc9`. |
 | 2026-12-25T07:40:39Z | 2026-12-25 13:10:39 IST | ACT-CI | Corrected build workflow run #3 started on the PR #15 head. | Run `51749129194`; head `a31277e90bb669d3fcbba74d6a55b4317dc6cddf`. |
 | 2026-12-25T07:43:39Z | 2026-12-25 13:13:39 IST | ACT-CI | Final native PoC workflow completed SUCCESS: SDK/NDK/CMake setup, API24 arm64 configure, 80/80 Ninja build actions, llama.cpp/JNI shared-library link and ELF64/AArch64 verification all passed; evidence artifact uploaded. | [Run #51749129194](https://github.com/thevloger2024/JARVIS/actions/runs/51749129194); job `159977696303`; artifact `17834188810`; shared library SHA-256 `9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386`. |
+| 2026-12-25T07:45:54Z | 2026-12-25 13:15:54 IST | ACT-PR16 | Created PR #16, **MARK 37 Phase 1 — Python Mind Hardening & Regression Corrections**. GitHub PR author and commit metadata identify `thevloger2024`; the actual coding tool/model is not stated in the PR description. | [PR #16](https://github.com/thevloger2024/JARVIS/pull/16); branch `fix/phase-1-hardening-regressions-2026-12-25`; base `48ad1c9131af1ecee7798fdd288d258399dddcc9`; head `84c5b288a209d5997e22513dc5a7c6680bb21b94`. |
+| 2026-12-25T07:46:21Z | 2026-12-25 13:16:21 IST | ACT-OWNER (GitHub merge metadata) | PR #16 recorded merged. It touched Python Brain exports/lifecycle/tool/memory code, test reporting/regressions and shared logs/test evidence. | `merged_by.login=thevloger2024`; merge commit `39ccaec0340e3786c4502cd01d589f61412d3ee3`. PR body explicitly states Python tests, compileall, lint/type checks and CI were NOT RUN. |
 | 2026-12-25; documentation sync commit time recorded in Git history | 2026-12-25; exact time not separately converted here | ACT-GPT | Updated this ledger, Phase 1 PoC status, research/backlog, registries, SBOM and append-only testing/audit/session/changelog/Git-sync records with the final CI evidence. | This documentation branch and its PR are the current continuation of the record. |
 
 ## Exact PR and commit register
@@ -48,6 +51,7 @@
 - **Still open:** transitive/vendor license and complete SBOM review; Chaquopy G3; bridge G4; approved model/device gates; remaining canonical Phase 1 acceptance tests.
 - The project remains exactly three phases, 78 owner requirements and 150 canonical planned tests. No canonical tests were renumbered or marked passed by this native compile proof.
 - Google AI Studio remains ON HOLD under the project's recorded age-eligibility decision. This ledger does not authorize an AI Studio workflow.
+- PR #16 Python tests/compileall/lint/CI were explicitly NOT RUN in its PR description; no pass is inferred from its newly added tests. The coding model/tool for PR #16 is not documented and is intentionally left unknown.
 - No other MARK repository was accessed or changed by these actions.
 
 ## Maintenance rule

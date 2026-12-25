@@ -274,6 +274,14 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Reworked P1 report aggregation so duplicate IDs preserve the worst outcome. P1-T36 now inspects AST imports; P1-T46 reports only the implemented memory-admission boundary; P1-T50 repeats complete deterministic contract flows.
 - Added supplementary Phase 1 regression tests. Execution status is NOT RUN in the GitHub connector environment; no PASS is claimed.
 
+
+## 2026-12-25 — llama.cpp API24 arm64 JNI PoC build verified
+
+- Corrected GitHub Actions workflow completed successfully: run 51749129194, job 159977696303.
+- Pinned source configured at Android API24 / arm64-v8a, 80/80 Ninja actions completed, native llama.cpp and JNI shared libraries linked, and ELF64/AArch64 verification passed.
+- Recorded temporary native library SHA-256 and CI evidence artifact in Phase 1 PoC/test/SBOM/audit records.
+- This is a compile/link proof only. No phone install, model load, inference, quality/performance benchmark or production approval. G1 transitive SBOM/license review remains open; Phase 1 incomplete.
+- Added an append-only actor activity ledger to preserve evidence-based attribution and exact PR/CI chronology, including independent PR #16 and its unrun Python-test status.
 ## 2026-12-25 — Reusable AI Voice Kit (JREQ-080)
 
 - Added a language-neutral provider contract plus dependency-free Python and Kotlin SDK facades for AI-generated text-to-speech requests using ASSET-007 by default.
