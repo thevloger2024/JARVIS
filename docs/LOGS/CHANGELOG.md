@@ -258,3 +258,4 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 ## 2026-12-25 — JarvisMind import fix and local remember/recall
 - Re-exported the JarvisMind components so the package and its test modules import; the existing Brain API is unchanged.
 - Added `remember` / `yaad rakho` and `recall` / `yaad karo` commands (also in Devanagari) using the existing SQLite MemoryStore. Memory is in-process only unless `memory_db_path` is given.
+- Added `forget` / `bhool jao` (deletes only a single unambiguous match). `status`, `help`, `time` and `capabilities` now reply with their results.

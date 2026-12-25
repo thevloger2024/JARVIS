@@ -322,3 +322,4 @@ Result: documentation baseline only; implementation unstarted.
 - Command: `cd brain && python3 -B -m unittest discover -s tests -t .`
 - Result: 132 tests run, OK, 1 skipped. P1-T26 remains BLOCKED.
 - Model cases use a contract/fake adapter; no real model inference was tested.
+- Follow-up run, same command and environment: 135 tests run, OK, 1 skipped.

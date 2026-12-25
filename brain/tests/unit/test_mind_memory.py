@@ -26,3 +26,18 @@ class MindMemory(unittest.TestCase):
 
     def test_recall_without_match(self):
         self.assertEqual(self.ask("recall nothing").text, "No matching memory found.")
+
+    def test_forget_deletes_a_single_match(self):
+        self.ask("remember bike is red")
+        self.assertEqual(self.ask("forget bike").text, "Forgot: bike is red")
+        self.assertEqual(self.ask("recall bike").text, "No matching memory found.")
+
+    def test_forget_keeps_everything_when_ambiguous(self):
+        self.ask("remember bike is red")
+        self.ask("remember bike is old")
+        self.assertIn("be more specific", self.ask("forget bike").text)
+        self.assertIn("bike is old", self.ask("recall bike").text)
+
+    def test_replies_show_tool_output(self):
+        self.assertIn("forget", self.ask("help").text)
+        self.assertTrue(self.ask("status").text.startswith("Status: "))

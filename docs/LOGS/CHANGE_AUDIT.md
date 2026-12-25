@@ -416,3 +416,4 @@
 - Changes: additive public re-exports; memory save/recall intents; one test import now names `memory.store`; new `tests/unit/test_mind_memory.py`.
 - Boundaries: no model, runtime or dependency added; no workflow file changed. Remembered text is stored unencrypted and is not screened for secrets.
 - Open: `Brain` and `JarvisMind` remain two parallel designs. No merge to main.
+- Follow-up: memory forget intent, readable tool replies, help list updated (`broker.py`).

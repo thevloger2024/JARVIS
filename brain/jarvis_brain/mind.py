@@ -41,9 +41,22 @@ from jarvis_brain.models import (
 )
 from jarvis_brain.output import OutputFormatter
 from jarvis_brain.planning import CancellationToken, IntentRouter, TaskNode, TaskPlanner
-from jarvis_brain.planning.planner import MEMORY_RECALL_PREFIXES, MEMORY_SAVE_PREFIXES
+from jarvis_brain.planning.planner import MEMORY_FORGET_PREFIXES, MEMORY_RECALL_PREFIXES, MEMORY_SAVE_PREFIXES
 from jarvis_brain.policy import PolicyEvaluator
 from jarvis_brain.tools import ToolBroker, build_default_broker
+
+
+def _describe(tool_id: str, output: dict[str, Any]) -> str:
+    """Turn a built-in tool result into a readable reply."""
+    if tool_id == "system.status":
+        return f"Status: {output.get('status')}. Model: {output.get('model_state', 'unknown')}."
+    if tool_id == "system.help":
+        return "Commands: " + ", ".join(output.get("commands", []))
+    if tool_id == "system.clock":
+        return f"Time (UTC): {output.get('utc_iso')}"
+    if tool_id == "system.capabilities":
+        return "Offline only. Languages: " + ", ".join(output.get("languages", [])) + ". No model bundled."
+    return f"Completed local command '{tool_id}'."
 
 
 class JarvisMind:
@@ -178,8 +191,33 @@ class JarvisMind:
                     res = self.tools.invoke(intent_match.proposed_tool, approval=approval)
                     tool_results.append(res)
                     sources.append(f"tool:{res.tool_id}")
-                    response_text = f"Completed local command '{intent_match.intent}'."
+                    response_text = (
+                        _describe(res.tool_id, res.output)
+                        if res.ok
+                        else f"Local command '{intent_match.intent}' failed."
+                    )
                     return res.output
+
+                if intent_match.intent == "memory_forget":
+                    original = parsed.bounded_text.strip()
+                    prefix = next((p for p in MEMORY_FORGET_PREFIXES if original.lower().startswith(p)), "")
+                    body = original[len(prefix):].strip() if prefix else ""
+                    sources.append("local_memory")
+                    hits = [
+                        e for e in self.memory.search(body, limit=50)
+                        if body.casefold() in e.content.casefold()
+                    ]
+                    # Delete only when the target is unambiguous.
+                    if len(hits) == 1:
+                        self.memory.delete(hits[0].memory_id)
+                        response_text = f"Forgot: {hits[0].content}"
+                        return {"deleted": 1}
+                    response_text = (
+                        "More than one memory matches; be more specific:\n"
+                        + "\n".join(e.content for e in hits[:5])
+                        if hits else "No matching memory found."
+                    )
+                    return {"deleted": 0}
 
                 if intent_match.intent in ("memory_save", "memory_recall"):
                     saving = intent_match.intent == "memory_save"
