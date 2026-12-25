@@ -19,3 +19,14 @@ Status: PLANNED; no AndroidManifest.xml, runtime permission code or device grant
 | PERM-014 | User-selected media/files | System picker / scoped access | NOT_REQUESTED | Selected-file handling and deletion tests |
 
 The authoritative functional matrix is ANDROID/PERMISSION_MATRIX.md and TREES/PERMISSION_CAPABILITY_TREE.md. Never request access before the associated feature exists; do not infer permission state from a plan.
+
+
+## Portable storage and voice enrollment additions — PLANNED (2026-12-25)
+
+| Permission ID | Capability | Access type | Current state | Required evidence |
+|---|---|---|---|---|
+| PERM-015 | User-selected portable JARVIS folder | Storage Access Framework directory URI / persistable URI grant where supported | NOT_SELECTED | SAF picker, API/OEM restrictions, URI revoke/reboot, read-only/full/ejected/corrupt card tests |
+| PERM-016 | Owner voice enrollment | RECORD_AUDIO runtime permission for a visible, user-started session | NOT_REQUESTED | Consent UI, visible mic state, grant/deny/revoke, raw-audio deletion and encrypted template tests |
+| PERM-017 | Portable profile restore | App-mediated user unlock; no broad OS permission | NOT_CONFIGURED | Cryptography review, wrong-unlock handling, no Keystore private-key export and cross-device restore tests |
+
+Do not add MANAGE_EXTERNAL_STORAGE merely to avoid SAF. Do not ask for microphone permission on first launch; ask only when the owner deliberately starts voice enrollment or push-to-talk. A user-selected folder is not unrestricted access to the SD-card root.
