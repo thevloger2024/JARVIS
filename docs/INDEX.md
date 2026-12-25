@@ -18,6 +18,9 @@ All documents are planning, research, governance or operational records unless t
 - [Version history](VERSION_HISTORY.md)
 - [Licenses and attributions](../LICENSES_AND_ATTRIBUTIONS.md)
 
+## Main Assistant Voice
+- [Main Assistant Voice Module — ASSET-007](VOICE/MAIN_ASSISTANT_VOICE_MODULE.md)
+
 ## Native Android implementation (Google AI Studio workflow on hold)
 - [Google AI Studio Android app master plan](ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md)
 - [Google AI Studio prompt status — ON HOLD (18+ eligibility)](ANDROID/GOOGLE_AI_STUDIO_MASTER_BUILD_PROMPT.md)

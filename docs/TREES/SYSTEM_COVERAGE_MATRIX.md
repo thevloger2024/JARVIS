@@ -99,3 +99,5 @@ The trees also explicitly cover device/capability adapters, contact/call/message
 | JREQ-076 | Reviewed memory/experience learning; no private-data auto training | MEMORY_KNOWLEDGE_TREE.md; CODING_EXPERIENCE_TREE.md; AI_BRAIN_ENGINE_STORAGE_TREE.md | PLANNED |
 | JREQ-077 | At least 50 tests per phase; repeated critical stress cycles | PHASES/THREE_PHASE_MASTER_PLAN.md; TEST_TREE.md; TEST_STRATEGY.md | PLANNED / all tests NOT RUN |
 | JREQ-078 | 4 GB MediaTek physical audit and capability-based OEM/API support | ANDROID_VERSION_AND_POCO_M6_5G_COMPATIBILITY_MATRIX.md; DEVICE_AUDIT_TEMPLATE.md; AI_BRAIN_ENGINE_STORAGE_TREE.md | PLANNED |
+
+| JREQ-079 | ASSET-007 is the only default Main Assistant TTS voice; no generic/system/cloud/alternate fallback | VOICE/MAIN_ASSISTANT_VOICE_MODULE.md; VOICE_AND_LANGUAGE_PLAN.md; VOICE_LANGUAGE_AUDIO_TREE.md; ASSET_LICENSE_REGISTER.md; app/src/main/java/com/example/voice/ | IMPLEMENTED CONTRACT / ENCRYPTED ASSET AND TTS BACKEND VERIFICATION PENDING |

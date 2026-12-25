@@ -310,3 +310,16 @@
 - Google AI Studio remains ON HOLD under SRC-053. New files are tool-neutral engineering instructions, not prompts/access steps for that service.
 - No source code, dependency, runtime, model, voice asset, APK, credential, private user data or other MARK repository was changed.
 - Main was not edited directly; owner review is required before merge.
+
+
+## AUDIT-VOICE-2026-12-25 — Main Assistant voice module
+
+- Repository: thevloger2024/JARVIS only. Branch: `feature/main-assistant-voice-asset-2026-12-25`, based on main at `cb5ef034939902038e9aba61c6077ed30c43297d`.
+- Before: ASSET-007 was a pending intake slot; Android VoiceService initialized the generic device TextToSpeech engine; no main-voice identity gate existed.
+- After: Kotlin ASSET-007 contract/backend gate and Android Keystore vault source added; generic system TTS fallback disabled; voice manifest and implementation specification added; JREQ-079 and relevant registries/plans/logs updated.
+- Input: owner-uploaded 36.62-second mono Ogg/Opus, 48 kHz, 87,147 bytes; original SHA-256 `202d938029197b1f43597c63c20dd8c0d0def9a63a27dff3ff3adfe81b15df50`.
+- Encrypted delivery artefact: 87,180-byte AES-256-GCM payload, SHA-256 `c3145b42bfebbae86e8572907ac22c4fd3febb5967dcd6c29012864bcba3dd19`. Base64 delivery file SHA-256 `37b086a19ee396c4304ab07bf91b871210ce519103684ebca06c68be69adea5d`.
+- Privacy: plaintext audio and unlock key are not committed. Encrypted audio is supplied separately and must be copied to the documented app asset path; matching unlock key must remain private.
+- Truth boundary: encrypted source round-trip verified; Android import UI, local TTS model/backend and synthesis tests remain pending. Speaker identity/permission for cloning is not independently verified.
+- Android build/lint/unit/device audio tests: NOT RUN.
+- Scope: no other MARK repository touched. Main is not edited directly; PR is required. Do not merge without owner approval.

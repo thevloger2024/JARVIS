@@ -233,3 +233,17 @@ Result: documentation baseline only; implementation unstarted.
 - Reviewed that each package states its scope, sequence, project/security boundaries, acceptance gate and evidence/reporting requirements.
 - Documentation review only. No Python package tests, Android build/lint/unit/UI/instrumentation, model/runtime, emulator/ADB/physical-device, SD-card/voice or APK signing/release tests were run.
 - All 150 canonical phase tests remain NOT RUN. No implementation PASS is claimed.
+
+
+## VOICE-ASSET-VERIFY-2026-12-25 — ASSET-007 encrypted intake
+
+- Source file inspected: Ogg/Opus; mono; 48,000 Hz; 36.62 seconds; 87,147 bytes.
+- Source SHA-256: `202d938029197b1f43597c63c20dd8c0d0def9a63a27dff3ff3adfe81b15df50`.
+- AES-256-GCM encrypted payload: 87,180 bytes; payload SHA-256 `c3145b42bfebbae86e8572907ac22c4fd3febb5967dcd6c29012864bcba3dd19`.
+- Base64 delivery file: 116,240 bytes; SHA-256 `37b086a19ee396c4304ab07bf91b871210ce519103684ebca06c68be69adea5d`.
+- Local AES-GCM decrypt and byte-for-byte source equality: PASS.
+- Plaintext audio and unlock key are not included in Git changes. Encrypted reference supplied separately.
+- Kotlin source review: performed by inspection only; Android Gradle build/compile/lint/unit tests NOT RUN.
+- TTS backend/model: NOT INSTALLED; synthesis tests BLOCKED.
+- Physical phone audio, offline Hindi/English/Hinglish, interruption, lifecycle, battery and thermal tests: NOT RUN.
+- Speaker permission for cloning/training: NOT VERIFIED; no voice clone/training performed.

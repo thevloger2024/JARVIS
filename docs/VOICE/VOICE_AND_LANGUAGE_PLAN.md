@@ -26,3 +26,14 @@ Tests: Hindi, English, Roman Hinglish, Devanagari Hinglish, code-switch, Indian 
 - sherpa-onnx is a candidate local speech runtime with ASR/TTS/VAD/speaker identification capabilities; exact model artifacts, Hindi/English/Hinglish coverage, licenses, size and target-device performance remain unverified.
 - The previously mentioned owner voice and two Hugging Face TTS voices are retained as three pending asset intake slots. The current JARVIS tracked tree did not identify those exact files/models; do not invent names/URLs or substitute voices. Each requires exact creator, source/model ID, revision, license/redistribution permission, checksum, size, language and Android compatibility before inclusion.
 - This is planning only. No voice model or user voice profile is installed or saved in Git.
+
+
+## Main Assistant voice lock — JREQ-079 / ASSET-007
+
+- The exact owner-selected ASSET-007 recording is the only default Main Assistant voice reference.
+- Do not use Android system/default TTS, hosted TTS or ASSET-008/009 as silent or automatic substitutes.
+- If a local backend bound to ASSET-007 is not installed and verified, speech output must report BLOCKED/UNAVAILABLE; text interaction remains available.
+- The source recording is encrypted and supplied separately because this repository is public. Its unlock key remains private and is never committed.
+- The 36.62-second source recording is not itself a TTS model; no voice clone or synthesis backend is claimed.
+- Speaker identity and permission for voice cloning/training must be confirmed before creating a speaker likeness.
+- See [Main Assistant Voice Module](MAIN_ASSISTANT_VOICE_MODULE.md).
