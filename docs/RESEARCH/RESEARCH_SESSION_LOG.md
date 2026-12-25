@@ -158,3 +158,11 @@ Across the two recorded research groups (RS-20261224-001–003 and RS-20261224-0
 - **Disposition:** add a separate optional Python cloud adapter with exact selected voice binding, requested language, two explicit opt-in gates, server-side secrets and no automatic retry/fallback. Keep the Main Assistant and existing VoiceKit offline-only. The caller must prepare translated text; this adapter performs TTS, not translation.
 - **Tests / access:** fake-transport unit tests only; no live HeyGen API request, no generated audio during this research step, no clone language sweep, no Android/Gradle/device tests. Route activation, text-sharing approval, plan/retention terms and Android network integration remain NOT APPROVED / NOT RUN.
 - **Google AI Studio:** remains ON HOLD under SRC-053; no access prompt or workaround prepared.
+
+
+## RS-20261225-006 — Owner adjudication / integration rejected (2026-12-25T22:06:57+05:30)
+
+- The owner explicitly reiterated that no hosted API is to be used in the JARVIS repository. The earlier exploration of HeyGen endpoints was research only and the attempted optional API adapter was an incorrect implementation choice.
+- The adapter, tests and setup guide have been removed from the cleanup branch. JREQ-082, ASSET-013 and the proposed API route have been withdrawn. The canonical requirement count is restored to 81 (JREQ-001–JREQ-081).
+- SRC-090 and SRC-092 remain as provenance for the rejected research only; they are not active integration references or permission to call the provider. No live HeyGen API call was made by the repository code.
+- The owner's external HeyGen clone remains outside JARVIS. The Android Main Assistant remains governed by the project's offline/local-only voice rules; no INTERNET permission or alternate voice is introduced.

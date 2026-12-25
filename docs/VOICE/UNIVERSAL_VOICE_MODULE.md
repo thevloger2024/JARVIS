@@ -41,8 +41,3 @@ Therefore, this SDK implements the reusable integration boundary but **does not 
 - WAV validity, cancellation, interruption and long-text handling are tested.
 - Model provenance/license/hash/size and Android API/ABI fit are reviewed.
 - Target-device latency, RAM, storage, thermal and battery measurements pass.
-
-
-## Separate optional cloud provider — JREQ-082
-
-The optional HeyGen adapter lives at [HEYGEN_OPTIONAL_CLOUD_MODULE.md](../../voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md). It is intentionally outside this offline-only SDK contract: do not inject it into `VoiceKit`, set `offline_only=true` for it, or make it a fallback. The Main Assistant stays ASSET-007/local-only. Any external app that uses this optional adapter must independently approve data transmission and configure both opt-in gates plus a secure server-side credential.

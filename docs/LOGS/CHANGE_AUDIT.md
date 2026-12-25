@@ -581,3 +581,15 @@
 - Added cancellation-aware backpressure handling to the bounded stream queue. Native unload may now signal cancellation and allow a producer blocked on queue capacity to exit before the driver lock is released.
 - Added a regression assertion for unloading while a stream consumer is paused and the bounded queue has filled.
 - Revalidation: Python compileall PASS; 17/17 isolated engine unit/contract test cases PASS (Python 3.13.5). Production integration, canonical P1 runner, Kotlin/Gradle and device tests remain NOT RUN.
+
+
+## AUDIT-20261225-OWNER-CORRECTION-REMOVE-HEYGEN-API
+
+- Timestamp: 2026-12-25T22:06:57+05:30 (Asia/Kolkata).
+- Repository: thevloger2024/JARVIS only. Cleanup base main SHA: a32fd5267ee15e8d6d0a5c47df032c964738e3d6. Branch: revert/disable-heygen-api-module-2026-12-25.
+- Reason: owner restated the hard no-hosted-API/local-only boundary. The HeyGen cloud-TTS adapter and integration guide were an incorrect addition and are being removed; the owner did not authorize an API route for this repository.
+- Removed paths: voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md; voice-kit/python/jarvis_voice/providers/__init__.py; voice-kit/python/jarvis_voice/providers/heygen_cloud.py; voice-kit/python/tests/test_heygen_cloud.py.
+- Restored docs: remove JREQ-082 and ASSET-013, remove the HeyGen API route/provider entries, restore requirement count to 81, and remove active module/setup links. Historical audit/testing/research notes remain append-only and are explicitly superseded by this correction.
+- Preserved: all unrelated Android/engine/app/APK changes already present on main. No changes to the owner-selected ASSET-007 source, no voice substitution, no new INTERNET permission, no live API call and no secrets/private voice media committed.
+- Verification: AndroidManifest still contains no INTERNET permission. Source/tests for cloud adapter deleted on this branch. Current PR CI and post-merge tree scan are pending.
+- Rollback: revert the cleanup PR only if owner explicitly requests reinstatement; no force-push, hard reset or direct-main write.

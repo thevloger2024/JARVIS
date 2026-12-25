@@ -1,6 +1,6 @@
 # JARVIS System Coverage / Requirement-to-Tree Crosswalk
 Status: DOCUMENTATION BASELINE — all product features remain PLANNED unless implementation and test evidence are linked.
-Scope: all 82 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md (JREQ-001–JREQ-081), mapped to canonical tree/design documents.
+Scope: all 81 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md (JREQ-001–JREQ-081), mapped to canonical tree/design documents.
 
 ## Requirement crosswalk
 
@@ -120,15 +120,13 @@ At the time of this dated Phase 1 checkpoint, all 30 dedicated subsystem trees a
 | JREQ-080 | Reusable offline AI Voice Kit provider contract | VOICE/UNIVERSAL_VOICE_MODULE.md; voice-kit/PROVIDER_CONTRACT.md | SDK/contract implemented; real synthesis remains BLOCKED |
 | JREQ-081 | Termux-inspired scoped Developer Environment and safe JARVIS-only Git workflows | DEVELOPER_ENVIRONMENT_GIT_TREE.md; CODING/TERMUX_STYLE_DEVELOPER_ENVIRONMENT_AND_GIT_PLAN.md; GIT_POLICY.md; SECURITY_PRIVACY_TREE.md | PLANNED / research completed; no terminal/Git remote implementation |
 
-The canonical coverage scope is 82 unique requirements (JREQ-001–JREQ-082). Requirement-to-feature mapping is not implementation evidence.
+The canonical coverage scope is 81 unique requirements (JREQ-001–JREQ-081). Requirement-to-feature mapping is not implementation evidence.
 
 
 ## Current coverage-count correction — 2026-12-25
 
-The canonical owner register and this crosswalk now contain **82 unique requirements (JREQ-001–JREQ-082)**. JREQ-079 and JREQ-080 cover the ASSET-007 voice identity and reusable Voice Kit; JREQ-081 covers the planned Termux-inspired Developer Environment and JARVIS-only Git workflows; JREQ-082 covers the optional, separately gated HeyGen cloud-TTS adapter. The older 78-requirement / 30-tree sentence above is a dated historical checkpoint, not the current count. The current tree index lists 31 dedicated subsystem trees. Mapping is not implementation evidence.
-
-| JREQ-082 | Optional HeyGen cloud-TTS provider for the selected JARVIS Original Female Voice; caller-selected language tag, disabled by default, explicit external-text approval, no voice fallback; not wired to Android Main Assistant | ../voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md; ../voice-kit/python/jarvis_voice/providers/heygen_cloud.py; ../voice-kit/python/tests/test_heygen_cloud.py; API_AND_NETWORK_REGISTER.md; ASSET_LICENSE_REGISTER.md | IMPLEMENTED OPTIONAL ADAPTER / NOT ENABLED; network route, exact-clone language quality and Android playback NOT APPROVED / NOT RUN |
 The canonical owner register and this crosswalk now contain **81 unique requirements (JREQ-001–JREQ-081)**. JREQ-079 and JREQ-080 cover the ASSET-007 voice identity and reusable Voice Kit; JREQ-081 covers the planned Termux-inspired Developer Environment and JARVIS-only Git workflows. The older 78-requirement / 30-tree sentence above is a dated historical checkpoint, not the current count. The current tree index lists 31 dedicated subsystem trees. Mapping is not implementation evidence.
+
 
 ## 2026-12-25T15:16:35+05:30 — Gate G4 bridge contract status
 

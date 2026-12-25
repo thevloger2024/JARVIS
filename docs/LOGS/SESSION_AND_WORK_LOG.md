@@ -377,3 +377,15 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - GitHub Actions run `51764561692`, job `160027352069`, completed SUCCESS for PR #28 source head `0169eb4d1c0cc09c2e7528000747d467b106e2c3`.
 - Full Voice Kit compileall passed and the complete test suite passed **26/26**, including the eight new HeyGen mocked HTTP contract cases. No live API or Android/physical-device test ran.
 - Source module is on main through merged PR #28. Documentation/policy alignment PR #29 remains draft/open and unmerged.
+
+
+## SESSION-2026-12-25-018 — Owner correction and HeyGen API removal
+
+- Timestamp: 2026-12-25T22:06:57+05:30 (Asia/Kolkata).
+- Repository: thevloger2024/JARVIS only; cleanup branch revert/disable-heygen-api-module-2026-12-25, based on main a32fd5267ee15e8d6d0a5c47df032c964738e3d6.
+- Owner explicitly reiterated the repo's no-hosted-API/local-only rule. A previous assistant-added HeyGen cloud TTS adapter had been merged accidentally. The owner correction supersedes that work.
+- Closed/merged documentation PR #29 was discovered to have landed in main; therefore a new cleanup PR is required rather than assuming closed meant not merged.
+- Deleted all four active HeyGen provider/docs/test files. Removed JREQ-082, ASSET-013, route registration, setup/activation links and language-provider references; restored 81 canonical requirements. Historical change/test/research records are retained as an auditable mistake + correction, not an instruction to use the API.
+- Verified current AndroidManifest still omits android.permission.INTERNET. No API request from the JARVIS repository was made, and no alternative voice was installed.
+- Unrelated native Android/AI engine changes already merged to main were preserved.
+- Current status: cleanup branch prepared; PR/CI pending. No direct-main write or destructive Git operation.

@@ -207,3 +207,8 @@ Research access is not an implementation test. No Termux package, JGit dependenc
 | SRC-092 | HeyGen API — List Audio Voice Languages | https://developers.heygen.com/reference/list-audio-voice-languages | Official developer reference opened 2026-12-25; returns available language/locale filters for voice discovery; it does not prove every private clone supports every language. | Language-selection metadata context only |
 
 Research does not approve the route, confirm service retention/plan terms, or establish quality for the owner's exact private clone.
+
+
+## Adjudication — HeyGen API research rejected for JARVIS integration (2026-12-25T22:06:57+05:30)
+
+SRC-090 and SRC-092 were consulted only to understand the external provider API. The owner has confirmed that this repository must not use a hosted voice API. These source records are retained as historical research provenance only; they do not authorize an endpoint, dependency, credential, cloud route, or runtime use in JARVIS. No HeyGen API client is retained in the current code tree.

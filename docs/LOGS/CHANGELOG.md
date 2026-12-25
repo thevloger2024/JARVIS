@@ -373,3 +373,12 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 
 - Follow-up review made the bounded stream producer check both its stop and cancellation events while waiting for queue capacity. This prevents unload from waiting on a native-driver lock held by a producer blocked on a full output queue.
 - Added a buffered-stream unload regression assertion to the existing concurrent-generation test. Re-run: Python compileall PASS; 17/17 executed isolated engine unit/contract tests PASS; the live Brain/ModelManager integration case and canonical P1 suite remain NOT RUN.
+
+
+## 2026-12-25T22:06:57+05:30 — Owner correction: remove unauthorized HeyGen API integration
+
+- The owner reiterated that this JARVIS repository must not use a hosted voice/API route. The optional HeyGen cloud client from PR #28 and the related JREQ-082 documentation from PR #29 were contrary to the project's local-only rules and are being withdrawn.
+- Cleanup branch revert/disable-heygen-api-module-2026-12-25 removes the four optional provider files, removes the proposed HeyGen route and active integration references, and restores the 81-requirement baseline (JREQ-001–JREQ-081).
+- Historical records of the mistaken addition and its CI run are retained for auditability, followed by this corrective entry. No HeyGen API request was made by the repository code.
+- Android manifest remains without android.permission.INTERNET; no hosted LLM, external TTS, cloud fallback, or voice substitution is allowed. The private HeyGen sample remains external to JARVIS and is not injected into the app.
+- This cleanup changes no other Android/engine work on current main. Merge and post-cleanup CI evidence will be recorded after the PR is opened and reviewed.
