@@ -50,3 +50,6 @@ Note: No shell, Vault, credential, network, or A-07 compiler/runtime execution t
 
 T-019 evidence addendum (2026-12-25): CI run 51749129194 succeeded for API24 / arm64-v8a. The JNI probe linked against the pinned llama.cpp library and ELF64/AArch64 checks passed. Device runtime loading, model inference and production approval remain outstanding.
 | T-019 | llama.cpp b13709 pre-release commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009 | Isolated CPU-only JNI GGUF load/generation prototype for API24 arm64-v8a | Root MIT license inspected; NDK r30 and CMake 3.22.1 pinned; transitive license scan and native build pending | POC_SOURCE_ADDED; BUILD_NOT_VERIFIED; NOT A PRODUCTION DEPENDENCY |
+
+
+T-019 expanded native-source verification addendum (2026-12-25): PR #17 head `a5ee31c77146bdf45b04c4cd6ff522e7871f5629` passed GitHub Actions run `51750341580` for Android API24 / arm64-v8a. The GGUF JNI source compiled/linked; ELF64/AArch64 verified; dynamic exports nativeLoad/nativeGenerate/nativeCancel/nativeUnload verified. Shared library SHA-256 `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`. **Model execution, app integration, phone runtime and production selection remain NOT VERIFIED/NOT APPROVED.**
