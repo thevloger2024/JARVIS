@@ -440,3 +440,15 @@ Result: documentation baseline only; implementation unstarted.
 - GitHub Actions run `51753241949`: SUCCESS; job `python-contract-tests` completed successfully on the feature branch.
 - Tested head at run time: `5d0cb227deaad3a7e98b67db082e3c8bbf059aad`; Python 3.12; compileall and the complete then-current Voice Kit unittest discovery command passed (the 9 existing SDK tests plus 4 Piper adapter tests).
 - The Hindi model installer and subsequent documentation/log updates were added after this run. Those later changes were not covered by run `51753241949`; installer execution, network download/checksum verification, ONNX load, real Piper synthesis, Android integration and phone playback remain NOT RUN.
+
+
+## G3-ENV-PREFLIGHT-BLOCKED — 2026-12-25
+
+- **Source:** owner-supplied report from a separate coding-agent chat; exact tool/model/operator and report-generation time were not supplied.
+- **Reported environment:** no repository checkout, Python 3.11+, JDK, Gradle 9.3.1, Android SDK 36, emulator or physical device in that chat session.
+- **Result at Step 1:** BLOCKED before repository inspection and before implementation; 0 files changed.
+- **Not run:** Python compileall; Python unittest; `:app:assembleDebug`; `:app:testDebugUnitTest`; `:app:lintDebug`; Chaquopy plugin resolution/packaging; Python runtime/import smoke; APK size/ABI inventory; manifest/merged-manifest build outputs; JNI source audit; emulator or POCO M6 5G checks.
+- **PASS count for this attempt:** 0. Historical Python/JNI/Voice Kit results elsewhere in this file are not substituted for current G3 tests.
+- **Maintainer follow-up:** current GitHub repository was readable remotely; official Chaquopy 17.2 / AGP version-range research is documented in `docs/CODING/PYTHON_ANDROID_RUNTIME_INTEGRATION.md`. No actual Gradle sync or build was executed during the maintainer review.
+- **Open gate:** choose an ABI-preserving Python target. Chaquopy Python3.13 is 64-bit only; Python3.11 supports 32-bit and 64-bit. No `abiFilters` were set.
+- **Conclusion:** G3 implementation and build remain NOT STARTED / NOT VERIFIED; the external chat's environment limitation is not a product/source-code failure. All Phase 1 acceptance tests remain NOT RUN unless separately evidenced above.
