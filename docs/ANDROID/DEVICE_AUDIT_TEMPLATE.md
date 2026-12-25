@@ -43,3 +43,18 @@ Status: **NOT COMPLETED** for POCO M6 5G. The owner selected this as the first p
 - `adb shell df -h /data`
 
 Redact serials, Android IDs, account names, network identifiers and private notification/audio data before sharing or committing. Do not change settings, flash firmware or unlock the bootloader during a read-only audit.
+
+
+## Owner target profile / removable storage audit — additional required fields
+
+Record actual values on the physical device; do not infer from the product-family name.
+
+- Exact device brand, marketed model, codename, SKU/region and build fingerprint (redact personal identifiers).
+- Exact SoC model and revision; CPU core/ABI; GPU model/driver; NPU name/runtime availability if any.
+- Physical RAM (not virtual/extended RAM), available RAM at idle and during model inference, memory pressure behavior.
+- Android version, API level, security patch, OEM skin/build and app target compatibility.
+- Internal total/free storage and temporary model staging availability.
+- SD card total/free capacity, filesystem, volume type, sustained read/write, corruption/health, removal/reinsert behavior and SAF picker behavior.
+- Microphone/audio device details only as necessary for voice quality; no private voice samples or personal biometric content in audit logs.
+- Model test metrics: selected model file size/quantization, cold load, first-token/decode latency, peak RSS/PSS, thermal rise, battery change and CPU/GPU/NPU path.
+- Test time in Asia/Kolkata and evidence artifact references; exact device serial/IMEI must not be recorded.
