@@ -396,3 +396,12 @@
 - Run 51748711123 passed Android SDK command-line setup but failed before NDK/CMake installation because the redundant `yes | sdkmanager --licenses` pipeline exited with Broken pipe under `pipefail` after the setup action had already accepted SDK licenses.
 - Removed the redundant license-pipe command; kept direct installation of the exact NDK r30 and CMake 3.22.1.
 - No native configure/build ran, so G2 is still NOT VERIFIED. No production app/runtime/model setting changed.
+
+
+### Change Audit Evidence Addendum — CHG-P1-LLAMA-API24-POC-20261225
+- Verification event: GitHub Actions run 51749129194, job 159977696303, head a31277e90bb669d3fcbba74d6a55b4317dc6cddf; completed SUCCESS at 2026-12-25T07:43:39Z (13:13:39 IST).
+- Native toolchain: Android NDK 30.0.16248370; CMake 3.22.1; Ninja; target android-24 / arm64-v8a.
+- Result: CMake configure PASS; 80/80 Ninja actions; llama.cpp library and JNI probe compile/link PASS; ELF64/AArch64 verification PASS.
+- Temporary `libjarvis_llama_cpp_poc.so` SHA-256: 9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386. Evidence artifact ID 17834188810; artifact ZIP digest 7cb583187d9a83348a06f8f01ee5298cfe06198141aa6596ad5f7d5d44f5b4b0.
+- G2 is PASS for compile/link only. No application packaging, device loading, model inference, phone performance or battery/thermal test was run. G1 transitive/vendor license SBOM remains incomplete; production runtime remains unapproved.
+- PR #14 merged by GitHub identity thevloger2024 at 2026-12-25T07:37:52Z (13:07:52 IST), merge commit cfacca44d0712aff29f58e2f09d2bbd6bbe49608. PR #15 merged by same GitHub identity at 2026-12-25T07:40:49Z (13:10:49 IST), merge commit 48ad1c9131af1ecee7798fdd288d258399dddcc9. Exact attribution/timeline retained in ACTOR_ACTIVITY_LEDGER.md.
