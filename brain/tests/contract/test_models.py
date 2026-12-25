@@ -1,11 +1,17 @@
+import sys
 import threading
+from pathlib import Path
+
+BRAIN_ROOT = str(Path(__file__).resolve().parents[2])
+if BRAIN_ROOT not in sys.path:
+    sys.path.insert(0, BRAIN_ROOT)
 
 from jarvis_brain import Brain
 from jarvis_brain.models import Manifest
 from jarvis_brain.planning import CancelToken
 
-from ..base import Base
-from ..fixtures.fakes import FakeEngine, manager, manifest_data
+from tests.base import Base
+from tests.fixtures.fakes import FakeEngine, manager, manifest_data
 
 
 class Models(Base):

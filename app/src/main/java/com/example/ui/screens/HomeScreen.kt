@@ -144,14 +144,29 @@ fun HomeScreen(
                 ) {
                     StatusPill(label = assistantLabel, tone = assistantTone)
                     StatusPill(
-                        label = "0 LLM Models",
-                        tone = BadgeTone.PLANNED,
+                        label = if (state.stagedModel != null) "1 Staged (Contract)" else "0 LLM · Kotlin Bridge",
+                        tone = if (state.stagedModel != null) BadgeTone.INFO else BadgeTone.PLANNED,
                         mono = true
+                    )
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    StatusPill(
+                        label = if (state.asset007State.status.name == "IMPORTED_VERIFIED") "ASSET-007 Ready" else "ASSET-007 Missing",
+                        tone = if (state.asset007State.status.name == "IMPORTED_VERIFIED") BadgeTone.READY else BadgeTone.BLOCKED
+                    )
+                    StatusPill(
+                        label = "SD: ${state.cardHealth.connectionState.label}",
+                        tone = if (state.sdCardUri != null && state.cardHealth.connectionState.name == "CONNECTED_HEALTHY") BadgeTone.READY else BadgeTone.NEUTRAL
                     )
                 }
                 Spacer(modifier = Modifier.height(10.dp))
                 BilingualText(
-                    text = "Local deterministic workspace is active. Ask for device health, safe math, tasks, memory, or language packs.",
+                    text = "Local deterministic Brain Bridge is active. Ask for device health, safe math, tasks, memory, or language packs.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -354,7 +369,7 @@ fun HomeScreen(
                     )
                     ShortcutCard(
                         title = "Voice Lab",
-                        subtitle = if (state.ttsReady) "TTS Ready" else "OS TTS",
+                        subtitle = if (state.asset007State.status.name == "IMPORTED_VERIFIED") "ASSET-007 Ready" else "ASSET-007 Blocked",
                         icon = Icons.Outlined.RecordVoiceOver,
                         onClick = { onOpenRoute("voice") },
                         modifier = Modifier.weight(1f).testTag("shortcut_voice")
@@ -386,7 +401,7 @@ fun HomeScreen(
                     )
                     ShortcutCard(
                         title = "Models",
-                        subtitle = "0 installed",
+                        subtitle = if (state.stagedModel != null) "1 staged" else "${state.registeredLocalModels.size} registered",
                         icon = Icons.Outlined.TaskAlt,
                         onClick = { onOpenRoute("models") },
                         modifier = Modifier.weight(1f)

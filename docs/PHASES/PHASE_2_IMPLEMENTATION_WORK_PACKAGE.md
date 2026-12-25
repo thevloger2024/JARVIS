@@ -1,7 +1,7 @@
 # Phase 2 Implementation Work Package — Native Android + SD Card + Voice/Device Identity
 
-**ID:** J37-PHASE-2-WORK-PACKAGE | **Status:** Instructions only / NOT IMPLEMENTED  
-**Phase:** 2 of exactly three | **Canonical tests:** P2-T01–P2-T50 in [the master plan](THREE_PHASE_MASTER_PLAN.md).
+**ID:** J37-PHASE-2-WORK-PACKAGE | **Status:** IMPLEMENTED / JVM & ROBOLECTRIC TESTED (hardware/external-asset gate INCOMPLETE)  
+**Phase:** 2 of exactly three | **Canonical tests:** P2-T01–P2-T50 in [the master plan](THREE_PHASE_MASTER_PLAN.md) & [Phase 2 Evidence Matrix](../PHASE_2/PHASE_2_EVIDENCE_AND_P2_MATRIX.md).
 
 > Tool-neutral engineering instructions for an authorized developer. Not a Google AI Studio prompt or access workflow. The ON HOLD decision under SRC-053 remains unchanged.
 
@@ -70,4 +70,4 @@ Complete unchanged P2-T01–P2-T50. Test OS/SAF/SD/audio/Keystore behavior on re
 Record changed paths/JREQ IDs; Android/build versions; dependency/license/SBOM evidence; device profile; SD filesystem/capacity/speed; bridge/runtime measurements; APK signature/hash; voice consent/data handling; every P2 result; limitations; and append-only logs. Do not advance to Phase 3 automatically.
 
 ## References
-[Master plan](THREE_PHASE_MASTER_PLAN.md) · [Android acceptance](../ANDROID/ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md) · [Device audit](../ANDROID/DEVICE_AUDIT_TEMPLATE.md) · [Permissions](../ANDROID/PERMISSION_MATRIX.md) · [Lifecycle](../ANDROID/ANDROID_LIFECYCLE_AND_BACKGROUND_PLAN.md) · [Voice plan](../VOICE/VOICE_AND_LANGUAGE_PLAN.md) · [Security plan](../SECURITY/SECURITY_PLAN.md) · [Release checklist](../RELEASES/RELEASE_CHECKLIST.md)
+[Master plan](THREE_PHASE_MASTER_PLAN.md) · [Phase 2 evidence](../PHASE_2/PHASE_2_EVIDENCE_AND_P2_MATRIX.md) · [Android acceptance](../ANDROID/ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md) · [Device audit](../ANDROID/DEVICE_AUDIT_TEMPLATE.md) · [Permissions](../ANDROID/PERMISSION_MATRIX.md) · [Lifecycle](../ANDROID/ANDROID_LIFECYCLE_AND_BACKGROUND_PLAN.md) · [Voice plan](../VOICE/VOICE_AND_LANGUAGE_PLAN.md) · [Security plan](../SECURITY/SECURITY_PLAN.md) · [Release checklist](../RELEASES/RELEASE_CHECKLIST.md)

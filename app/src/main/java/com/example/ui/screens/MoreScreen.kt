@@ -81,17 +81,17 @@ fun MoreScreen(
         MoreEntry(
             route = "models",
             title = "Models & AI Engine",
-            subtitle = "Local inference registry, licenses, candidates & hardware fit",
-            badge = "0 installed",
-            tone = BadgeTone.PLANNED,
+            subtitle = "Brain Bridge, SAF manifest verifier, local staging & candidates",
+            badge = if (state.stagedModel != null) "1 Staged" else "${state.registeredLocalModels.size} verified",
+            tone = if (state.stagedModel != null) BadgeTone.INFO else BadgeTone.PLANNED,
             icon = Icons.Outlined.Memory
         ),
         MoreEntry(
             route = "voice",
             title = "Voice & Languages",
-            subtitle = "Hindi / English / Hinglish TTS lab, push-to-talk & wake-word status",
-            badge = if (state.ttsReady) "TTS Ready" else "OS TTS",
-            tone = if (state.ttsReady) BadgeTone.READY else BadgeTone.INFO,
+            subtitle = "Strict ASSET-007 voice contract, one-time encrypted enrollment & slots",
+            badge = if (state.asset007State.status.name == "IMPORTED_VERIFIED") "ASSET-007 Ready" else "ASSET-007 Blocked",
+            tone = if (state.asset007State.status.name == "IMPORTED_VERIFIED") BadgeTone.READY else BadgeTone.BLOCKED,
             icon = Icons.Outlined.RecordVoiceOver
         ),
         MoreEntry(

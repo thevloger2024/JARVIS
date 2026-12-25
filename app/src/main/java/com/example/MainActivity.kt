@@ -260,7 +260,13 @@ private fun JarvisMainShell(
                                     state = state,
                                     onBack = { navController.popBackStack() },
                                     onRefresh = { vm.refreshDeviceAndPermissions() },
+                                    onUpdateDeviceLabel = { vm.updateDeviceLabel(it) },
+                                    onRotateIdentityKey = { vm.rotateIdentityKey() },
                                     onAttachSdFolder = { vm.attachSdCardFolder(it) },
+                                    onRefreshSdHealth = { vm.refreshSdCardHealth() },
+                                    onSyncSnapshot = { vm.syncPortableSnapshot(it) },
+                                    onReconcileJournal = { vm.reconcileSdJournal() },
+                                    onRestoreSnapshot = { consent, pass -> vm.restorePortableSnapshot(consent, pass) },
                                     onDetachSdFolder = { vm.detachSdCardFolder() },
                                     onOpenAppSettings = { vm.openAppSettings() },
                                     onOpenNotificationSettings = { vm.openNotificationListenerSettings() }
@@ -277,7 +283,10 @@ private fun JarvisMainShell(
                             composable("models") {
                                 ModelsScreen(
                                     state = state,
-                                    onBack = { navController.popBackStack() }
+                                    onBack = { navController.popBackStack() },
+                                    onImportModelManifest = { jsonStr, uri -> vm.importLocalModelManifest(jsonStr, uri) },
+                                    onStageModel = { manifest, uri -> vm.stageRegisteredModel(manifest, uri) },
+                                    onUnloadStagedModel = { vm.unloadStagedModel() }
                                 )
                             }
                             composable("voice") {
@@ -285,9 +294,13 @@ private fun JarvisMainShell(
                                     state = state,
                                     onBack = { navController.popBackStack() },
                                     onSetLanguage = { vm.setLanguage(it) },
-                                    onSetSpeechParams = { r, p -> vm.setSpeechParams(r, p) },
-                                    onSpeak = { txt, code -> vm.speakText(txt, code) },
-                                    onStopSpeak = { vm.stopSpeaking() }
+                                    onImportAsset007Uri = { uri, key -> vm.importAsset007FromUri(uri, key) },
+                                    onPlayAsset007Sample = { vm.playAsset007Preview() },
+                                    onStopSpeak = { vm.stopSpeaking() },
+                                    onDeleteAsset007 = { vm.deleteAsset007() },
+                                    onTestLiveSpeechContract = { vm.speakText(it) },
+                                    onEnrollVoiceFromMic = { vm.enrollVoiceFromMic(it) },
+                                    onDeleteVoiceProfile = { vm.deleteVoiceProfile() }
                                 )
                             }
                             composable("power") {
@@ -301,7 +314,8 @@ private fun JarvisMainShell(
                                 DiagnosticsScreen(
                                     state = state,
                                     onBack = { navController.popBackStack() },
-                                    onRunDiagnostics = { vm.runDiagnostics(recordAudit = true) }
+                                    onRunDiagnostics = { vm.runDiagnostics(recordAudit = true) },
+                                    onBuildRedactedDiagnosticsJson = { vm.buildRedactedDiagnosticsJson() }
                                 )
                             }
                             composable("repo") {

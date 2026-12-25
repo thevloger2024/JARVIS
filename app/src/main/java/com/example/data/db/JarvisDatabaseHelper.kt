@@ -557,6 +557,57 @@ class JarvisDatabaseHelper(context: Context) :
         root.toString(2)
     }
 
+    suspend fun restoreNonVaultJson(rawJson: String): Result<Int> = withContext(Dispatchers.IO) {
+        runCatching {
+            val root = JSONObject(rawJson)
+            val tasksArray = root.optJSONArray("tasks") ?: JSONArray()
+            val memoriesArray = root.optJSONArray("memories") ?: JSONArray()
+            val now = System.currentTimeMillis()
+            var restoredCount = 0
+
+            val db = writableDatabase
+            db.beginTransaction()
+            try {
+                for (i in 0 until tasksArray.length()) {
+                    val obj = tasksArray.optJSONObject(i) ?: continue
+                    val id = obj.optString("id").takeIf { it.isNotBlank() } ?: continue
+                    val statusStr = obj.optString("status", TaskStatus.QUEUED.name)
+                    val status = runCatching { TaskStatus.valueOf(statusStr) }.getOrDefault(TaskStatus.QUEUED)
+                    db.insertWithOnConflict("tasks", null, ContentValues().apply {
+                        put("id", id)
+                        put("title", obj.optString("title", "Restored Task"))
+                        put("description", obj.optString("description", "Restored from portable JARVIS_CARD snapshot"))
+                        put("agent_id", obj.optString("agentId", "A-13"))
+                        put("status", status.name)
+                        put("risk_level", obj.optString("riskLevel", "Low"))
+                        put("created_at", obj.optLong("createdAt", now))
+                        put("updated_at", now)
+                        put("checkpoint_note", "Restored from portable archive")
+                    }, SQLiteDatabase.CONFLICT_REPLACE)
+                    restoredCount += 1
+                }
+                for (i in 0 until memoriesArray.length()) {
+                    val obj = memoriesArray.optJSONObject(i) ?: continue
+                    val id = obj.optString("id").takeIf { it.isNotBlank() } ?: continue
+                    db.insertWithOnConflict("memory_items", null, ContentValues().apply {
+                        put("id", id)
+                        put("title", obj.optString("title", "Restored Memory"))
+                        put("content", obj.optString("content", ""))
+                        put("language_tag", obj.optString("language", "AUTO"))
+                        put("source", obj.optString("source", "Portable Card Restore"))
+                        put("retention", "Until Deleted")
+                        put("updated_at", now)
+                    }, SQLiteDatabase.CONFLICT_REPLACE)
+                    restoredCount += 1
+                }
+                db.setTransactionSuccessful()
+            } finally {
+                db.endTransaction()
+            }
+            restoredCount
+        }
+    }
+
     suspend fun clearAllUserData() = withContext(Dispatchers.IO) {
         val db = writableDatabase
         db.beginTransaction()

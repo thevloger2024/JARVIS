@@ -353,3 +353,23 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Local validation: CPython 3.13.5 compileall PASS and 8/8 mocked-transport tests PASS. No live API call, Android build, device playback, or real multilingual clone-quality test was run. Route and external-text transmission remain NOT APPROVED / DISABLED.
 
 - CI evidence addendum: merged PR #28 workflow 51764561692 completed SUCCESS; Python Voice Kit compileall PASS and 26/26 fake/provider-contract tests PASS. No live service, multilingual clone sweep, Android build or device playback is implied.
+## 2026-12-25 — Unified VoiceService (`ASSET-007`), centralized voice config, and tracked debug APK release copy
+
+- Restored missing Phase 2 members (`VoiceIntakeSlot`, `asset007State`, `enrollmentState`, `enrollmentManager`, `requestSpeechSynthesis`, `playAsset007Sample`, `importAsset007`, `deleteAsset007`) in `app/src/main/java/com/example/platform/VoiceService.kt` alongside `MainAssistantVoiceBackend` and `ReusableVoiceKit` (`VoiceBackend`), fixing all `:app:compileDebugKotlin` build errors.
+- Added `app/src/main/java/com/example/voice/CentralVoiceConfig.kt` loading `app/src/main/assets/voice/main-assistant/voice-profile.json` (`ASSET-007`, `hi-IN`/`en-IN`/`Hinglish`, `fallbackAllowed = false`), utterance punctuation chunking, and monotonic sequence cancellation with `AudioFocusRequest` + `AudioTrack` WAV playback.
+- Updated `Asset007VoiceManager.kt` to support canonical `J37V1` + AAD envelopes alongside plain AES-GCM test envelopes, updated `JarvisViewModel.speakText` and `AssistantScreen` reply speech controls, and added `CentralVoicePipelineTest.kt`.
+- Verified `:app:testDebugUnitTest` (30/30 PASS), `compile_applet` (PASS), and `:app:assembleDebug` (PASS), and added the debug-signed APK copy to `releases/android/JARVIS-0.1.0-alpha-debug.apk` (`19,720,596` bytes, SHA-256 `5f3f144841c377756453e7f378fa24357e7a66affee6e9048cab0d833167d4d1`) with `.sha256` and `apk_metadata.json`.
+- Real `ASSET-007` neural voice cloning weights, `ASSET-007.ogg.enc.b64`, and physical POCO M6 5G hardware installation/playback remain UNVERIFIED / NOT RUN.
+
+## 2026-12-25 — Phase 1 Gate G4 Complete Local AI Engine & Bridge Contract (by Gemini)
+
+- Added complete isolated Python Local AI Engine stack under `brain/jarvis_brain/engine/` (`dto.py`, `utf8_stream.py`, `templates.py`, `tool_parser.py`, `bridge.py`, `runtime.py`, `__init__.py`) using Python 3.11 stdlib only.
+- Added Kotlin host-side bridge DTOs, `LocalInferenceEngine` / `UnavailableLocalInferenceEngine`, and off-main-thread `JsonEngineBridgeDispatcher` under `app/src/main/java/com/example/engine/`.
+- Added an 18-case Gate G4 test suite in `brain/tests/engine/`; 17 isolated unit/contract cases were re-run and passed, while the live `Brain`/`ModelManager` integration case and full `tests.run_report` were NOT RUN.
+- Preserved all existing GitHub Actions workflows, `native/llama_cpp_poc/`, Gradle files, `AndroidManifest.xml`, `minSdk 24`, and existing Python/Kotlin application files. No model or hosted inference route was added.
+- Added serialized native-driver access and strict prompt-budget rejection after review. No concrete native driver, Kotlin↔Python/Chaquopy binding, model weights, Android build, or device inference is included; Phase 1 exit gate remains INCOMPLETE.
+
+## 2026-12-25 — G4 queue-cancellation hardening
+
+- Follow-up review made the bounded stream producer check both its stop and cancellation events while waiting for queue capacity. This prevents unload from waiting on a native-driver lock held by a producer blocked on a full output queue.
+- Added a buffered-stream unload regression assertion to the existing concurrent-generation test. Re-run: Python compileall PASS; 17/17 executed isolated engine unit/contract tests PASS; the live Brain/ModelManager integration case and canonical P1 suite remain NOT RUN.

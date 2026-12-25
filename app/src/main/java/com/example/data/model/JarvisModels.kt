@@ -1,5 +1,14 @@
 package com.example.data.model
 
+import com.example.ai.models.LocalModelManifest
+import com.example.ai.models.StagedModelHandle
+import com.example.core.bridge.BrainHealth
+import com.example.data.sd.CardHealthReport
+import com.example.platform.VoiceIntakeSlot
+import com.example.power.PowerGovernorAdvisory
+import com.example.security.DeviceIdentitySnapshot
+import com.example.voice.Asset007State
+import com.example.voice.VoiceEnrollmentState
 import kotlinx.serialization.Serializable
 
 enum class LanguageChoice(val code: String, val label: String, val nativeLabel: String) {
@@ -243,6 +252,8 @@ data class JarvisUiState(
     val speechPitch: Float = 1.0f,
     val sdCardUri: String? = null,
     val sdCardFolderName: String? = null,
+    val deviceLabel: String = "",
+    val unsyncedChangesCount: Int = 0,
     val conversations: List<Conversation> = emptyList(),
     val activeConversationId: String? = null,
     val messages: List<ChatMessage> = emptyList(),
@@ -254,16 +265,26 @@ data class JarvisUiState(
     val languagePacks: List<LanguagePack> = emptyList(),
     val packCatalogMeta: LanguagePackCatalog = LanguagePackCatalog(),
     val models: List<ModelCandidate> = emptyList(),
+    val registeredLocalModels: List<LocalModelManifest> = emptyList(),
+    val stagedModel: StagedModelHandle? = null,
     val experiences: List<ExperienceRecord> = emptyList(),
     val scratchpads: List<CodeScratchpad> = emptyList(),
     val deviceAudit: DeviceAudit? = null,
+    val identitySnapshot: DeviceIdentitySnapshot? = null,
     val permissions: List<PermissionInfo> = emptyList(),
     val diagnostics: List<DiagnosticCheck> = emptyList(),
+    val cardHealth: CardHealthReport = CardHealthReport(),
+    val powerAdvisory: PowerGovernorAdvisory? = null,
+    val brainHealth: BrainHealth? = null,
     val vaultUnlocked: Boolean = false,
     val vaultNotes: List<VaultNote> = emptyList(),
     val vaultError: String? = null,
+    val rateLimitMessage: String? = null,
     val ttsReady: Boolean = false,
     val ttsSpeaking: Boolean = false,
-    val ttsEngineInfo: String = "Checking…",
+    val ttsEngineInfo: String = "ASSET-007 only (Generic OS TTS & Cloud TTS disabled)",
+    val asset007State: Asset007State = Asset007State(),
+    val voiceEnrollmentState: VoiceEnrollmentState = VoiceEnrollmentState(),
+    val voiceIntakeSlots: List<VoiceIntakeSlot> = emptyList(),
     val statusBanner: String? = null
 )

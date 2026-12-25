@@ -421,3 +421,11 @@ Companion documents provide implementation scope, sequencing, safety boundaries,
 - [Phase 3 — Full Integration + Cross-Device Verification + Release](PHASE_3_IMPLEMENTATION_WORK_PACKAGE.md)
 
 These are tool-neutral engineering instructions, not Google AI Studio prompts. The existing ON HOLD decision under SRC-053 remains unchanged. Implementation/test states require evidence.
+
+---
+
+## Live Implementation Status Addendum — 2026-12-25 (UTC)
+
+- **Phase 1 (`brain/jarvis_brain/`):** Contract/unit/integration suite implemented and passing in Linux container (`P1-T01`–`P1-T50`; `docs/PHASE_1/PHASE_1_ARCHITECTURE_AND_AUDIT.md`); real LLM weights and physical 4 GB MediaTek benchmarks remain `BLOCKED`.
+- **Phase 2 (`app/`):** Native Kotlin/Compose host, `KotlinOfflineBrainBridge`, SAF `JARVIS_CARD` manager, UUID/Keystore identity, `LocalModelManager`, strict `ASSET-007` voice admission, and one-time consent-gated enrollment implemented and passing in JVM/Robolectric (`@Config(sdk = [36])`; 25/25 unit/UI tests including 50-cycle SD & voice stress loops; `docs/PHASE_2/PHASE_2_EVIDENCE_AND_P2_MATRIX.md`). Physical POCO M6 5G, real microSD unmount/SAF picker, missing `ASSET-007.ogg.enc.b64`, Chaquopy 17.2.0, and live ASR/TTS weights remain `BLOCKED / NOT RUN`.
+- **Phase 3:** NOT STARTED. Phase count remains strictly 3.

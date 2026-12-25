@@ -105,3 +105,12 @@ All 78 owner requirements and all 150 phase acceptance cases remain intact. The 
 **Research reviewed; no runtime/model selection is finalized.** The next implementation work should start with G1–G4 on a JARVIS-only feature branch and must preserve minSdk 24 and the no-INTERNET baseline. Do not download weights or promote any candidate to approved/installed until the required license, provenance, owner approval and physical-device memory gates are complete.
 
 Google AI Studio remains ON HOLD under SRC-053; this review creates no AI Studio access workflow or prompt.
+
+## Gate G4 implementation status update — 2026-12-25T15:16:35+05:30
+
+- Branch: `feat/ai-engine-bridge-g4-gemini-2026-12-25`; parent `main` SHA: `27263eeea6fd777119b7e0c147722c6da86858af`.
+- **PARTIAL — contract scaffold only.** Added Python `brain/jarvis_brain/engine/` DTO/bridge/stream/template/parser/runtime façade and Kotlin `app/src/main/java/com/example/engine/` serializable DTOs, `LocalInferenceEngine` interface/unavailable default, and worker-dispatched JSON contract.
+- The Python `NativeHostDriver` remains a protocol and the default driver intentionally reports unavailable. The Kotlin dispatcher is not connected to Python through Chaquopy and no concrete JNI/native adapter is wired. This does not complete the native inference or cross-language bridge acceptance gate.
+- Verification: Python compileall PASS (Python 3.13.5); 17/17 isolated engine unit/contract tests PASS; one live Brain/ModelManager integration test NOT RUN. Full `tests.run_report`, Kotlin/Gradle build, JNI runtime load, actual model inference and physical POCO tests NOT RUN.
+- Existing `minSdk 24`, manifest/network policy, native PoC and Actions workflows are unchanged. No model weights or hosted inference path added.
+- G4 remains PARTIAL; G5–G8 remain blocked by the existing approval, toolchain, model and physical-device gates. JREQ-070 remains PLANNED / NOT VERIFIED.

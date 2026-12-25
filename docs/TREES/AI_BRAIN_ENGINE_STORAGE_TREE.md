@@ -1,7 +1,7 @@
 # AI Brain / Local Engine / SD Storage / Device Identity / Voice Tree
 
 **Tree ID:** J37-TREE-BRAIN-STORAGE-001  
-**Status:** DESIGN + isolated native inference PoC source; app integration and runtime verification remain PLANNED/NOT RUN.  
+**Status:** DESIGN + isolated native inference PoC source + G4 contract scaffold; app integration and runtime verification remain PLANNED/NOT RUN.  
 **Coverage:** JREQ-068–JREQ-078.
 
 - JARVIS AI SYSTEM
@@ -33,6 +33,8 @@
     - Streaming / cancellation / timeout / load / unload
     - Memory and thermal governor
     - Offline/network deny test
+    - Python G4 contract scaffold: brain/jarvis_brain/engine/ (DTOs, UTF-8 stream, prompt formatter, untrusted tool parser, bridge lifecycle and facade); tests use a fake host driver only
+    - Kotlin G4 host contract scaffold: app/src/main/java/com/example/engine/ (serializable DTOs, LocalInferenceEngine contract, unavailable default and background JSON dispatcher); not wired to Python/Chaquopy
   - Memory and Learning
     - Owner-approved facts/preferences/corrections
     - Task/episodic history with retention

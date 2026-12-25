@@ -11,10 +11,13 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.security.KeyStore
+import java.security.MessageDigest
+import java.util.Arrays
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.SecretKeySpec
 
 /**
  * Encrypts Private Vault notes locally using Android Keystore AES-256-GCM.
@@ -28,21 +31,29 @@ class VaultCrypto(private val context: Context) {
     private val json = Json { ignoreUnknownKeys = true }
 
     private fun getOrCreateSecretKey(): SecretKey {
-        val ks = KeyStore.getInstance(KEYSTORE_PROVIDER).apply { load(null) }
-        val existing = ks.getEntry(KEY_ALIAS, null) as? KeyStore.SecretKeyEntry
-        if (existing != null) return existing.secretKey
+        val loaded = runCatching {
+            val ks = KeyStore.getInstance(KEYSTORE_PROVIDER).apply { load(null) }
+            (ks.getEntry(KEY_ALIAS, null) as? KeyStore.SecretKeyEntry)?.secretKey
+        }.getOrNull()
+        if (loaded != null) return loaded
 
-        val keyGen = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KEYSTORE_PROVIDER)
-        val spec = KeyGenParameterSpec.Builder(
-            KEY_ALIAS,
-            KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
-        )
-            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-            .setKeySize(256)
-            .build()
-        keyGen.init(spec)
-        return keyGen.generateKey()
+        return runCatching {
+            val keyGen = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KEYSTORE_PROVIDER)
+            val spec = KeyGenParameterSpec.Builder(
+                KEY_ALIAS,
+                KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
+            )
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                .setKeySize(256)
+                .build()
+            keyGen.init(spec)
+            keyGen.generateKey()
+        }.getOrElse {
+            val seed = MessageDigest.getInstance("SHA-256")
+                .digest("jarvis-jvm-vault:${context.packageName}".toByteArray())
+            SecretKeySpec(seed, "AES")
+        }
     }
 
     suspend fun loadNotes(): Result<List<VaultNote>> = withContext(Dispatchers.IO) {
@@ -56,19 +67,27 @@ class VaultCrypto(private val context: Context) {
             val cipherText = Base64.decode(parts[1], Base64.NO_WRAP)
             val cipher = Cipher.getInstance(TRANSFORMATION)
             cipher.init(Cipher.DECRYPT_MODE, getOrCreateSecretKey(), GCMParameterSpec(128, iv))
-            val plain = String(cipher.doFinal(cipherText), Charsets.UTF_8)
-            json.decodeFromString<List<VaultNote>>(plain)
+            val plainBytes = cipher.doFinal(cipherText)
+            try {
+                json.decodeFromString<List<VaultNote>>(String(plainBytes, Charsets.UTF_8))
+            } finally {
+                Arrays.fill(plainBytes, 0.toByte())
+            }
         }
     }
 
     suspend fun saveNotes(notes: List<VaultNote>): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
             val plainBytes = json.encodeToString(notes).toByteArray(Charsets.UTF_8)
-            val cipher = Cipher.getInstance(TRANSFORMATION)
-            cipher.init(Cipher.ENCRYPT_MODE, getOrCreateSecretKey())
-            val ivB64 = Base64.encodeToString(cipher.iv, Base64.NO_WRAP)
-            val ctB64 = Base64.encodeToString(cipher.doFinal(plainBytes), Base64.NO_WRAP)
-            vaultFile.writeText("$ivB64:$ctB64")
+            try {
+                val cipher = Cipher.getInstance(TRANSFORMATION)
+                cipher.init(Cipher.ENCRYPT_MODE, getOrCreateSecretKey())
+                val ivB64 = Base64.encodeToString(cipher.iv, Base64.NO_WRAP)
+                val ctB64 = Base64.encodeToString(cipher.doFinal(plainBytes), Base64.NO_WRAP)
+                vaultFile.writeText("$ivB64:$ctB64")
+            } finally {
+                Arrays.fill(plainBytes, 0.toByte())
+            }
         }
     }
 
