@@ -253,6 +253,19 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - The workflow now proceeds directly to the pinned NDK/CMake package install. Native build result remains pending.
 
 
+## 2026-12-25 — llama.cpp API24 arm64 JNI PoC build verified
+
+- Corrected GitHub Actions workflow completed successfully: run 51749129194, job 159977696303.
+- Pinned llama.cpp source configured at Android API24 / arm64-v8a, 80/80 Ninja actions completed, native llama.cpp and JNI shared libraries linked, and ELF64/AArch64 verification passed.
+- Recorded temporary native library SHA-256 and CI evidence artifact in Phase 1 PoC/test/SBOM/audit records.
+- This is a compile/link proof only. No phone install, model load, inference, quality/performance benchmark or production approval. G1 transitive SBOM/license review remains open; Phase 1 incomplete.
+## 2026-12-25 — Reusable AI Voice Kit (JREQ-080)
+
+- Added a language-neutral provider contract plus dependency-free Python and Kotlin SDK facades for AI-generated text-to-speech requests using ASSET-007 by default.
+- Added bounded request/audio validation, exact identity guard, offline-only and speaker-rights gates, status/stop/close lifecycle, and fail-closed unavailable behavior. Added Python contract tests and a GitHub Actions test workflow.
+- Linked the module from README, docs index, voice module, voice subsystem tree, feature registry, requirements and coverage matrix.
+- No trained TTS model/backend, plaintext recording, encrypted private asset or unlock key was added. No voice training/cloning was performed; actual synthesis and rights remain BLOCKED.
+
 ## 2026-12-25 — Phase 1 hardening regression corrections
 - Added lazy public Brain API exports to reduce package initialization coupling.
 - Serialized model load/unload state transitions; model adapters still require manifest and SHA-256 verification.
@@ -267,3 +280,8 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Added bounded request/audio validation, exact identity guard, offline-only and speaker-rights gates, status/stop/close lifecycle, and fail-closed unavailable behavior. Added Python contract tests and a GitHub Actions test workflow.
 - Linked the module from README, docs index, voice module, voice subsystem tree, feature registry, requirements and coverage matrix.
 - No trained TTS model/backend, plaintext recording, encrypted private asset or unlock key was added. No voice training/cloning was performed; actual synthesis and rights remain BLOCKED.
+
+## 2026-12-25 — JarvisMind import fix and local remember/recall
+- Re-exported the JarvisMind components so the package and its test modules import; the existing Brain API is unchanged.
+- Added `remember` / `yaad rakho` and `recall` / `yaad karo` commands (also in Devanagari) using the existing SQLite MemoryStore. Memory is in-process only unless `memory_db_path` is given.
+- Added `forget` / `bhool jao` (deletes only a single unambiguous match). `status`, `help`, `time` and `capabilities` now reply with their results.

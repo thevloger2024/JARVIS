@@ -177,6 +177,9 @@ These are tool-neutral instructions, not Google AI Studio prompts. Google AI Stu
 - [Pinned llama.cpp source and Android native build inputs](../native/llama_cpp_poc/PINNED_DEPENDENCIES.md)
 - [Isolated native PoC build instructions](../native/llama_cpp_poc/README.md)
 
+
+## Accountability and activity history
+- [Actor activity ledger — who did what, when, commits, PRs and CI evidence](LOGS/ACTOR_ACTIVITY_LEDGER.md)
 ## Phase 1 native inference implementation prototype
 - [Native inference JNI bridge contract — GGUF load, generation, cancellation and lifecycle](PHASE_1/NATIVE_INFERENCE_BRIDGE.md)
 - [Native llama.cpp PoC source and pinned build recipe](../native/llama_cpp_poc/README.md)

@@ -35,3 +35,12 @@ Zero pip installs, zero wheels, zero downloaded runtimes, and zero model weights
 | Ninja | Runner package version reported during workflow | Build tool | Pending exact runner package provenance | No | Build tool; version output captured by CI |
 
 This does not change the application dependency graph. It is not a generated complete SBOM. CI build and transitive license/source audit remain pending; no native binary is committed.
+
+
+## llama.cpp PoC build evidence addendum — 2026-12-25
+
+- GitHub Actions run: 51749129194; head a31277e90bb669d3fcbba74d6a55b4317dc6cddf; conclusion SUCCESS.
+- The pinned source and JNI probe compiled/linked for Android API24 / arm64-v8a. ELF64/AArch64 verification passed.
+- Temporary shared-library SHA-256: `9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386`.
+- This evidence confirms a build-only PoC; it does not add llama.cpp to the shipped app dependency graph and does not make it production-approved.
+- Complete transitive/vendor license scan and machine-generated SBOM remain NOT COMPLETE. No binary was committed; the short-lived CI artifact contains the ELF header and checksum evidence only.

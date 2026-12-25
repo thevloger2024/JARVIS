@@ -123,3 +123,13 @@ Across the two recorded research groups (RS-20261224-001–003 and RS-20261224-0
 - Pinned Android NDK r30 (30.0.16248370), Android SDK CMake 3.22.1, Ninja, arm64-v8a and android-24 as build-only inputs.
 - Source/license/tool versions are recorded in native/llama_cpp_poc/PINNED_DEPENDENCIES.md and docs/PHASE_1/LLAMA_CPP_API24_POC.md.
 - Exact source configure/build, transitive license/SBOM scan, API24 binary verification and phone/device tests are NOT RUN. No model or weights downloaded; no production dependency approved.
+
+
+## RS-20261225-004 — G2 native API24 compile/link evidence verified
+
+- Date: 2026-12-25 (Asia/Kolkata).
+- Repository: thevloger2024/JARVIS only; PR #15 merge main SHA 48ad1c9131af1ecee7798fdd288d258399dddcc9.
+- Reviewed actual GitHub Actions workflow run 51749129194 and job logs, not just the run summary. The run completed SUCCESS at 2026-12-25T07:43:39Z (13:13:39 IST).
+- Confirmed NDK r30 / CMake 3.22.1 installation, CMake configure for Android API24 / arm64-v8a, 80/80 Ninja actions, llama.cpp + JNI shared-library link and llvm-readelf Class ELF64 / Machine AArch64 checks.
+- Recorded shared library SHA-256 9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386 and temporary artifact ID 17834188810.
+- G2 compile/link proof is PASS. G1 remains PARTIAL because transitive license/SBOM review is incomplete. No Android app/phone/model inference benchmark was executed; no production runtime or model was approved.

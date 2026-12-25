@@ -313,6 +313,26 @@ Result: documentation baseline only; implementation unstarted.
 - CMake configure, compile/link and ELF inspection remain NOT RUN in this attempt. Follow-up CI result pending; no API24 compatibility pass is claimed.
 
 
+## P1-LLAMA-API24-G2 — PASS (2026-12-25)
+
+- **Workflow:** GitHub Actions run 51749129194 — SUCCESS; [run link](https://github.com/thevloger2024/JARVIS/actions/runs/51749129194).
+- **Head commit:** a31277e90bb669d3fcbba74d6a55b4317dc6cddf (PR #15 follow-up branch; merged main afterward at merge commit 48ad1c9131af1ecee7798fdd288d258399dddcc9).
+- **Job:** 159977696303 — SUCCESS. Start 2026-12-25T07:40:39Z (13:10:39 IST); completed 2026-12-25T07:43:39Z (13:13:39 IST).
+- Steps PASS: checkout; Android SDK command-line tools; NDK 30.0.16248370 / CMake 3.22.1 installation; exact toolchain report; CMake configure for android-24 / arm64-v8a; llama.cpp + JNI compile/link; ELF64/AArch64 verification; temporary evidence artifact upload.
+- Build: Ninja completed 80/80 actions; `libllama.so` and `libjarvis_llama_cpp_poc.so` linked successfully.
+- ELF: Class ELF64; Type DYN shared object; Machine AArch64. llvm-readelf assertions for ELF64 and AArch64 passed.
+- Temporary shared library SHA-256: `9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386`.
+- Artifact: ID 17834188810; name `jarvis-llama-cpp-api24-arm64-poc`; ZIP SHA-256 `7cb583187d9a83348a06f8f01ee5298cfe06198141aa6596ad5f7d5d44f5b4b0`; expiry 2027-01-01T07:43:35Z.
+- **PASS scope:** isolated native API24 arm64 compile/link and ELF architecture proof only. NOT run: Android app build/package, Android emulator/physical loading, model load, actual AI inference, Python embedding, offline phone test, RSS/TTFT/tokens-per-second/thermal/battery measurements or P1-T01–P1-T50 complete phase acceptance.
+- Historical failed bootstrap runs 51748541845 (unavailable SDK `tools` package) and 51748711123 (redundant `yes | sdkmanager --licenses` broken pipe) are retained above; neither reached native compilation. They were corrected and superseded by successful run 51749129194.
+- Phase 1 exit gate remains **INCOMPLETE**. G2 is PASS; G1 transitive SBOM/license review remains open; G3/G4 are next and device/model gates remain blocked.
+## VOICE-KIT-CONTRACT-001 — 2026-12-25
+
+- Scope: dependency-free Python Voice Kit provider/status/request/audio contracts and fail-closed policy gates.
+- Added unittest cases for absent backend, no fake audio, injected test provider, mismatched identity, network provider, unverified rights, not-ready backend, invalid requests, size/audio metadata and stop/close forwarding.
+- Automated workflow: `.github/workflows/jarvis-voice-kit.yml`. Test execution result remains PENDING until the actual GitHub Actions run is retrieved; no PASS is claimed here.
+- The fake provider is a contract-test double, not an ASSET-007 synthesis engine. Kotlin compile/JVM tests, Gradle build, real WAV validation, model load, voice-quality, offline-phone and thermal/battery tests: NOT RUN.
+
 ## TEST-2026-12-25-PHASE1-HARDENING
 - Date: 2026-12-25 (Asia/Kolkata); exact operation time unavailable.
 - Scope: Phase 1 hardening corrections and supplementary regression tests on `fix/phase-1-hardening-regressions-2026-12-25`.
@@ -329,3 +349,17 @@ Result: documentation baseline only; implementation unstarted.
 - Local Python compile check: PASS. Local contract suite: 9/9 PASS (0.001s) using a fake provider; this verifies SDK contracts only, not ASSET-007 audio synthesis.
 - Automated workflow: `.github/workflows/jarvis-voice-kit.yml`; GitHub Actions result is pending until retrieved.
 - Kotlin compile/JVM tests, Gradle build, real WAV validation, model load, voice-quality, offline-phone and thermal/battery tests: NOT RUN.
+
+## TEST-2026-12-25-MIND-MEMORY
+- Environment: Python 3.13, Linux x86_64 (not an Android device).
+- Command: `cd brain && python3 -B -m unittest discover -s tests -t .`
+- Result: 132 tests run, OK, 1 skipped. P1-T26 remains BLOCKED.
+- Model cases use a contract/fake adapter; no real model inference was tested.
+- Follow-up run, same command and environment: 135 tests run, OK, 1 skipped.
+
+## VOICE-KIT-CI-001 — 2026-12-25
+
+- Workflow run: [51750440959](https://github.com/thevloger2024/JARVIS/actions/runs/51750440959), pull request #18, merged feature head `2717fd5d863f4c4ffb87acd2e4cb977c3bfd2dff`.
+- Job `python-contract-tests`: SUCCESS.
+- Python: CPython 3.12.16. `compileall`: PASS. `python -m unittest discover -s voice-kit/python/tests -v`: **9/9 PASS**.
+- This confirms the Python SDK contract/policy tests using a fake provider only. It does not prove ASSET-007 waveform generation, cloning permission, Kotlin compilation, Android packaging, offline device playback or performance. Those remain NOT RUN/BLOCKED.

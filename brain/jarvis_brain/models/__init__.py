@@ -164,3 +164,7 @@ class ModelManager:
                 yield value
         finally:
             stop.set()
+
+# JarvisMind components (additive re-exports).
+from .adapters import FakeContractModelAdapter, ModelRuntimeManager, UnavailableModelAdapter  # noqa: E402,F401
+from .contracts import GenerationRequest, ModelAdapter, ModelManifest, validate_manifest, verify_model_artifact  # noqa: E402,F401

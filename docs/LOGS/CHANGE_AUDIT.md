@@ -409,6 +409,23 @@
 - No native configure/build ran, so G2 is still NOT VERIFIED. No production app/runtime/model setting changed.
 
 
+### Change Audit Evidence Addendum — CHG-P1-LLAMA-API24-POC-20261225
+- Verification event: GitHub Actions run 51749129194, job 159977696303, head a31277e90bb669d3fcbba74d6a55b4317dc6cddf; completed SUCCESS at 2026-12-25T07:43:39Z (13:13:39 IST).
+- Native toolchain: Android NDK 30.0.16248370; CMake 3.22.1; Ninja; target android-24 / arm64-v8a.
+- Result: CMake configure PASS; 80/80 Ninja actions; llama.cpp library and JNI probe compile/link PASS; ELF64/AArch64 verification PASS.
+- Temporary `libjarvis_llama_cpp_poc.so` SHA-256: 9625b60ac237e9299bf2ceebdc3df19500aecd77861f37bfee4703a16e1f5386. Evidence artifact ID 17834188810; artifact ZIP digest 7cb583187d9a83348a06f8f01ee5298cfe06198141aa6596ad5f7d5d44f5b4b0.
+- G2 is PASS for compile/link only. No application packaging, device loading, model inference, phone performance or battery/thermal test was run. G1 transitive/vendor license SBOM remains incomplete; production runtime remains unapproved.
+- PR #14 merged by GitHub identity thevloger2024 at 2026-12-25T07:37:52Z (13:07:52 IST), merge commit cfacca44d0712aff29f58e2f09d2bbd6bbe49608. PR #15 merged by same GitHub identity at 2026-12-25T07:40:49Z (13:10:49 IST), merge commit 48ad1c9131af1ecee7798fdd288d258399dddcc9. Exact attribution/timeline retained in ACTOR_ACTIVITY_LEDGER.md.
+### Change Audit — CHG-VOICE-KIT-JREQ-080-20261225
+
+- Date: 2026-12-25 (Asia/Kolkata). Repository: `thevloger2024/JARVIS` only. Base main SHA: `48ad1c9131af1ecee7798fdd288d258399dddcc9`. Branch: `feat/reusable-voice-kit-asset007-2026-12-25`.
+- Requirement: JREQ-080, linked to JREQ-075/JREQ-079.
+- Added: `voice-kit/README.md`, provider contract, Python package/SDK/tests, Kotlin `ReusableVoiceKit.kt`, test workflow and `docs/VOICE/UNIVERSAL_VOICE_MODULE.md`.
+- Updated: README, docs index/requirements, owner requirement register, system coverage matrix, feature registry, Main Assistant voice module, voice subsystem tree and append-only logs.
+- Safety: no voice recording, encrypted reference, unlock key, trained model, weights, cloud API or runtime dependency added. No speaker likeness training/cloning performed. Existing ASSET-007-only Main Assistant gate and no-fallback behavior preserved.
+- Verification at audit preparation: source and docs committed to feature branch; Python CI result pending GitHub Actions. Kotlin compile, Android build, playback, offline-device and target-device tests NOT RUN.
+- Rollback: revert this feature branch/PR only; do not reset or force-push main.
+
 ## AUDIT-2026-12-25-PHASE1-HARDENING
 - Date: 2026-12-25 (Asia/Kolkata); exact operation time unavailable from the repository connector.
 - Actor: GitHub-connected repository operation, requested by the owner.
@@ -429,3 +446,17 @@
 - Safety: no voice recording, encrypted reference, unlock key, trained model, weights, cloud API or runtime dependency added. No speaker likeness training/cloning performed. Existing ASSET-007-only Main Assistant gate and no-fallback behavior preserved.
 - Verification: local Python compile and 9/9 contract tests PASS using a fake provider only. GitHub Actions, Kotlin/Android compile, real synthesis, offline-device and target-device tests NOT RUN at audit time.
 - Rollback: revert this feature branch/PR only; do not reset or force-push main.
+
+## AUDIT-2026-12-25-MIND-MEMORY
+- Actor: Claude, requested by the owner. Repository: thevloger2024/JARVIS only.
+- Base: main `39ccaec`. Branch: `fix/mind-exports-and-memory`.
+- Changes: additive public re-exports; memory save/recall intents; one test import now names `memory.store`; new `tests/unit/test_mind_memory.py`.
+- Boundaries: no model, runtime or dependency added; no workflow file changed. Remembered text is stored unencrypted and is not screened for secrets.
+- Open: `Brain` and `JarvisMind` remain two parallel designs. No merge to main.
+- Follow-up: memory forget intent, readable tool replies, help list updated (`broker.py`).
+
+### Verification Addendum — CHG-VOICE-KIT-JREQ-080-20261225
+
+- PR #18 was merged into main as `940c9e49b4428a47aedf8e9308668f1d71c1ca0b` at 2026-12-25T07:50:56Z.
+- GitHub Actions run `51750440959`: PASS; Python 3.12.16 compileall PASS; Voice Kit unittest suite **9/9 PASS**.
+- Scope of PASS is the Python SDK contract suite using a fake provider. No real ASSET-007 synthesis, Kotlin/Android build, playback, device, voice quality, RAM, thermal or battery verification is claimed.
