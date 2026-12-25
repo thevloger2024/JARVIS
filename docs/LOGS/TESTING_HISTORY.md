@@ -298,3 +298,10 @@ Result: documentation baseline only; implementation unstarted.
 - Failure point was before NDK/CMake package installation; configure, compile, link and ELF inspection were skipped. This does not evaluate API24 compatibility.
 - Fix committed: setup-android action now receives packages: '' and the workflow installs only the explicitly pinned NDK r30 and CMake 3.22.1 afterward.
 - Follow-up workflow after the correction: PENDING. Native build status remains NOT VERIFIED; no pass claimed.
+
+## P1-LLAMA-NATIVE-INFERENCE-SOURCE — 2026-12-25
+
+- Added native JNI source for GGUF model load and inference; source is not yet compiled by CI.
+- Run 51748711123 / PR #14 failed in `sdkmanager --licenses`: `yes` exited 141 after SDK Manager closed the pipe. Configure, CMake build, JNI link and ELF checks were skipped.
+- Corrected workflow: temporarily disable `pipefail` only for license acceptance, restore it before package installation; add checks for native JNI load/generate/cancel/unload exports.
+- Result for this change: NOT RUN pending PR workflow. No model artifact is approved or available, so actual model load/generation and device benchmarks remain NOT RUN. Existing 67/67 Python contract result is historical and not rerun.
