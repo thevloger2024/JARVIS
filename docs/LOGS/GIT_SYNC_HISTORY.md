@@ -243,3 +243,17 @@ Current documentation-completion sync is recorded after the commit SHA is known 
 - Voice Kit CI: run `51750440959` SUCCESS, CPython 3.12.16 compileall and 9/9 fake-provider contract tests; no synthesis backend or device playback proof.
 - PR #19 Python verification is not tied to an Actions run for the exact head. Repo-level testing history records local Python 132/135 pass counts but has no exact commit/operator mapping; not attributed to PR #19.
 - Current documentation continuation branch: `docs/activity-ledger-pr17-22-native-ci-voice-evidence-2026-12-25`, based on latest main `989f30519d2cdfb1d472f0d06afda84136cf25b0`. Commit/PR metadata to be appended once review and merge are recorded.
+
+
+## 2026-12-25 — Draft PR #23: actor ledger and PR17–22 CI evidence synchronization
+
+- Repository: `thevloger2024/JARVIS` only.
+- PR: [#23 — docs: sync JARVIS actor ledger and native/voice CI evidence through PR #22](https://github.com/thevloger2024/JARVIS/pull/23).
+- Branch: `docs/activity-ledger-pr17-22-native-ci-voice-evidence-2026-12-25`.
+- Base main at PR creation: `989f30519d2cdfb1d472f0d06afda84136cf25b0` (includes PR #21 merge).
+- Head at PR creation: `8cdd15d60d3a7db9493fc378db6a71b478da6049`.
+- Created: 2026-12-25T08:01:14Z (13:31:14 IST); GitHub author identity `thevloger2024` via connected GitHub operation.
+- Scope: append actor ledger PR17–22 chronology and exact metadata; update native JNI/G2 status, bridge, Phase 1 audit/work package, test history, changelog/audit/session/Git-sync logs and tool/dependency/SBOM registers.
+- Compare at opening: 17 commits ahead / 0 behind, 13 changed files; documentation/evidence only.
+- No app/brain implementation, Gradle/manifest/minSdk/permission change, model weights, voice key/audio, or other MARK repository change.
+- PR status at opening: OPEN / DRAFT / NOT MERGED. Do not infer merge until GitHub metadata confirms it.
