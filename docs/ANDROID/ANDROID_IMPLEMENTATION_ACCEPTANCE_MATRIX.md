@@ -123,3 +123,16 @@ Release readiness requires all relevant P10 checks to pass, no unresolved Critic
 - A failed/unavailable runtime must leave edit/explain features usable and show a clear Run-unavailable state.
 - No hosted coding inference, remote compiler, runtime executable download, silent fallback or private-source upload.
 - Mark packs NOT INSTALLED until actual APK inclusion and tests are evidenced; all current pack statuses remain L0/candidate.
+
+
+## Canonical three-phase acceptance gates (2026-12-25)
+
+This section supersedes the older P0–P10 sequence as the project's top-level structure. There are exactly three phases; former milestones are sub-tasks only.
+
+| Phase | Must deliver | Minimum required acceptance |
+|---|---|---|
+| Phase 1 — Python Mind + Local AI Engine | Python brain/orchestrator, local inference adapter, model/resource contract, memory/retrieval, typed tool/policy broker and verified-learning ledger | 50 distinct Phase 1 test cases pass; local offline inference measured on target 4 GB device; no hosted inference/fallback; model and tool status evidence recorded |
+| Phase 2 — Native Android + SD-Card Portability + Voice/Device Identity | Kotlin/Compose app, Python/native bridge, SAF card manager, portable archive, encrypted one-time voice profile, UUID/Keystore identity, APK installation handoff | 50 distinct Phase 2 test cases pass; card removal/full/corruption/restore and second-phone restore work; no repeated normal-use voice tests; app installs through Android package installer |
+| Phase 3 — Full Integration + Cross-Device Verification + Release | Full accepted feature integration, performance/security/privacy, API/OEM matrix, signed APK, checksums, repository release and portable SD package | 50 distinct Phase 3 test cases pass; critical flows receive 50 stress repetitions where repeatable; release gates, device evidence, licenses, SBOM and rollback pass |
+
+The 150 listed tests in [the Three-Phase Master Plan](../PHASES/THREE_PHASE_MASTER_PLAN.md) are acceptance criteria, not previously executed results. Each run must be recorded as PASS, FAIL, BLOCKED or NOT RUN with exact evidence. No claim of “zero errors” or “all phones supported” is permitted without the corresponding tests. AI Studio prompt/use remains on hold under SRC-053; this matrix is tool-neutral.
