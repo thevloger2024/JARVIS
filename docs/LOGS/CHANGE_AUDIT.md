@@ -494,3 +494,15 @@
 - PR #22 Voice Kit log cleanup merged by `kgsvideo2025-star` at 2026-12-25T07:54:42Z; merge commit `090ffd74053ef4b3431bb48a78c4f8eb6d4b217e`.
 - PR #21 activity-ledger/G2 reconciliation merged by `kgsvideo2025-star` at 2026-12-25T07:55:59Z; PR author `thevloger2024`; merge commit `989f30519d2cdfb1d472f0d06afda84136cf25b0`. Its branch was synchronized with PR #22's newer main before merge.
 - This follow-up branch starts from the latest main after PR #21 merge. No PR17–22 source code is overwritten by the documentation sync.
+
+
+### Change Audit — CHG-JARVIS-ACTOR-LEDGER-PR17-22-20261225
+
+- Date: 2026-12-25 (Asia/Kolkata). Actor: ChatGPT GPT-6 using connected GitHub integration under authenticated GitHub identity `thevloger2024`.
+- Repository: `thevloger2024/JARVIS` only; base main `989f30519d2cdfb1d472f0d06afda84136cf25b0`.
+- Branch: `docs/activity-ledger-pr17-22-native-ci-voice-evidence-2026-12-25`; PR #23 opened at 2026-12-25T08:01:14Z.
+- Added append-only PR17–22 actor chronology and exact GitHub merge identities/timestamps; reconciled native JNI CI run 51750341580 and Voice Kit run 51750440959; explicitly separated local Python test counts from PR attribution where commit/operator mapping is unknown.
+- Updated native bridge/PoC and Phase 1 status, registries/SBOM, testing, changelog, session and Git sync logs.
+- Scope is documentation and test-evidence correction only. No app/brain source, runtime dependency, model weight, voice asset/key, manifest, minSdk, INTERNET permission or other MARK repository changed.
+- Verification: compare at PR creation 17 commits ahead / 0 behind, 13 changed files. No new executable code test was run by this documentation PR.
+- Rollback: revert/close PR #23 only; no force-push, destructive reset or direct main write.
