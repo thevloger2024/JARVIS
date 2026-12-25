@@ -228,3 +228,18 @@ Current documentation-completion sync is recorded after the commit SHA is known 
 - Result: MERGED into main. 22 files changed, 462 additions, 0 deletions.
 - CI: Voice Kit workflow run `51750440959` SUCCESS; Python compile PASS; 9/9 contract tests PASS.
 - No voice model, private audio/key, cloud TTS or other-MARK repository was added/modified. Real ASSET-007 synthesis remains blocked pending a permitted local provider and target-device tests.
+
+
+## 2026-12-25 — PR #17–#22 native/voice and activity synchronization
+
+- PR #17: native llama.cpp GGUF JNI source — merged 2026-12-25T07:50:10Z by `kgsvideo2025-star`; branch head `a5ee31c77146bdf45b04c4cd6ff522e7871f5629`; merge `a7d413fd0c151d26e888257d47a38173dd5d8593`.
+- PR #18: reusable ASSET-007 Voice Kit SDK — merged 2026-12-25T07:50:56Z by `kgsvideo2025-star`; head `2717fd5d863f4c4ffb87acd2e4cb977c3bfd2dff`; merge `940c9e49b4428a47aedf8e9308668f1d71c1ca0b`.
+- PR #19: JarvisMind exports/memory changes — merged 2026-12-25T07:51:34Z by `kgsvideo2025-star`; head `90dd66829282bc0810c68678637f8e1b8b39ff00`; merge `dfb1e0d4d49433f3b09dd5cefa2ca00a4088cd20`.
+- Main voice log sync commit: `fc734c49ab3351ae70912c5bc1e2779136018a5e` at 2026-12-25T07:52:42Z, GitHub author `kgsvideo2025-star`.
+- PR #20: activity ledger/G2 documentation — merged 2026-12-25T07:53:10Z by `thevloger2024`; head `0eccaefbf22b392ffb1eebfd9ad1cf00544aae9c`; merge `1b5bd615eafa2b03931f56b31314146cc5da258e`.
+- PR #22: Voice Kit logging cleanup — merged 2026-12-25T07:54:42Z by `kgsvideo2025-star`; head `56a98398808da277dcdbe46fd6011f4dac29a70e`; merge `090ffd74053ef4b3431bb48a78c4f8eb6d4b217e`.
+- PR #21: activity/G2 reconciliation — authored by `thevloger2024`, merged by `kgsvideo2025-star` at 2026-12-25T07:55:59Z; head `027ce6c75cd997253d770d5e491cf0ecab54c8b4`; merge `989f30519d2cdfb1d472f0d06afda84136cf25b0`.
+- Expanded native JNI CI: run `51750341580` SUCCESS, API24/arm64 compile/link, ELF64/AArch64 and four JNI exports verified; library hash `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`, artifact `17834667204`.
+- Voice Kit CI: run `51750440959` SUCCESS, CPython 3.12.16 compileall and 9/9 fake-provider contract tests; no synthesis backend or device playback proof.
+- PR #19 Python verification is not tied to an Actions run for the exact head. Repo-level testing history records local Python 132/135 pass counts but has no exact commit/operator mapping; not attributed to PR #19.
+- Current documentation continuation branch: `docs/activity-ledger-pr17-22-native-ci-voice-evidence-2026-12-25`, based on latest main `989f30519d2cdfb1d472f0d06afda84136cf25b0`. Commit/PR metadata to be appended once review and merge are recorded.
