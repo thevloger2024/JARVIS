@@ -136,3 +136,11 @@ These are not Google AI Studio prompts and do not change the ON HOLD decision un
 - The exact owner-selected female clone is available in the private HeyGen workspace. Its public repository module is optional and disabled by default; it is not injected into the Android app.
 - The app's Main Assistant remains local/offline-only, keeps its existing voice identity rules and still has no INTERNET permission. Sending text to HeyGen requires a separate explicit approval and two opt-in flags; no alternative voice is used on failure.
 - The adapter forwards text in the requested language; it does not translate. Language support must be tested for this exact clone/engine rather than claiming every language works.
+
+
+## Optional HeyGen Voice Module — JREQ-082
+
+- [Optional HeyGen multilingual cloud-TTS module](voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md) and [Python adapter](voice-kit/python/jarvis_voice/providers/heygen_cloud.py).
+- The exact owner-selected female clone is available in the private HeyGen workspace. Its public repository module is optional and disabled by default; it is not injected into the Android app.
+- The app's Main Assistant remains local/offline-only, keeps its existing voice identity rules and still has no INTERNET permission. Sending text to HeyGen requires separate explicit approval and two opt-in flags; no alternative voice is used on failure.
+- The adapter forwards text in the requested language; it does not translate. Language support must be tested for this exact clone/engine rather than claiming every language works.
