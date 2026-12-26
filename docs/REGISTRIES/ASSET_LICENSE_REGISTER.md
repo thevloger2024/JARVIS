@@ -37,3 +37,12 @@ ASSET-007 implementation note (2026-12-25): the raw file and unlock key are excl
 | ASSET-007 private reference | Owner-supplied encrypted audio, separate from Git | Speaker permission attested by the owner on 2026-12-25; retain source, unlock material, exact transcript and generated audio privately | PRIVATE_REFERENCE_SUPPLIED; prepared local WAV/transcript still required for demo |
 
 The official model repository metadata inspected 2026-12-25 reported 1,405,840,389 bytes total storage; model.safetensors was 1,402,789,408 bytes. The model artifact and private voice files are excluded from Git. This is a reference-conditioned inference prototype, not a newly trained JARVIS checkpoint.
+
+
+## ASSET-013 — Private ASSET-007 TTS training corpus — 2026-12-26
+
+| Asset ID | Asset | Origin | Required evidence | Current state |
+|---|---|---|---|---|
+| ASSET-013 | Private ASSET-007-only aligned speech corpus (audio, exact text, phoneme IDs, frame durations, source manifest and held-out splits) | Owner recordings and/or separately approved ASSET-007-conditioned local teacher output | Explicit speaker permission for intended use; source provenance; ASSET-007 speaker check; audio/transcript/phone/alignment hashes; train/validation/test separation; retention/deletion controls | NOT CREATED; PRIVATE DATA REQUIRED |
+
+Do not commit the corpus, private recordings, sensitive transcripts, speaker embeddings or model checkpoints. The currently available 36.6-second voice reference is not this corpus and is not by itself sufficient for general TTS training.

@@ -41,3 +41,8 @@ Tests: Hindi, English, Roman Hinglish, Devanagari Hinglish, code-switch, Indian 
 ## First ASSET-007 local TTS prototype — 2026-12-25
 
 The first laptop test is a Hindi-only Python desktop path using the existing IndicF5Backend, pinned to official ai4bharat/IndicF5 revision fb652a96e508091045890dae5bb99fe511facbcf. It requires the private ASSET-007 reference WAV and its exact transcript. Inference is CPU-first and offline after the one-time model artifact download. The prototype does not fine-tune or create a new JARVIS model checkpoint. English/Hinglish, Android playback and device resource tests remain pending.
+
+
+## Scratch single-speaker TTS architecture — 2026-12-26
+
+A new JARVIS-authored Hindi-first student architecture has been added under `voice-kit/asset007_tinytts/`, based on the published sanoTTS `heart` / `heart-nano` 100-mel + noise-fed temporal decoder family. It is initialized from random weights and locked to ASSET-007 in its dataset contract. The package currently accepts phoneme IDs; Hindi G2P, corpus alignment, real training, multilingual support and Android inference are not yet implemented or verified. The existing IndicF5 path is not the new student model; it remains a possible reference-conditioned teacher candidate only if separately approved and used exclusively with ASSET-007.

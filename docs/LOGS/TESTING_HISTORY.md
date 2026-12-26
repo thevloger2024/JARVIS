@@ -539,3 +539,15 @@ Result: documentation baseline only; implementation unstarted.
 - No MARK 38 repository is modified by this corrective PR.
 
 - Validation in this corrective PR is Git tree/content restoration only; no product tests are implied.
+
+
+## TTS-SCRATCH-2026-12-26-01 — 2026-12-26T15:57:27+05:30
+
+Scope: clean-room ASSET-007 compact TTS research foundation under `voice-kit/asset007_tinytts/`.
+- Environment: Python 3.13.5; PyTorch 2.10.0+cpu; NumPy 2.3.5; pytest 9.0.2.
+- Command: `PYTHONPATH=src python -m pytest -q` from the local package directory; result **6 passed**.
+- CPU training smoke: one optimizer step on 32 synthetic deterministic test-tone rows with fixture metadata; result completed and wrote a local smoke checkpoint. This is a pipeline/code-path check only, **not ASSET-007 training** and not voice-quality evidence.
+- Default architecture parameter count: 288,298 trainable parameters in the local prototype.
+- Dataset validator negative tests: rejects non-ASSET-007 speaker ID and SHA-256 mismatch; model tests: finite waveform shape, gradient path, identity lock and duration bounds.
+- GitHub CI for this new package: NOT RUN in this change.
+- Real ASSET-007 dataset, Hindi G2P, alignment, actual model training, generated WAV, voice-similarity listening, WER/CER, audio-quality benchmark, network-blocked full inference, Android build/playback and POCO M6 5G tests: **NOT RUN / BLOCKED**.

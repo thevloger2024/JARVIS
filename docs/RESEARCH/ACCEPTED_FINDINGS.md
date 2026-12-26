@@ -23,3 +23,6 @@ Search-only snippet evidence is not equivalent to opening a primary source. See 
 
 
 | FIND-014 | External retrieval memory can complement fixed model parameters and can be revised separately from model weights | SRC-065 | JARVIS first learns from reviewed, source-linked memory and tested experience records; weight training remains separate | Research reference; implementation pending |
+
+
+| FIND-015 | A compact single-speaker TTS can be structured as phone encoder + duration predictor + acoustic representation + lightweight noise-conditioned decoder, with separate private corpus/alignment and held-out quality gates | SRC-095/SRC-096; JARVIS `voice-kit/asset007_tinytts` | Use as a clean-room architectural starting point only. The upstream Piper decoder recipe is speaker-specific and is not transplanted. JARVIS student weights start random and remain UNTRAINED until ASSET-007 corpus/G2P/alignment exist. | Architecture source inspected; starter source tests passed locally; quality claim NOT VERIFIED |

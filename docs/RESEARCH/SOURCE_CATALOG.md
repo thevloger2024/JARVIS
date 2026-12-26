@@ -221,3 +221,13 @@ SRC-090 and SRC-092 were consulted only to understand the external provider API.
 | SRC-094 | AI4Bharat IndicF5 official source repository | https://github.com/AI4Bharat/IndicF5 | Official upstream README and requirements/setup files opened 2026-12-25. Main source commit inspected: 13f7c4d627cc10111aea8fe9c0039462cacacdc7 (2025-09-24). It uses Python 3.10, and the dependency file constrains transformers<4.50 and numpy<=1.26.4; inference inputs are new text, reference audio and exact reference transcript. | Local package setup and exact input contract |
 
 Connected Hugging Face model metadata inspected 2026-12-25: revision fb652a96e508091045890dae5bb99fe511facbcf; repository storage 1,405,840,389 bytes; model.safetensors 1,402,789,408 bytes. This is metadata inspection, not a model download or inference test.
+
+
+## Compact TTS architecture research — 2026-12-26
+
+| ID | Exact URL | Title/publisher | Date/version observed | Evidence |
+|---|---|---|---|---|
+| SRC-095 | https://github.com/Ampixa/sanoTTS | sanoTTS — Ampixa | Repository README inspected 2026-12-26; branch head not pinned in this research entry | GitHub repository content fetched/read; architecture, model families and license-boundary notes reviewed; no upstream source archive, weights, voices or dataset downloaded |
+| SRC-096 | https://github.com/Ampixa/sanoTTS/blob/master/docs/distillation-recipe.md | Distilling a compact TTS from a Piper teacher — Ampixa | Recipe on repository default branch at review time; commit not pinned | Recipe text inspected; documents 192-dim Piper latent route, teacher-initialized decoder, per-student corpus sizing and evaluation methodology; no code/model/data copied |
+
+Use: clean-room architecture reference only. JARVIS selected the published 100-band mel + noise-fed ConvNeXt/iSTFT family for its own random-initialized ASSET-007 student and explicitly rejected transplanting a decoder learned from another speaker. Source implementation, GPL training/G2P code, pretrained weights, voice assets and datasets were not imported.

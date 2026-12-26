@@ -35,3 +35,6 @@
 
 
 - DEC-018 (2026-12-25T14:35:18+05:30): Add a Termux-inspired but JARVIS-owned developer environment inside native Code Studio: scoped app-private workspace, typed allowlisted command console, and JARVIS-only Git workflows with explicit preflight, diff, tests and owner approval. Do not embed unrestricted Termux/root/package manager or enable arbitrary shell; no other MARK repository scope. JGit is the first evaluation candidate, not an approved dependency; GitHub App short-lived least-privilege auth and a separately reviewed Git-only network path are required. APPROVED AS OWNER-REQUESTED DESIGN / PLANNED; no terminal/Git implementation or INTERNET manifest change authorized by this record.
+
+
+- DEC-019 (2026-12-26T15:57:27+05:30): Build a JARVIS-owned Hindi-first ASSET-007 compact TTS student with the published sanoTTS 100-band mel + noise-conditioned ConvNeXt/iSTFT topology, but initialize every JARVIS student weight randomly. Do not import the Piper-specific teacher decoder or any other speaker's weights/assets. ASSET-007 is the only permitted speaker; private aligned corpus, G2P, training and identity tests remain release gates. APPROVED AS ARCHITECTURE / SOURCE FOUNDATION; model is untrained and not READY.

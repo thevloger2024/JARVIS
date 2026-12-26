@@ -55,3 +55,6 @@
 - Sources: SRC-093/SRC-094.
 - Status: PARTIAL. IndicF5 Python backend and Windows test runner source exist on a review branch; model weights, first local inference, similarity review and device verification remain pending.
 - Scope: JREQ-079 / ASSET-007; Hindi-only desktop prototype. Not a new JARVIS checkpoint and not a model fine-tune.
+
+
+| R-028 | Clean-room compact Hindi-first ASSET-007 single-speaker TTS architecture and scratch training pipeline | SRC-095/SRC-096 plus JARVIS implementation review | PARTIAL: architecture source, integrity loader, loss and training CLI added; actual corpus/G2P/training/voice quality/device validation blocked |

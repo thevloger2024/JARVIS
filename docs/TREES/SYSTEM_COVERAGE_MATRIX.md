@@ -1,6 +1,6 @@
 # JARVIS System Coverage / Requirement-to-Tree Crosswalk
 Status: DOCUMENTATION BASELINE — all product features remain PLANNED unless implementation and test evidence are linked.
-Scope: all 81 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md (JREQ-001–JREQ-081), mapped to canonical tree/design documents.
+Scope: all 82 unique owner requirements currently recorded in OWNER_REQUIREMENTS_REGISTER.md (JREQ-001–JREQ-082), mapped to canonical tree/design documents.
 
 ## Requirement crosswalk
 
@@ -132,3 +132,10 @@ The canonical owner register and this crosswalk now contain **81 unique requirem
 
 - G4 adds Python engine DTO/bridge/template/UTF-8/parser scaffolding and Kotlin host-side DTO/interface/JSON-dispatch contracts, mapped to JREQ-004, JREQ-005, JREQ-018, JREQ-019, JREQ-024, JREQ-025, JREQ-029, JREQ-042, JREQ-069, JREQ-070, JREQ-077 and JREQ-078.
 - This is contract/scaffold evidence only. JREQ-070 remains PLANNED / NOT VERIFIED because no concrete native driver, Chaquopy bridge, approved model weights, offline inference result or physical-device evidence exists.
+
+
+| JREQ-082 | JARVIS-owned ASSET-007 scratch TTS student, Hindi-first compact phone/duration/acoustic/noise-conditioned decoder architecture | VOICE_LANGUAGE_AUDIO_TREE.md; VOICE/MAIN_ASSISTANT_VOICE_MODULE.md; ../voice-kit/asset007_tinytts/ | SOURCE IMPLEMENTED / UNTRAINED; corpus, G2P, voice quality and device verification pending |
+
+## Requirement count correction — 2026-12-26T15:57:27+05:30
+
+The current canonical owner register and coverage crosswalk contain **82 unique requirements (JREQ-001–JREQ-082)**. JREQ-082 records the owner's request for a compact, scratch-initialized ASSET-007 TTS model. The new source foundation is not a trained model and does not change the READY/production model count.

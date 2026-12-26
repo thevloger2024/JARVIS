@@ -408,3 +408,14 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Inspected official AI4Bharat/IndicF5 repository main commit 13f7c4d627cc10111aea8fe9c0039462cacacdc7 and its requirements/setup files.
 - Pinned the package source commit and constrained Transformers, NumPy and Hugging Face Hub to compatible ranges. Added pip check and hf.exe validation.
 - No local install/model download/inference was performed; no weights/audio/key/transcript were committed.
+
+
+## SESSION-2026-12-26-TTS-SCRATCH-FOUNDATION — 2026-12-26T15:57:27+05:30
+
+- Repository: `thevloger2024/JARVIS`; feature branch `feat/asset007-scratch-sano-style-tts-2026-12-26`; base main `b6ec093001b693365ba9f2d855548ac1b6d3199b`.
+- Owner request: restart TTS design as a new scratch-trained model, reuse the architecture plan from the supplied compact TTS repository, preserve ASSET-007 voice identity.
+- Research: read the public Ampixa/sanoTTS README and its distillation recipe. The repo documents both a Piper-specific 192-dim latent path with a teacher-initialized decoder and a 100-band mel/noise-fed ConvNeXt/iSTFT family. JARVIS uses the latter as a clean-room topology and does not import another speaker's decoder, weights, code, G2P, data or audio.
+- Implementation: added a random-initialized, 288,298-parameter source foundation; ASSET-007-only checksummed PCM16 manifest loader; duration and multi-resolution STFT losses; CPU training CLI; starter tests/config/plan.
+- Local tests: 6/6 unit tests passed. A single-step CPU training smoke ran on synthetic test tones only; no ASSET-007 recording/corpus was used.
+- Current blockers: exact ASSET-007 reference transcript, JARVIS-owned Hindi G2P/phone inventory and aligner, varied private ASSET-007-only training corpus, quality evaluation and voice similarity gate.
+- Not performed: no production model training, no ASSET-007 WAV generation, no Android/POCO integration, no deployment. No other MARK repository accessed or changed.

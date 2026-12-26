@@ -1,0 +1,39 @@
+{
+  "model_id": "JARVIS-ASSET007-SANO-STYLE-100MEL-ISTFT-v0.1",
+  "voice_asset_id": "ASSET-007",
+  "language_scope": ["hi-IN"],
+  "status": "RESEARCH_IMPLEMENTATION_UNTRAINED",
+  "initialization": "random_scratch",
+  "sample_rate": 24000,
+  "n_fft": 512,
+  "hop_length": 120,
+  "mel_bins": 100,
+  "vocab_size": 256,
+  "hidden_size": 64,
+  "encoder_depth": 3,
+  "acoustic_depth": 4,
+  "decoder_depth": 4,
+  "max_frames_per_phone": 80,
+  "max_total_frames": 12000,
+  "padding_id": 0,
+  "frontend": {
+    "type": "phoneme_id_contract",
+    "status": "NOT_IMPLEMENTED",
+    "note": "A separately reviewed Hindi G2P frontend and versioned phone inventory are required before free-text synthesis."
+  },
+  "training_data": {
+    "allowed_speaker_id": "ASSET-007",
+    "allowed_source_kinds": ["owner_recording", "asset007_conditioned_teacher"],
+    "manifest_path": "private_dataset/manifest.jsonl",
+    "target_train_utterances": 8000,
+    "target_decoder_utterances": 512,
+    "heldout_validation_utterances": 256,
+    "all_counts_are_targets_not_current_evidence": true
+  },
+  "runtime": {
+    "inference_network": "DENY",
+    "voice_fallback": "DENY",
+    "target_platform": "CPU_FIRST",
+    "int8_export": "NOT_IMPLEMENTED"
+  }
+}

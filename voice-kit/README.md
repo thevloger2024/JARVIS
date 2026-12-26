@@ -111,3 +111,8 @@ Open a PowerShell terminal in voice-kit/python:
 The model download is a one-time artifact download, not a hosted TTS request. The demo sets Hugging Face/Transformers offline flags and loads the local model with local_files_only=True. After the download, disconnecting the network is a useful inference verification step. No recording, transcript, private key, generated sample, model weights or credentials are stored in Git.
 
 The initial prototype supports Hindi only. English/Hinglish, Android playback, CPU/RAM/latency measurements and voice similarity are not yet verified. Listen to the output and compare it privately with the permitted reference before claiming that it reproduces the selected voice.
+
+
+## Scratch ASSET-007 student model
+
+A separate clean-room Hindi-first student architecture is under [asset007_tinytts](asset007_tinytts/README.md). It follows the published sanoTTS 100-mel/noise-fed ConvNeXt/iSTFT design family, uses random initialization and enforces ASSET-007-only training rows. It is an untrained research foundation; do not confuse it with the existing IndicF5 reference-conditioned prototype. The 36.6-second reference alone is not a training corpus. No alternate voice fallback is permitted.

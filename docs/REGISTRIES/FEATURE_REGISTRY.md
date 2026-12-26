@@ -107,3 +107,12 @@ The SDK/contract is implemented as an integration layer only. It does not includ
 | Safe Git pull | PLANNED | Dirty-tree refusal, fast-forward-only path, divergence/conflict preview and recoverability tests |
 
 No working terminal, remote Git sync, GitHub authentication or Android network permission is added by this design document.
+
+
+## JREQ-082 — ASSET-007 scratch TTS model
+
+| Feature | Current state | Verification required |
+|---|---|---|
+| Compact TTS architecture | Source foundation implemented: phoneme encoder, duration predictor, length regulator, 100-band acoustic/prosody predictor and noise-conditioned ConvNeXt/iSTFT decoder; random initialization; ASSET-007-only data gate | Private aligned corpus, Hindi G2P, real training and unseen-text quality |
+| TTS quality/identity | NOT VERIFIED; synthetic-fixture smoke only | Private A/B comparison against ASSET-007; phoneme-level fidelity, WER/CER and prosody audit |
+| Runtime/export | NOT IMPLEMENTED | INT8/CPU export, offline test, resource measurements and Android/POCO playback |

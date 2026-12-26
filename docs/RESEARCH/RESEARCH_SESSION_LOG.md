@@ -177,3 +177,12 @@ Across the two recorded research groups (RS-20261224-001–003 and RS-20261224-0
 - Implementation scope: add isolated Windows Python 3.10 setup, pinned model download helper, local reference audio conversion, interactive exact-transcript runner, offline environment flags, atomic WAV output helper, tests and governance updates. Model weights, raw/encrypted reference audio, transcript, private unlock key and generated WAV remain outside Git.
 - Language boundary: first prototype supports Hindi only. English/Hinglish, model fine-tuning, Android runtime integration and physical-device playback remain NOT VERIFIED.
 - Testing: helper source tests and CI results are recorded separately; real IndicF5 inference and voice similarity were NOT RUN by this maintainer session.
+
+
+## TTS architecture research — 2026-12-26T15:57:27+05:30
+
+- Question: select a compact TTS architecture for a new scratch-initialized, single-speaker ASSET-007 student.
+- Sources inspected: Ampixa/sanoTTS repository README (SRC-095) and docs/distillation-recipe.md (SRC-096); both read through the connected GitHub repository source.
+- Findings: one documented path distills a Piper 192-dim latent interface and teacher-initializes the decoder; a separate heart/heart-nano family uses a 100-band mel interface and noise-fed ConvNeXt/iSTFT decoder. JARVIS selects the latter topology to avoid importing a speaker-specific decoder. All JARVIS weights start random.
+- Reuse boundary: architecture concepts only. No source code, weights, model, G2P implementation, audio, or dataset copied/downloaded.
+- Result: R-028 PARTIAL; source foundation added. Training data, Hindi G2P, alignment and all quality/device gates remain blocked.

@@ -100,3 +100,19 @@ The shared Python/Kotlin Voice Kit and language-neutral provider contract are im
 - Upstream model instructions require new text, reference audio and the exact transcript spoken in that reference. The desktop demo requires the transcript and explicit permission/model-terms acknowledgements.
 - Inference is CPU-first, Hindi-only and offline after the one-time model artifact download. HF_HUB_OFFLINE, TRANSFORMERS_OFFLINE and local_files_only prevent hosted inference fallback.
 - Not yet verified: Windows package installation, actual model download on the owner laptop, first generated WAV, reference similarity, speed/RAM measurements, English/Hinglish, Android integration or POCO device playback.
+
+
+## 9. Scratch ASSET-007 student architecture — 2026-12-26
+
+The owner explicitly requested a new JARVIS-owned TTS student trained from random initialization, using the compact architecture family documented by Ampixa/sanoTTS, with ASSET-007 as the sole speaker identity. The clean-room starter is at [voice-kit/asset007_tinytts](../../voice-kit/asset007_tinytts/README.md).
+
+- Architecture ID: `JARVIS-ASSET007-SANO-STYLE-100MEL-ISTFT-v0.1`.
+- Default prototype size: 288,298 trainable parameters (architecture count, not a trained model size).
+- Topology: phoneme encoder → duration predictor → length regulator → 100-band mel/prosody acoustic predictor → noise-conditioned ConvNeXt/iSTFT decoder.
+- Initialization: all JARVIS student weights random; no other speaker's checkpoints/decoder are imported.
+- Data loader: only accepts `speaker_id=ASSET-007`, owner recordings or an ASSET-007-conditioned teacher, checksums, 24 kHz mono PCM16 and phone-duration/audio alignment.
+- Model scope: Hindi-only research foundation. Hindi G2P, private training corpus, real training, model export, generated ASSET-007 WAV, voice-similarity listening and Android integration are NOT READY / NOT RUN.
+
+The upstream project also documents a Piper-specific 192-dimension latent route whose decoder is teacher-initialized. JARVIS does not reuse a Piper voice decoder; that would inject another speaker's learned acoustic identity. The chosen 100-band mel/noise-fed decoder family is adapted as a clean-room scratch student. This is not a claim that the source project's Piper decoder recipe is trained from scratch.
+
+The 36.6-second owner reference is not sufficient by itself to train a general-purpose Hindi TTS. Exact reference transcript, varied single-speaker utterances, a versioned JARVIS Hindi G2P/phone set and reliable duration alignments are still required. Speaker permission remains recorded as the owner's attestation dated 2026-12-25, not independent identity verification. No private recording, key, transcript corpus, checkpoint or generated audio is committed.
