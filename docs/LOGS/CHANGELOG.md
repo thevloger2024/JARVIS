@@ -395,3 +395,13 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Pinned the official AI4Bharat IndicF5 Python source to commit 13f7c4d627cc10111aea8fe9c0039462cacacdc7.
 - Aligned setup dependencies with the inspected upstream constraints: transformers<4.50 and numpy<=1.26.4; bounded huggingface_hub to >=0.34,<1.0 so the hf CLI remains available without crossing the Transformers v1.0 Hub compatibility boundary.
 - Added pip check and an explicit hf.exe existence gate. Model weights remain excluded from Git.
+
+
+## 2026-12-26 — ASSET-007 encrypted Android reference bundled
+
+- Added `app/src/main/assets/voice/main-assistant/ASSET-007.ogg.enc.b64` from the owner-supplied encrypted Library artifact.
+- Verified Base64 file size 116,240 bytes; strict Base64 decode succeeded; decoded payload size 87,180 bytes; magic header `J37V1`.
+- Verified Base64 SHA-256 `37b086a19ee396c4304ab07bf91b871210ce519103684ebca06c68be69adea5d` and decoded payload SHA-256 `c3145b42bfebbae86e8572907ac22c4fd3febb5967dcd6c29012864bcba3dd19` against the existing voice profile.
+- Only encrypted ciphertext is tracked. No plaintext audio, private unlock key, transcript, model weights or generated speech was added.
+- The model, local inference, voice similarity, Android synthesis and physical-device playback remain BLOCKED / NOT RUN; this asset commit does not claim that JARVIS can speak yet.
+- Changes are isolated to the JARVIS repository on `feat/asset007-encrypted-reference-bundle-2026-12-26`; main was not directly modified.
