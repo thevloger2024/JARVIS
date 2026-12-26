@@ -520,3 +520,12 @@ Result: documentation baseline only; implementation unstarted.
 - Unit tests: **28/28 PASS**. Includes IndicF5 permission/model/transcript guards, local-only flag helper, transcript handling, WAV validation/atomic write, Piper policy tests and VoiceKit contract tests.
 - Evidence: job 160234320202, conclusion SUCCESS; log reports `Ran 28 tests` followed by `OK`.
 - Limits: this is source/helper/contract test evidence only. No Windows setup installation, 1.4 GB model download, real IndicF5 inference, generated WAV, reference-similarity listening test, disconnected-network inference, English/Hinglish, Android build or physical-device playback was run by CI.
+
+
+## ASSET007-ENCRYPTED-REFERENCE-BUNDLE — 2026-12-26
+
+- Artifact: owner-supplied `ASSET-007.ogg.enc.b64`; included at `app/src/main/assets/voice/main-assistant/ASSET-007.ogg.enc.b64`.
+- Local container check: file size 116,240 bytes; strict Base64 decode PASS; decoded payload size 87,180 bytes; encrypted magic header `J37V1`.
+- SHA-256 checks: Base64 file `37b086a19ee396c4304ab07bf91b871210ce519103684ebca06c68be69adea5d` — MATCH; decoded ciphertext `c3145b42bfebbae86e8572907ac22c4fd3febb5967dcd6c29012864bcba3dd19` — MATCH.
+- This verifies packaging integrity only. No decryption key was loaded or committed. No TTS model download, inference, audio generation, similarity listening review, offline runtime test, Gradle build, Android device playback, English/Hinglish validation or performance/battery measurement was run in this change.
+- GitHub CI: pending PR creation/check execution; do not treat the checksum check as an Android or TTS test.
