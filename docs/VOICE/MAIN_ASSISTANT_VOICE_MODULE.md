@@ -3,7 +3,7 @@
 **Project:** MARK 37 — JARVIS  
 **Owner requirement:** JREQ-079 (new), linked to JREQ-075  
 **Required Main Assistant voice identity:** ASSET-007  
-**Status:** Existing local IndicF5 reference-audio backend and a Windows desktop test runner are present on a review branch. Model weights, prepared private WAV/transcript, first inference, similarity review and Android voice integration remain pending.
+**Status:** Local IndicF5 reference-audio backend and Windows desktop test-runner source are in `main`; the encrypted ASSET-007 reference is bundled in Android assets as ciphertext only. Model weights, local inference, similarity review and verified Android TTS backend/device playback remain pending.
 
 ## 1. Non-negotiable selection
 
@@ -39,7 +39,7 @@ The exact recording selected by the owner is the only permitted default Main Ass
 
 The repository is public. Therefore:
 - Do not commit plaintext audio or the unlock key.
-- The encrypted reference is delivered separately as `ASSET-007.ogg.enc.b64`; place it at `app/src/main/assets/voice/main-assistant/ASSET-007.ogg.enc.b64` in the JARVIS working tree before building.
+- The encrypted reference is committed at `app/src/main/assets/voice/main-assistant/ASSET-007.ogg.enc.b64` as ciphertext only. The owner unlock key remains in separate private storage and is never committed.
 - Keep the matching `JARVIS-ASSET-007-PRIVATE-UNLOCK-KEY.txt` in private owner-controlled storage. Never commit it or paste its contents into issues, PRs, source, build configuration, logs or shared prompts.
 - The import UI must require explicit owner action and pass the key in memory to `OwnerVoiceAssetVault.unlockBundledReference`.
 - The Android vault verifies AES-256-GCM authentication, source byte count and source SHA-256, then stores the reference encrypted with an installation-scoped Android Keystore AES-256-GCM key under `noBackupFilesDir`.
@@ -82,7 +82,7 @@ Google AI Studio remains ON HOLD for this owner under the existing 18+ eligibili
 - AES-256-GCM encrypt/decrypt round-trip and source hash: PASS.
 - Private unlock key kept outside repository: YES.
 - Android voice-ID contract and backend gate: added on this branch.
-- Encrypted media file committed to Git: NO — separate encrypted delivery file supplied; owner must place it at the documented asset path.
+- Encrypted media file committed to Git: YES — ciphertext only, at the documented Android asset path; plaintext source audio and unlock key remain outside Git.
 - Owner key-import UI: NOT IMPLEMENTED.
 - IndicF5 Python backend and desktop demo source: IMPLEMENTED on review branch; model weights and local dependencies: NOT INSTALLED/NOT VERIFIED.
 - Fine-tuning/new JARVIS checkpoint: NOT PERFORMED; first reference-conditioned inference: NOT RUN.
@@ -100,3 +100,8 @@ The shared Python/Kotlin Voice Kit and language-neutral provider contract are im
 - Upstream model instructions require new text, reference audio and the exact transcript spoken in that reference. The desktop demo requires the transcript and explicit permission/model-terms acknowledgements.
 - Inference is CPU-first, Hindi-only and offline after the one-time model artifact download. HF_HUB_OFFLINE, TRANSFORMERS_OFFLINE and local_files_only prevent hosted inference fallback.
 - Not yet verified: Windows package installation, actual model download on the owner laptop, first generated WAV, reference similarity, speed/RAM measurements, English/Hinglish, Android integration or POCO device playback.
+
+
+## Encrypted reference bundle update — 2026-12-26
+
+The owner-supplied encrypted ASSET-007 package is now included in the JARVIS Android assets. Its Base64 file SHA-256 and decoded payload SHA-256 were verified against `voice-profile.json` before commit. This update packages the encrypted reference only; it does not install model weights, run synthesis, resolve the separately recorded speaker-rights/identity review, or prove Android speech playback.
