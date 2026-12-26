@@ -212,3 +212,12 @@ Research does not approve the route, confirm service retention/plan terms, or es
 ## Adjudication — HeyGen API research rejected for JARVIS integration (2026-12-25T22:06:57+05:30)
 
 SRC-090 and SRC-092 were consulted only to understand the external provider API. The owner has confirmed that this repository must not use a hosted voice API. These source records are retained as historical research provenance only; they do not authorize an endpoint, dependency, credential, cloud route, or runtime use in JARVIS. No HeyGen API client is retained in the current code tree.
+
+## First local ASSET-007 TTS prototype research — 2026-12-25
+
+| ID | Source | URL | Access / evidence | Use |
+|---|---|---|---|---|
+| SRC-093 | AI4Bharat IndicF5 model card | https://huggingface.co/ai4bharat/IndicF5 | Official model card opened 2026-12-25. Documents Hindi and 10 other Indian languages, reference audio plus exact reference transcript, Python 3.10 installation, MIT model license and explicit speaker permission for voice cloning. It also notes Indic-Speak is available and recommended; this first prototype retains the already-existing JARVIS IndicF5 backend. | Select and test a local reference-conditioned Hindi prototype; review current terms |
+| SRC-094 | AI4Bharat IndicF5 official source repository | https://github.com/AI4Bharat/IndicF5 | Official upstream README and requirements/setup files opened 2026-12-25. Main source commit inspected: 13f7c4d627cc10111aea8fe9c0039462cacacdc7 (2025-09-24). It uses Python 3.10, and the dependency file constrains transformers<4.50 and numpy<=1.26.4; inference inputs are new text, reference audio and exact reference transcript. | Local package setup and exact input contract |
+
+Connected Hugging Face model metadata inspected 2026-12-25: revision fb652a96e508091045890dae5bb99fe511facbcf; repository storage 1,405,840,389 bytes; model.safetensors 1,402,789,408 bytes. This is metadata inspection, not a model download or inference test.

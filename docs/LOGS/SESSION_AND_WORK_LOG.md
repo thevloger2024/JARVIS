@@ -389,3 +389,22 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Verified current AndroidManifest still omits android.permission.INTERNET. No API request from the JARVIS repository was made, and no alternative voice was installed.
 - Unrelated native Android/AI engine changes already merged to main were preserved.
 - Current status: cleanup branch prepared; PR/CI pending. No direct-main write or destructive Git operation.
+
+## SESSION-2026-12-25-019 — First ASSET-007 local Hindi TTS prototype
+
+- Timestamp: 2026-12-25T23:52:51+05:30 (Asia/Kolkata).
+- Repository: thevloger2024/JARVIS only. Base main SHA a96f5ce8b0aa215553afdbc7b4741019a44613a4; branch feat/asset007-basic-local-tts-windows-2026-12-25.
+- Owner request: create the first basic TTS prototype for local laptop testing, using the selected female ASSET-007 reference and doing no cloud/API synthesis. The owner attested that speaker permission for the intended use is held.
+- Current main inspection: confirmed the IndicF5Backend and its guard tests already exist in Voice Kit, but the desktop runner/setup path and actual model inference remain unverified.
+- Implementation: add isolated Windows Python 3.10 setup; pin official model revision; download weights separately from Git; prepare the private reference WAV; require the exact spoken transcript; run Hindi CPU inference offline; save a validated WAV atomically; add helper tests and update project records.
+- Model facts: official ai4bharat/IndicF5 revision fb652a96e508091045890dae5bb99fe511facbcf; weight file 1,402,789,408 bytes; full repo storage 1,405,840,389 bytes. No model weights/audio/key/transcript are pushed to Git.
+- Boundaries: pretrained reference-conditioned inference only; no training/fine-tuning; current output Hindi only. English/Hinglish, Android/Kotlin integration and physical device playback remain pending.
+- Verification boundary: code/helper tests and PR CI are tracked separately. No real model inference or voice-match claim is made by this source change.
+
+## SESSION-2026-12-25-020 — Pin IndicF5 source/dependency compatibility
+
+- Timestamp: 2026-12-25T23:52:51+05:30 (Asia/Kolkata).
+- Repository: thevloger2024/JARVIS only; branch feat/asset007-basic-local-tts-windows-2026-12-25.
+- Inspected official AI4Bharat/IndicF5 repository main commit 13f7c4d627cc10111aea8fe9c0039462cacacdc7 and its requirements/setup files.
+- Pinned the package source commit and constrained Transformers, NumPy and Hugging Face Hub to compatible ranges. Added pip check and hf.exe validation.
+- No local install/model download/inference was performed; no weights/audio/key/transcript were committed.

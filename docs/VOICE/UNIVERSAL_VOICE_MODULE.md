@@ -1,7 +1,7 @@
 # Reusable AI Voice Module — ASSET-007
 
 **Requirement:** JREQ-080, linked to JREQ-075/JREQ-079  
-**Status:** SDK/provider contract IMPLEMENTED; real ASSET-007 speech synthesis BLOCKED.
+**Status:** SDK/provider contract and IndicF5 backend source IMPLEMENTED; real ASSET-007 synthesis remains BLOCKED pending local weights/reference/transcript and first inference.
 
 ## Purpose
 
@@ -28,9 +28,9 @@ The caller owns audio playback and lifecycle; the provider owns synthesis/cancel
 
 ## ASSET-007 limitation
 
-ASSET-007 is a 36.62-second encrypted reference recording, not a trained TTS model. Its encrypted reference and private unlock key are supplied separately and are not bundled in this SDK or public Git. No trained ASSET-007 model/backend is installed, and permission for voice cloning/training is not independently confirmed yet.
+ASSET-007 is a 36.62-second encrypted reference recording, not a trained TTS model. Its encrypted reference and private unlock key are supplied separately and are not bundled in this SDK or public Git. A Hindi-only IndicF5 reference-conditioned backend and Windows demo runner are implemented as source; model weights and a prepared private reference WAV/transcript are not bundled. The owner attested speaker permission on 2026-12-25; this is not independent identity verification.
 
-Therefore, this SDK implements the reusable integration boundary but **does not yet generate speech in ASSET-007**. Do not train, clone, export or redistribute a speaker likeness until explicit permission is verified and model provenance/license/device-resource review passes. The test fake is only a contract-test double, not a voice engine.
+The backend source is ready for the first local Hindi inference test, but **no ASSET-007 audio has yet been generated or verified**. The first prototype uses an upstream pretrained model and local reference conditioning; it does not create a new JARVIS checkpoint. The test fake is only a contract-test double, not a voice engine.
 
 ## Verification before READY
 
@@ -41,3 +41,7 @@ Therefore, this SDK implements the reusable integration boundary but **does not 
 - WAV validity, cancellation, interruption and long-text handling are tested.
 - Model provenance/license/hash/size and Android API/ABI fit are reviewed.
 - Target-device latency, RAM, storage, thermal and battery measurements pass.
+
+## First local test boundary
+
+The first desktop path uses the pinned official AI4Bharat IndicF5 model revision fb652a96e508091045890dae5bb99fe511facbcf. It is a Python 3.10 local prototype, Hindi-only, CPU-first, with model download separated from offline inference. English/Hinglish, model fine-tuning, Android integration and physical device playback remain pending. See the Voice Kit Windows testing guide at ../../voice-kit/README.md.

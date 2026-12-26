@@ -504,3 +504,19 @@ Result: documentation baseline only; implementation unstarted.
 - The prior HeyGen adapter test records (8/8 mocked tests and PR #28's 26/26 suite) are historical evidence for code that the owner has now rejected and that this cleanup branch removes. They are not evidence of an active JARVIS feature.
 - No live HeyGen API calls were made by the repository adapter. The adapter files and its dedicated tests are deleted from the cleanup branch.
 - Post-removal full Python Voice Kit CI and source scan: PENDING until the cleanup PR's workflow completes. Android build/device speech tests are outside this cleanup and remain NOT RUN.
+
+## ASSET-007-LOCAL-TTS-DEMO-HELPERS — 2026-12-25
+
+- Added standard-library helper tests for exact reference-transcript handling and safe WAV output. These tests do not import model weights, download packages, call a hosted service or generate synthetic speech.
+- Pending execution on the final branch head: python -m compileall -q voice-kit/python/jarvis_voice voice-kit/python/examples voice-kit/python/tests; python -m unittest discover -s voice-kit/python/tests -v.
+- NOT RUN by source authoring alone: IndicF5 dependency installation on Windows, 1.4 GB model download, actual ASSET-007 inference, listening/similarity review, network-disconnected inference, English/Hinglish, Android build, POCO M6 5G playback and battery/thermal measurements.
+
+## ASSET-007-LOCAL-TTS-DEMO — GitHub Actions verification
+
+- Workflow run: 51829350123 (JARVIS reusable Voice Kit tests), triggered by PR #32.
+- Tested commit: 360db97051c44b43e2eb337f1575451ddcd50962.
+- Environment: GitHub Actions Ubuntu 26.04, CPython 3.12.16.
+- Compile: `python -m compileall -q voice-kit/python/jarvis_voice voice-kit/python/examples voice-kit/python/tests` — PASS.
+- Unit tests: **28/28 PASS**. Includes IndicF5 permission/model/transcript guards, local-only flag helper, transcript handling, WAV validation/atomic write, Piper policy tests and VoiceKit contract tests.
+- Evidence: job 160234320202, conclusion SUCCESS; log reports `Ran 28 tests` followed by `OK`.
+- Limits: this is source/helper/contract test evidence only. No Windows setup installation, 1.4 GB model download, real IndicF5 inference, generated WAV, reference-similarity listening test, disconnected-network inference, English/Hinglish, Android build or physical-device playback was run by CI.

@@ -50,7 +50,7 @@ python examples/hello_jarvis_indicf5.py \
 
 Use `--device cuda` only when a supported NVIDIA GPU and compatible PyTorch/CUDA runtime are available. Both the reference WAV and generated WAV remain local and are not committed. The backend blocks missing permission, missing transcript/model files, unsupported English-only requests, or unavailable local dependencies. It never falls back to Piper, system TTS, cloud speech, or another speaker.
 
-**Current verification boundary:** the uploaded recording has been converted locally to a 24 kHz mono WAV with no pitch or time changes. The exact spoken transcript and speaker permission have not yet been confirmed. No cloned JARVIS speech has been generated; first model inference, voice-similarity review, and Android/device playback remain untested.
+**Current verification boundary:** the owner attested on 2026-12-25 that permission from the recorded speaker is held for this intended voice use. This is an owner attestation, not independent identity verification. The exact reference transcript, local model download, first inference, voice-similarity listening review, and Android/device playback remain pending. No fine-tuning or new JARVIS checkpoint has been created.
 
 ## Install the generic Hindi Piper model (optional)
 
@@ -75,3 +75,39 @@ python -m unittest discover -s tests -v
 ## Kotlin
 
 The Python adapters are not Android runtimes. Android still needs a separately packaged and verified native/local runtime integration before device playback can be claimed.
+
+## Windows: first local ASSET-007 TTS test
+
+This is the first **Hindi-only desktop prototype**. It uses the existing pretrained AI4Bharat IndicF5 model conditioned on the private ASSET-007 reference WAV. It is not a model trained from scratch, does not fine-tune weights, and does not currently provide English/Hinglish synthesis.
+
+Open a PowerShell terminal in voice-kit/python:
+
+1. Install Python 3.10 x64 alongside your existing Python. The upstream IndicF5 installation guide uses Python 3.10; your Python 3.12 installation is not changed.
+2. Run the isolated setup:
+
+       .\scripts\setup_indicf5_windows.ps1
+
+3. Open the official model card at https://huggingface.co/ai4bharat/IndicF5 and accept any access conditions. If model access requires login, run:
+
+       .\.venv-indicf5\Scripts\hf.exe auth login
+
+   Never paste a token into Git or chat.
+4. Download the pinned model revision:
+
+       .\scripts\download_indicf5_model.ps1
+
+   The model weight is approximately 1.4 GB and remains outside Git.
+5. Put the privately held original recording in a local-only path. If it is OGG/Opus, prepare the reference WAV:
+
+       .\scripts\prepare_reference_audio.ps1 -Source "D:\private\original.ogg"
+
+   This requires a trusted local FFmpeg installation and writes private_voice\ASSET-007-reference.wav as 24 kHz mono PCM.
+6. Run the local demo:
+
+       .\scripts\run_asset007_tts.ps1
+
+   The runner asks for the **exact transcript spoken in the reference WAV**, not the new sentence to be synthesized. It writes output\JARVIS-ASSET-007-basic-test.wav.
+
+The model download is a one-time artifact download, not a hosted TTS request. The demo sets Hugging Face/Transformers offline flags and loads the local model with local_files_only=True. After the download, disconnecting the network is a useful inference verification step. No recording, transcript, private key, generated sample, model weights or credentials are stored in Git.
+
+The initial prototype supports Hindi only. English/Hinglish, Android playback, CPU/RAM/latency measurements and voice similarity are not yet verified. Listen to the output and compare it privately with the permitted reference before claiming that it reproduces the selected voice.

@@ -35,3 +35,9 @@ TOOL-017 evidence addendum (2026-12-25): GitHub Actions run 51749129194 passed A
 
 
 TOOL-017 PR #17 verification addendum (2026-12-25): CI run `51750341580` passed the expanded JNI compile/link and four native symbol checks for Android API24 / arm64-v8a. Artifact ID `17834667204`; native shared-library SHA-256 `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`. This is still a native **build-only** prototype; no APK integration, runtime model load, prompt generation, device benchmark or production approval. Transitive/vendor SBOM review remains incomplete.
+
+## TOOL-018 — IndicF5 local reference-conditioned TTS
+
+| Tool | Source / setup | Version pin | License / review | Status |
+|---|---|---|---|---|
+| TOOL-018 | Official AI4Bharat IndicF5 Python package; upstream install route; Python 3.10 in model guide | IndicF5 Python source commit 13f7c4d627cc10111aea8fe9c0039462cacacdc7; model revision fb652a96e508091045890dae5bb99fe511facbcf; transformers<4.50, numpy<=1.26.4, huggingface_hub>=0.34,<1.0 | SRC-093/SRC-094; MIT model card; dependency closure, notices, SBOM and Windows install still to verify | PROTOTYPE_SOURCE_ONLY; NOT INSTALLED |
