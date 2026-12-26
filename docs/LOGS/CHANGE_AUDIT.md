@@ -625,3 +625,13 @@
 - No plaintext audio, private unlock key, transcript, speaker embedding, cloned checkpoint, model weights or generated audio was committed. No cloud TTS route or network permission was added.
 - This is asset packaging only. Real IndicF5 inference, speaker-similarity review, Android neural synthesis integration, build/device playback and resource tests remain NOT RUN / BLOCKED. Speaker permission/identity is not independently verified by this packaging change.
 - No other repository was modified. No force-push, direct-main write or merge was performed.
+
+## 2026-12-26 — Correction: revert incorrectly scoped MARK 38 voice change
+
+- Correction to PR #34: the encrypted ASSET-007 asset bundling was applied to MARK 37 — JARVIS after MARK 38 was mistakenly interpreted as a JARVIS voice task.
+- The owner clarified that MARK 38 (Chitra TTS) and MARK 37 — JARVIS are separate projects. No Chitra model or MARK 38 source was added to JARVIS.
+- This corrective change restores the seven non-log documentation/config files touched by PR #34 to their exact pre-PR versions and removes only the encrypted ASSET-007 asset introduced by PR #34.
+- This correction preserves this append-only log history and records the rollback. All other pre-existing JARVIS voice code, contracts, source, Android services and historical work are preserved.
+- No MARK 38 repository is modified by this corrective PR.
+
+- Rollback branch restores only the paths enumerated in the corresponding corrective PR; merge not performed by this change preparation.

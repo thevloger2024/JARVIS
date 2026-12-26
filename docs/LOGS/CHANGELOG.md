@@ -405,3 +405,12 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Only encrypted ciphertext is tracked. No plaintext audio, private unlock key, transcript, model weights or generated speech was added.
 - The model, local inference, voice similarity, Android synthesis and physical-device playback remain BLOCKED / NOT RUN; this asset commit does not claim that JARVIS can speak yet.
 - Changes are isolated to the JARVIS repository on `feat/asset007-encrypted-reference-bundle-2026-12-26`; main was not directly modified.
+
+
+## 2026-12-26 — Correction: revert incorrectly scoped MARK 38 voice change
+
+- Correction to PR #34: the encrypted ASSET-007 asset bundling was applied to MARK 37 — JARVIS after MARK 38 was mistakenly interpreted as a JARVIS voice task.
+- The owner clarified that MARK 38 (Chitra TTS) and MARK 37 — JARVIS are separate projects. No Chitra model or MARK 38 source was added to JARVIS.
+- This corrective change restores the seven non-log documentation/config files touched by PR #34 to their exact pre-PR versions and removes only the encrypted ASSET-007 asset introduced by PR #34.
+- This correction preserves this append-only log history and records the rollback. All other pre-existing JARVIS voice code, contracts, source, Android services and historical work are preserved.
+- No MARK 38 repository is modified by this corrective PR.

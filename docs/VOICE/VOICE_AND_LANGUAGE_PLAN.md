@@ -33,7 +33,7 @@ Tests: Hindi, English, Roman Hinglish, Devanagari Hinglish, code-switch, Indian 
 - The exact owner-selected ASSET-007 recording is the only default Main Assistant voice reference.
 - Do not use Android system/default TTS, hosted TTS or ASSET-008/009 as silent or automatic substitutes.
 - If a local backend bound to ASSET-007 is not installed and verified, speech output must report BLOCKED/UNAVAILABLE; text interaction remains available.
-- The encrypted ASSET-007 reference is now bundled in the public repository as ciphertext at `app/src/main/assets/voice/main-assistant/ASSET-007.ogg.enc.b64`. The plaintext source audio and unlock key remain outside Git; the key stays in owner-controlled private storage.
+- The source recording is encrypted and supplied separately because this repository is public. Its unlock key remains private and is never committed.
 - The 36.62-second source recording is not itself a TTS model; no voice clone or synthesis backend is claimed.
 - Speaker identity and permission for voice cloning/training must be confirmed before creating a speaker likeness.
 - See [Main Assistant Voice Module](MAIN_ASSISTANT_VOICE_MODULE.md).
