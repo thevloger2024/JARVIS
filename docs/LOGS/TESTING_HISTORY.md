@@ -529,3 +529,13 @@ Result: documentation baseline only; implementation unstarted.
 - SHA-256 checks: Base64 file `37b086a19ee396c4304ab07bf91b871210ce519103684ebca06c68be69adea5d` — MATCH; decoded ciphertext `c3145b42bfebbae86e8572907ac22c4fd3febb5967dcd6c29012864bcba3dd19` — MATCH.
 - This verifies packaging integrity only. No decryption key was loaded or committed. No TTS model download, inference, audio generation, similarity listening review, offline runtime test, Gradle build, Android device playback, English/Hinglish validation or performance/battery measurement was run in this change.
 - GitHub CI: pending PR creation/check execution; do not treat the checksum check as an Android or TTS test.
+
+## 2026-12-26 — Correction: revert incorrectly scoped MARK 38 voice change
+
+- Correction to PR #34: the encrypted ASSET-007 asset bundling was applied to MARK 37 — JARVIS after MARK 38 was mistakenly interpreted as a JARVIS voice task.
+- The owner clarified that MARK 38 (Chitra TTS) and MARK 37 — JARVIS are separate projects. No Chitra model or MARK 38 source was added to JARVIS.
+- This corrective change restores the seven non-log documentation/config files touched by PR #34 to their exact pre-PR versions and removes only the encrypted ASSET-007 asset introduced by PR #34.
+- This correction preserves this append-only log history and records the rollback. All other pre-existing JARVIS voice code, contracts, source, Android services and historical work are preserved.
+- No MARK 38 repository is modified by this corrective PR.
+
+- Validation in this corrective PR is Git tree/content restoration only; no product tests are implied.
