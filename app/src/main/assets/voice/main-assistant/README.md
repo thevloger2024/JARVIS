@@ -4,7 +4,7 @@ The only default Main Assistant voice reference is **ASSET-007**, selected by th
 
 The source is a 36.62-second mono Ogg/Opus recording at 48 kHz. The plaintext source is never committed to this public repository.
 
-The encrypted reference is supplied separately as `ASSET-007.ogg.enc.b64`. Before building, place it at this directory. Its SHA-256, size, encryption format and required key location are in `voice-profile.json` and `docs/VOICE/MAIN_ASSISTANT_VOICE_MODULE.md`.
+The encrypted reference is now committed in this directory as `ASSET-007.ogg.enc.b64` (ciphertext only). Its Base64 SHA-256, decoded payload SHA-256, size and format are recorded in `voice-profile.json`. The plaintext source audio, reference transcript and private unlock key are not committed to Git.
 
 The matching unlock key is supplied in a separate private file. Never put it in Git, a pull request, issue, log, build config, source code or shared prompt.
 
