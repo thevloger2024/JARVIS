@@ -52,3 +52,12 @@ Runtime research addendum (2026-12-25): RUNTIME-CAND-002 now has an isolated bui
 
 
 Runtime research addendum (2026-12-25): RUNTIME-CAND-002 now has an isolated build-only source pin at llama.cpp commit 4d2408eae12dd2c937c6ee5d3325f2fcbcd9b009 (b13709 pre-release). The pin is not a production selection or installed runtime. Model inventory remains zero approved/installed; no model weights were fetched by the PoC.
+
+
+## MODEL-CAND-007 — JARVIS ASSET-007 compact scratch TTS student — 2026-12-26
+
+| ID | Candidate | Role | Version | Size | License | Status |
+|---|---|---|---|---|---|---|
+| MODEL-CAND-007 | JARVIS ASSET-007 100-mel / noise-conditioned ConvNeXt-iSTFT student | Hindi-first TTS; own single-speaker student | `JARVIS-ASSET007-SANO-STYLE-100MEL-ISTFT-v0.1` | 288,298 parameters in source architecture; 0 trained weights | JARVIS-authored starter source; each future dependency/data/teacher/checkpoint needs separate review | SOURCE_IMPLEMENTED / UNTRAINED / NOT READY |
+
+The model is randomly initialized and the private manifest accepts ASSET-007 only. No pretrained speaker weights, generic Piper decoder or hosted inference are used. The local smoke checkpoint was trained only on synthetic test-tone fixtures and is not an ASSET-007 model. Hindi G2P, private corpus, real training, voice identity, export and device checks remain blocked. This candidate does not change the installed/verified production model count.

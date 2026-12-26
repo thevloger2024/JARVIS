@@ -414,3 +414,12 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - This corrective change restores the seven non-log documentation/config files touched by PR #34 to their exact pre-PR versions and removes only the encrypted ASSET-007 asset introduced by PR #34.
 - This correction preserves this append-only log history and records the rollback. All other pre-existing JARVIS voice code, contracts, source, Android services and historical work are preserved.
 - No MARK 38 repository is modified by this corrective PR.
+
+
+## 2026-12-26T15:57:27+05:30 — ASSET-007 scratch TTS foundation
+
+- Added `voice-kit/asset007_tinytts/`: clean-room phoneme/duration/acoustic/100-mel/noise-conditioned ConvNeXt-iSTFT student, random initialization, ASSET-007-only private manifest validator, duration/STFT losses, CPU training CLI, config, tests and training plan.
+- Added JREQ-082, MODEL-CAND-007, ASSET-013, TOOL-019, R-028, SRC-095/SRC-096, FIND-015 and DEC-019; updated voice module/plan/tree, feature/model/asset/dependency registries, indexes and logs.
+- Local verification: 6/6 unit tests PASS; one-step CPU training smoke PASS on synthetic test-tone fixtures only. It did not use ASSET-007 audio.
+- Not done: Hindi G2P, exact reference transcript intake, real private corpus/alignment, ASSET-007 model training, generated voice, similarity review, multilingual output, quantization, Android or POCO playback.
+- No private voice files, keys, recordings, datasets, checkpoints or model weights committed.

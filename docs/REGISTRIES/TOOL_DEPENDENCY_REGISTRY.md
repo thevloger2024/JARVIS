@@ -41,3 +41,10 @@ TOOL-017 PR #17 verification addendum (2026-12-25): CI run `51750341580` passed 
 | Tool | Source / setup | Version pin | License / review | Status |
 |---|---|---|---|---|
 | TOOL-018 | Official AI4Bharat IndicF5 Python package; upstream install route; Python 3.10 in model guide | IndicF5 Python source commit 13f7c4d627cc10111aea8fe9c0039462cacacdc7; model revision fb652a96e508091045890dae5bb99fe511facbcf; transformers<4.50, numpy<=1.26.4, huggingface_hub>=0.34,<1.0 | SRC-093/SRC-094; MIT model card; dependency closure, notices, SBOM and Windows install still to verify | PROTOTYPE_SOURCE_ONLY; NOT INSTALLED |
+
+
+## TOOL-019 — PyTorch / NumPy scratch-training stack — 2026-12-26
+
+| ID | Candidate | Purpose | Version pinned? | Evidence | Status |
+|---|---|---|---|---|---|
+| TOOL-019 | PyTorch + NumPy (+ pytest for tests) | Offline research/training and CPU model tests for `voice-kit/asset007_tinytts`; not an Android runtime | Project constraints: torch>=2.2, numpy>=1.24, pytest>=8. Task sandbox observed torch 2.10.0+cpu, NumPy 2.3.5, pytest 9.0.2 | Local six-test suite and one synthetic-only training smoke; exact transitive license/SBOM/security review remains open | SANDBOX-ONLY; NOT APPROVED AS APP DEPENDENCY |

@@ -635,3 +635,18 @@
 - No MARK 38 repository is modified by this corrective PR.
 
 - Rollback branch restores only the paths enumerated in the corresponding corrective PR; merge not performed by this change preparation.
+
+
+## TTS-SCRATCH-2026-12-26 — 2026-12-26T15:57:27+05:30
+
+- Actor: ChatGPT repository-connected implementation; tool versions unavailable.
+- Repository: `thevloger2024/JARVIS` only. Branch: `feat/asset007-scratch-sano-style-tts-2026-12-26`; base main commit: `b6ec093001b693365ba9f2d855548ac1b6d3199b`.
+- Request: create a scratch-trained, compact ASSET-007 Main Assistant TTS model based on the user's supplied sanoTTS architecture reference; preserve ASSET-007 identity and no-fallback policy.
+- Before: IndicF5 reference-conditioned Hindi prototype source existed; no new scratch student model/corpus/trained checkpoint.
+- After: added JARVIS-authored student source, data-manifest integrity checks, losses, CPU training CLI, model config, tests and architecture docs. App runtime is unchanged.
+- Exact package files added: README, pyproject, gitignore, Hindi config, package init/model/loss/data/trainer, dataset validator, two test modules and training plan under `voice-kit/asset007_tinytts/`.
+- Documentation/registry files amended: Main Assistant voice module, voice/language plan and tree, docs index, Voice Kit README, owner requirement and coverage matrix, feature/model/asset/tool/dependency registries, source/research/accepted-findings registers, decision log, changelog, this audit, testing history and session/work log.
+- Privacy/security: no private audio, transcript corpus, private key, speaker embedding or model checkpoint added to Git. Manifest admits ASSET-007 only. No cloud TTS path or alternate voice fallback added.
+- Verification: 6 local unit tests PASS; one-step CPU pipeline smoke PASS on synthetic fixture only. No result represents trained voice quality or ASSET-007 inference. GitHub CI for this new package NOT RUN.
+- Deployment/app behavior: none; Android app, permissions, manifests, auth, network configuration and production flows unchanged.
+- Rollback: revert this feature branch/PR; main is not modified.

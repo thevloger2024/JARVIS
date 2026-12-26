@@ -191,3 +191,6 @@ These are tool-neutral instructions, not Google AI Studio prompts. Google AI Stu
 
 ## Phase 1 Gate G4 bridge contract scaffold — 2026-12-25
 - [Local AI Engine & Kotlin/Python bridge contract (G4)](PHASE_1/ENGINE_BRIDGE_CONTRACT_G4.md) — isolated Python/Kotlin contract scaffold; no concrete native driver or Chaquopy binding.
+
+
+- [ASSET-007 compact scratch TTS architecture, training plan and local tests](../voice-kit/asset007_tinytts/README.md)

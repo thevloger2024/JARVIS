@@ -61,3 +61,11 @@ AI response text is passed to `voice-kit/` through the shared provider contract.
 - Model: pinned official ai4bharat/IndicF5 revision; Hindi output only in the first prototype.
 - Model weights, private reference audio, transcript and generated WAV stay outside Git. No cloud TTS or hosted inference fallback exists.
 - Actual model download, generated audio, similarity review and offline playback remain NOT RUN.
+
+
+## ASSET-007 scratch TTS student — 2026-12-26
+
+- Source foundation: `voice-kit/asset007_tinytts/` — phoneme encoder, duration predictor, length regulator, 100-band mel/prosody acoustic predictor and noise-conditioned ConvNeXt/iSTFT decoder.
+- Speaker/data gate: ASSET-007 only; source rows require local PCM16 WAV, SHA-256, phone IDs and aligned durations.
+- State: SOURCE IMPLEMENTED; 6 local unit tests passed and one synthetic-only single-step CPU smoke passed. No ASSET-007 checkpoint, audio render, voice similarity, offline end-to-end or Android/POCO test exists.
+- Missing: JARVIS Hindi G2P/phone vocabulary, real aligned private corpus and exact ASSET-007 reference transcript.

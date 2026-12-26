@@ -54,3 +54,14 @@ This does not change the application dependency graph. It is not a generated com
 - Temporary native library SHA-256: `039ea5516b775f0b5534a4d2463ea2458c8d01e32418ecef1543de18e86efb17`.
 - Evidence artifact ID `17834667204`, ZIP digest `4a431a3a60e5906a30351602414883e5d1ae41d0be4a8d79ced76498fc99962c`.
 - This source build does not add the library to the Android app dependency graph. No APK packaging, model weights, Android JNI load, inference, runtime telemetry or physical-device benchmark was performed. A complete transitive/vendor license SBOM remains pending; no production approval is granted.
+
+
+## Scratch TTS training toolchain note — 2026-12-26
+
+| Component | Exact version | Direct/transitive | License verified | Installed | Status |
+|---|---|---|---|---|---|
+| PyTorch | 2.10.0+cpu observed in task sandbox; project requires >=2.2 | Direct | No; exact package/build notices and transitive SBOM not audited | Available in isolated task environment; not installed into Android/JARVIS app | TRAINING-PROTOTYPE-ONLY |
+| NumPy | 2.3.5 observed in task sandbox; project requires >=1.24 | Direct | No; exact package notice not audited in this change | Available in isolated task environment; not installed into Android/JARVIS app | TRAINING-PROTOTYPE-ONLY |
+| pytest | 9.0.2 observed; optional project test dependency >=8 | Test-only | No; exact package notice not audited in this change | Available in isolated task environment; not installed into Android/JARVIS app | TEST-ONLY |
+
+This is not a generated complete SBOM. No Android dependency, model weight, runtime binary or app package was added.
