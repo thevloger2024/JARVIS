@@ -613,3 +613,15 @@
 - Branch: feat/asset007-basic-local-tts-windows-2026-12-25; base main remains a96f5ce8b0aa215553afdbc7b4741019a44613a4.
 - Pinned upstream AI4Bharat IndicF5 Python source commit 13f7c4d627cc10111aea8fe9c0039462cacacdc7; aligned transformers, numpy and huggingface_hub ranges with inspected upstream requirements and CLI compatibility.
 - Added dependency consistency and CLI-presence checks. No installed packages on the owner's laptop were changed by this repository edit. Windows installation remains NOT RUN.
+
+
+## AUDIT-20261226-ASSET007-ENCRYPTED-BUNDLE
+
+- Repository: `thevloger2024/JARVIS` only. Branch: `feat/asset007-encrypted-reference-bundle-2026-12-26`; base: verified `main` snapshot `b60375cf4116e592807079ab8370429d8f1c7dfb`.
+- Owner request: include the selected ASSET-007 voice reference in the JARVIS repository.
+- Added only the encrypted Base64 reference at `app/src/main/assets/voice/main-assistant/ASSET-007.ogg.enc.b64`.
+- Verified Base64 file size, strict Base64 decoding, decoded payload size and both SHA-256 values against the existing profile before committing.
+- Updated the voice profile, asset instructions, Main Assistant voice module, multilingual voice plan, subsystem tree, root README and append-only change/test logs.
+- No plaintext audio, private unlock key, transcript, speaker embedding, cloned checkpoint, model weights or generated audio was committed. No cloud TTS route or network permission was added.
+- This is asset packaging only. Real IndicF5 inference, speaker-similarity review, Android neural synthesis integration, build/device playback and resource tests remain NOT RUN / BLOCKED. Speaker permission/identity is not independently verified by this packaging change.
+- No other repository was modified. No force-push, direct-main write or merge was performed.

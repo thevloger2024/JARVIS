@@ -1,7 +1,10 @@
 {
   "schemaVersion": 1,
   "project": "MARK 37 — JARVIS",
-  "requirementIds": ["JREQ-075", "JREQ-079"],
+  "requirementIds": [
+    "JREQ-075",
+    "JREQ-079"
+  ],
   "assetId": "ASSET-007",
   "role": "DEFAULT_MAIN_ASSISTANT_TTS_VOICE_REFERENCE",
   "displayName": "Owner-selected Main Assistant Voice",
@@ -25,12 +28,16 @@
     "payloadBytes": 87180,
     "payloadSha256": "c3145b42bfebbae86e8572907ac22c4fd3febb5967dcd6c29012864bcba3dd19",
     "base64FileSha256": "37b086a19ee396c4304ab07bf91b871210ce519103684ebca06c68be69adea5d",
-    "deliveryState": "ENCRYPTED_FILE_SUPPLIED_SEPARATELY; PLACE_AT_EXPECTED_PATH_BEFORE_BUILD",
+    "deliveryState": "COMMITTED_TO_GIT_AS_ENCRYPTED_CIPHERTEXT; UNLOCK_KEY_REMAINS_PRIVATE",
     "unlockKey": "OWNER_HELD_PRIVATE_FILE_ONLY; NEVER_COMMIT"
   },
   "runtime": {
     "requiredVoiceAssetId": "ASSET-007",
-    "requiredLanguages": ["hi-IN", "en-IN", "Hinglish"],
+    "requiredLanguages": [
+      "hi-IN",
+      "en-IN",
+      "Hinglish"
+    ],
     "localOnly": true,
     "hostedTtsAllowed": false,
     "systemTtsFallbackAllowed": false,

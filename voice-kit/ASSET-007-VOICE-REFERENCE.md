@@ -3,7 +3,7 @@
 **Identity:** `ASSET-007`  
 **Candidate reference received:** an unencrypted 36.6135-second WhatsApp OGG recording uploaded in this conversation on December 25, 2026.  
 **Local preparation:** converted to a 24 kHz, mono, PCM WAV; pitch and timing were not changed. The prepared WAV is private to the working session and is not committed to Git.  
-**Public repository status:** no source audio, reference transcript, speaker embedding, or cloned model is stored in Git.  
+**Public repository status:** the encrypted Base64 ciphertext is committed at `app/src/main/assets/voice/main-assistant/ASSET-007.ogg.enc.b64`; no plaintext source audio, reference transcript, speaker embedding, cloned model, or unlock key is stored in Git.  
 **Synthesis state:** the `IndicF5Backend` implementation has been added on a feature branch. Real inference has not yet been run.  
 **Permission state:** explicit permission from the recorded speaker for cloning and intended use has not yet been confirmed.  
 **Transcript state:** the exact transcript spoken in the reference WAV is still needed by IndicF5.

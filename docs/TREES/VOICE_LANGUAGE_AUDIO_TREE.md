@@ -1,5 +1,5 @@
 # Voice / Language / Audio Pipeline Tree
-Status: PARTIAL — JREQ-079 ASSET-007 Hindi-only local IndicF5 backend/desktop demo source exists on a review branch; model weights and real inference are not installed/verified. ASR, VAD, wake-word and Android audio engine remain uninstalled.
+Status: PARTIAL — JREQ-079 ASSET-007 encrypted reference ciphertext, Android identity/import/playback contracts and Hindi-only local IndicF5 desktop prototype source exist in `main`. IndicF5 weights, first real inference, verified Android TTS synthesis, ASR, VAD and wake-word remain uninstalled or unverified.
 
 ```text
 VOICE SESSION CONTROLLER
@@ -61,3 +61,8 @@ AI response text is passed to `voice-kit/` through the shared provider contract.
 - Model: pinned official ai4bharat/IndicF5 revision; Hindi output only in the first prototype.
 - Model weights, private reference audio, transcript and generated WAV stay outside Git. No cloud TTS or hosted inference fallback exists.
 - Actual model download, generated audio, similarity review and offline playback remain NOT RUN.
+
+
+## ASSET-007 encrypted asset bundle — 2026-12-26
+
+`app/src/main/assets/voice/main-assistant/ASSET-007.ogg.enc.b64` now contains the verified encrypted reference payload. The Base64 and decoded-payload checksums match `voice-profile.json`. Plaintext audio, the reference transcript and the unlock key remain outside Git. Bundling the reference is not TTS model installation or speech-output verification.

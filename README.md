@@ -85,7 +85,7 @@ JARVIS is an independent Android-first personal AI project. This repository reta
 - [Reusable AI Voice Kit — Python/Kotlin SDK](voice-kit/README.md)
 - The only allowed default Main Assistant voice identity is owner-selected ASSET-007.
 - Generic Android system TTS, hosted TTS and alternate voice fallback are prohibited.
-- The encrypted audio reference and private unlock key are supplied separately; the key must never enter Git.
+- The encrypted ASSET-007 reference is bundled at `app/src/main/assets/voice/main-assistant/ASSET-007.ogg.enc.b64` as ciphertext only. The plaintext audio and private unlock key remain outside Git; the key must never enter Git.
 - The synthesis model/backend is not installed yet. Do not claim the app speaks in ASSET-007 until offline device tests pass.
 
 ## Current evidence limits
