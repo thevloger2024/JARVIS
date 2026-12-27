@@ -110,6 +110,7 @@ jobs:
             "assets/voice/mithi-tiny/onnx/writer_kv.onnx" \
             "assets/voice/mithi-tiny/onnx/decoder.onnx" \
             "assets/voice/mithi-tiny/onnx/depth.bin" \
+            "assets/voice/mithi-tiny/onnx/files.json" \
             "assets/voice/mithi-tiny/frontend/us_gold.json" \
             "assets/voice/mithi-tiny/frontend/us_silver.json" \
             "assets/voice/mithi-tiny/frontend/vocab.json" \
