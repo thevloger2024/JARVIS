@@ -1,7 +1,8 @@
 # Android Application Implementation / Google AI Studio Delivery Tree
 
-**Status:** PLANNED — there is no Android application source or build yet.  
-**Parent plan:** [Google AI Studio Android App Master Plan](../ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md).  
+**Status:** Target architecture is PLANNED; a native Kotlin + Jetpack Compose source baseline exists. Feature readiness remains evidence-gated.  
+**Parent plan:** [Google AI Studio Android App Master Plan](../ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md).
+**Companion blueprint:** [Android App Improvement Architecture & Agent Instructions](../ANDROID/ANDROID_APP_IMPROVEMENT_ARCHITECTURE_AND_AGENT_INSTRUCTIONS.md).  
 **Owner requirement:** JREQ-065.
 
 ~~~text
@@ -88,3 +89,8 @@ MARK 37 — JARVIS ANDROID APP
 - ToolPolicyBroker and isolated worker candidate: typed allowlist, explicit Run, network deny, quotas, cancellation, cleanup and audit.
 - All bundles require exact source, version, license, checksum, API/ABI, resource profile, SBOM and regression evidence.
 - See the dedicated [Coding Execution and Runtime Tree](CODING_EXECUTION_RUNTIME_TREE.md) and [Android runtime plan](../CODING/ANDROID_RUNTIME_AND_LANGUAGE_PACK_IMPLEMENTATION_PLAN.md).
+
+
+## Android app improvement architecture companion — 2026-12-27
+
+The companion blueprint documents incremental Compose/UI-state and ViewModel boundaries, the Android application/domain/platform/AI layers, capability reporting, privacy/security, lifecycle/power behavior, testing gates and mandatory contributor instructions. It is a proposed engineering guide, not proof that these improvements are implemented. The current native app baseline is tracked in the repository; source, tests and hardware readiness must be re-checked for each implementation task.
