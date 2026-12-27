@@ -369,6 +369,7 @@ class VoiceService(
                     engineInfo = "Speaking via $activeVoiceAssetId (${prepared.languageTag})"
                 )
                 val focusGranted = requestAssistantAudioFocus()
+                var synthesisFailed = false
                 try {
                     for (chunk in prepared.chunks) {
                         if (generationSeq.get() != seq) break
@@ -382,8 +383,15 @@ class VoiceService(
                         )
                         if (generationSeq.get() != seq) break
                         playWavAudioBlocking(seq, audio)
+                        if (_localState.value.engineInfo.startsWith("Audio") ||
+                            _localState.value.engineInfo.contains("empty audio buffer")
+                        ) {
+                            synthesisFailed = true
+                            break
+                        }
                     }
                 } catch (t: Throwable) {
+                    synthesisFailed = true
                     _localState.value = TtsState(
                         ready = kit.status().ready,
                         speaking = false,
@@ -391,7 +399,7 @@ class VoiceService(
                     )
                 } finally {
                     if (focusGranted) abandonAssistantAudioFocus()
-                    if (generationSeq.get() == seq) {
+                    if (generationSeq.get() == seq && !synthesisFailed) {
                         val st = kit.status()
                         _localState.value = TtsState(
                             ready = st.ready,
@@ -411,18 +419,34 @@ class VoiceService(
     private fun playWavAudioBlocking(seq: Long, audio: VoiceAudio) {
         if (generationSeq.get() != seq) return
         val pcm = extractPcm16FromWavOrRaw(audio.bytes)
-        if (pcm.isEmpty()) return
+        if (pcm.isEmpty()) {
+            _localState.value = _localState.value.copy(
+                speaking = false,
+                engineInfo = "$activeVoiceAssetId returned empty audio buffer."
+            )
+            return
+        }
 
         val channelMask = if (audio.channels <= 1) {
             AudioFormat.CHANNEL_OUT_MONO
         } else {
             AudioFormat.CHANNEL_OUT_STEREO
         }
-        val minBuf = AudioTrack.getMinBufferSize(
-            audio.sampleRateHz,
-            channelMask,
-            AudioFormat.ENCODING_PCM_16BIT
-        ).coerceAtLeast(pcm.size.coerceAtLeast(2048))
+        val minBuf = runCatching {
+            AudioTrack.getMinBufferSize(
+                audio.sampleRateHz,
+                channelMask,
+                AudioFormat.ENCODING_PCM_16BIT
+            )
+        }.getOrDefault(4096)
+        if (minBuf <= 0) {
+            _localState.value = _localState.value.copy(
+                speaking = false,
+                engineInfo = "AudioTrack unsupported for ${audio.sampleRateHz} Hz (code=$minBuf)."
+            )
+            return
+        }
+        val streamBufSize = (minBuf * 2).coerceAtLeast(8192)
 
         val track = runCatching {
             AudioTrack.Builder()
@@ -439,29 +463,60 @@ class VoiceService(
                         .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
                         .build()
                 )
-                .setBufferSizeInBytes(minBuf)
-                .setTransferMode(AudioTrack.MODE_STATIC)
+                .setBufferSizeInBytes(streamBufSize)
+                .setTransferMode(AudioTrack.MODE_STREAM)
                 .build()
-        }.getOrNull() ?: return
+        }.getOrElse { err ->
+            _localState.value = _localState.value.copy(
+                speaking = false,
+                engineInfo = "AudioTrack init failed: ${err.message ?: err::class.java.simpleName}"
+            )
+            return
+        }
+
+        if (track.state != AudioTrack.STATE_INITIALIZED) {
+            runCatching { track.release() }
+            _localState.value = _localState.value.copy(
+                speaking = false,
+                engineInfo = "AudioTrack could not initialize on this device (check audio output/permissions)."
+            )
+            return
+        }
 
         activeAudioTrack = track
         try {
-            track.write(pcm, 0, pcm.size)
-            if (generationSeq.get() == seq) {
-                track.play()
-                val bytesPerFrame = 2 * audio.channels.coerceIn(1, 2)
-                val durationMs = ((pcm.size.toLong() * 1000L) /
-                    (audio.sampleRateHz.toLong() * bytesPerFrame)).coerceIn(20L, 120_000L)
-                val deadline = System.currentTimeMillis() + durationMs
-                while (generationSeq.get() == seq && System.currentTimeMillis() < deadline) {
-                    Thread.sleep(20L)
+            track.play()
+            var offset = 0
+            val chunkSize = streamBufSize.coerceAtMost(16_384)
+            while (generationSeq.get() == seq && offset < pcm.size) {
+                val remaining = pcm.size - offset
+                val toWrite = remaining.coerceAtMost(chunkSize)
+                val written = track.write(pcm, offset, toWrite)
+                if (written < 0) {
+                    _localState.value = _localState.value.copy(
+                        speaking = false,
+                        engineInfo = "AudioTrack write error (code=$written)."
+                    )
+                    break
+                }
+                if (written == 0) {
+                    Thread.sleep(10L)
+                } else {
+                    offset += written
                 }
             }
-        } catch (_: Throwable) {
-            // AudioTrack may be unimplemented in Robolectric host tests; fail cleanly
+        } catch (t: Throwable) {
+            if (t !is InterruptedException && generationSeq.get() == seq) {
+                _localState.value = _localState.value.copy(
+                    speaking = false,
+                    engineInfo = "Audio playback failed: ${t.message ?: t::class.java.simpleName}"
+                )
+            }
         } finally {
             runCatching {
-                if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
+                if (track.state == AudioTrack.STATE_INITIALIZED && track.playState == AudioTrack.PLAYSTATE_PLAYING) {
+                    track.stop()
+                }
                 track.release()
             }
             if (activeAudioTrack === track) activeAudioTrack = null
@@ -553,7 +608,9 @@ class VoiceService(
     private fun stopActiveAudioTrackOnly() {
         runCatching {
             activeAudioTrack?.let { tr ->
-                if (tr.playState == AudioTrack.PLAYSTATE_PLAYING) tr.stop()
+                if (tr.state == AudioTrack.STATE_INITIALIZED && tr.playState == AudioTrack.PLAYSTATE_PLAYING) {
+                    tr.stop()
+                }
                 tr.release()
             }
         }

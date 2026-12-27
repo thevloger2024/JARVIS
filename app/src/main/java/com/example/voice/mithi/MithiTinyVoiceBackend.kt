@@ -159,7 +159,7 @@ class MithiTinyVoiceBackend(
         } catch (t: Throwable) {
             val isCancel = t is java.util.concurrent.CancellationException
             _telemetry.value = _telemetry.value.copy(
-                loadState = if (isCancel && engine.isLoaded()) MithiModelLoadState.READY else if (engine.isLoaded()) MithiModelLoadState.READY else MithiModelLoadState.ERROR,
+                loadState = if (engine.isLoaded()) MithiModelLoadState.READY else MithiModelLoadState.ERROR,
                 statusDetail = if (isCancel) "Speech synthesis stopped cleanly." else "Synthesis error: ${t.message}",
                 lastError = if (isCancel) null else (t.message ?: t::class.java.simpleName)
             )

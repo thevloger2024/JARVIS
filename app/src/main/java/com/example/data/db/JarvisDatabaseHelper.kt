@@ -146,7 +146,7 @@ class JarvisDatabaseHelper(context: Context) :
             put("is_user", 0)
             put(
                 "text",
-                "Namaste! Main JARVIS (MARK 37 local shell) hoon.\n\nNo cloud AI model is installed yet, so open-ended chat is honestly unavailable. You can still run deterministic local commands right now:\n• \"device status\" or \"battery kitni hai\"\n• \"24 * 12 + 8\" (A-02 safe math)\n• \"add task Audit POCO storage\"\n• \"remember Preferred script is Hinglish\"\n• \"pack Python\" or \"list agents\""
+                "Namaste! Main JARVIS Prototype 2 (v0.2.0-prototype2, local-only) hoon.\n\nNo cloud AI model is installed yet, so open-ended chat is honestly unavailable. Real local commands available offline:\n• \"device status\" or \"battery kitni hai\"\n• \"time\" / \"date\" / \"voice status\" / \"version\"\n• \"24 * 12 + 8\" (A-02 safe math)\n• \"add task Audit POCO storage\" / \"tasks\"\n• \"remember Preferred script is Hinglish\" / \"recall\"\n• \"pack Python\" or \"list agents\""
             )
             put("agent_badge", "SUP-00 · Local Router")
             put("language_detected", "Hinglish / EN")
@@ -425,7 +425,7 @@ class JarvisDatabaseHelper(context: Context) :
             while (c.moveToNext()) {
                 list += AuditEvent(
                     id = c.getString(0),
-                    action_id_fix(c.getString(1)),
+                    actionId = c.getString(1),
                     summary = c.getString(2),
                     riskClass = c.getString(3),
                     outcome = c.getString(4),
@@ -435,8 +435,6 @@ class JarvisDatabaseHelper(context: Context) :
         }
         list
     }
-
-    private fun action_id_fix(raw: String): String = raw
 
     suspend fun appendAudit(actionId: String, summary: String, riskClass: String, outcome: String) =
         withContext(Dispatchers.IO) {
@@ -519,6 +517,7 @@ class JarvisDatabaseHelper(context: Context) :
     suspend fun exportNonVaultJson(): String = withContext(Dispatchers.IO) {
         val root = JSONObject().apply {
             put("project", "MARK 37 JARVIS")
+            put("schemaVersion", 2)
             put("exportedAt", System.currentTimeMillis())
             put("note", "Private Vault encrypted notes are intentionally excluded from plain export.")
             put("tasks", JSONArray().apply {
@@ -553,6 +552,14 @@ class JarvisDatabaseHelper(context: Context) :
                     })
                 }
             })
+            put("scratchpads", JSONArray().apply {
+                getScratchpads().forEach {
+                    put(JSONObject().apply {
+                        put("id", it.id); put("fileName", it.fileName); put("packId", it.packId)
+                        put("content", it.content); put("updatedAt", it.updatedAt)
+                    })
+                }
+            })
         }
         root.toString(2)
     }
@@ -562,6 +569,7 @@ class JarvisDatabaseHelper(context: Context) :
             val root = JSONObject(rawJson)
             val tasksArray = root.optJSONArray("tasks") ?: JSONArray()
             val memoriesArray = root.optJSONArray("memories") ?: JSONArray()
+            val scratchpadsArray = root.optJSONArray("scratchpads") ?: JSONArray()
             val now = System.currentTimeMillis()
             var restoredCount = 0
 
@@ -597,6 +605,18 @@ class JarvisDatabaseHelper(context: Context) :
                         put("source", obj.optString("source", "Portable Card Restore"))
                         put("retention", "Until Deleted")
                         put("updated_at", now)
+                    }, SQLiteDatabase.CONFLICT_REPLACE)
+                    restoredCount += 1
+                }
+                for (i in 0 until scratchpadsArray.length()) {
+                    val obj = scratchpadsArray.optJSONObject(i) ?: continue
+                    val id = obj.optString("id").takeIf { it.isNotBlank() } ?: continue
+                    db.insertWithOnConflict("scratchpads", null, ContentValues().apply {
+                        put("id", id)
+                        put("file_name", obj.optString("fileName", "scratch.txt"))
+                        put("pack_id", obj.optString("packId", "UNKNOWN"))
+                        put("content", obj.optString("content", ""))
+                        put("updated_at", obj.optLong("updatedAt", now))
                     }, SQLiteDatabase.CONFLICT_REPLACE)
                     restoredCount += 1
                 }

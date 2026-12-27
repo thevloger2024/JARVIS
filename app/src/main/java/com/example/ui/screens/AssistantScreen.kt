@@ -1,5 +1,18 @@
 package com.example.ui.screens
 
+import android.Manifest
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -23,9 +36,13 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.automirrored.outlined.VolumeOff
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.MicOff
 import androidx.compose.material.icons.outlined.StopCircle
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.FilledIconButton
@@ -37,6 +54,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,9 +62,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.example.data.model.ChatMessage
 import com.example.data.model.JarvisUiState
 import com.example.ui.components.BadgeTone
@@ -65,10 +85,89 @@ fun AssistantScreen(
     onNewConversation: () -> Unit,
     onDeleteConversation: (String) -> Unit,
     onSpeak: (String) -> Unit,
-    onStopSpeak: () -> Unit
+    onStopSpeak: () -> Unit,
+    onToggleAutoSpeak: (Boolean) -> Unit = {},
+    onNotify: (String) -> Unit = {}
 ) {
+    val context = LocalContext.current
     var draft by remember { mutableStateOf("") }
+    var isListening by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
+
+    val onDeviceAsrSupported = remember(context) {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)
+    }
+    var recognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            runCatching { recognizer?.destroy() }
+            recognizer = null
+        }
+    }
+
+    fun startOnDeviceListening() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !onDeviceAsrSupported) {
+            onNotify("On-device speech pack unavailable (offline-only policy blocks cloud ASR). Type your command instead.")
+            return
+        }
+        runCatching { recognizer?.destroy() }
+        val sr = runCatching { SpeechRecognizer.createOnDeviceSpeechRecognizer(context) }.getOrElse {
+            onNotify("Could not initialize on-device recognizer.")
+            return
+        }
+        sr.setRecognitionListener(object : RecognitionListener {
+            override fun onReadyForSpeech(params: Bundle?) { isListening = true }
+            override fun onBeginningOfSpeech() {}
+            override fun onRmsChanged(rmsdB: Float) {}
+            override fun onBufferReceived(buffer: ByteArray?) {}
+            override fun onEndOfSpeech() { isListening = false }
+            override fun onError(error: Int) {
+                isListening = false
+                onNotify("On-device speech input stopped (code=$error). Type or retry.")
+            }
+            override fun onResults(results: Bundle?) {
+                isListening = false
+                val spoken = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
+                if (!spoken.isNullOrBlank()) {
+                    draft = spoken
+                    onNotify("Captured on-device speech — review and tap Send.")
+                }
+            }
+            override fun onPartialResults(partialResults: Bundle?) {
+                val partial = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
+                if (!partial.isNullOrBlank()) draft = partial
+            }
+            override fun onEvent(eventType: Int, params: Bundle?) {}
+        })
+        recognizer = sr
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+            putExtra(
+                RecognizerIntent.EXTRA_LANGUAGE,
+                when (state.languageChoice.code) {
+                    "HI" -> "hi-IN"
+                    else -> "en-IN"
+                }
+            )
+        }
+        runCatching {
+            sr.startListening(intent)
+        }.onFailure {
+            isListening = false
+            onNotify("On-device listening failed to start.")
+        }
+    }
+
+    val micPermLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) startOnDeviceListening()
+        else onNotify("Microphone permission denied; typed input stays active.")
+    }
 
     LaunchedEffect(state.messages.size) {
         if (state.messages.isNotEmpty()) {
@@ -79,9 +178,12 @@ fun AssistantScreen(
     val quickPrompts = listOf(
         "device status",
         "battery kitni hai",
+        "time",
+        "voice status",
+        "tasks",
         "24 * 12 + 8",
         "pack Python",
-        "list agents",
+        "version",
         "recall"
     )
 
@@ -114,6 +216,24 @@ fun AssistantScreen(
                     )
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(
+                        onClick = { onToggleAutoSpeak(!state.autoSpeakReplies) },
+                        modifier = Modifier.testTag("assistant_auto_speak_toggle")
+                    ) {
+                        Icon(
+                            imageVector = if (state.autoSpeakReplies) {
+                                Icons.AutoMirrored.Outlined.VolumeUp
+                            } else {
+                                Icons.AutoMirrored.Outlined.VolumeOff
+                            },
+                            contentDescription = if (state.autoSpeakReplies) "Auto-speak ON (tap to disable)" else "Auto-speak OFF (tap to enable)",
+                            tint = if (state.autoSpeakReplies) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            }
+                        )
+                    }
                     if (state.ttsSpeaking) {
                         IconButton(onClick = onStopSpeak) {
                             Icon(
@@ -173,7 +293,12 @@ fun AssistantScreen(
                     message = msg,
                     ttsSpeaking = state.ttsSpeaking,
                     onSpeak = onSpeak,
-                    onStopSpeak = onStopSpeak
+                    onStopSpeak = onStopSpeak,
+                    onCopy = { text ->
+                        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                        cm.setPrimaryClip(ClipData.newPlainText("JARVIS reply", text))
+                        onNotify("Copied reply to clipboard.")
+                    }
                 )
             }
         }
@@ -205,7 +330,7 @@ fun AssistantScreen(
             OutlinedTextField(
                 value = draft,
                 onValueChange = { draft = it },
-                placeholder = { Text("Command (EN / हिंदी / Hinglish)…") },
+                placeholder = { Text(if (isListening) "Listening offline…" else "Command (EN / हिंदी / Hinglish)…") },
                 modifier = Modifier
                     .weight(1f)
                     .testTag("assistant_input"),
@@ -221,6 +346,33 @@ fun AssistantScreen(
                     }
                 )
             )
+            IconButton(
+                onClick = {
+                    if (isListening) {
+                        runCatching { recognizer?.stopListening() }
+                        isListening = false
+                    } else if (!onDeviceAsrSupported) {
+                        onNotify("On-device speech pack unavailable (offline-only policy blocks cloud ASR). Type your command instead.")
+                    } else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                        startOnDeviceListening()
+                    } else {
+                        micPermLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                    }
+                },
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("assistant_mic_button")
+            ) {
+                Icon(
+                    imageVector = when {
+                        isListening -> Icons.Outlined.StopCircle
+                        onDeviceAsrSupported -> Icons.Outlined.Mic
+                        else -> Icons.Outlined.MicOff
+                    },
+                    contentDescription = if (isListening) "Stop offline listening" else "On-device voice input",
+                    tint = if (isListening) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             FilledIconButton(
                 onClick = {
                     if (draft.isNotBlank()) {
@@ -246,7 +398,8 @@ private fun MessageBubble(
     message: ChatMessage,
     ttsSpeaking: Boolean,
     onSpeak: (String) -> Unit,
-    onStopSpeak: () -> Unit
+    onStopSpeak: () -> Unit,
+    onCopy: (String) -> Unit
 ) {
     val glass = LocalGlassTokens.current
     val timeText = remember(message.timestamp) {
@@ -286,6 +439,13 @@ private fun MessageBubble(
                             modifier = Modifier.padding(start = 8.dp)
                         )
                         if (!message.isUser) {
+                            IconButton(onClick = { onCopy(message.text) }) {
+                                Icon(
+                                    imageVector = Icons.Outlined.ContentCopy,
+                                    contentDescription = "Copy reply",
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
                             IconButton(
                                 onClick = {
                                     if (ttsSpeaking) onStopSpeak() else onSpeak(message.text)

@@ -60,10 +60,10 @@ class MithiAssetVerifier(
         val manifest = readVerifiedManifest()
         // Verify LICENSE and NOTICE.txt exist
         context.assets.open("$baseAssetDir/LICENSE").use { stream ->
-            check(stream.readBytes().isNotEmpty()) { "Bundled Apache-2.0 LICENSE is empty." }
+            check(stream.read() >= 0) { "Bundled Apache-2.0 LICENSE is empty." }
         }
         context.assets.open("$baseAssetDir/NOTICE.txt").use { stream ->
-            check(stream.readBytes().isNotEmpty()) { "Bundled NOTICE.txt is empty." }
+            check(stream.read() >= 0) { "Bundled NOTICE.txt is empty." }
         }
         manifest
     }

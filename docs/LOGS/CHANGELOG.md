@@ -482,3 +482,21 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Rebuilt and updated `releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` and `.sha256` (`183,617,800` bytes, SHA-256 `e1f70709ba0c5366da0c3c142e2b80a4fb14cf3da20785ad16540c4f349e5064`) after the `app/build.gradle.kts` `onnx/files.json` fix.
 - Updated `releases/android/apk_metadata.json`, `releases/android/VERIFICATION_REPORT.md`, `README.md`, `docs/RELEASES/RELEASE_CHECKLIST.md`, and `docs/REGISTRIES/FEATURE_REGISTRY.md`.
 - Removed duplicate `.github/workflows/jarvis-mithi-debug-apk.yml` so `.github/workflows/jarvis-android-debug-apk.yml` is the single CI workflow uploading `jarvis-mithi-tiny-satvik-debug-apk`.
+
+## 2026-12-27 — JARVIS Prototype 2 (`v0.2.0-prototype2`, `versionCode = 2`)
+
+- **Owner Prototype 1 feedback recorded:** Owner confirmed Mithi Tiny v1 (Satvik) speaks on phone when tapping the reply speaker button, noting realism is limited (exact device telemetry pending).
+- **Audio & Voice Upgrades (`VoiceService.kt`, `MithiTinyVoiceBackend.kt`, `MithiAssetVerifier.kt`, `VoiceModelsScreens.kt`):**
+  - Switched `AudioTrack` playback from `MODE_STATIC` polling to `MODE_STREAM` chunked writes with `STATE_INITIALIZED` guards and visible playback error reporting.
+  - Added persisted `autoSpeakReplies` DataStore setting (`JarvisPreferences.kt`, `JarvisModels.kt`, `JarvisViewModel.kt`, reset on wipe).
+  - Exposed live **Speech Rate (`0.70x`–`1.40x`) & Pitch (`0.80x`–`1.25x`) sliders**, **Reset Defaults**, **Auto-Speak toggle**, and a **Custom EN/हिंदी/Hinglish Speech Tester** in `VoiceScreen`.
+  - Cleaned redundant `catch` logic in `MithiTinyVoiceBackend.kt` and streamed LICENSE/NOTICE non-empty checks in `MithiAssetVerifier.kt`.
+  - Preserved strict `MITHI-TINY-SATVIK` / `ASSET-007` isolation (zero substitution, zero OS/cloud TTS fallback).
+- **Assistant Upgrades (`AssistantScreen.kt`, `LocalIntentRouter.kt`, `JarvisBrainBridge.kt`):**
+  - Added header **Auto-Speak toggle**, per-reply **Copy** button, and **strictly on-device API 31+ `SpeechRecognizer` mic button** (never routes to cloud ASR; graceful notice when unavailable).
+  - Fixed case-insensitive `ADD TASK` / `TASK:` / `remember` slicing and blank-input validation; added `tasks`, `time`/`date`/`samay`, `voice status`, and `version` offline commands.
+- **Security, Diagnostics & Persistence (`DeviceAuditProvider.kt`, `SecondaryScreens.kt`, `MoreScreen.kt`, `JarvisDatabaseHelper.kt`):**
+  - Updated `DIAG-KEYSTORE` to report `BLOCKED` honestly when Keystore is unavailable; defaulted `mithiVoiceReady = false`; removed dead display branch.
+  - Added no-screen-lock security warning in `VaultScreen`; corrected Phase 1 badge in `RepoHistoryScreen`; updated `MoreScreen` Voice badge to show active Satvik status.
+  - Removed dead `action_id_fix()` helper and added `scratchpads` to `exportNonVaultJson()` / `restoreNonVaultJson()` (Vault strictly excluded).
+- **Build & Docs:** Bumped `app/build.gradle.kts` to `versionCode = 2` / `versionName = "0.2.0-prototype2"`; added `Prototype2RegressionTest.kt`; updated `apk_metadata.json`, `README.md`, `00_TREE_INDEX.md`, and CI summary version reporting.

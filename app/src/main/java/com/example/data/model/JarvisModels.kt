@@ -251,6 +251,7 @@ data class JarvisUiState(
     val quietHoursEnabled: Boolean = false,
     val speechRate: Float = 1.0f,
     val speechPitch: Float = 1.0f,
+    val autoSpeakReplies: Boolean = false,
     val sdCardUri: String? = null,
     val sdCardFolderName: String? = null,
     val deviceLabel: String = "",

@@ -8,14 +8,14 @@
   "previousBaselineApk": "releases/android/JARVIS-0.1.0-alpha-debug.apk",
   "applicationId": "com.aistudio.jarvis.m37kvr",
   "namespace": "com.example",
-  "versionCode": 1,
-  "versionName": "0.1.0-alpha",
+  "versionCode": 2,
+  "versionName": "0.2.0-prototype2",
   "minSdk": 24,
   "targetSdk": 36,
   "compileSdk": 36,
-  "signingConfig": "debugConfig (local build uses workspace debug.keystore; CI workflow generates an ephemeral per-run debug key; NOT a Play Store release key)",
+  "signingConfig": "debugConfig (CI workflow generates an ephemeral per-run debug key; NOT a Play Store release key)",
   "signingSchemeV2": true,
-  "signingCertSha256": "5107f1e09ca7429d84968c556b31a2cb5cadaf8cc45b268cda8dbc876b2ffff5",
+  "signingCertSha256": null,
   "abis": ["arm64-v8a", "armeabi-v7a", "x86", "x86_64"],
   "mergedPermissions": [
     "android.permission.RECORD_AUDIO",
@@ -35,12 +35,12 @@
     "runtime": "com.microsoft.onnxruntime:onnxruntime-android:1.32.0 (CPU)",
     "overwritesAsset007": false
   },
-  "buildCommand": "./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain",
-  "unitTestSuite": "35/35 PASS (:app:testDebugUnitTest, Robolectric SDK 36 + ONNX Runtime 1.32.0 JVM synthesis for EN/HI/Hinglish)",
-  "hardwareVerificationStatus": "NOT RUN (physical POCO M6 5G speaker, RAM, thermal and battery tests remain pending)",
-  "artifactStatus": "UPDATED_LOCAL_APK_VERIFIED; REMOTE_GITHUB_ACTIONS_ARTIFACT_PENDING",
+  "buildCommand": "./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug --console=plain",
+  "unitTestSuite": "PENDING_CI_RUN_PROTOTYPE_2 (adds Prototype2RegressionTest on top of prior 35+1 tests)",
+  "hardwareVerificationStatus": "Prototype 1 voice playback confirmed by owner on phone (realism limited; exact metrics pending). Prototype 2 device test: NOT RUN.",
+  "artifactStatus": "PENDING_GITHUB_ACTIONS_BUILD_PROTOTYPE_2",
   "downloadWorkflow": ".github/workflows/jarvis-android-debug-apk.yml",
   "downloadArtifactName": "jarvis-mithi-tiny-satvik-debug-apk",
   "verificationReport": "releases/android/VERIFICATION_REPORT.md",
-  "notes": "Local APK updated in releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk (.sha256 matching) after app/build.gradle.kts onnx/files.json fix. CI workflow .github/workflows/jarvis-android-debug-apk.yml independently rebuilds, tests, and uploads jarvis-mithi-tiny-satvik-debug-apk (with its own ephemeral CI debug key and metadata). The temporary Mithi voice does not replace ASSET-007."
+  "notes": "Source metadata for Prototype 2 (v0.2.0-prototype2). Binary APKs larger than GitHub limits are NOT tracked in Git; download the built APK, .sha256, and generated metadata from the passing GitHub Actions artifact."
 }

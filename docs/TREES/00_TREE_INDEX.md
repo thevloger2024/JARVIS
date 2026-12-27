@@ -67,3 +67,7 @@ A documentation validator should check: every linked tree exists; requirement ID
 The only top-level delivery phases are listed in [PHASES/THREE_PHASE_MASTER_PLAN.md](../PHASES/THREE_PHASE_MASTER_PLAN.md): Phase 1 — Python Mind + Local AI Engine; Phase 2 — Native Android + SD-Card Portability + Voice/Device Identity; Phase 3 — Full Integration + Cross-Device Verification + Release. Older milestone labels are sub-work items only, not additional phases.
 
 The coverage matrix now maps **81 unique owner requirements (JREQ-001–JREQ-081)**. Dedicated subsystem tree count is **31**. This remains a planning map, not implementation proof.
+
+## Count correction — 2026-12-27 (UTC)
+- Current canonical owner register and `SYSTEM_COVERAGE_MATRIX.md` contain **82 unique requirements (`JREQ-001`–`JREQ-082`)** with zero duplicate table rows.
+- `docs/TREES/` currently holds **32** dedicated subsystem tree Markdown files (excluding index, coverage matrix, and combined overview); all 32 are linked above.
