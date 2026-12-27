@@ -650,3 +650,14 @@
 - Verification: 6 local unit tests PASS; one-step CPU pipeline smoke PASS on synthetic fixture only. No result represents trained voice quality or ASSET-007 inference. GitHub CI for this new package NOT RUN.
 - Deployment/app behavior: none; Android app, permissions, manifests, auth, network configuration and production flows unchanged.
 - Rollback: revert this feature branch/PR; main is not modified.
+
+## AUDIT-ANDROID-APP-IMPROVEMENT-2026-12-27 — 2026-12-27T10:42:29+05:30
+
+- Actor: ChatGPT repository-connected GitHub operation; connector/tool versions unavailable.
+- Repository: `thevloger2024/JARVIS` only. Feature branch: `docs/android-app-improvement-architecture-2026-12-27`. Verified base `main` SHA: `5e30edeb6fbe3e5a151efed8f269c3713a65fcda`.
+- Owner request: commit the Android app improvement architecture and AI coding-agent instructions into the JARVIS repository.
+- Added: `docs/ANDROID/ANDROID_APP_IMPROVEMENT_ARCHITECTURE_AND_AGENT_INSTRUCTIONS.md`.
+- Updated: `README.md`, `docs/INDEX.md`, `docs/ARCHITECTURE.md`, `docs/MASTER_PLAN.md`, `docs/TREES/00_TREE_INDEX.md`, `docs/TREES/ANDROID_IMPLEMENTATION_TREE.md`, and `docs/TREES/SYSTEM_COVERAGE_MATRIX.md` (JREQ-065 cross-reference).
+- Scope: documentation only. No app source, Gradle/manifest permissions, dependencies, models, voice assets, credentials, release signing or other MARK repository changed. No direct-main write, force-push, merge or git pull.
+- Pre-log verification snapshot: branch commit `d0555298627dde87f96bf894a6f4c4342b351e50`; recursive tree not truncated; all eight expected changed paths present; diff contained only the listed documentation/README files; cross-reference presence checks PASS.
+- Product validation: Android build/lint/unit/UI/instrumentation, emulator, POCO/physical-device, Vault cryptography tests, release signing, power/thermal and voice-quality tests NOT RUN. This change is not app implementation evidence.

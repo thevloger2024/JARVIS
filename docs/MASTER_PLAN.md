@@ -140,3 +140,10 @@ The owner requested a Termux-like environment to improve coding and JARVIS repos
 - [Developer Environment / Git Tree](TREES/DEVELOPER_ENVIRONMENT_GIT_TREE.md)
 
 The selected direction is a JARVIS-owned typed-command workspace, not an unrestricted Termux clone. The Git worktree is planned for app-private storage; SAF is for import/export; JGit is the first candidate to evaluate and native Git is secondary. Remote sync remains PLANNED pending GitHub App permissions, short-lived auth, a reviewed Git-only network route and INTERNET manifest approval. No Android source, runtime, token, dependency or network permission was added. The feature is mapped into the existing three phases and does not introduce a fourth phase.
+
+## Android app improvement architecture — 2026-12-27
+
+- Added the [Android App Improvement Architecture & Agent Instructions](ANDROID/ANDROID_APP_IMPROVEMENT_ARCHITECTURE_AND_AGENT_INSTRUCTIONS.md) as a companion engineering guide for the existing native Kotlin + Jetpack Compose app.
+- Scope: incremental UI/ViewModel modularisation, typed application/domain contracts, Android platform adapters, truthful capability states, local-first security, lifecycle/power, accessibility, and evidence-backed test/release gates.
+- This is documentation and task guidance only. It does not implement Android code, install dependencies or models, change permissions/network policy, or alter the exactly three top-level phases.
+- Repository baseline reviewed for this blueprint: `main` at `5e30edeb6fbe3e5a151efed8f269c3713a65fcda`.

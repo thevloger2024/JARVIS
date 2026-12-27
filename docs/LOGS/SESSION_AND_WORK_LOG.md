@@ -419,3 +419,21 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Local tests: 6/6 unit tests passed. A single-step CPU training smoke ran on synthetic test tones only; no ASSET-007 recording/corpus was used.
 - Current blockers: exact ASSET-007 reference transcript, JARVIS-owned Hindi G2P/phone inventory and aligner, varied private ASSET-007-only training corpus, quality evaluation and voice similarity gate.
 - Not performed: no production model training, no ASSET-007 WAV generation, no Android/POCO integration, no deployment. No other MARK repository accessed or changed.
+
+## SESSION-2026-12-27-ANDROID-APP-IMPROVEMENT — 2026-12-27T10:42:29+05:30
+
+- Repository: `thevloger2024/JARVIS` only.
+- User request: place the prepared Android app improvement architecture and AI-agent instructions in the repository rather than send it as a standalone file.
+- Verified `main` at `5e30edeb6fbe3e5a151efed8f269c3713a65fcda`; no open pull requests at the initial check. No `git pull` was run.
+- Created feature branch `docs/android-app-improvement-architecture-2026-12-27` from the verified main SHA and added the 644-line blueprint under `docs/ANDROID/`.
+- Updated README, docs index, Android implementation/tree cross-references, architecture/master plan, JREQ-065 coverage and append-only logs.
+- Documentation tree/path/cross-reference checks PASS. Android build and device tests NOT RUN.
+- Pull request: to be recorded after opening; no merge performed in this session.
+
+## SESSION-2026-12-27-ANDROID-APP-IMPROVEMENT — PR follow-up
+
+- PR #38: https://github.com/thevloger2024/JARVIS/pull/38.
+- PR state at this record: OPEN / NOT MERGED; base `main` SHA `5e30edeb6fbe3e5a151efed8f269c3713a65fcda`.
+- Initial PR head at creation: `e89cbd22296cbcbb3719e6d857341b7447ce62da`; PR contains 12 documentation/README files only.
+- GitHub initially reported the PR as mergeable after computation. Combined commit statuses were empty; no CI PASS is claimed.
+- No merge or direct-main update was performed.

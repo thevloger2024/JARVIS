@@ -551,3 +551,13 @@ Scope: clean-room ASSET-007 compact TTS research foundation under `voice-kit/ass
 - Dataset validator negative tests: rejects non-ASSET-007 speaker ID and SHA-256 mismatch; model tests: finite waveform shape, gradient path, identity lock and duration bounds.
 - GitHub CI for this new package: NOT RUN in this change.
 - Real ASSET-007 dataset, Hindi G2P, alignment, actual model training, generated WAV, voice-similarity listening, WER/CER, audio-quality benchmark, network-blocked full inference, Android build/playback and POCO M6 5G tests: **NOT RUN / BLOCKED**.
+
+## DOC-VERIFY-ANDROID-APP-IMPROVEMENT-2026-12-27 — 2026-12-27T10:42:29+05:30
+
+Scope: documentation/repository structure only, branch `docs/android-app-improvement-architecture-2026-12-27`, base main `5e30edeb6fbe3e5a151efed8f269c3713a65fcda`.
+
+- GitHub recursive tree retrieval: PASS; 485 entries, `truncated=false`.
+- Expected path audit: PASS; the new Android blueprint and all seven updated index/architecture/tree files are present.
+- Compare against base: PASS; exactly eight files changed, all README/documentation Markdown; no app source, Gradle, manifest, dependencies, model or asset paths changed.
+- Cross-reference presence: PASS; README, `docs/INDEX.md`, Android tree, system tree index, architecture, master plan and JREQ-065 coverage row all link/reference the new blueprint.
+- Android Gradle build, lint, JVM/Robolectric/Compose tests, instrumentation, emulator, POCO M6 5G/physical-device, Vault security, release signing, battery/thermal and ASSET-007 audio tests: NOT RUN. Documentation validation is not an Android app test pass.

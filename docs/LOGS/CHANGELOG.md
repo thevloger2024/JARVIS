@@ -423,3 +423,11 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Local verification: 6/6 unit tests PASS; one-step CPU training smoke PASS on synthetic test-tone fixtures only. It did not use ASSET-007 audio.
 - Not done: Hindi G2P, exact reference transcript intake, real private corpus/alignment, ASSET-007 model training, generated voice, similarity review, multilingual output, quantization, Android or POCO playback.
 - No private voice files, keys, recordings, datasets, checkpoints or model weights committed.
+
+## 2026-12-27 — Android app improvement architecture and agent instructions
+
+- Added `docs/ANDROID/ANDROID_APP_IMPROVEMENT_ARCHITECTURE_AND_AGENT_INSTRUCTIONS.md` (644 lines): target Android layering, Compose/UI state boundaries, platform capability contracts, security/privacy, lifecycle/power, testing gates, prioritised backlog and mandatory contributor instructions.
+- Linked the blueprint from README, documentation index, Android implementation tree, tree index, architecture and master plan; mapped it to JREQ-065 in the system coverage matrix.
+- Updated the Android implementation tree's stale “no Android source/build” status to reflect the native Kotlin/Jetpack Compose baseline while keeping all feature readiness evidence-gated.
+- Reviewed against main base `5e30edeb6fbe3e5a151efed8f269c3713a65fcda`; documentation-only change on `docs/android-app-improvement-architecture-2026-12-27`.
+- Verification: recursive tree and changed-path checks PASS; Android Gradle build, Android/JVM tests, emulator, physical-device, security and voice-quality tests NOT RUN. No app implementation or runtime readiness is claimed.

@@ -50,6 +50,7 @@ A-07 sits above modular Language Pack and tool adapters. It uses project discove
 - The app uses local-first repositories, project-owned orchestration and on-device model adapters. Hosted Gemini inference, Firebase AI Logic, cloud Auth/Firestore, Cloud Run, analytics and silent telemetry are not part of the initial architecture.
 - Code-generation and execution remain separate trust boundaries. No development tool may sync directly to main or silently install unreviewed dependencies. Google AI Studio prompts/use are on hold because its official age requirement is 18+ (SRC-053).
 - The detailed stage gates are in [Google AI Studio Android App Master Plan](ANDROID/GOOGLE_AI_STUDIO_ANDROID_APP_MASTER_PLAN.md) and the [acceptance matrix](ANDROID/ANDROID_IMPLEMENTATION_ACCEPTANCE_MATRIX.md).
+- The incremental app-layer, Compose state, capability, security, lifecycle and contributor guidance is in [Android App Improvement Architecture & Agent Instructions](ANDROID/ANDROID_APP_IMPROVEMENT_ARCHITECTURE_AND_AGENT_INSTRUCTIONS.md). It is a proposal and does not create a fourth delivery phase.
 
 
 ## Android Coding Studio and runtime bundle architecture — JREQ-067
