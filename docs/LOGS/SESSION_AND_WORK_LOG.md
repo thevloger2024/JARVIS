@@ -471,3 +471,7 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Preserved the app's current `debugConfig` and the existing no-secrets-in-Git rule.
 - Added a CI-only disposable debug keystore generation/verification step, with no key upload or repository persistence. Source metadata now marks it unique per workflow run.
 - Awaiting a new Android CI run to prove the complete build/test/package/upload path.
+
+## SESSION-2026-12-27-UPDATE-APK
+
+- Rebuilt `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` from the updated `app/build.gradle.kts` (`onnx/files.json`), regenerated `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk.sha256` (`183,617,800` bytes, SHA-256 `e1f70709ba0c5366da0c3c142e2b80a4fb14cf3da20785ad16540c4f349e5064`), updated `apk_metadata.json` and `VERIFICATION_REPORT.md`, removed duplicate `.github/workflows/jarvis-mithi-debug-apk.yml`, and synced docs/logs.

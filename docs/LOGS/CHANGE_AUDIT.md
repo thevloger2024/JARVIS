@@ -703,3 +703,10 @@
 - Left `app/build.gradle.kts` signing configuration unchanged. Added a CI-only `keytool` step to generate a disposable debug keystore with the existing alias/password expected by `debugConfig`, verify the key, and restrict file mode.
 - The keystore remains on the ephemeral runner and is not checked in or uploaded. Metadata now labels the artifact as per-run ephemeral debug-signed, not production.
 - A fresh hosted CI build/test and uploaded artifact are still required.
+
+## AUDIT-20261227-APK-REFRESH-AND-WORKFLOW-DEDUP
+
+- **Rebuilt APK Artifact (`releases/android/`):** Replaced stale `183,246,579`-byte APK (`a1953733...`) with fresh build matching updated `app/build.gradle.kts` (`onnx/files.json` fix): `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` + restored `.sha256` sidecar = **`183,617,800` bytes**, SHA-256 **`e1f70709ba0c5366da0c3c142e2b80a4fb14cf3da20785ad16540c4f349e5064`**.
+- **Workflow Deduplication:** Deleted redundant `.github/workflows/jarvis-mithi-debug-apk.yml` so `.github/workflows/jarvis-android-debug-apk.yml` remains the sole canonical workflow uploading `jarvis-mithi-tiny-satvik-debug-apk` on PR #39.
+- **Metadata & Docs Updated:** `releases/android/apk_metadata.json`, `releases/android/VERIFICATION_REPORT.md`, `README.md`, `docs/RELEASES/RELEASE_CHECKLIST.md`, `docs/REGISTRIES/FEATURE_REGISTRY.md`, and append-only logs.
+- **Verification:** `35/35` unit tests PASS, `aapt2` zero `INTERNET`/`ACCESS_NETWORK_STATE`, `apksigner` v2 PASS, `unzip -tq` PASS. Remote CI and physical POCO M6 5G tests remain external/pending.

@@ -603,3 +603,13 @@ Scope: documentation/repository structure only, branch `docs/android-app-improve
 - **Failed:** Android Gradle signing validation because `debug.keystore` is intentionally absent from the repository and ignored by `.gitignore`; the current app's existing `debugConfig` expects a root-level keystore with alias `androiddebugkey` and password `android`.
 - **Correction:** workflow now generates a temporary CI-only debug keystore using the expected alias/password, verifies it with `keytool`, sets restrictive file permissions, and leaves it only on the disposable runner. No signing key is committed or included in the artifact.
 - **Next gate:** fresh push/PR Actions run must complete tests, APK assembly, merged permission/assets checks and artifact upload. No download is ready yet.
+
+## MITHI-APK-REFRESH-2026-12-27 — PASS (Rebuilt APK after `onnx/files.json` fix; duplicate workflow removed)
+
+- **Commands & Results:**
+  1. `./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain` → **PASS** (`35/35 PASS`, 0 failures, 0 errors, 0 skipped across all 7 test classes).
+  2. `cp app/build/outputs/apk/debug/app-debug.apk releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` & `sha256sum -c JARVIS-MITHI-TINY-SATVIK-DEBUG.apk.sha256` → **PASS** (`183,617,800` bytes, SHA-256 `e1f70709ba0c5366da0c3c142e2b80a4fb14cf3da20785ad16540c4f349e5064`).
+  3. `/opt/android/sdk/build-tools/37.0.0/aapt2 dump permissions` & `badging` → **PASS** (`com.aistudio.jarvis.m37kvr`, `versionCode=1`, `versionName=0.1.0-alpha`, ONLY `RECORD_AUDIO`, `POST_NOTIFICATIONS`, `.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`).
+  4. `/opt/android/sdk/build-tools/37.0.0/apksigner verify --verbose --print-certs` → **PASS** (v2 verified, cert SHA-256 `5107f1e09ca7429d84968c556b31a2cb5cadaf8cc45b268cda8dbc876b2ffff5`).
+  5. `unzip -tq` & `unzip -l` → **PASS** (verified `assets/voice/mithi-tiny/onnx/files.json`, all 21 `assets/voice/*` files, and 4-ABI ORT `.so` libs).
+- **Still NOT RUN:** Remote GitHub Actions completion (`jarvis-android-debug-apk.yml`) and physical POCO M6 5G hardware/audio playback.
