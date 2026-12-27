@@ -678,3 +678,14 @@
   - Zero Python/Chaquopy/WebView/GPL `espeak-ng` binaries; Apache-2.0 `LICENSE` & `NOTICE.txt` + MIT ONNX Runtime `1.32.0` notices bundled.
   - Existing `releases/android/JARVIS-0.1.0-alpha-debug.apk`, `applicationId` (`com.aistudio.jarvis.m37kvr`), `namespace` (`com.example`), and `debug.keystore*` unchanged.
 - **Verification:** `./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain` **PASS** (`35/35` unit tests PASS; `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` `183,246,579` bytes, SHA-256 `a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53`); `unzip -l` verified bundled assets & 4 ABI `.so` pairs. Physical POCO M6 5G hardware/audio/RAM/thermal tests remain **NOT RUN**.
+
+## AUDIT-20261227-MITHI-DEBUG-APK-DELIVERY — BRANCH WORK IN PROGRESS
+
+- **Repository:** `thevloger2024/JARVIS` only. Feature branch: `fix/mithi-debug-apk-download-and-cloud-rollback-2026-12-27`, created from `main`.
+- **Reason:** the Mithi source integration was in `main`, but the recorded APK binary was absent while metadata/checksum files referred to a non-existent tracked path. The exact APK could not be downloaded from GitHub.
+- **Changes:** add Android debug CI build/test/package workflow; generate the APK checksum and metadata from the actual CI APK; verify merged INTERNET/ACCESS_NETWORK_STATE absence, Mithi model/frontend bundle and ONNX Runtime native ABI libraries; upload APK + metadata + reports for 30 days; correct README, APK metadata, release tree and release checklist; remove the four HeyGen files that contradicted the earlier owner correction.
+- **Files deleted:** `voice-kit/HEYGEN_OPTIONAL_CLOUD_MODULE.md`; `voice-kit/python/jarvis_voice/providers/__init__.py`; `voice-kit/python/jarvis_voice/providers/heygen_cloud.py`; `voice-kit/python/tests/test_heygen_cloud.py`; orphaned `releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk.sha256`.
+- **Files added:** `.github/workflows/jarvis-android-debug-apk.yml`.
+- **Files updated:** `README.md`; `releases/android/apk_metadata.json`; `docs/TREES/BUILD_RELEASE_DELIVERY_TREE.md`; `docs/RELEASES/RELEASE_CHECKLIST.md`; `docs/LOGS/CHANGELOG.md`; `docs/LOGS/CHANGE_AUDIT.md`; `docs/LOGS/TESTING_HISTORY.md`; `docs/LOGS/SESSION_AND_WORK_LOG.md`.
+- **Policy:** no writes to `main`; no force-push; no merge; no production release; no Android INTERNET permission; no other MARK repository touched. Mithi temporary testing voice and ASSET-007 isolation remain unchanged.
+- **Validation:** file-level changes are recorded. GitHub Actions build/test execution and APK artifact retrieval are PENDING; no new PASS is claimed until the exact run is inspected.
