@@ -224,10 +224,10 @@ class DeviceAuditProvider(private val context: Context) {
             ),
             DiagnosticCheck(
                 id = "DIAG-VOICE-MITHI",
-                component = "Temporary Voice (MITHI-TINY-SATVIK)",
+                component = "Temporary Voice (Mithi Tiny · Satvik / Charvi)",
                 status = if (mithiVoiceReady) "PASS" else "BLOCKED",
                 detail = mithiVoiceDetail,
-                actionHint = "Offline Apache-2.0 ONNX Runtime 1.32.0 CPU synthesis (EN/HI/Hinglish). Test in Voice & Languages."
+                actionHint = "Offline Apache-2.0 ONNX Runtime 1.32.0 CPU synthesis (EN/HI/Hinglish). Switch Satvik (M) / Charvi (F) in Voice & Languages."
             ),
             DiagnosticCheck(
                 id = "DIAG-VOICE-007",

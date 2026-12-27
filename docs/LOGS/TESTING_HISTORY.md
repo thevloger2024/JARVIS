@@ -639,3 +639,8 @@ Scope: documentation/repository structure only, branch `docs/android-app-improve
 - **Prototype 2 physical device testing:** **NOT RUN** (awaits owner download of CI artifact `jarvis-mithi-tiny-satvik-debug-apk`).
 
 - **PR #42 CI run `52077844301`:** Compiled cleanly on first attempt; **38/40 PASS, 2 FAIL** (both in new `Prototype2RegressionTest.kt`: bare trimmed `"remember"` fell through to Offline Gate because `startsWith("remember ")` required a trailing space, and `clearAllUserData()` re-seeds the baseline scratchpad row). Fixed both in `LocalIntentRouter.kt` and `Prototype2RegressionTest.kt`; rerunning CI.
+
+## 2026-12-27 — Prototype 3 (`v0.3.0-prototype3`) Testing Record
+
+- **New automated test file:** `app/src/test/java/com/example/Prototype3VoiceAndEngineTest.kt` (6 tests: real ORT Satvik vs Charvi distinct Hindi waveforms, `VoiceService` Charvi authorization + `ASSET-007` isolation, `Utf8StreamDecoder` Devanagari/emoji byte-boundary split, `ChatTemplateFormatter` trimming + oversized turn reject, `ModelToolCallParser` valid/rejected proposals, `EngineCoordinator` offline/RAM/thermal gates + `MindEnginePipeline` fallback/neural execution + idle unload).
+- **Execution status:** Local Python checks & GitHub Actions Android CI (`:app:testDebugUnitTest :app:assembleDebug` + manifest permission audit) pending push on `feat/prototype-3-hindi-voice-and-mind-engine-2026-12-27`. Physical POCO M6 5G audio playback / listening test: **NOT RUN** (awaits owner download of Prototype 3 APK artifact).

@@ -160,7 +160,7 @@ fun HomeScreen(
                 ) {
                     StatusPill(
                         label = if (state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null) {
-                            "Satvik Voice"
+                            "${state.mithiSpeaker.displayName} Voice"
                         } else {
                             "Voice Error"
                         },
@@ -380,7 +380,7 @@ fun HomeScreen(
                     )
                     ShortcutCard(
                         title = "Voice Lab",
-                        subtitle = if (state.mithiTelemetry.assetVerified) "Satvik · Mithi Tiny" else "Voice Blocked",
+                        subtitle = if (state.mithiTelemetry.assetVerified) "${state.mithiSpeaker.displayName} · Mithi Tiny" else "Voice Blocked",
                         icon = Icons.Outlined.RecordVoiceOver,
                         onClick = { onOpenRoute("voice") },
                         modifier = Modifier.weight(1f).testTag("shortcut_voice")

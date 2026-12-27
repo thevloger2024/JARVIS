@@ -29,6 +29,8 @@ import com.example.data.sd.CardHealthReport
 import com.example.data.sd.CardOperationOutcome
 import com.example.data.sd.SdCardArchiveManager
 import com.example.data.seed.JarvisCatalogSeed
+import com.example.engine.EngineCoordinator
+import com.example.engine.MindEnginePipeline
 import com.example.notifications.NotificationBridge
 import com.example.platform.DeviceAuditProvider
 import com.example.platform.LocalIntentRouter
@@ -42,6 +44,8 @@ import com.example.security.UnlockRateLimiter
 import com.example.voice.Asset007VoiceManager
 import com.example.voice.mithi.MithiContract
 import com.example.voice.mithi.MithiEngineTelemetry
+import com.example.voice.mithi.MithiProsodyPreset
+import com.example.voice.mithi.MithiSpeakerProfile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -62,6 +66,8 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
     private val vaultCrypto = VaultCrypto(application)
     private val voiceService = VoiceService(application)
     private val brainBridge: JarvisBrainBridge = KotlinOfflineBrainBridge()
+    private val engineCoordinator = EngineCoordinator()
+    private val mindPipeline = MindEnginePipeline(coordinator = engineCoordinator, bridge = brainBridge)
     private val identityManager = DeviceIdentityManager(application)
     private val sdArchiveManager = SdCardArchiveManager(application)
     private val localModelManager = LocalModelManager(application)
@@ -75,6 +81,7 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             models = JarvisCatalogSeed.modelCandidates,
             voiceIntakeSlots = voiceService.intakeSlots,
             brainHealth = brainBridge.health(0),
+            engineSnapshot = engineCoordinator.snapshot.value,
             mithiTelemetry = voiceService.mithiTelemetry?.value ?: MithiEngineTelemetry()
         )
     )
@@ -101,7 +108,8 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                     registeredLocalModels = regModels,
                     stagedModel = localModelManager.activeHandle,
                     powerAdvisory = PowerGovernor.evaluate(prefSnap.powerMode, audit),
-                    brainHealth = brainBridge.health(regModels.size)
+                    brainHealth = brainBridge.health(regModels.size),
+                    engineSnapshot = engineCoordinator.snapshot.value
                 )
             }
             refreshDatabaseState()
@@ -114,6 +122,10 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch {
             prefs.flow.collect { snap ->
                 val audit = _state.value.deviceAudit
+                val speaker = MithiSpeakerProfile.fromId(snap.mithiSpeakerId)
+                val prosody = MithiProsodyPreset.fromId(snap.mithiProsodyPresetId)
+                voiceService.setMithiSpeaker(speaker)
+                voiceService.setMithiProsodyPreset(prosody)
                 _state.update {
                     it.copy(
                         onboardingDone = snap.onboardingDone,
@@ -124,6 +136,8 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                         speechRate = snap.speechRate,
                         speechPitch = snap.speechPitch,
                         autoSpeakReplies = snap.autoSpeakReplies,
+                        mithiSpeaker = speaker,
+                        mithiProsodyPreset = prosody,
                         sdCardUri = snap.sdCardUri,
                         sdCardFolderName = snap.sdCardFolderName,
                         deviceLabel = snap.deviceLabel,
@@ -131,6 +145,12 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                         powerAdvisory = PowerGovernor.evaluate(snap.powerMode, audit)
                     )
                 }
+            }
+        }
+
+        viewModelScope.launch {
+            engineCoordinator.snapshot.collect { snap ->
+                _state.update { it.copy(engineSnapshot = snap) }
             }
         }
 
@@ -238,6 +258,7 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                     localModelManager.unloadAndPurgeStagedCache()
                 }
                 voiceService.unloadActiveVoiceModel()
+                engineCoordinator.unload("Unloaded due to ${advisory.effectiveMode.title} power mode.")
             }
             db.appendAudit("ACT-POWER-001", "Power mode -> ${mode.title} (effective=${advisory.effectiveMode.title})", "Medium", "SUCCESS")
             _state.update {
@@ -255,19 +276,65 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { prefs.setSpeechParams(rate, pitch) }
     }
 
+    fun setMithiSpeaker(speaker: MithiSpeakerProfile) {
+        viewModelScope.launch {
+            prefs.setMithiSpeakerId(speaker.id)
+            voiceService.setMithiSpeaker(speaker)
+            db.appendAudit("ACT-VOICE-SPK", "Mithi Tiny speaker switched to ${speaker.displayName} (${speaker.genderLabel})", "Low", "SUCCESS")
+            _state.update {
+                it.copy(
+                    mithiSpeaker = speaker,
+                    statusBanner = "Active voice: ${speaker.displayName} (${speaker.genderLabel} · offline)"
+                )
+            }
+            refreshDatabaseState()
+        }
+    }
+
+    fun setMithiProsodyPreset(preset: MithiProsodyPreset) {
+        viewModelScope.launch {
+            prefs.setMithiProsodyPresetId(preset.id)
+            voiceService.setMithiProsodyPreset(preset)
+            _state.update {
+                it.copy(
+                    mithiProsodyPreset = preset,
+                    statusBanner = "Voice style: ${preset.label} (temp=${preset.writerTemp})"
+                )
+            }
+        }
+    }
+
+    fun setEngineTemplate(templateId: String) {
+        runCatching { engineCoordinator.setTemplateId(templateId) }
+            .onSuccess {
+                _state.update { it.copy(statusBanner = "Engine chat template set to $templateId") }
+            }
+            .onFailure { err ->
+                _state.update { it.copy(statusBanner = "Invalid template: ${err.message}") }
+            }
+    }
+
+    fun unloadEngine() {
+        viewModelScope.launch {
+            engineCoordinator.unload("Engine unloaded by owner.")
+            _state.update { it.copy(statusBanner = "Local Engine state reset to Unloaded.") }
+        }
+    }
+
     fun setAutoSpeakReplies(enabled: Boolean) {
         viewModelScope.launch {
             prefs.setAutoSpeakReplies(enabled)
+            val spk = _state.value.mithiSpeaker
             db.appendAudit(
                 "ACT-VOICE-AUTO",
-                "Auto-speak replies ${if (enabled) "enabled" else "disabled"} (via ${voiceService.activeVoiceAssetId})",
+                "Auto-speak replies ${if (enabled) "enabled" else "disabled"} (via ${spk.voiceAssetId})",
                 "Low",
                 "SUCCESS"
             )
             _state.update {
                 it.copy(
                     statusBanner = if (enabled) {
-                        "Auto-speak ON (Mithi Tiny Satvik · offline)"
+                        "Auto-speak ON (Mithi Tiny ${spk.displayName} · offline)"
                     } else {
                         "Auto-speak OFF"
                     }
@@ -277,7 +344,7 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun speakText(text: String, voiceId: String = voiceService.activeVoiceAssetId) {
+    fun speakText(text: String, voiceId: String = _state.value.mithiSpeaker.voiceAssetId) {
         val snap = _state.value
         val outcome = voiceService.requestSpeechSynthesis(
             text = text,
@@ -292,12 +359,26 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun playMithiPreviewSample() {
-        speakText(MithiContract.REQUIRED_PREVIEW_SENTENCE, MithiContract.VOICE_ASSET_ID)
+        speakText(MithiContract.REQUIRED_PREVIEW_SENTENCE, _state.value.mithiSpeaker.voiceAssetId)
+    }
+
+    fun playMithiHindiPreviewSample() {
+        val snap = _state.value
+        val outcome = voiceService.requestSpeechSynthesis(
+            text = MithiContract.REQUIRED_PREVIEW_SENTENCE_HINDI,
+            requestedVoiceId = snap.mithiSpeaker.voiceAssetId,
+            localeTag = "hi-IN",
+            rate = snap.speechRate,
+            pitch = snap.speechPitch
+        )
+        outcome.onFailure { err ->
+            _state.update { it.copy(statusBanner = err.message ?: "Hindi preview blocked.") }
+        }
     }
 
     fun unloadMithiVoiceModel() {
         voiceService.unloadActiveVoiceModel()
-        _state.update { it.copy(statusBanner = "Unloaded Satvik ONNX Runtime sessions from memory.") }
+        _state.update { it.copy(statusBanner = "Unloaded Mithi Tiny ONNX Runtime sessions from memory.") }
     }
 
     fun playAsset007Preview() {
@@ -465,9 +546,12 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
 
             val mithi = _state.value.mithiTelemetry
             val asset = _state.value.asset007State
-            val voiceSummary = "Active testing voice: ${mithi.activeVoiceId} (${mithi.activeSpeaker}, ${mithi.loadState.label}). ASSET-007 slot: ${asset.status.label}."
-            val response = brainBridge.process(
-                request = BrainRequest(text = trimmed, localeHint = _state.value.languageChoice.code),
+            val spk = _state.value.mithiSpeaker
+            val voiceSummary = "Active testing voice: ${spk.voiceAssetId} (${spk.displayName} · ${spk.genderLabel}, ${mithi.loadState.label}). ASSET-007 slot: ${asset.status.label}."
+            val pipelineOutcome = mindPipeline.processTurn(
+                userText = trimmed,
+                history = _state.value.messages,
+                localeHint = _state.value.languageChoice.code,
                 audit = _state.value.deviceAudit,
                 powerMode = _state.value.powerMode,
                 agents = _state.value.agents,
@@ -476,6 +560,7 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                 tasks = _state.value.tasks,
                 voiceSummary = voiceSummary
             )
+            val response = pipelineOutcome.brainResponse
 
             when (val outcome = response.routerOutcome) {
                 is RouterOutcome.CreateTask -> {
@@ -639,6 +724,7 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             } ?: "${_state.value.registeredLocalModels.size} registered · 0 live GGUF/LiteRT-LM models running"
 
             val mithi = _state.value.mithiTelemetry
+            val eng = engineCoordinator.snapshot.value
             val checks = deviceProvider.runDiagnostics(
                 dbHealth = dbHealth,
                 packCount = _state.value.languagePacks.size,
@@ -648,10 +734,10 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                 asset007Detail = asset.lastMessage,
                 identityHealthy = identity.keyState.isHealthy,
                 identityDetail = "${identity.keyState.label} · fp=${identity.publicKeyFingerprint.take(12)}…",
-                brainBridgeSummary = "${bh.runtimeKind.label} · ${bh.chaquopyStatus}",
+                brainBridgeSummary = "${bh.runtimeKind.label} · Engine=${eng.lifecycle.label} (${eng.activeTemplateId}) · ${bh.chaquopyStatus}",
                 stagedModelSummary = modelSummary,
                 mithiVoiceReady = mithi.assetVerified && mithi.lastError == null,
-                mithiVoiceDetail = "${mithi.loadState.label} · ${mithi.statusDetail}"
+                mithiVoiceDetail = "${mithi.loadState.label} · ${mithi.activeSpeaker} · ${mithi.statusDetail}"
             )
             _state.update {
                 it.copy(
@@ -980,9 +1066,12 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             voiceService.deleteAsset007()
             voiceService.enrollmentManager.deleteProfile()
             localModelManager.unloadAndPurgeStagedCache()
+            engineCoordinator.unload("Reset after local data wipe.")
             prefs.setSdCardFolder(null, null)
             prefs.setAutoSpeakReplies(false)
             prefs.setSpeechParams(1.0f, 1.0f)
+            prefs.setMithiSpeakerId(MithiSpeakerProfile.SATVIK.id)
+            prefs.setMithiProsodyPresetId(MithiProsodyPreset.BALANCED.id)
             prefs.markSynced(null)
             _state.update {
                 it.copy(
