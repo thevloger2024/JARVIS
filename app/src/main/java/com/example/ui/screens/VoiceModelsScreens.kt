@@ -375,47 +375,7 @@ fun VoiceScreen(
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    if (!mithi.lastError.isNullOrBlank()) {
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            "Error: ${mithi.lastError}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.error
-                        )
-                    } else if (state.ttsEngineInfo.startsWith("Audio") || state.ttsEngineInfo.contains("empty audio buffer")) {
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            "Playback Error: ${state.ttsEngineInfo}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.error
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(6.dp))
-                    KeyValueRow("Voice ID / Speaker", "${activeSpeaker.voiceAssetId} · ${activeSpeaker.id}", monoValue = true)
-                    KeyValueRow("Model & Revision", "${MithiContract.MODEL_REPO}@${MithiContract.MODEL_REVISION.take(8)}", monoValue = true)
-                    KeyValueRow("License / Audio", "${mithi.licenseId} · 24 kHz mono WAV")
-                    KeyValueRow("Inference Engine", mithi.runtimeEngine)
-                    KeyValueRow("Languages", "EN · हिंदी · Hinglish")
-                    if (mithi.compressedBundleBytes > 0L) {
-                        KeyValueRow(
-                            "Bundle / Unpacked",
-                            String.format(
-                                Locale.US,
-                                "%.1f MB compressed / %.1f MB unpacked",
-                                mithi.compressedBundleBytes / (1024.0 * 1024.0),
-                                mithi.extractedStorageBytes / (1024.0 * 1024.0)
-                            ),
-                            monoValue = true
-                        )
-                    }
-                    if (mithi.lastLatencyMs != null && mithi.lastSampleCount != null) {
-                        KeyValueRow(
-                            "Last Synthesis",
-                            "${mithi.lastLatencyMs} ms · ${mithi.lastSampleCount} samples (${mithi.lastLanguageTag ?: "auto"})",
-                            monoValue = true
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(
                             onClick = onPlayMithiPreview,
@@ -439,6 +399,46 @@ fun VoiceScreen(
                         ) {
                             Icon(Icons.Outlined.StopCircle, null, modifier = Modifier.size(18.dp))
                         }
+                    }
+                    if (!mithi.lastError.isNullOrBlank()) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            "Error: ${mithi.lastError}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    } else if (state.ttsEngineInfo.startsWith("Audio") || state.ttsEngineInfo.contains("empty audio buffer")) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            "Playback Error: ${state.ttsEngineInfo}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    KeyValueRow("Voice ID / Speaker", "${activeSpeaker.voiceAssetId} · ${activeSpeaker.id}", monoValue = true)
+                    KeyValueRow("Model & Revision", "${MithiContract.MODEL_REPO}@${MithiContract.MODEL_REVISION.take(8)}", monoValue = true)
+                    KeyValueRow("License / Audio", "${mithi.licenseId} · 24 kHz mono WAV")
+                    KeyValueRow("Inference Engine", mithi.runtimeEngine)
+                    KeyValueRow("Languages", "EN · हिंदी · Hinglish")
+                    if (mithi.compressedBundleBytes > 0L) {
+                        KeyValueRow(
+                            "Bundle / Unpacked",
+                            String.format(
+                                Locale.US,
+                                "%.1f MB compressed / %.1f MB unpacked",
+                                mithi.compressedBundleBytes / (1024.0 * 1024.0),
+                                mithi.extractedStorageBytes / (1024.0 * 1024.0)
+                            ),
+                            monoValue = true
+                        )
+                    }
+                    if (mithi.lastLatencyMs != null && mithi.lastSampleCount != null) {
+                        KeyValueRow(
+                            "Last Synthesis",
+                            "${mithi.lastLatencyMs} ms · ${mithi.lastSampleCount} samples (${mithi.lastLanguageTag ?: "auto"})",
+                            monoValue = true
+                        )
                     }
                     if (mithi.loadState == MithiModelLoadState.READY || mithi.loadState == MithiModelLoadState.SPEAKING) {
                         Spacer(modifier = Modifier.height(8.dp))

@@ -335,8 +335,25 @@ class Prototype3VoiceAndEngineTest {
         assertFalse(lowRamResp.loaded)
         assertEquals(EngineErrorCode.LOW_MEMORY, lowRamResp.error?.code)
 
-        // Pipeline uses honest deterministic fallback when unloaded
+        // Pipeline uses honest deterministic fallback after rejected load (ERROR state) and when UNLOADED
         val pipeline = MindEnginePipeline(coordinator = coordinator)
+        val errOut = pipeline.processTurn(
+            userText = "hello",
+            history = emptyList(),
+            localeHint = "EN",
+            audit = sampleAudit(),
+            powerMode = PowerMode.ACTIVE,
+            agents = emptyList(),
+            packs = emptyList(),
+            memories = emptyList(),
+            tasks = emptyList(),
+            voiceSummary = "Mithi Tiny ready"
+        )
+        assertFalse(errOut.usedLocalLlm)
+        assertEquals(BrainExecutionStatus.OK, errOut.brainResponse.status)
+        assertTrue(errOut.brainResponse.sourceNote.contains("Engine Error"))
+
+        coordinator.unload("Reset to unloaded")
         val unloadedOut = pipeline.processTurn(
             userText = "hello",
             history = emptyList(),
