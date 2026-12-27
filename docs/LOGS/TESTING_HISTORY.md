@@ -577,3 +577,12 @@ Scope: documentation/repository structure only, branch `docs/android-app-improve
   2. `aapt2 dump permissions app/build/outputs/apk/debug/app-debug.apk` → **PASS**: Only `android.permission.RECORD_AUDIO`, `android.permission.POST_NOTIFICATIONS`, and `com.aistudio.jarvis.m37kvr.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; **zero `INTERNET` or `ACCESS_NETWORK_STATE` permissions**.
   3. `unzip -l releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` & `sha256sum` → **PASS**: Confirmed `183,246,579` bytes, SHA-256 `a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53`, all `assets/voice/mithi-tiny/*` files (`LICENSE`, `NOTICE.txt`, `manifest.verified.json`, `onnx/*.onnx`, `onnx/depth.bin`, `frontend/*.json`), `assets/voice/main-assistant/*`, and 4 ABI native library pairs (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` `libonnxruntime.so` + `libonnxruntime4j_jni.so`).
 - **NOT RUN / BLOCKED:** Physical POCO M6 5G APK installation, live `AudioTrack` speaker output, human speech-quality listening check, on-device RAM/CPU/thermal/battery measurements, `ASSET-007` voice synthesis/cloning, and Git branch/PR verification (`.git` absent).
+
+## JARVIS-ANDROID-DEBUG-APK-CI-DELIVERY — 2026-12-27 — PENDING
+
+- Added workflow `.github/workflows/jarvis-android-debug-apk.yml` to run `:app:testDebugUnitTest` and `:app:assembleDebug` on relevant branch pushes, pull requests and manual workflow dispatch.
+- Post-build gates: verify the actual APK exists; inspect merged permissions and reject INTERNET/ACCESS_NETWORK_STATE; require Mithi model/frontend assets and ONNX Runtime native ABI libraries; generate checksum and metadata from the produced APK; upload the complete bundle for 30 days.
+- **Execution status:** PENDING until a GitHub Actions run for the exact feature-branch commit is retrieved and its job conclusion/logs are inspected. Workflow source alone is not a test pass.
+- **Download status:** PENDING until the workflow succeeds and a non-expired Actions artifact is verified. No new Mithi APK binary is committed in `releases/android/`.
+- **Device status:** NOT RUN — physical POCO M6 5G installation, speaker playback, first-run latency, memory, CPU, thermal and battery checks remain for the owner after download.
+- The prior Mithi 35/35 result is retained as the coding session's recorded local-container result; it is not re-labelled as GitHub CI evidence.
