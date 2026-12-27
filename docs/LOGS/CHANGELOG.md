@@ -455,3 +455,9 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - The first hosted Gradle build exposed a path mismatch: the model's immutable revision stores `files.json` at `onnx/files.json`, not the repository root.
 - Corrected the Gradle fetch/cache/bundle path without changing the pinned revision, expected byte size or SHA-256; the APK workflow now explicitly requires `assets/voice/mithi-tiny/onnx/files.json`.
 - The next hosted build must pass before APK upload/download is considered ready.
+
+### CI signing correction — ephemeral debug keystore
+
+- The corrected asset-download build reached Android signing and exposed that the repository intentionally ignores `debug.keystore`, so the clean runner did not have the local debug keystore file required by the existing `debugConfig`.
+- Added a CI-only step that generates and validates a disposable debug keystore on the runner. The key is not committed, printed, or uploaded; the APK is explicitly debug-signed and not a production release.
+- New hosted build/test run required; APK upload remains pending until build and package gates pass.
