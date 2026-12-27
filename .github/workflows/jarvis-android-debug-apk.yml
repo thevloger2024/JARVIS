@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: jarvis-android-debug-apk-${{ github.ref }}
+  group: jarvis-android-debug-apk-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -49,6 +49,14 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: gradle
+
+      - name: Cache Robolectric Maven SDK artifacts
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: robolectric-m2-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: |
+            robolectric-m2-${{ runner.os }}-
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
@@ -92,10 +100,26 @@ jobs:
         run: |
           set -euo pipefail
           ./gradlew --version
-          ./gradlew --no-daemon --stacktrace \
-            :app:testDebugUnitTest \
-            :app:assembleDebug \
-            --console=plain
+          BUILD_LOG="$RUNNER_TEMP/gradle-build.log"
+          for attempt in 1 2 3; do
+            set +e
+            ./gradlew --no-daemon --stacktrace --max-workers=2 \
+              :app:testDebugUnitTest \
+              :app:assembleDebug \
+              --console=plain 2>&1 | tee "$BUILD_LOG"
+            rc=${PIPESTATUS[0]}
+            set -e
+            if [ "$rc" -eq 0 ]; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ] && grep -Eq "status code 429|Too Many Requests|MavenArtifactFetcher" "$BUILD_LOG"; then
+              wait_s=$((attempt * 25))
+              echo "::warning::Transient Maven rate-limit (429) on attempt $attempt; retrying in ${wait_s}s..."
+              sleep "$wait_s"
+            else
+              exit "$rc"
+            fi
+          done
 
       - name: Verify APK contents, offline permissions and integrity
         id: package
