@@ -689,3 +689,10 @@
 - **Files updated:** `README.md`; `releases/android/apk_metadata.json`; `docs/TREES/BUILD_RELEASE_DELIVERY_TREE.md`; `docs/RELEASES/RELEASE_CHECKLIST.md`; `docs/LOGS/CHANGELOG.md`; `docs/LOGS/CHANGE_AUDIT.md`; `docs/LOGS/TESTING_HISTORY.md`; `docs/LOGS/SESSION_AND_WORK_LOG.md`.
 - **Policy:** no writes to `main`; no force-push; no merge; no production release; no Android INTERNET permission; no other MARK repository touched. Mithi temporary testing voice and ASSET-007 isolation remain unchanged.
 - **Validation:** file-level changes are recorded. GitHub Actions build/test execution and APK artifact retrieval are PENDING; no new PASS is claimed until the exact run is inspected.
+
+### CI failure root cause and corrective source change — 2026-12-27
+
+- Hosted run `52067997843` reached `:app:prepareMithiTinyAssets` after JDK/Android SDK setup, then failed because Gradle requested model-root `files.json`.
+- The exact pinned upstream repository tree confirms the file path is `onnx/files.json`; its reported size remains 233 bytes.
+- Updated `app/build.gradle.kts` to fetch/cache/package the file as `onnx/files.json` without changing revision or size/hash pins; added the corrected path to the APK workflow asset gate.
+- The first CI failure is retained as an explicit failed record; the next exact-branch workflow run must prove the fix before marking CI/download ready.
