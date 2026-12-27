@@ -38,7 +38,7 @@ Do not publish a production release, tag or deployment before the final gates ar
 - [ ] Mithi ONNX/frontend assets and the expected ONNX Runtime ABI libraries are present in the APK.
 - [ ] The CI artifact includes the APK, generated SHA-256 sidecar, actual build metadata and permission report.
 - [ ] Owner downloads the artifact and verifies the SHA-256 before installing; physical POCO M6 5G speaker/resource checks begin only after download.
-- [ ] The artifact is explicitly debug-signed and is not a Play Store/production release.
+- [ ] The artifact is explicitly debug-signed using a CI-runner-only ephemeral key (never committed or uploaded) and is not a Play Store/production release; reinstall may be required for each new run because the certificate changes.
 
 ## SD-card APK and portable archive release checks — PLANNED (2026-12-25)
 
