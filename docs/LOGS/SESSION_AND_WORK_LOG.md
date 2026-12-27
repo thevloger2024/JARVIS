@@ -479,3 +479,17 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Created branch `fix/ci-jdk21-vault-fail-closed-and-release-signing-2026-12-27` (following Issue #37: no `git pull`, no direct push to `main`, no force-push).
 - Applied fixes: CI JDK 21, new Python Brain/Toolchain CI workflow, fail-closed `VaultCrypto` + atomic writes, honest `DeviceIdentityManager` fallback health, updated `IdentityAndSecurityTest`, removed `/tmp/mithi_verify` and `release` `debugConfig` signing, deduplicated `JREQ-079`/`JREQ-080` rows in `SYSTEM_COVERAGE_MATRIX.md`, and appended dated corrections to `MARK_PROJECT_REGISTRY.md` and `docs/KNOWN_LIMITATIONS.md`.
 - Next step: run verification tests, commit, push feature branch, open PR, and inspect GitHub Actions results.
+
+## SESSION-2026-12-27-ANDROID-CI-JDK21
+
+- Captured at: 2026-12-27T12:39:59+05:30 (Asia/Kolkata).
+- Repository: `thevloger2024/JARVIS`; base main commit `98e40f9727fee0ebdd1c1c657999a4d29f35bcf3`; isolated branch `fix/robolectric-api36-java21-ci-2026-12-27`.
+- Reviewed mandatory project/agent/Git policy, current PR #39 merge metadata, the Android APK workflow, Gradle version catalog, app Java compile settings, build/release tree, test tree, release checklist and append-only operational logs.
+- Inspected failed main run `52072200067`: Android compilation and package task ran, but all seven Robolectric test classes failed at `DefaultSdkProvider.java:170`; no workflow artifact was uploaded.
+- Root cause: workflow used JDK 17 while Robolectric 4.16.1 Android API 36 test SDK requires Java 21. App source/target compatibility is explicitly Java 17 and remains unchanged.
+- Implemented a minimal CI-runtime correction on the isolated branch: Android APK workflow Gradle runtime set to JDK 21; build/release and test-tree documentation plus changelog/audit/testing/session records updated.
+- **Pending:** fresh branch CI result, artifact upload, downloaded artifact/hash verification, then owner POCO M6 5G checks. No test pass or APK download is claimed by this session.
+- No direct main write, force-push, merge, signing-key commit, or other MARK repository access.
+## SESSION-2026-12-27-UPDATE-APK
+
+- Rebuilt `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` from the updated `app/build.gradle.kts` (`onnx/files.json`), regenerated `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk.sha256` (`183,617,800` bytes, SHA-256 `e1f70709ba0c5366da0c3c142e2b80a4fb14cf3da20785ad16540c4f349e5064`), updated `apk_metadata.json` and `VERIFICATION_REPORT.md`, removed duplicate `.github/workflows/jarvis-mithi-debug-apk.yml`, and synced docs/logs.

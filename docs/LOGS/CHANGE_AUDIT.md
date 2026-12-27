@@ -711,3 +711,19 @@
 - **Files changed:** `.github/workflows/jarvis-android-debug-apk.yml`, `.github/workflows/jarvis-brain-tests.yml` (new), `app/build.gradle.kts`, `app/src/main/java/com/example/platform/VaultCrypto.kt`, `app/src/main/java/com/example/security/DeviceIdentityManager.kt`, `app/src/test/java/com/example/IdentityAndSecurityTest.kt`, `docs/TREES/SYSTEM_COVERAGE_MATRIX.md`, `MARK_PROJECT_REGISTRY.md`, `docs/KNOWN_LIMITATIONS.md`, plus append-only logs.
 - **Security impact:** Eliminates predictable package-name-derived Vault encryption fallback and prevents `release` APKs from being silently signed with `debug.keystore`.
 - **Boundary checks:** No `INTERNET` / `ACCESS_NETWORK_STATE` permission added; no cloud/hosted AI or TTS fallback added; `ASSET-007` and `MITHI-TINY-SATVIK` isolation unchanged; no other MARK repository touched.
+
+## AUDIT-20261228 — Robolectric API 36 CI runtime correction
+
+- Timestamp: 2026-12-27T12:39:59+05:30 (Asia/Kolkata; connected runtime capture).
+- Repository: `thevloger2024/JARVIS`; isolated branch: `fix/robolectric-api36-java21-ci-2026-12-27`; base main commit: `98e40f9727fee0ebdd1c1c657999a4d29f35bcf3`.
+- Finding: merged-main workflow run `52072200067` failed at `:app:testDebugUnitTest`; seven Robolectric test classes reported `UnsupportedOperationException` at `DefaultSdkProvider.java:170`. The workflow configured JDK 17, while Robolectric 4.16.1's Android API 36 test SDK requires Java 21.
+- Change: set up JDK 21 in `.github/workflows/jarvis-android-debug-apk.yml`; keep app Java source/target compatibility at Java 17. Update build/release and test-tree guidance to match.
+- Verification before commit: current workflow and Gradle config inspected; current failed run/job logs and empty artifact list inspected. Corrective branch build/test has NOT RUN yet.
+- APK artifact: NOT AVAILABLE. Do not install or begin POCO testing until a successful CI artifact is uploaded and its contents/checksum are verified.
+- Safety: no main write, force-push, secret or signing key committed, no other MARK repository touched. PR review/owner approval remains required.
+## AUDIT-20261227-APK-REFRESH-AND-WORKFLOW-DEDUP
+
+- **Rebuilt APK Artifact (`releases/android/`):** Replaced stale `183,246,579`-byte APK (`a1953733...`) with fresh build matching updated `app/build.gradle.kts` (`onnx/files.json` fix): `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` + restored `.sha256` sidecar = **`183,617,800` bytes**, SHA-256 **`e1f70709ba0c5366da0c3c142e2b80a4fb14cf3da20785ad16540c4f349e5064`**.
+- **Workflow Deduplication:** Deleted redundant `.github/workflows/jarvis-mithi-debug-apk.yml` so `.github/workflows/jarvis-android-debug-apk.yml` remains the sole canonical workflow uploading `jarvis-mithi-tiny-satvik-debug-apk` on PR #39.
+- **Metadata & Docs Updated:** `releases/android/apk_metadata.json`, `releases/android/VERIFICATION_REPORT.md`, `README.md`, `docs/RELEASES/RELEASE_CHECKLIST.md`, `docs/REGISTRIES/FEATURE_REGISTRY.md`, and append-only logs.
+- **Verification:** `35/35` unit tests PASS, `aapt2` zero `INTERNET`/`ACCESS_NETWORK_STATE`, `apksigner` v2 PASS, `unzip -tq` PASS. Remote CI and physical POCO M6 5G tests remain external/pending.

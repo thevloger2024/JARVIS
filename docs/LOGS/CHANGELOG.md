@@ -471,3 +471,14 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - **Unit Tests (`app/src/test/java/com/example/IdentityAndSecurityTest.kt`):** Updated `p2_t03` to match hardware-backed Keystore health honestly, updated `p2_t05` to inject an ephemeral random AES-256 key, and added `p2_t05b` asserting fail-closed behavior without `AndroidKeyStore`.
 - **Build Hygiene (`app/build.gradle.kts`):** Removed hardcoded `/tmp/mithi_verify` mirror check from `PrepareMithiAssetsTask` and removed `debugConfig` signing from the `release` buildType.
 - **Documentation Fixes:** Deduplicated `JREQ-079`/`JREQ-080` rows in `docs/TREES/SYSTEM_COVERAGE_MATRIX.md` and appended dated status corrections to `MARK_PROJECT_REGISTRY.md` and `docs/KNOWN_LIMITATIONS.md`.
+
+## 2026-12-27 — Robolectric API 36 CI runtime correction
+
+- GitHub Actions run `52072200067` on merged PR #39 completed with failure: all seven Robolectric test classes failed at `DefaultSdkProvider.java:170`; the workflow was running JDK 17 while Robolectric 4.16.1's Android API 36 test SDK requires Java 21.
+- Updated the Android debug APK workflow to use JDK 21 for the Gradle test/build process. The app's Java source/target compatibility remains Java 17.
+- Fresh hosted unit tests, APK verification and Actions artifact upload/download remain pending. This change does not claim a test pass or a downloadable APK.
+## 2026-12-27 — Updated Debug APK (`183,617,800` bytes) & Workflow Deduplication
+
+- Rebuilt and updated `releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` and `.sha256` (`183,617,800` bytes, SHA-256 `e1f70709ba0c5366da0c3c142e2b80a4fb14cf3da20785ad16540c4f349e5064`) after the `app/build.gradle.kts` `onnx/files.json` fix.
+- Updated `releases/android/apk_metadata.json`, `releases/android/VERIFICATION_REPORT.md`, `README.md`, `docs/RELEASES/RELEASE_CHECKLIST.md`, and `docs/REGISTRIES/FEATURE_REGISTRY.md`.
+- Removed duplicate `.github/workflows/jarvis-mithi-debug-apk.yml` so `.github/workflows/jarvis-android-debug-apk.yml` is the single CI workflow uploading `jarvis-mithi-tiny-satvik-debug-apk`.

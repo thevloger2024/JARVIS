@@ -1,5 +1,5 @@
 # Build / CI / Release / Delivery Tree
-Status: PARTIAL — native Android Gradle source and debug signing configuration exist. A dedicated CI workflow now builds/tests the temporary Mithi debug APK, verifies the merged offline manifest and bundled assets, then uploads a 30-day downloadable artifact. No production release key or Play Store release is established.
+Status: PARTIAL — native Android Gradle source and debug signing configuration exist. A dedicated CI workflow is configured to build/test the temporary Mithi debug APK, verify the merged offline manifest and bundled assets, and upload a 30-day downloadable artifact only after every gate passes. The latest hosted run failed at Robolectric test initialization; a Java runtime correction is now being prepared. No downloadable APK artifact or production release is established.
 
 ```text
 SOURCE & BUILD INPUT
@@ -92,7 +92,7 @@ Rules:
 ## Temporary debug APK CI delivery — 2026-12-27
 
 - Workflow: `.github/workflows/jarvis-android-debug-apk.yml`.
-- Runs on relevant branch pushes, pull requests and manual workflow dispatch; JDK 17, Gradle wrapper 9.3.1, Android platform/build-tools 36.
+- Runs on relevant branch pushes, pull requests and manual workflow dispatch; JDK 21 for the Gradle/Robolectric test runtime, Gradle wrapper 9.3.1, Android platform/build-tools 36. The app's Java source/target compatibility remains Java 17.
 - Executes `:app:testDebugUnitTest` and `:app:assembleDebug`; a failed test/build prevents artifact upload.
 - Verifies merged APK permissions (no `INTERNET` or `ACCESS_NETWORK_STATE`), Mithi model/frontend assets, ONNX Runtime native ABI libraries, APK package/version, size and SHA-256.
 - Uploads `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk`, checksum, generated metadata and verification reports as `jarvis-mithi-tiny-satvik-debug-apk` for 30 days.

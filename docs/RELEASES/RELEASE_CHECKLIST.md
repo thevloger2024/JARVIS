@@ -54,3 +54,21 @@ Do not publish a production release, tag or deployment before the final gates ar
 - [ ] Second-phone restore creates a new installation UUID, keeps private keys device-local and requires explicit owner trust/unlock.
 - [ ] Test/debug APKs are clearly labelled and kept separate from final release artifacts.
 - [ ] 150 distinct phase tests and required stress cycles have evidence; no NOT RUN test is treated as PASS.
+
+---
+
+## Testing Debug Candidate Status — Mithi Tiny v1 (Satvik) (2026-12-26)
+
+> Note: All formal Play Store / Phase 3 release checkboxes above remain **incomplete (`[ ]`)**. This section records the pre-hardware debug testing candidate only (`JREQ-072` debug artifact).
+
+- **Verified in container (updated after `onnx/files.json` fix):**
+  - Artifact: `releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` + `.sha256` (`183,617,800` bytes, SHA-256 `e1f70709ba0c5366da0c3c142e2b80a4fb14cf3da20785ad16540c4f349e5064`).
+  - Report & metadata: `releases/android/VERIFICATION_REPORT.md` & `releases/android/apk_metadata.json`.
+  - Signing (`apksigner`): APK Signature Scheme v2 verified with `debugConfig` (`CN=Android Debug, O=Android, C=US`, cert SHA-256 `5107f1e09ca7429d84968c556b31a2cb5cadaf8cc45b268cda8dbc876b2ffff5`).
+  - Merged permissions (`aapt2 dump permissions`): ONLY `RECORD_AUDIO`, `POST_NOTIFICATIONS`, `.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (zero `INTERNET`, zero `ACCESS_NETWORK_STATE`).
+  - Tests: `:app:testDebugUnitTest :app:assembleDebug` (**35/35 PASS**), `voice-kit/python/tests` (**28/28 PASS**), `brain/tests` (**153 run, OK, 1 skipped** `P1-T26`), `unzip -tq` (**PASS**).
+- **Still Open / NOT RUN:**
+  - Remote GitHub Actions CI completion for `.github/workflows/jarvis-android-debug-apk.yml` (`52068739234` / `52068770297`) & artifact `jarvis-mithi-tiny-satvik-debug-apk` download check.
+  - Physical POCO M6 5G sideload, live `AudioTrack` speaker playback, EN/HI/Hinglish listening quality, `ASSET-007` fail-closed device check, and HyperOS RAM/thermal/battery profiling.
+
+
