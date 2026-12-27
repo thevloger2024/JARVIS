@@ -11,19 +11,24 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.security.KeyStore
-import java.security.MessageDigest
 import java.util.Arrays
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
-import javax.crypto.spec.SecretKeySpec
 
 /**
  * Encrypts Private Vault notes locally using Android Keystore AES-256-GCM.
  * No plaintext vault notes are persisted to SQLite, DataStore, or logs.
+ *
+ * Production callers MUST use the default `VaultCrypto(context)` constructor
+ * (`keyProvider = null`), which fails closed if Android Keystore is unavailable.
+ * [keyProvider] exists strictly for isolated JVM unit tests that lack AndroidKeyStore.
  */
-class VaultCrypto(private val context: Context) {
+class VaultCrypto(
+    private val context: Context,
+    private val keyProvider: (() -> SecretKey)? = null
+) {
 
     private val vaultFile: File
         get() = File(context.filesDir, VAULT_FILE_NAME)
@@ -31,6 +36,10 @@ class VaultCrypto(private val context: Context) {
     private val json = Json { ignoreUnknownKeys = true }
 
     private fun getOrCreateSecretKey(): SecretKey {
+        if (keyProvider != null) {
+            return keyProvider.invoke()
+        }
+
         val loaded = runCatching {
             val ks = KeyStore.getInstance(KEYSTORE_PROVIDER).apply { load(null) }
             (ks.getEntry(KEY_ALIAS, null) as? KeyStore.SecretKeyEntry)?.secretKey
@@ -49,10 +58,11 @@ class VaultCrypto(private val context: Context) {
                 .build()
             keyGen.init(spec)
             keyGen.generateKey()
-        }.getOrElse {
-            val seed = MessageDigest.getInstance("SHA-256")
-                .digest("jarvis-jvm-vault:${context.packageName}".toByteArray())
-            SecretKeySpec(seed, "AES")
+        }.getOrElse { cause ->
+            throw IllegalStateException(
+                "Android Keystore is unavailable; Private Vault fails closed and refuses to use a fallback key.",
+                cause
+            )
         }
     }
 
@@ -84,7 +94,18 @@ class VaultCrypto(private val context: Context) {
                 cipher.init(Cipher.ENCRYPT_MODE, getOrCreateSecretKey())
                 val ivB64 = Base64.encodeToString(cipher.iv, Base64.NO_WRAP)
                 val ctB64 = Base64.encodeToString(cipher.doFinal(plainBytes), Base64.NO_WRAP)
-                vaultFile.writeText("$ivB64:$ctB64")
+                val encoded = "$ivB64:$ctB64"
+                val parent = vaultFile.parentFile ?: error("Vault directory unavailable")
+                parent.mkdirs()
+                val tmpFile = File(parent, "${VAULT_FILE_NAME}.tmp")
+                try {
+                    tmpFile.writeText(encoded)
+                    if (!tmpFile.renameTo(vaultFile)) {
+                        vaultFile.writeText(encoded)
+                    }
+                } finally {
+                    if (tmpFile.exists()) tmpFile.delete()
+                }
             } finally {
                 Arrays.fill(plainBytes, 0.toByte())
             }

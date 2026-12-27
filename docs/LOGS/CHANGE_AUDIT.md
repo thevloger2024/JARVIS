@@ -703,3 +703,11 @@
 - Left `app/build.gradle.kts` signing configuration unchanged. Added a CI-only `keytool` step to generate a disposable debug keystore with the existing alias/password expected by `debugConfig`, verify the key, and restrict file mode.
 - The keystore remains on the ephemeral runner and is not checked in or uploaded. Metadata now labels the artifact as per-run ephemeral debug-signed, not production.
 - A fresh hosted CI build/test and uploaded artifact are still required.
+
+## 2026-12-27 — CI JDK 21 fix, Brain CI workflow, VaultCrypto fail-closed & release-signing hardening
+
+- **Base SHA:** `98e40f9` (`main`, post-PR #39). Branch: `fix/ci-jdk21-vault-fail-closed-and-release-signing-2026-12-27` (no `git pull`, no direct write to `main`, no force-push).
+- **Root cause confirmed in run `52072200067`:** All 7 Robolectric test classes (`@Config(sdk = [36])`, Robolectric `4.16.1`) failed at `DefaultSdkProvider.java:170` with `java.lang.UnsupportedOperationException` under `temurin-17-jdk-amd64`.
+- **Files changed:** `.github/workflows/jarvis-android-debug-apk.yml`, `.github/workflows/jarvis-brain-tests.yml` (new), `app/build.gradle.kts`, `app/src/main/java/com/example/platform/VaultCrypto.kt`, `app/src/main/java/com/example/security/DeviceIdentityManager.kt`, `app/src/test/java/com/example/IdentityAndSecurityTest.kt`, `docs/TREES/SYSTEM_COVERAGE_MATRIX.md`, `MARK_PROJECT_REGISTRY.md`, `docs/KNOWN_LIMITATIONS.md`, plus append-only logs.
+- **Security impact:** Eliminates predictable package-name-derived Vault encryption fallback and prevents `release` APKs from being silently signed with `debug.keystore`.
+- **Boundary checks:** No `INTERNET` / `ACCESS_NETWORK_STATE` permission added; no cloud/hosted AI or TTS fallback added; `ASSET-007` and `MITHI-TINY-SATVIK` isolation unchanged; no other MARK repository touched.

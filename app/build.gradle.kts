@@ -72,22 +72,10 @@ abstract class PrepareMithiAssetsTask : DefaultTask() {
             MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
         val cacheDir = downloadCacheDir.get().asFile.apply { mkdirs() }
-        val localTempMirror = File("/tmp/mithi_verify")
 
         fun ensureVerified(art: PinnedMithiArtifact): ByteArray {
             val cached = File(cacheDir, art.cacheRelPath)
             cached.parentFile?.mkdirs()
-
-            if (!cached.exists() && localTempMirror.isDirectory) {
-                val mirrorFile = File(localTempMirror, art.cacheRelPath)
-                if (mirrorFile.isFile) {
-                    val b = mirrorFile.readBytes()
-                    if (b.size.toLong() == art.expectedSize && sha256(b) == art.expectedSha256) {
-                        cached.writeBytes(b)
-                        return b
-                    }
-                }
-            }
 
             if (cached.exists()) {
                 val existing = cached.readBytes()
@@ -262,7 +250,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debugConfig")
+            // Release signing intentionally unassigned until an owner-controlled release keystore is configured.
         }
         debug {
             signingConfig = signingConfigs.getByName("debugConfig")

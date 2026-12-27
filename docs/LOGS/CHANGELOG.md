@@ -461,3 +461,13 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - The corrected asset-download build reached Android signing and exposed that the repository intentionally ignores `debug.keystore`, so the clean runner did not have the local debug keystore file required by the existing `debugConfig`.
 - Added a CI-only step that generates and validates a disposable debug keystore on the runner. The key is not committed, printed, or uploaded; the APK is explicitly debug-signed and not a production release.
 - New hosted build/test run required; APK upload remains pending until build and package gates pass.
+
+## 2026-12-27 — CI JDK 21 fix, Brain CI workflow, VaultCrypto fail-closed & release-signing hardening
+
+- **Android CI (`.github/workflows/jarvis-android-debug-apk.yml`):** Updated runner JDK from `17` to `21` to resolve the Robolectric 4.16.1 + `@Config(sdk = [36])` failure (`java.lang.UnsupportedOperationException at DefaultSdkProvider.java:170`, 7/7 test classes failing in run `52072200067`), while preserving Java 17 bytecode compatibility in `app/build.gradle.kts`.
+- **Python Brain CI (`.github/workflows/jarvis-brain-tests.yml`):** Added automated workflow running `compileall`, `brain/tests`, and `toolchains/python/tests` on PRs and pushes to `main`.
+- **Private Vault Security (`app/src/main/java/com/example/platform/VaultCrypto.kt`):** Removed the insecure deterministic `SHA-256("jarvis-jvm-vault:${context.packageName}")` fallback key. Production `VaultCrypto(context)` now fails closed when `AndroidKeyStore` is unavailable; added an explicit test-only `keyProvider` constructor parameter and atomic `.tmp` rename writes.
+- **Device Identity Honesty (`app/src/main/java/com/example/security/DeviceIdentityManager.kt`):** Changed `IdentityKeyState.SOFTWARE_EPHEMERAL_FALLBACK` to `isHealthy = false` with label `"Keystore Unavailable (Software Fallback — Not Hardware-Protected)"`.
+- **Unit Tests (`app/src/test/java/com/example/IdentityAndSecurityTest.kt`):** Updated `p2_t03` to match hardware-backed Keystore health honestly, updated `p2_t05` to inject an ephemeral random AES-256 key, and added `p2_t05b` asserting fail-closed behavior without `AndroidKeyStore`.
+- **Build Hygiene (`app/build.gradle.kts`):** Removed hardcoded `/tmp/mithi_verify` mirror check from `PrepareMithiAssetsTask` and removed `debugConfig` signing from the `release` buildType.
+- **Documentation Fixes:** Deduplicated `JREQ-079`/`JREQ-080` rows in `docs/TREES/SYSTEM_COVERAGE_MATRIX.md` and appended dated status corrections to `MARK_PROJECT_REGISTRY.md` and `docs/KNOWN_LIMITATIONS.md`.

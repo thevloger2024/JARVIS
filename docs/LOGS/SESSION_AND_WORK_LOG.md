@@ -471,3 +471,11 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Preserved the app's current `debugConfig` and the existing no-secrets-in-Git rule.
 - Added a CI-only disposable debug keystore generation/verification step, with no key upload or repository persistence. Source metadata now marks it unique per workflow run.
 - Awaiting a new Android CI run to prove the complete build/test/package/upload path.
+
+## 2026-12-27 — Full repository audit, voice asset check & P0/P1 fixes
+
+- Audited `main` @ `98e40f9`, open issue #37, recent PRs (#31–#39), CI run `52072200067`, Android source, Python modules, docs, and links.
+- Verified `app/src/main/assets/voice/main-assistant/ASSET-007.ogg.enc.b64` is absent from `main` (added in PR #34 commit `8b74cf8`, removed in PR #35 commit `fce9c8f`); confirmed no plaintext audio files are tracked in Git.
+- Created branch `fix/ci-jdk21-vault-fail-closed-and-release-signing-2026-12-27` (following Issue #37: no `git pull`, no direct push to `main`, no force-push).
+- Applied fixes: CI JDK 21, new Python Brain/Toolchain CI workflow, fail-closed `VaultCrypto` + atomic writes, honest `DeviceIdentityManager` fallback health, updated `IdentityAndSecurityTest`, removed `/tmp/mithi_verify` and `release` `debugConfig` signing, deduplicated `JREQ-079`/`JREQ-080` rows in `SYSTEM_COVERAGE_MATRIX.md`, and appended dated corrections to `MARK_PROJECT_REGISTRY.md` and `docs/KNOWN_LIMITATIONS.md`.
+- Next step: run verification tests, commit, push feature branch, open PR, and inspect GitHub Actions results.
