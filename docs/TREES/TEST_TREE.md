@@ -1,5 +1,5 @@
 # Test Tree
-Status: PLANNED; no application test suite exists. A documentation-only review is not an app test.
+Status: PARTIAL — native Android JVM/Robolectric test sources exist. Hosted CI execution and physical-device validation are separate gates; a documentation-only review is not an app test.
 
 ~~~text
 QUALITY / TEST SYSTEM
@@ -117,3 +117,11 @@ Use the canonical 36-case inventory in [the Developer Environment + Git plan](..
 - Device: POCO M6 5G plus API/OEM matrix, repository-size latency, RAM/storage/thermal/battery and offline behavior.
 
 A documentation update is not evidence that any test passed. All new tests remain NOT RUN.
+
+
+## Robolectric / Android API 36 hosted test runtime — 2026-12-27
+
+- The app uses Robolectric 4.16.1 and Android API 36 in its JVM/Robolectric suite.
+- Robolectric's API 36 test SDK requires a Java 21 runtime. The GitHub Actions Gradle process must therefore run on JDK 21; this does not require changing the app's Java 17 source/target compatibility.
+- CI must execute `:app:testDebugUnitTest` and `:app:assembleDebug` successfully before the APK verification and artifact-upload steps can run.
+- Current hosted evidence: run `52072200067` failed during Robolectric test-class initialization on JDK 17. The JDK 21 workflow correction is pending a fresh run. The APK artifact is NOT AVAILABLE until a successful run is verified.

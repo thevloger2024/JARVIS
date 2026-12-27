@@ -704,6 +704,16 @@
 - The keystore remains on the ephemeral runner and is not checked in or uploaded. Metadata now labels the artifact as per-run ephemeral debug-signed, not production.
 - A fresh hosted CI build/test and uploaded artifact are still required.
 
+
+## AUDIT-20261228 — Robolectric API 36 CI runtime correction
+
+- Timestamp: 2026-12-27T12:39:59+05:30 (Asia/Kolkata; connected runtime capture).
+- Repository: `thevloger2024/JARVIS`; isolated branch: `fix/robolectric-api36-java21-ci-2026-12-27`; base main commit: `98e40f9727fee0ebdd1c1c657999a4d29f35bcf3`.
+- Finding: merged-main workflow run `52072200067` failed at `:app:testDebugUnitTest`; seven Robolectric test classes reported `UnsupportedOperationException` at `DefaultSdkProvider.java:170`. The workflow configured JDK 17, while Robolectric 4.16.1's Android API 36 test SDK requires Java 21.
+- Change: set up JDK 21 in `.github/workflows/jarvis-android-debug-apk.yml`; keep app Java source/target compatibility at Java 17. Update build/release and test-tree guidance to match.
+- Verification before commit: current workflow and Gradle config inspected; current failed run/job logs and empty artifact list inspected. Corrective branch build/test has NOT RUN yet.
+- APK artifact: NOT AVAILABLE. Do not install or begin POCO testing until a successful CI artifact is uploaded and its contents/checksum are verified.
+- Safety: no main write, force-push, secret or signing key committed, no other MARK repository touched. PR review/owner approval remains required.
 ## AUDIT-20261227-APK-REFRESH-AND-WORKFLOW-DEDUP
 
 - **Rebuilt APK Artifact (`releases/android/`):** Replaced stale `183,246,579`-byte APK (`a1953733...`) with fresh build matching updated `app/build.gradle.kts` (`onnx/files.json` fix): `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` + restored `.sha256` sidecar = **`183,617,800` bytes**, SHA-256 **`e1f70709ba0c5366da0c3c142e2b80a4fb14cf3da20785ad16540c4f349e5064`**.

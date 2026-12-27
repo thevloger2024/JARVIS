@@ -604,6 +604,15 @@ Scope: documentation/repository structure only, branch `docs/android-app-improve
 - **Correction:** workflow now generates a temporary CI-only debug keystore using the expected alias/password, verifies it with `keytool`, sets restrictive file permissions, and leaves it only on the disposable runner. No signing key is committed or included in the artifact.
 - **Next gate:** fresh push/PR Actions run must complete tests, APK assembly, merged permission/assets checks and artifact upload. No download is ready yet.
 
+
+## JARVIS-ANDROID-DEBUG-APK-CI — ROBOLECTRIC API 36 JDK CORRECTION — 2026-12-27
+
+- **GitHub Actions run:** `52072200067` on main completed **FAILURE**.
+- **Passed before failure:** source checkout, JDK 17 setup, Android SDK/platform 36/build-tools 36.0.0 installation, Gradle configuration, Mithi asset preparation, Kotlin/Java compilation, APK packaging task execution and temporary debug signing setup.
+- **Failed:** `:app:testDebugUnitTest`; 7 Robolectric test classes failed during `classMethod` initialization with `UnsupportedOperationException at DefaultSdkProvider.java:170`. The workflow ran Gradle on JDK 17; Robolectric 4.16.1's API 36 test SDK requires Java 21.
+- **Correction:** a dedicated branch changes the Android APK workflow runner JVM to JDK 21. App Java sourceCompatibility/targetCompatibility remain Java 17.
+- **Not run / not available:** post-correction hosted test result, APK merged-manifest/assets verification, GitHub Actions artifact upload/download, and physical POCO M6 5G testing.
+- **Artifact result:** the run's artifact list is empty; no downloadable APK is available from that run. The local AI Studio workspace's reported APK is not accessible through GitHub Actions and was not independently re-hashed in this session.
 ## MITHI-APK-REFRESH-2026-12-27 — PASS (Rebuilt APK after `onnx/files.json` fix; duplicate workflow removed)
 
 - **Commands & Results:**
