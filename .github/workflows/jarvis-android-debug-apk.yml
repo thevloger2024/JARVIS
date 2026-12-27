@@ -188,7 +188,7 @@ jobs:
               "versionName": match.group(3),
               "minSdk": 24,
               "targetSdk": 36,
-              "signingConfig": "debugConfig (debug key; NOT a Play Store release key)",
+              "signingConfig": "debugConfig (ephemeral CI-generated debug key, unique per workflow run; NOT a Play Store release key)",
               "activeTemporaryVoice": {
                   "voiceAssetId": "MITHI-TINY-SATVIK",
                   "speaker": "satvik",
