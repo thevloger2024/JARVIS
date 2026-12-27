@@ -36,7 +36,7 @@
 | 25 | A-07 Coding Agent | [CODING_AGENT_TREE.md](CODING_AGENT_TREE.md) | Project discovery, code authoring, sandbox and review |
 | 26 | Language Pack Manager | [CODING_LANGUAGE_PACK_TREE.md](CODING_LANGUAGE_PACK_TREE.md) | Extensible language/version packs and toolchain lifecycle |
 | 27 | Coding Experience / Tutor | [CODING_EXPERIENCE_TREE.md](CODING_EXPERIENCE_TREE.md) | Curriculum, verified growth and multilingual tutor |
-| 28 | Android implementation / developer workflow | [ANDROID_IMPLEMENTATION_TREE.md](ANDROID_IMPLEMENTATION_TREE.md) | Native app layers, tool-neutral development, tests and release (AI Studio workflow on hold) |
+| 28 | Android implementation / developer workflow | [ANDROID_IMPLEMENTATION_TREE.md](ANDROID_IMPLEMENTATION_TREE.md) | Native app layers, tool-neutral development, tests and release (AI Studio workflow on hold); [app improvement architecture and agent instructions](../ANDROID/ANDROID_APP_IMPROVEMENT_ARCHITECTURE_AND_AGENT_INSTRUCTIONS.md) |
 | 29 | Coding execution / runtime | [CODING_EXECUTION_RUNTIME_TREE.md](CODING_EXECUTION_RUNTIME_TREE.md) | Native Coding Studio, language toolchain bundles, policy broker and isolated execution |
 
 | 31 | Developer Environment and Git sync | [DEVELOPER_ENVIRONMENT_GIT_TREE.md](DEVELOPER_ENVIRONMENT_GIT_TREE.md) | Termux-inspired typed console, scoped workspace, allowlisted Git and safe remote sync |
