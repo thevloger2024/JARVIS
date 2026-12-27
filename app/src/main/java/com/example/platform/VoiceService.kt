@@ -17,6 +17,8 @@ import com.example.voice.VoiceEnrollmentManager
 import com.example.voice.VoiceEnrollmentState
 import com.example.voice.mithi.MithiContract
 import com.example.voice.mithi.MithiEngineTelemetry
+import com.example.voice.mithi.MithiProsodyPreset
+import com.example.voice.mithi.MithiSpeakerProfile
 import com.example.voice.mithi.MithiTinyVoiceBackend
 import com.example.voice.sdk.ReusableVoiceKit
 import com.example.voice.sdk.VoiceAudio
@@ -122,10 +124,27 @@ class VoiceService(
     private val audioManager: AudioManager?
         get() = context.getSystemService(AudioManager::class.java)
 
+    fun setMithiSpeaker(speaker: MithiSpeakerProfile) {
+        mithiBackendInstance?.setSpeaker(speaker)
+        if (!legacyBackendAccepted && activeVoiceAssetId in MithiContract.AUTHORIZED_VOICE_IDS) {
+            _localState.value = computeInitialTtsState()
+        }
+    }
+
+    fun setMithiProsodyPreset(preset: MithiProsodyPreset) {
+        mithiBackendInstance?.setProsodyPreset(preset)
+    }
+
+    fun getMithiSpeaker(): MithiSpeakerProfile =
+        mithiBackendInstance?.getSelectedSpeaker() ?: MithiSpeakerProfile.SATVIK
+
+    fun getMithiProsodyPreset(): MithiProsodyPreset =
+        mithiBackendInstance?.getSelectedProsodyPreset() ?: MithiProsodyPreset.BALANCED
+
     val intakeSlots: List<VoiceIntakeSlot> = listOf(
         VoiceIntakeSlot(
             slotId = MithiContract.VOICE_ASSET_ID,
-            role = "Temporary Default Main Assistant Voice (Satvik · Oomni/mithi-tiny)",
+            role = "Temporary Default Main Assistant Voice (Satvik · Male · Oomni/mithi-tiny)",
             state = if (resolvedVoiceKitBackend is MithiTinyVoiceBackend && voiceKit?.status()?.ready == true) {
                 "TEMPORARY_DEFAULT_ACTIVE"
             } else {
@@ -133,6 +152,17 @@ class VoiceService(
             },
             licenseAndSourceStatus = "${MithiContract.LICENSE_ID} · ${MithiContract.MODEL_REPO}@${MithiContract.MODEL_REVISION.take(8)} · 24 kHz mono",
             notes = "Offline ONNX Runtime 1.32.0 CPU synthesis (EN/HI/Hinglish). Temporary testing voice only; does NOT overwrite ASSET-007."
+        ),
+        VoiceIntakeSlot(
+            slotId = MithiContract.CHARVI_VOICE_ASSET_ID,
+            role = "Bundled Alternate Testing Voice (Charvi · Female · Oomni/mithi-tiny)",
+            state = if (resolvedVoiceKitBackend is MithiTinyVoiceBackend && voiceKit?.status()?.ready == true) {
+                "TEMPORARY_ALTERNATE_READY"
+            } else {
+                "VERIFY_ERROR_OR_INACTIVE"
+            },
+            licenseAndSourceStatus = "${MithiContract.LICENSE_ID} · ${MithiContract.MODEL_REPO}@${MithiContract.MODEL_REVISION.take(8)} · 0 extra MB",
+            notes = "Already inside voices.json alongside Satvik. Zero extra APK size; switchable live in Voice & Languages."
         ),
         VoiceIntakeSlot(
             slotId = "ASSET-007",
@@ -143,21 +173,21 @@ class VoiceService(
                 "REFERENCE_VAULT_PRESERVED / TTS_TRAINING_PENDING"
             },
             licenseAndSourceStatus = "Private AES-256-GCM owner vault · scratch TTS training planned separately",
-            notes = "Preserved intact alongside temporary Satvik voice. OS & cloud TTS fallbacks permanently disabled."
+            notes = "Preserved intact alongside temporary Satvik/Charvi voices. OS & cloud TTS fallbacks permanently disabled."
         ),
         VoiceIntakeSlot(
             slotId = "ASSET-008",
             role = "Optional Multi-Speaker Candidate Slot",
             state = "PENDING_INTAKE / DISABLED_AS_FALLBACK",
             licenseAndSourceStatus = "License, source provenance & hardware fit pending owner review",
-            notes = "Separate slot only. Strictly blocked from substituting ASSET-007 or MITHI-TINY-SATVIK."
+            notes = "Separate slot only. Strictly blocked from substituting ASSET-007 or MITHI-TINY voices."
         ),
         VoiceIntakeSlot(
             slotId = "ASSET-009",
             role = "Optional Multi-Speaker Candidate Slot",
             state = "PENDING_INTAKE / DISABLED_AS_FALLBACK",
             licenseAndSourceStatus = "License, source provenance & hardware fit pending owner review",
-            notes = "Separate slot only. Strictly blocked from substituting ASSET-007 or MITHI-TINY-SATVIK."
+            notes = "Separate slot only. Strictly blocked from substituting ASSET-007 or MITHI-TINY voices."
         )
     )
 
@@ -203,7 +233,7 @@ class VoiceService(
         pitch: Float = CentralVoiceConfig.DEFAULT_PITCH
     ): Result<Long> {
         val isAuthorizedVoice = requestedVoiceId == MainAssistantVoiceContract.REQUIRED_ASSET_ID ||
-            requestedVoiceId == MithiContract.VOICE_ASSET_ID
+            requestedVoiceId in MithiContract.AUTHORIZED_VOICE_IDS
         if (!isAuthorizedVoice) {
             assetManager.assertAllowedVoiceId(requestedVoiceId).onFailure { err ->
                 return Result.failure(err)
@@ -218,7 +248,7 @@ class VoiceService(
             return Result.failure(IllegalArgumentException("Prepared utterance contains no speakable text."))
         }
 
-        // Strict isolation: never silently substitute Mithi Tiny Satvik when caller explicitly requests ASSET-007
+        // Strict isolation: never silently substitute Mithi Tiny Satvik/Charvi when caller explicitly requests ASSET-007
         if (requestedVoiceId == MainAssistantVoiceContract.REQUIRED_ASSET_ID) {
             if (backend != null) {
                 if (!legacyBackendAccepted) {
@@ -254,31 +284,38 @@ class VoiceService(
                     return Result.failure(IllegalStateException(msg))
                 }
                 val seq = generationSeq.incrementAndGet()
-                launchVoiceKitUtterance(seq, kit, prepared)
+                launchVoiceKitUtterance(seq, kit, prepared, speakerId = null, writerTemp = null)
                 return Result.success(seq)
             }
 
             val blockedMsg =
                 "BLOCKED: ${asset007State.value.ttsSynthesisBlockedReason} " +
-                    "Temporary voice ${MithiContract.VOICE_ASSET_ID} will never substitute ASSET-007."
+                    "Temporary Mithi Tiny voices will never substitute ASSET-007."
             return Result.failure(IllegalStateException(blockedMsg))
         }
 
-        // Temporary Main Assistant voice: MITHI-TINY-SATVIK
+        // Temporary Main Assistant voice: MITHI-TINY-SATVIK or MITHI-TINY-CHARVI
         val kit = voiceKit
-        if (kit != null && activeVoiceAssetId == MithiContract.VOICE_ASSET_ID) {
+        if (kit != null && activeVoiceAssetId in MithiContract.AUTHORIZED_VOICE_IDS) {
             val status = kit.status()
             if (!status.ready) {
                 val msg = "BLOCKED: ${status.message.ifBlank { "Mithi Tiny v1 backend unavailable." }}"
                 _localState.value = TtsState(ready = false, speaking = false, engineInfo = msg)
                 return Result.failure(IllegalStateException(msg))
             }
+            val requestedProfile = MithiSpeakerProfile.fromVoiceAssetId(requestedVoiceId) ?: getMithiSpeaker()
             val seq = generationSeq.incrementAndGet()
-            launchVoiceKitUtterance(seq, kit, prepared)
+            launchVoiceKitUtterance(
+                seq = seq,
+                kit = kit,
+                prepared = prepared,
+                speakerId = requestedProfile.id,
+                writerTemp = getMithiProsodyPreset().writerTemp
+            )
             return Result.success(seq)
         }
 
-        val blockedMsg = "BLOCKED: Mithi Tiny v1 (${MithiContract.VOICE_ASSET_ID}) is not active in this VoiceService instance."
+        val blockedMsg = "BLOCKED: Mithi Tiny v1 (${requestedVoiceId}) is not active in this VoiceService instance."
         _localState.value = TtsState(ready = false, speaking = false, engineInfo = blockedMsg)
         return Result.failure(IllegalStateException(blockedMsg))
     }
@@ -316,7 +353,9 @@ class VoiceService(
         text: String,
         localeHint: String = "auto",
         rate: Float = CentralVoiceConfig.DEFAULT_RATE,
-        pitch: Float = CentralVoiceConfig.DEFAULT_PITCH
+        pitch: Float = CentralVoiceConfig.DEFAULT_PITCH,
+        speakerId: String? = null,
+        writerTemp: Float? = null
     ): Result<List<VoiceAudio>> {
         val kit = voiceKit ?: return Result.failure(
             IllegalStateException("BLOCKED: No local VoiceBackend is installed.")
@@ -341,7 +380,9 @@ class VoiceService(
                         text = chunk,
                         languageTag = prepared.languageTag,
                         rate = prepared.rate,
-                        pitch = prepared.pitch
+                        pitch = prepared.pitch,
+                        speakerId = speakerId ?: getMithiSpeaker().id,
+                        writerTemp = writerTemp ?: getMithiProsodyPreset().writerTemp
                     )
                 )
                 if (generationSeq.get() != seq) {
@@ -356,17 +397,20 @@ class VoiceService(
     private fun launchVoiceKitUtterance(
         seq: Long,
         kit: ReusableVoiceKit,
-        prepared: com.example.voice.PreparedUtterance
+        prepared: com.example.voice.PreparedUtterance,
+        speakerId: String? = null,
+        writerTemp: Float? = null
     ) {
         activeSpeechJob?.cancel()
         stopActiveAudioTrackOnly()
         activeSpeechJob = scope.launch {
             playbackMutex.withLock {
                 if (generationSeq.get() != seq) return@withLock
+                val labelVoice = speakerId?.let { MithiSpeakerProfile.fromId(it).voiceAssetId } ?: activeVoiceAssetId
                 _localState.value = TtsState(
                     ready = true,
                     speaking = true,
-                    engineInfo = "Speaking via $activeVoiceAssetId (${prepared.languageTag})"
+                    engineInfo = "Speaking via $labelVoice (${prepared.languageTag})"
                 )
                 val focusGranted = requestAssistantAudioFocus()
                 var synthesisFailed = false
@@ -378,7 +422,9 @@ class VoiceService(
                                 text = chunk,
                                 languageTag = prepared.languageTag,
                                 rate = prepared.rate,
-                                pitch = prepared.pitch
+                                pitch = prepared.pitch,
+                                speakerId = speakerId,
+                                writerTemp = writerTemp
                             )
                         )
                         if (generationSeq.get() != seq) break

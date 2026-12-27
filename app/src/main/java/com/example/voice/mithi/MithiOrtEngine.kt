@@ -134,7 +134,9 @@ class MithiOrtEngine(
         piece: MithiPieceInput,
         rate: Float = 1.0f,
         pitch: Float = 1.0f,
-        cancelled: AtomicBoolean
+        cancelled: AtomicBoolean,
+        speakerName: String = MithiContract.SPEAKER_NAME,
+        writerTempOverride: Float? = null
     ): MithiSynthesisOutput {
         ensureLoaded()
         val rt = runtime ?: error("Mithi Tiny ORT runtime failed to stay loaded.")
@@ -147,6 +149,12 @@ class MithiOrtEngine(
             val ids = piece.ids
             val ne = ids.size
             val dWord = meta.wordDim
+
+            val resolvedSpkIndex = meta.voices.indexOfFirst { it.equals(speakerName, ignoreCase = true) }
+            require(resolvedSpkIndex >= 0) {
+                "Requested speaker '$speakerName' is not available in mithi.json voices=${meta.voices}"
+            }
+            val resolvedSpeaker = meta.voices[resolvedSpkIndex]
 
             // 1. Word encoder
             val wordVecsFlat = FloatArray(ne * dWord)
@@ -191,7 +199,7 @@ class MithiOrtEngine(
             checkCancelled(cancelled)
 
             // 2. Reader encoder -> H [1, Ne, 192]
-            val spkIdx = meta.voices.indexOf(MithiContract.SPEAKER_NAME).coerceAtLeast(0).toLong()
+            val spkIdx = resolvedSpkIndex.toLong()
             val hData: FloatArray
             OnnxTensor.createTensor(env, LongBuffer.wrap(ids), longArrayOf(1L, ne.toLong())).use { encIdsTensor ->
                 OnnxTensor.createTensor(env, FloatBuffer.wrap(wordVecsFlat), longArrayOf(1L, ne.toLong(), dWord.toLong())).use { wvTensor ->
@@ -224,12 +232,13 @@ class MithiOrtEngine(
             val rand = MulberryPrng(meta.inference.seed)
             val pauseSet = meta.pauseIds.map { it.toLong() }.toSet()
             val breathId = meta.breathId.toLong()
+            val activeWriterTemp = (writerTempOverride ?: meta.inference.writerTemp).coerceIn(0.0f, 1.2f)
             val temps = FloatArray(kHeads) { idx ->
                 val name = meta.names[idx]
                 if (name == "voiced" || name == "uv0" || name == "uv1") {
                     meta.inference.voicingTemp
                 } else {
-                    meta.inference.writerTemp
+                    activeWriterTemp
                 }
             }
 
@@ -387,7 +396,7 @@ class MithiOrtEngine(
             }
 
             val decIdArr = decIds.toLongArray()
-            val styleArr = frontend.satvikStyleVector
+            val styleArr = frontend.styleVectorFor(resolvedSpeaker)
             val rawAudio: FloatArray
 
             OnnxTensor.createTensor(env, LongBuffer.wrap(decIdArr), longArrayOf(1L, nd.toLong())).use { decIdsTensor ->

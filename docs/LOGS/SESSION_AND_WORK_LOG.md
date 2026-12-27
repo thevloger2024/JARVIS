@@ -499,3 +499,11 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Recorded owner's Prototype 1 working voice feedback and built Prototype 2 (`versionCode = 2`, `versionName = "0.2.0-prototype2"`) strictly inside `thevloger2024/JARVIS`.
 - Fixed 7 concrete defect areas (`APP-001`–`APP-007`), wired Speech Rate/Pitch sliders, Auto-Speak toggle, Custom Speech Tester, Copy Reply, strictly on-device API 31+ mic input, new offline router commands, `scratchpads` export/restore, and `Prototype2RegressionTest.kt`.
 - Next step: verify Python suites, push feature branch, open PR, watch GitHub Actions Android APK build/upload to completion, and hand the user the download link for Prototype 2 testing.
+
+## 2026-12-27 — Prototype 3: Free Hindi Dual-Voice Upgrade, Tool-Neutral Guide & Mind/Engine Pipeline
+
+- Researched free open-source Hindi ONNX TTS models directly via Hugging Face API (`Oomni/mithi-tiny` contains unused female `charvi` voice alongside `satvik`; `Oomni/mithi-v1-edge` @ `7daa0316` is 47.6M params, 38.90 MB compressed `onnx/`, 10 voices, Apache-2.0, identical `vocab.json`).
+- Implemented live `Satvik (Male)` / `Charvi (Female)` switching + `Crisp` / `Balanced` / `Expressive` prosody presets + Hindi sample button with zero extra APK bytes and strict `ASSET-007` isolation.
+- Implemented `EngineMindPrimitives.kt`, `EngineCoordinator.kt`, and `MindEnginePipeline.kt` aligned 1-to-1 with `brain/jarvis_brain/engine/` and wired them into `JarvisViewModel`, `ModelsScreen`, and `DIAG-BRAIN`.
+- Created tool-neutral `docs/VOICE/NATIVE_ANDROID_FREE_HINDI_VOICE_INTEGRATION_GUIDE.md` honoring `SRC-053` (Google AI Studio ON HOLD).
+- Next step: run local Python test suites + static forbidden-pattern scan, push branch, open Draft PR #43, watch GitHub Actions Android CI to completion, and bookmark the Prototype 3 APK download link.

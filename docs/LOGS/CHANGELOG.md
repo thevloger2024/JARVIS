@@ -500,3 +500,19 @@ No Android application source, model weights, AI runtime, APK, permissions servi
   - Added no-screen-lock security warning in `VaultScreen`; corrected Phase 1 badge in `RepoHistoryScreen`; updated `MoreScreen` Voice badge to show active Satvik status.
   - Removed dead `action_id_fix()` helper and added `scratchpads` to `exportNonVaultJson()` / `restoreNonVaultJson()` (Vault strictly excluded).
 - **Build & Docs:** Bumped `app/build.gradle.kts` to `versionCode = 2` / `versionName = "0.2.0-prototype2"`; added `Prototype2RegressionTest.kt`; updated `apk_metadata.json`, `README.md`, `00_TREE_INDEX.md`, and CI summary version reporting.
+
+## 2026-12-27 — Prototype 3 (`v0.3.0-prototype3`, `versionCode = 3`): Dual Offline Hindi Voice (Satvik + Charvi) & Mind/Engine Pipeline
+
+- Branch: `feat/prototype-3-hindi-voice-and-mind-engine-2026-12-27` (stacked from Prototype 2 `04a5e23` so PR #42 stays untouched and green).
+- **Voice Upgrade (0 extra APK MB, Apache-2.0, zero GPL `espeak-ng`):**
+  - Discovered and unlocked bundled female speaker **`charvi` (`MITHI-TINY-CHARVI`)** alongside male **`satvik` (`MITHI-TINY-SATVIK`)** inside existing `Oomni/mithi-tiny` (`onnx/voices.json`).
+  - Added `MithiSpeakerProfile` (`SATVIK`, `CHARVI`), `MithiProsodyPreset` (`CRISP` 0.35, `BALANCED` 0.70, `EXPRESSIVE` 0.92), DataStore persistence (`mithiSpeakerId`, `mithiProsodyPresetId`), Hindi Devanagari preview button, and dynamic active speaker labels across `VoiceScreen`, `HomeScreen`, `MoreScreen`, `AssistantScreen`, and `DIAG-VOICE-MITHI`.
+  - Preserved strict `ASSET-007` isolation (zero substitution, zero OS/cloud fallback).
+- **Mind & Engine Coordinator Implementation (`app/src/main/java/com/example/engine/`):**
+  - Added `EngineMindPrimitives.kt`: `Utf8StreamDecoder`, `ChatTemplateFormatter` (`chatml`, `qwen2-chat`, `llama3-chat`, `gemma-chat`, `plain`), and `ModelToolCallParser` (`<tool_call>` untrusted JSON proposals).
+  - Added `EngineCoordinator.kt`: thread-safe `EngineLifecycleState` state machine, offline policy gate, RAM/thermal/`PowerMode` governor gates, cooperative cancellation, and `unloadIfIdle()`.
+  - Added `MindEnginePipeline.kt`: unified neural/deterministic router wired into `JarvisViewModel.sendCommand(...)` and `ModelsScreen` Lifecycle Card (with chat template selector chips & `Unload Local Engine`).
+- **Tool-Neutral Native Android Free Hindi Voice Guide:**
+  - Created `docs/VOICE/NATIVE_ANDROID_FREE_HINDI_VOICE_INTEGRATION_GUIDE.md` with explicit `SRC-053` notice (Google AI Studio remains ON HOLD), live comparison table, and verified SHA-256 table for upgrading to 47.6M-param `Oomni/mithi-v1-edge` (10 Hindi voices, `SRC-100`/`SRC-101`).
+- **Tests:** Added `app/src/test/java/com/example/Prototype3VoiceAndEngineTest.kt` (real ORT dual-voice Satvik vs Charvi Hindi synthesis, `VoiceService` authorization, UTF-8 Devanagari split decoding, template trimming, tool-call parsing, coordinator gates, and pipeline fallback).
+- **Build:** Bumped `app/build.gradle.kts` to `versionCode = 3`, `versionName = "0.3.0-prototype3"`.

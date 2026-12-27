@@ -82,17 +82,17 @@ fun MoreScreen(
             route = "models",
             title = "Models & AI Engine",
             subtitle = "Brain Bridge, SAF manifest verifier, local staging & candidates",
-            badge = if (state.stagedModel != null) "1 Staged" else "${state.registeredLocalModels.size} verified",
+            badge = "${state.engineSnapshot.lifecycle.label} · ${state.registeredLocalModels.size} reg",
             tone = if (state.stagedModel != null) BadgeTone.INFO else BadgeTone.PLANNED,
             icon = Icons.Outlined.Memory
         ),
         MoreEntry(
             route = "voice",
             title = "Voice & Languages",
-            subtitle = "Mithi Tiny (Satvik) temporary TTS · ASSET-007 vault preserved",
+            subtitle = "Mithi Tiny (${state.mithiSpeaker.displayName} · ${state.mithiSpeaker.genderLabel}) · ASSET-007 preserved",
             badge = when {
-                state.asset007State.status.name == "IMPORTED_VERIFIED" -> "Satvik + 007"
-                state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null -> "Satvik Ready"
+                state.asset007State.status.name == "IMPORTED_VERIFIED" -> "${state.mithiSpeaker.displayName} + 007"
+                state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null -> "${state.mithiSpeaker.displayName} Ready"
                 else -> "Voice Error"
             },
             tone = if (state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null) BadgeTone.READY else BadgeTone.BLOCKED,

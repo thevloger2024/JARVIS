@@ -733,3 +733,14 @@
 - **Base SHA:** `617fd81` (`origin/main`, post-PR #40 & #41). Branch: `feat/prototype-2-bugfixes-and-upgrades-2026-12-27` (no `git pull`, no direct write to `main`, no force-push).
 - **Rule compliance:** Only `thevloger2024/JARVIS` touched; no other MARK repository (`MARK 38` / `MARK 39` / Chitra TTS) inspected or imported. `INTERNET` and `ACCESS_NETWORK_STATE` remain removed. No hosted AI, Firebase, cloud ASR, or OS `TextToSpeech` fallback added. `ASSET-007` remains untouched and isolated from `MITHI-TINY-SATVIK`.
 - **Files modified/added:** `app/build.gradle.kts`, `app/src/main/java/com/example/{MainActivity.kt, core/bridge/JarvisBrainBridge.kt, data/db/JarvisDatabaseHelper.kt, data/model/JarvisModels.kt, data/prefs/JarvisPreferences.kt, platform/DeviceAuditProvider.kt, platform/LocalIntentRouter.kt, platform/VoiceService.kt, ui/JarvisViewModel.kt, ui/screens/{AssistantScreen.kt, HomeScreen.kt, MoreScreen.kt, SecondaryScreens.kt, SettingsScreen.kt, VoiceModelsScreens.kt}, voice/mithi/{MithiAssetVerifier.kt, MithiTinyVoiceBackend.kt}}`, `app/src/test/java/com/example/Prototype2RegressionTest.kt` (new), `.github/workflows/jarvis-android-debug-apk.yml`, `releases/android/apk_metadata.json`, `README.md`, `docs/TREES/00_TREE_INDEX.md`, and append-only logs.
+
+## 2026-12-27 — Prototype 3 Change Audit (`v0.3.0-prototype3`)
+
+- **Requirement IDs:** `JREQ-004`, `JREQ-005`, `JREQ-018`, `JREQ-019`, `JREQ-042`, `JREQ-067`, `JREQ-069`, `JREQ-070`, `JREQ-077`, `JREQ-078`, `JREQ-079`, `JREQ-080`.
+- **Source IDs:** `SRC-053` (Google AI Studio ON HOLD), `SRC-097`, `SRC-098`, `SRC-099`, `SRC-100` (`Oomni/mithi-v1-edge`), `SRC-101` (`Oomni/mithi-v1-edge-demo`).
+- **Scope:** Strictly `thevloger2024/JARVIS`. Zero other MARK repos inspected or imported. Zero model weights committed to Git. Zero `INTERNET`/`ACCESS_NETWORK_STATE` permissions added. Zero Google AI Studio bypass prompts created.
+- **Files modified/added:**
+  - Voice: `MithiContract.kt`, `MithiFrontend.kt`, `MithiOrtEngine.kt`, `MithiTinyVoiceBackend.kt`, `ReusableVoiceKit.kt`, `VoiceService.kt`, `JarvisPreferences.kt`.
+  - Mind & Engine: `EngineMindPrimitives.kt`, `EngineCoordinator.kt`, `MindEnginePipeline.kt`.
+  - App & UI: `JarvisModels.kt`, `JarvisViewModel.kt`, `MainActivity.kt`, `VoiceModelsScreens.kt`, `MoreScreen.kt`, `HomeScreen.kt`, `AssistantScreen.kt`, `DeviceAuditProvider.kt`, `app/build.gradle.kts`.
+  - Tests & Docs: `Prototype3VoiceAndEngineTest.kt`, `docs/VOICE/NATIVE_ANDROID_FREE_HINDI_VOICE_INTEGRATION_GUIDE.md`, `docs/RESEARCH/SOURCE_CATALOG.md`, `README.md`, and append-only logs.
