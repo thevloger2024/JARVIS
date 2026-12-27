@@ -577,3 +577,29 @@ Scope: documentation/repository structure only, branch `docs/android-app-improve
   2. `aapt2 dump permissions app/build/outputs/apk/debug/app-debug.apk` → **PASS**: Only `android.permission.RECORD_AUDIO`, `android.permission.POST_NOTIFICATIONS`, and `com.aistudio.jarvis.m37kvr.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; **zero `INTERNET` or `ACCESS_NETWORK_STATE` permissions**.
   3. `unzip -l releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` & `sha256sum` → **PASS**: Confirmed `183,246,579` bytes, SHA-256 `a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53`, all `assets/voice/mithi-tiny/*` files (`LICENSE`, `NOTICE.txt`, `manifest.verified.json`, `onnx/*.onnx`, `onnx/depth.bin`, `frontend/*.json`), `assets/voice/main-assistant/*`, and 4 ABI native library pairs (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` `libonnxruntime.so` + `libonnxruntime4j_jni.so`).
 - **NOT RUN / BLOCKED:** Physical POCO M6 5G APK installation, live `AudioTrack` speaker output, human speech-quality listening check, on-device RAM/CPU/thermal/battery measurements, `ASSET-007` voice synthesis/cloning, and Git branch/PR verification (`.git` absent).
+
+## JARVIS-ANDROID-DEBUG-APK-CI-DELIVERY — 2026-12-27 — PENDING
+
+- Added workflow `.github/workflows/jarvis-android-debug-apk.yml` to run `:app:testDebugUnitTest` and `:app:assembleDebug` on relevant branch pushes, pull requests and manual workflow dispatch.
+- Post-build gates: verify the actual APK exists; inspect merged permissions and reject INTERNET/ACCESS_NETWORK_STATE; require Mithi model/frontend assets and ONNX Runtime native ABI libraries; generate checksum and metadata from the produced APK; upload the complete bundle for 30 days.
+- **Execution status:** PENDING until a GitHub Actions run for the exact feature-branch commit is retrieved and its job conclusion/logs are inspected. Workflow source alone is not a test pass.
+- **Download status:** PENDING until the workflow succeeds and a non-expired Actions artifact is verified. No new Mithi APK binary is committed in `releases/android/`.
+- **Device status:** NOT RUN — physical POCO M6 5G installation, speaker playback, first-run latency, memory, CPU, thermal and battery checks remain for the owner after download.
+- The prior Mithi 35/35 result is retained as the coding session's recorded local-container result; it is not re-labelled as GitHub CI evidence.
+
+## JARVIS-ANDROID-DEBUG-APK-CI — FIRST HOSTED BUILD FAILURE AND SOURCE CORRECTION — 2026-12-27
+
+- **GitHub Actions run:** `52067997843` (run #2), branch `fix/mithi-debug-apk-download-and-cloud-rollback-2026-12-27`.
+- **Passed:** checkout, JDK 17 setup, Android SDK setup and installation of Android platform 36 / build-tools 36.0.0.
+- **Failed:** `:app:prepareMithiTinyAssets` while fetching `https://huggingface.co/Oomni/mithi-tiny/resolve/b56ed156bbcbd059bc70985542c01c16ed1d06ef/files.json`; Hugging Face returned HTTP 404 because the file is located at `onnx/files.json` in that exact immutable revision.
+- **Source confirmation:** Hugging Face tree listing at revision `b56ed156bbcbd059bc70985542c01c16ed1d06ef` confirms `onnx/files.json` exists (233 bytes); the model repository remains public, ungated and Apache-2.0. The demo revision `3638bcfb4a32ba0c0953e0fae7bfbfcb48b8c587` contains both pinned frontend ZIPs at repository root.
+- **Correction pushed to feature branch:** Gradle now requests and bundles `onnx/files.json` at the matching asset path, preserving expected size 233 and SHA-256. APK workflow now checks for that correct path.
+- **Result:** first hosted run FAILED at asset preparation; test/build task exited before tests could complete; APK verification and upload were skipped. A rerun after the correction is required. No APK download is ready yet.
+
+## JARVIS-ANDROID-DEBUG-APK-CI — SIGNING FILE CORRECTION — 2026-12-27
+
+- **GitHub Actions run:** `52068319267` completed **FAIL** after the corrected Mithi manifest path allowed asset preparation to proceed.
+- **Passed before failure:** JDK 17, Android SDK/platform 36/build-tools 36.0.0 setup and the model/frontend asset preparation stage (the run reached Android signing validation).
+- **Failed:** Android Gradle signing validation because `debug.keystore` is intentionally absent from the repository and ignored by `.gitignore`; the current app's existing `debugConfig` expects a root-level keystore with alias `androiddebugkey` and password `android`.
+- **Correction:** workflow now generates a temporary CI-only debug keystore using the expected alias/password, verifies it with `keytool`, sets restrictive file permissions, and leaves it only on the disposable runner. No signing key is committed or included in the artifact.
+- **Next gate:** fresh push/PR Actions run must complete tests, APK assembly, merged permission/assets checks and artifact upload. No download is ready yet.

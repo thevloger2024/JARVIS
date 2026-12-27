@@ -448,3 +448,26 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
   - Wired `VoiceService`, `JarvisViewModel`, `DeviceAuditProvider`, `JarvisCatalogSeed`, and Compose UI (`VoiceModelsScreens`, `HomeScreen`, `AssistantScreen`, `MainActivity`).
   - Executed `./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain` (**35/35 PASS**) and packaged [`releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk`](../../releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk) (`183,246,579` bytes, SHA-256 `a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53`), keeping baseline `JARVIS-0.1.0-alpha-debug.apk` intact.
 - **Open / NOT RUN:** Physical POCO M6 5G APK installation, live speaker audio evaluation, RAM/thermal/battery benchmarks, Play release signing, `ASSET-007` synthesis, and Git branch/PR submission (`.git` absent).
+
+## SESSION-2026-12-27-MITHI-APK-DOWNLOAD-DELIVERY
+
+- **Repository:** `thevloger2024/JARVIS` only.
+- **Work branch:** `fix/mithi-debug-apk-download-and-cloud-rollback-2026-12-27`, created from current `main`.
+- **Owner goal:** finish the source/build handoff and provide a real downloadable temporary testing APK before physical phone testing begins.
+- **Implemented in this branch:** remove the four HeyGen adapter files reintroduced despite the earlier owner correction; add an Android build/test/package workflow; verify actual APK offline permissions, Mithi assets and native ABI files; generate exact SHA-256 and metadata; upload the APK plus verification evidence as a 30-day Actions artifact; correct README/release metadata so no missing binary is advertised as present.
+- **Preserved:** Mithi Tiny v1 (Satvik) temporary testing default and the permanent ASSET-007 identity/vault/contracts/scratch trainer. No cloud inference/TTS or Android INTERNET permission is added.
+- **Remaining:** inspect the exact branch CI run and artifact, fix any failures, then open one coherent PR. No PR merge or production release is performed without owner approval. Physical POCO M6 5G verification starts only after the owner downloads the artifact.
+
+### Hosted build troubleshooting — Mithi asset path
+
+- The first hosted run `52067997843` failed at `:app:prepareMithiTinyAssets` because the existing Gradle task requested `files.json` from the Hugging Face repository root.
+- Inspected the exact pinned model tree and exact demo revision: the model manifest is `onnx/files.json`; both frontend ZIPs exist at demo repository root.
+- Corrected the Gradle asset URL/cache/output path and added the correct manifest path to APK package verification. Model revision, SHA-256 and expected byte count were not changed.
+- This is a source-level correction only until a new CI build and tests complete.
+
+### Hosted build troubleshooting — clean-runner debug signing
+
+- After fixing the pinned Mithi manifest path, the hosted build advanced to Android signing validation and failed because the repository intentionally ignores the local `debug.keystore`.
+- Preserved the app's current `debugConfig` and the existing no-secrets-in-Git rule.
+- Added a CI-only disposable debug keystore generation/verification step, with no key upload or repository persistence. Source metadata now marks it unique per workflow run.
+- Awaiting a new Android CI run to prove the complete build/test/package/upload path.

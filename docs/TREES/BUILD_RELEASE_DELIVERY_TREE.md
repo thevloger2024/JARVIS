@@ -1,5 +1,5 @@
 # Build / CI / Release / Delivery Tree
-Status: PLANNED — Android build toolchain and signing configuration are not selected; no APK or release exists.
+Status: PARTIAL — native Android Gradle source and debug signing configuration exist. A dedicated CI workflow now builds/tests the temporary Mithi debug APK, verifies the merged offline manifest and bundled assets, then uploads a 30-day downloadable artifact. No production release key or Play Store release is established.
 
 ```text
 SOURCE & BUILD INPUT
@@ -88,6 +88,15 @@ Rules:
 - No phase is complete because a generation message or emulator preview says success; exported source must build and tests must pass.
 - Record the AI Studio session, generated source state, changed files, tool versions where available, exact branch/commit, tests, remaining limitations and rollback.
 
+
+## Temporary debug APK CI delivery — 2026-12-27
+
+- Workflow: `.github/workflows/jarvis-android-debug-apk.yml`.
+- Runs on relevant branch pushes, pull requests and manual workflow dispatch; JDK 17, Gradle wrapper 9.3.1, Android platform/build-tools 36.
+- Executes `:app:testDebugUnitTest` and `:app:assembleDebug`; a failed test/build prevents artifact upload.
+- Verifies merged APK permissions (no `INTERNET` or `ACCESS_NETWORK_STATE`), Mithi model/frontend assets, ONNX Runtime native ABI libraries, APK package/version, size and SHA-256.
+- Uploads `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk`, checksum, generated metadata and verification reports as `jarvis-mithi-tiny-satvik-debug-apk` for 30 days.
+- Debug signing only. CI generates a temporary per-run debug keystore on the runner; the key is not committed or uploaded. A later CI APK may need the previous debug test install removed because the signing certificate changes. This is a temporary owner-approved testing build, not a production release or Play Store publication. Physical POCO M6 5G verification remains an owner test after download.
 
 ## SD-card and portable APK delivery — PLANNED (2026-12-25)
 

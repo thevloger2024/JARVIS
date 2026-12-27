@@ -41,7 +41,7 @@ abstract class PrepareMithiAssetsTask : DefaultTask() {
             PinnedMithiArtifact("$hfModelBase/LICENSE", "LICENSE", "LICENSE", 11357L, "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"),
             PinnedMithiArtifact("$hfModelBase/chars.json", "chars.json", "chars.json", 4317L, "8ef3b7ecd5e440f9daffa1c160fc2980aae5c8d12524e66776aaa9a6128e8ee6"),
             PinnedMithiArtifact("$hfModelBase/config.json", "config.json", "config.json", 3775L, "289b6b49595d7620f3666b2b827fd627997ac4c0349cd32c6c2741bafee40b38"),
-            PinnedMithiArtifact("$hfModelBase/files.json", "files.json", "files.json", 233L, "9904a728352484b0331c346b7ecfc94f1d296bc596b1232868233ae61a1f60c3"),
+            PinnedMithiArtifact("$hfModelBase/onnx/files.json", "onnx/files.json", "onnx/files.json", 233L, "9904a728352484b0331c346b7ecfc94f1d296bc596b1232868233ae61a1f60c3"),
             PinnedMithiArtifact("$hfModelBase/onnx/mithi.json", "mithi.json", "onnx/mithi.json", 5118L, "7d488d209a04528f19cd3e3d1dc410dcee12b87e8b9f37195415213c55836a59"),
             PinnedMithiArtifact("$hfModelBase/onnx/voices.json", "voices.json", "onnx/voices.json", 5373L, "5c7e1b11c6df8a28ef07040177d9213c16a2a46e2e5f4783c2175e54e7fc7090"),
             PinnedMithiArtifact("$hfModelBase/onnx/depth.json", "depth.json", "onnx/depth.json", 8596L, "b3bdd65a8544a6abb143df1013857df71dcaa89c0767620c591dbd8c6d22f337"),

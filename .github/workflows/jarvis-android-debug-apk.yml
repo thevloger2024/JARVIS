@@ -1,0 +1,244 @@
+name: JARVIS Android Debug APK — build, test & download
+
+on:
+  push:
+    branches:
+      - "**"
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle.properties"
+      - "gradlew"
+      - "gradlew.bat"
+      - ".github/workflows/jarvis-android-debug-apk.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle.properties"
+      - "gradlew"
+      - "gradlew.bat"
+      - ".github/workflows/jarvis-android-debug-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jarvis-android-debug-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-package:
+    name: Build & verify offline Mithi testing APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out JARVIS source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ""
+
+      - name: Install pinned Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          # setup-android installs the command-line tools. Accept any still-pending
+          # SDK licenses without a pipefail/SIGPIPE false failure.
+          set +o pipefail
+          yes | sdkmanager --licenses >/dev/null
+          set -o pipefail
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+          test -x "$ANDROID_SDK_ROOT/build-tools/36.0.0/aapt2"
+
+      - name: Generate ephemeral debug keystore (CI only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The repository intentionally ignores signing keystores. Create a
+          # disposable Android debug key on the runner; never persist or upload it.
+          keytool -genkeypair \
+            -keystore debug.keystore \
+            -storepass android \
+            -keypass android \
+            -alias androiddebugkey \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -noprompt
+          test -s debug.keystore
+          keytool -list -keystore debug.keystore -storepass android -alias androiddebugkey >/dev/null
+          chmod 600 debug.keystore
+
+      - name: Verify wrapper and build the tested debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew --version
+          ./gradlew --no-daemon --stacktrace \
+            :app:testDebugUnitTest \
+            :app:assembleDebug \
+            --console=plain
+
+      - name: Verify APK contents, offline permissions and integrity
+        id: package
+        shell: bash
+        env:
+          APK_PATH: app/build/outputs/apk/debug/app-debug.apk
+        run: |
+          set -euo pipefail
+          test -s "$APK_PATH"
+
+          OUT="$RUNNER_TEMP/jarvis-android-debug-apk"
+          mkdir -p "$OUT"
+          APK_NAME="JARVIS-MITHI-TINY-SATVIK-DEBUG.apk"
+          cp "$APK_PATH" "$OUT/$APK_NAME"
+
+          AAPT2="$ANDROID_SDK_ROOT/build-tools/36.0.0/aapt2"
+          "$AAPT2" dump permissions "$APK_PATH" | tee "$OUT/merged-permissions.txt"
+
+          if grep -Eq 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)' "$OUT/merged-permissions.txt"; then
+            echo "::error::Forbidden INTERNET or ACCESS_NETWORK_STATE permission found in merged APK."
+            exit 1
+          fi
+
+          unzip -Z1 "$APK_PATH" > "$OUT/apk-file-list.txt"
+          for required in \
+            "assets/voice/mithi-tiny/manifest.verified.json" \
+            "assets/voice/mithi-tiny/LICENSE" \
+            "assets/voice/mithi-tiny/NOTICE.txt" \
+            "assets/voice/mithi-tiny/onnx/word_encoder.onnx" \
+            "assets/voice/mithi-tiny/onnx/reader.onnx" \
+            "assets/voice/mithi-tiny/onnx/writer_mem.onnx" \
+            "assets/voice/mithi-tiny/onnx/writer_kv.onnx" \
+            "assets/voice/mithi-tiny/onnx/decoder.onnx" \
+            "assets/voice/mithi-tiny/onnx/depth.bin" \
+            "assets/voice/mithi-tiny/onnx/files.json" \
+            "assets/voice/mithi-tiny/frontend/us_gold.json" \
+            "assets/voice/mithi-tiny/frontend/us_silver.json" \
+            "assets/voice/mithi-tiny/frontend/vocab.json" \
+            "assets/voice/mithi-tiny/frontend/en_tok.json" \
+            "assets/voice/mithi-tiny/frontend/en_tags.json"; do
+            grep -Fxq "$required" "$OUT/apk-file-list.txt" || {
+              echo "::error::Required Mithi asset missing from APK: $required"
+              exit 1
+            }
+          done
+
+          for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+            grep -Fxq "lib/$abi/libonnxruntime.so" "$OUT/apk-file-list.txt"
+            grep -Fxq "lib/$abi/libonnxruntime4j_jni.so" "$OUT/apk-file-list.txt"
+          done
+
+          "$AAPT2" dump badging "$APK_PATH" > "$OUT/apk-badging-full.txt"
+          head -n 1 "$OUT/apk-badging-full.txt" > "$OUT/apk-badging.txt"
+          (cd "$OUT" && sha256sum "$APK_NAME" > "$APK_NAME.sha256")
+
+          python3 - "$OUT" "$APK_NAME" "$OUT/apk-badging.txt" <<'PY'
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import re
+          import sys
+
+          out = pathlib.Path(sys.argv[1])
+          apk_name = sys.argv[2]
+          badging = pathlib.Path(sys.argv[3]).read_text(encoding="utf-8").strip()
+          apk = out / apk_name
+
+          match = re.search(
+              r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']*)'",
+              badging,
+          )
+          if not match:
+              raise SystemExit(f"Could not parse APK package/version from aapt2 output: {badging}")
+
+          digest = hashlib.sha256()
+          with apk.open("rb") as handle:
+              for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                  digest.update(chunk)
+
+          metadata = {
+              "project": "MARK 37 — JARVIS",
+              "artifactType": "APK",
+              "variant": "debug",
+              "file": apk_name,
+              "sha256": digest.hexdigest(),
+              "sizeBytes": apk.stat().st_size,
+              "applicationId": match.group(1),
+              "versionCode": int(match.group(2)),
+              "versionName": match.group(3),
+              "minSdk": 24,
+              "targetSdk": 36,
+              "signingConfig": "debugConfig (ephemeral CI-generated debug key, unique per workflow run; NOT a Play Store release key)",
+              "activeTemporaryVoice": {
+                  "voiceAssetId": "MITHI-TINY-SATVIK",
+                  "speaker": "satvik",
+                  "modelRepository": "Oomni/mithi-tiny",
+                  "revision": "b56ed156bbcbd059bc70985542c01c16ed1d06ef",
+                  "license": "Apache-2.0",
+                  "runtime": "onnxruntime-android:1.32.0 (CPU)",
+                  "overwritesAsset007": False,
+              },
+              "buildCommit": os.environ.get("GITHUB_SHA"),
+              "workflowRunId": os.environ.get("GITHUB_RUN_ID"),
+              "workflowRunAttempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+              "workflowRunUrl": (
+                  f"{os.environ.get('GITHUB_SERVER_URL')}/"
+                  f"{os.environ.get('GITHUB_REPOSITORY')}/actions/runs/"
+                  f"{os.environ.get('GITHUB_RUN_ID')}"
+              ),
+              "testStatus": "PASS — this artifact is uploaded only after :app:testDebugUnitTest succeeds",
+              "mergedManifestNetworkPermissions": "INTERNET and ACCESS_NETWORK_STATE absent",
+              "hardwareVerificationStatus": "NOT RUN — physical POCO M6 5G testing remains with the owner",
+              "releaseStatus": "DEBUG TEST BUILD ONLY — not a production/Play Store release",
+          }
+          (out / "apk_metadata.json").write_text(
+              json.dumps(metadata, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+          print(json.dumps(metadata, indent=2, ensure_ascii=False))
+          PY
+
+          {
+            echo "### JARVIS debug APK verification"
+            echo ""
+            echo "- APK: `$APK_NAME`"
+            echo "- SHA-256: `$(cut -d ' ' -f 1 "$OUT/$APK_NAME.sha256")`"
+            echo "- Size: $(stat -c '%s' "$OUT/$APK_NAME") bytes"
+            echo "- Mithi assets: verified present"
+            echo "- Merged INTERNET / ACCESS_NETWORK_STATE permissions: absent"
+            echo "- Physical POCO M6 5G playback: NOT RUN"
+            echo "- This is a debug testing build, not a production release."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload APK, checksum and build metadata for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-mithi-tiny-satvik-debug-apk
+          path: |
+            ${{ runner.temp }}/jarvis-android-debug-apk/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk
+            ${{ runner.temp }}/jarvis-android-debug-apk/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk.sha256
+            ${{ runner.temp }}/jarvis-android-debug-apk/apk_metadata.json
+            ${{ runner.temp }}/jarvis-android-debug-apk/merged-permissions.txt
+            ${{ runner.temp }}/jarvis-android-debug-apk/apk-badging.txt
+          if-no-files-found: error
+          retention-days: 30

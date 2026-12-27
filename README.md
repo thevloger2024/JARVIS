@@ -84,14 +84,14 @@ JARVIS is an independent Android-first personal AI project. This repository reta
 
 - [Main Assistant Voice Module](docs/VOICE/MAIN_ASSISTANT_VOICE_MODULE.md)
 - [Reusable AI Voice Kit — Python/Kotlin SDK](voice-kit/README.md)
-- The only allowed default Main Assistant voice identity is owner-selected ASSET-007.
+- The permanent owner-selected Main Assistant voice reference remains `ASSET-007`. The explicitly approved temporary debug/testing build uses Mithi Tiny v1 (Satvik) as a separate testing backend; it never replaces or impersonates `ASSET-007`.
 - Generic Android system TTS, hosted TTS and alternate voice fallback are prohibited.
 - The encrypted audio reference and private unlock key are supplied separately; the key must never enter Git.
-- The synthesis model/backend is not installed yet. Do not claim the app speaks in ASSET-007 until offline device tests pass.
+- A dedicated `ASSET-007` synthesis backend is still not installed/verified. The separate Mithi Tiny temporary testing backend is integrated in the Android source; it must never be represented as `ASSET-007`.
 
 ## Current evidence limits
 
-The 31 subsystem trees and 81 current owner requirements (`JREQ-001`–`JREQ-081`) form the planning/coverage baseline. The earlier 78-requirement statement is a historical checkpoint before JREQ-079–JREQ-081 were added. A native Android source baseline exists. No local LLM or local TTS synthesis model is installed, no ASSET-007 synthesis backend is verified, and no target-device voice test result is claimed. Google AI Studio remains ON HOLD under SRC-053. Features remain PLANNED/BLOCKED until code and evidence establish a higher state.
+The current canonical owner register and coverage matrix contain 82 requirements (`JREQ-001`–`JREQ-082`). A native Android Kotlin/Compose app source and a temporary local Mithi Tiny testing TTS integration exist. The 35/35 JVM/Robolectric + ONNX CPU result is recorded in the testing log; a fresh GitHub Actions build/download artifact is pending. No local LLM is installed, the permanent `ASSET-007` synthesis backend is not verified, and physical POCO M6 5G playback/resource tests have not been run. Google AI Studio remains ON HOLD under SRC-053. Features remain PLANNED/BLOCKED until code and evidence establish a higher state.
 
 
 ## Exactly three development phases
@@ -139,6 +139,7 @@ The first desktop prototype is a Hindi-only local IndicF5 reference-conditioned 
 - **Owner-approved temporary voice:** `satvik` (`VOICE-ACTIVE-001` / `MITHI-TINY-SATVIK`) from `Oomni/mithi-tiny` @ immutable revision `b56ed156bbcbd059bc70985542c01c16ed1d06ef` (`Apache-2.0`, `24,000 Hz` mono) running 100% locally via `com.microsoft.onnxruntime:onnxruntime-android:1.32.0` CPU + native Kotlin EN/HI/Hinglish G2P (`app/src/main/java/com/example/voice/mithi/`).
 - **Offline & zero-telemetry guarantee:** Merged APK manifest contains **zero** `INTERNET` or `ACCESS_NETWORK_STATE` permissions (`TelemetryInitializer` removed via `tools:node="remove"`), zero Python/Chaquopy/WebView/GPL `espeak-ng`, and zero Android OS `TextToSpeech` or cloud fallback.
 - **Preserved `ASSET-007` isolation:** All `ASSET-007` vault, contract, profile, and scratch trainer (`voice-kit/asset007_tinytts/`) artifacts remain intact. Explicit `ASSET-007` synthesis stays `BLOCKED` unless an `ASSET-007` backend is supplied — never silently substituted by Satvik or `ASSET-008`/`ASSET-009`.
-- **Testable Debug APK:** [`releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk`](releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk) (`183,246,579` bytes, SHA-256 `a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53`; `35/35` `:app:testDebugUnitTest` PASS including real ORT 1.32.0 CPU synthesis on English, Hindi, and Hinglish).
+- **Downloadable debug APK:** the [Android debug APK CI workflow](.github/workflows/jarvis-android-debug-apk.yml) rebuilds the APK, reruns unit tests, verifies the merged manifest contains no `INTERNET`/`ACCESS_NETWORK_STATE`, checks bundled Mithi assets/ABIs, and uploads the APK + generated SHA-256 + metadata as the `jarvis-mithi-tiny-satvik-debug-apk` artifact (30-day retention). Download only from a successful workflow run; the artifact is pending until CI succeeds.
+- The previously recorded APK size/hash are historical build-session claims, not a downloadable GitHub binary. CI will generate fresh metadata from the exact APK it uploads.
 - **Remaining device boundary:** Physical POCO M6 5G installation, real `AudioTrack` speaker playback, and on-device RAM/thermal/battery measurements remain **NOT RUN** (no emulator/ADB/handset in build container).
 
