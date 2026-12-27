@@ -449,3 +449,9 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - Removed the four HeyGen cloud adapter source/documentation/test files that had been reintroduced by the Mithi main-branch integration commit, following the existing owner correction and append-only removal record. Historical audit/test records are preserved.
 - Mithi Tiny v1 (Satvik) remains the owner-approved temporary local testing voice; ASSET-007 remains separate and is not replaced. No Android INTERNET permission or cloud fallback was added.
 - CI execution on this branch and the resulting downloadable APK are pending; no build/test pass is claimed by this change entry.
+
+### CI correction — pinned Mithi ONNX manifest path
+
+- The first hosted Gradle build exposed a path mismatch: the model's immutable revision stores `files.json` at `onnx/files.json`, not the repository root.
+- Corrected the Gradle fetch/cache/bundle path without changing the pinned revision, expected byte size or SHA-256; the APK workflow now explicitly requires `assets/voice/mithi-tiny/onnx/files.json`.
+- The next hosted build must pass before APK upload/download is considered ready.
