@@ -464,3 +464,10 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Inspected the exact pinned model tree and exact demo revision: the model manifest is `onnx/files.json`; both frontend ZIPs exist at demo repository root.
 - Corrected the Gradle asset URL/cache/output path and added the correct manifest path to APK package verification. Model revision, SHA-256 and expected byte count were not changed.
 - This is a source-level correction only until a new CI build and tests complete.
+
+### Hosted build troubleshooting — clean-runner debug signing
+
+- After fixing the pinned Mithi manifest path, the hosted build advanced to Android signing validation and failed because the repository intentionally ignores the local `debug.keystore`.
+- Preserved the app's current `debugConfig` and the existing no-secrets-in-Git rule.
+- Added a CI-only disposable debug keystore generation/verification step, with no key upload or repository persistence. Source metadata now marks it unique per workflow run.
+- Awaiting a new Android CI run to prove the complete build/test/package/upload path.
