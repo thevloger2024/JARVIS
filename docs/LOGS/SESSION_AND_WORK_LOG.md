@@ -483,3 +483,6 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Implemented a minimal CI-runtime correction on the isolated branch: Android APK workflow Gradle runtime set to JDK 21; build/release and test-tree documentation plus changelog/audit/testing/session records updated.
 - **Pending:** fresh branch CI result, artifact upload, downloaded artifact/hash verification, then owner POCO M6 5G checks. No test pass or APK download is claimed by this session.
 - No direct main write, force-push, merge, signing-key commit, or other MARK repository access.
+## SESSION-2026-12-27-UPDATE-APK
+
+- Rebuilt `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` from the updated `app/build.gradle.kts` (`onnx/files.json`), regenerated `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk.sha256` (`183,617,800` bytes, SHA-256 `e1f70709ba0c5366da0c3c142e2b80a4fb14cf3da20785ad16540c4f349e5064`), updated `apk_metadata.json` and `VERIFICATION_REPORT.md`, removed duplicate `.github/workflows/jarvis-mithi-debug-apk.yml`, and synced docs/logs.
