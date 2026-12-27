@@ -595,3 +595,11 @@ Scope: documentation/repository structure only, branch `docs/android-app-improve
 - **Source confirmation:** Hugging Face tree listing at revision `b56ed156bbcbd059bc70985542c01c16ed1d06ef` confirms `onnx/files.json` exists (233 bytes); the model repository remains public, ungated and Apache-2.0. The demo revision `3638bcfb4a32ba0c0953e0fae7bfbfcb48b8c587` contains both pinned frontend ZIPs at repository root.
 - **Correction pushed to feature branch:** Gradle now requests and bundles `onnx/files.json` at the matching asset path, preserving expected size 233 and SHA-256. APK workflow now checks for that correct path.
 - **Result:** first hosted run FAILED at asset preparation; test/build task exited before tests could complete; APK verification and upload were skipped. A rerun after the correction is required. No APK download is ready yet.
+
+## JARVIS-ANDROID-DEBUG-APK-CI — SIGNING FILE CORRECTION — 2026-12-27
+
+- **GitHub Actions run:** `52068319267` completed **FAIL** after the corrected Mithi manifest path allowed asset preparation to proceed.
+- **Passed before failure:** JDK 17, Android SDK/platform 36/build-tools 36.0.0 setup and the model/frontend asset preparation stage (the run reached Android signing validation).
+- **Failed:** Android Gradle signing validation because `debug.keystore` is intentionally absent from the repository and ignored by `.gitignore`; the current app's existing `debugConfig` expects a root-level keystore with alias `androiddebugkey` and password `android`.
+- **Correction:** workflow now generates a temporary CI-only debug keystore using the expected alias/password, verifies it with `keytool`, sets restrictive file permissions, and leaves it only on the disposable runner. No signing key is committed or included in the artifact.
+- **Next gate:** fresh push/PR Actions run must complete tests, APK assembly, merged permission/assets checks and artifact upload. No download is ready yet.
