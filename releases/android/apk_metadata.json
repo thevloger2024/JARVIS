@@ -12,7 +12,7 @@
   "versionName": "0.1.0-alpha",
   "minSdk": 24,
   "targetSdk": 36,
-  "signingConfig": "debugConfig (debug key; NOT a Play Store release key)",
+  "signingConfig": "debugConfig (ephemeral CI-generated debug key, unique per workflow run; NOT a Play Store release key)",
   "activeTemporaryVoice": {
     "voiceAssetId": "MITHI-TINY-SATVIK",
     "speaker": "satvik",
