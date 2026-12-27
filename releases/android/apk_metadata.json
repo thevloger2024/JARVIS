@@ -3,8 +3,8 @@
   "artifactType": "APK",
   "variant": "debug",
   "file": "releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk",
-  "sha256": "a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53",
-  "sizeBytes": 183246579,
+  "sha256": null,
+  "sizeBytes": null,
   "previousBaselineApk": "releases/android/JARVIS-0.1.0-alpha-debug.apk",
   "applicationId": "com.aistudio.jarvis.m37kvr",
   "namespace": "com.example",
@@ -12,7 +12,7 @@
   "versionName": "0.1.0-alpha",
   "minSdk": 24,
   "targetSdk": 36,
-  "signingConfig": "debugConfig (debug.keystore; NOT Play Store release key)",
+  "signingConfig": "debugConfig (debug key; NOT a Play Store release key)",
   "activeTemporaryVoice": {
     "voiceAssetId": "MITHI-TINY-SATVIK",
     "speaker": "satvik",
@@ -24,8 +24,11 @@
     "runtime": "com.microsoft.onnxruntime:onnxruntime-android:1.32.0 (CPU)",
     "overwritesAsset007": false
   },
-  "buildCommand": "./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain",
+  "buildCommand": "./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug --console=plain",
   "unitTestSuite": "35/35 PASS (:app:testDebugUnitTest, Robolectric SDK 36 + ONNX Runtime 1.32.0 JVM synthesis for EN/HI/Hinglish)",
-  "hardwareVerificationStatus": "NOT RUN (no physical POCO M6 5G or Android emulator/ADB in build container)",
-  "notes": "Includes verified Oomni/mithi-tiny (Satvik) ONNX weights, Apache-2.0 LICENSE and NOTICE.txt, Misaki EN dicts, and native Kotlin Hindi/Hinglish G2P. Merged manifest retains zero INTERNET or ACCESS_NETWORK_STATE permissions. ASSET-007 vault and source identity remain preserved separately."
+  "hardwareVerificationStatus": "NOT RUN (physical POCO M6 5G speaker, RAM, thermal and battery tests remain pending)",
+  "artifactStatus": "PENDING_GITHUB_ACTIONS_BUILD",
+  "downloadWorkflow": ".github/workflows/jarvis-android-debug-apk.yml",
+  "downloadArtifactName": "jarvis-mithi-tiny-satvik-debug-apk",
+  "notes": "This repository metadata is a source-side status record only. The downloadable APK, checksum and final metadata are generated from the actual CI output and retained in the GitHub Actions artifact. No APK binary is currently tracked at this path. The temporary Mithi voice does not replace ASSET-007."
 }
