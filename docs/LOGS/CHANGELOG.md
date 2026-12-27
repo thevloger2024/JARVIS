@@ -441,3 +441,11 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - **Debug APK Artifact (`releases/android/`):** Built `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` (`183,246,579` bytes, SHA-256 `a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53`), preserved `JARVIS-0.1.0-alpha-debug.apk`, added `.sha256` sidecar, and updated `apk_metadata.json`.
 - **Documentation & Registries:** Updated `LICENSES_AND_ATTRIBUTIONS.md`, `README.md`, `docs/VOICE/*`, `docs/TREES/{VOICE_LANGUAGE_AUDIO_TREE,SYSTEM_COVERAGE_MATRIX}.md`, `docs/REGISTRIES/*`, `docs/RESEARCH/SOURCE_CATALOG.md`, and append-only logs.
 - **Verification & Open Gates:** `:app:testDebugUnitTest :app:assembleDebug` -> **35/35 PASS** (including real ORT 1.32.0 CPU synthesis for EN/HI/Hinglish and `ASSET-007` isolation); `aapt2 dump permissions` confirmed zero `INTERNET`/`ACCESS_NETWORK_STATE`. Physical POCO M6 5G audio playback, RAM/thermal/battery profiling, human voice evaluation, Play release signing, and Git branch/PR push (`.git` absent in container) remain **NOT RUN / BLOCKED**.
+
+## 2026-12-27 — Mithi debug APK delivery and owner-rejected cloud provider correction
+
+- Added `.github/workflows/jarvis-android-debug-apk.yml` for repeatable Android debug build, unit tests, merged-manifest offline permission checks, Mithi asset/ABI checks, SHA-256 generation and a 30-day downloadable Actions artifact.
+- Corrected README/release documentation so the absent APK binary is not advertised as a Git-tracked download. The committed APK metadata now reports the binary/hash as pending; CI generates the actual metadata from the artifact it creates.
+- Removed the four HeyGen cloud adapter source/documentation/test files that had been reintroduced by the Mithi main-branch integration commit, following the existing owner correction and append-only removal record. Historical audit/test records are preserved.
+- Mithi Tiny v1 (Satvik) remains the owner-approved temporary local testing voice; ASSET-007 remains separate and is not replaced. No Android INTERNET permission or cloud fallback was added.
+- CI execution on this branch and the resulting downloadable APK are pending; no build/test pass is claimed by this change entry.
