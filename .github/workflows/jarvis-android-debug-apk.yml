@@ -126,7 +126,8 @@ jobs:
             grep -Fxq "lib/$abi/libonnxruntime4j_jni.so" "$OUT/apk-file-list.txt"
           done
 
-          "$AAPT2" dump badging "$APK_PATH" | head -n 1 | tee "$OUT/apk-badging.txt"
+          "$AAPT2" dump badging "$APK_PATH" > "$OUT/apk-badging-full.txt"
+          head -n 1 "$OUT/apk-badging-full.txt" > "$OUT/apk-badging.txt"
           (cd "$OUT" && sha256sum "$APK_NAME" > "$APK_NAME.sha256")
 
           python3 - "$OUT" "$APK_NAME" "$OUT/apk-badging.txt" <<'PY'
