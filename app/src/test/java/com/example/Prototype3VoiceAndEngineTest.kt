@@ -405,11 +405,11 @@ class Prototype3VoiceAndEngineTest {
         assertEquals("device.status", llmOut.engineResult!!.parsed.toolCalls.first().toolId)
         assertNull(llmOut.engineResult!!.error)
 
-        // Idle unload triggers only after timeout
+        // Idle unload triggers only after timeout (1 explicit reset unload + 1 idle unload = 2)
         assertFalse(coordinator.unloadIfIdle())
         fakeNow += 15_000L
         assertTrue(coordinator.unloadIfIdle())
         assertEquals(EngineLifecycleState.UNLOADED, coordinator.snapshot.value.lifecycle)
-        assertEquals(1, fakeEngine.unloadCalls)
+        assertEquals(2, fakeEngine.unloadCalls)
     }
 }
