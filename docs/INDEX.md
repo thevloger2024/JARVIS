@@ -33,6 +33,7 @@ All documents are planning, research, governance or operational records unless t
 - [Device audit template](ANDROID/DEVICE_AUDIT_TEMPLATE.md)
 - [Permission matrix](ANDROID/PERMISSION_MATRIX.md)
 - [Android lifecycle/background plan](ANDROID/ANDROID_LIFECYCLE_AND_BACKGROUND_PLAN.md)
+- [Android app improvement architecture and AI-agent instructions](ANDROID/ANDROID_APP_IMPROVEMENT_ARCHITECTURE_AND_AGENT_INSTRUCTIONS.md)
 
 ## Coding agent and language packs
 - [A-07 Coding Agent and Learning Plan](CODING/CODING_AGENT_AND_LEARNING_PLAN.md)
