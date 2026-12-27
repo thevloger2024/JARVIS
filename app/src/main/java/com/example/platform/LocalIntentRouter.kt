@@ -54,7 +54,10 @@ object LocalIntentRouter {
         val lang = detectLanguage(input)
 
         // 1. Add task command (case-insensitive safe slicing)
-        if (lower.startsWith("add task ") || lower.startsWith("task:") || lower.startsWith("kaam:")) {
+        if (lower == "add task" || lower.startsWith("add task ") ||
+            lower == "task:" || lower.startsWith("task:") ||
+            lower == "kaam:" || lower.startsWith("kaam:")
+        ) {
             val rawTitle = when {
                 lower.startsWith("add task ") -> input.substring(9).trim()
                 lower.startsWith("task:") -> input.substring(5).trim()
@@ -99,11 +102,15 @@ object LocalIntentRouter {
         }
 
         // 2. Save memory command (refuse empty content)
-        if (lower.startsWith("remember ") || lower.startsWith("yaad rakho ") || lower.startsWith("note:")) {
+        if (lower == "remember" || lower.startsWith("remember ") ||
+            lower == "yaad rakho" || lower.startsWith("yaad rakho ") ||
+            lower == "note:" || lower.startsWith("note:")
+        ) {
             val content = when {
                 lower.startsWith("remember ") -> input.substring(9).trim()
                 lower.startsWith("yaad rakho ") -> input.substring(11).trim()
-                else -> input.substring(5).trim()
+                lower.startsWith("note:") -> input.substring(5).trim()
+                else -> ""
             }
             if (content.isBlank()) {
                 return RouterOutcome.Reply(

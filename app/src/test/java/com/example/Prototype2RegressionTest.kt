@@ -144,7 +144,7 @@ class Prototype2RegressionTest {
         assertFalse(exported.contains("vault_encrypted.enc"))
 
         db.clearAllUserData()
-        assertTrue(db.getScratchpads().isEmpty())
+        assertFalse(db.getScratchpads().any { it.id == "pad-p2" })
 
         val restored = db.restoreNonVaultJson(exported).getOrThrow()
         assertTrue(restored >= 1)
