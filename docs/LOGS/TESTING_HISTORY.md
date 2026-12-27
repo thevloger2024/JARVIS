@@ -586,3 +586,12 @@ Scope: documentation/repository structure only, branch `docs/android-app-improve
 - **Download status:** PENDING until the workflow succeeds and a non-expired Actions artifact is verified. No new Mithi APK binary is committed in `releases/android/`.
 - **Device status:** NOT RUN — physical POCO M6 5G installation, speaker playback, first-run latency, memory, CPU, thermal and battery checks remain for the owner after download.
 - The prior Mithi 35/35 result is retained as the coding session's recorded local-container result; it is not re-labelled as GitHub CI evidence.
+
+## JARVIS-ANDROID-DEBUG-APK-CI — FIRST HOSTED BUILD FAILURE AND SOURCE CORRECTION — 2026-12-27
+
+- **GitHub Actions run:** `52067997843` (run #2), branch `fix/mithi-debug-apk-download-and-cloud-rollback-2026-12-27`.
+- **Passed:** checkout, JDK 17 setup, Android SDK setup and installation of Android platform 36 / build-tools 36.0.0.
+- **Failed:** `:app:prepareMithiTinyAssets` while fetching `https://huggingface.co/Oomni/mithi-tiny/resolve/b56ed156bbcbd059bc70985542c01c16ed1d06ef/files.json`; Hugging Face returned HTTP 404 because the file is located at `onnx/files.json` in that exact immutable revision.
+- **Source confirmation:** Hugging Face tree listing at revision `b56ed156bbcbd059bc70985542c01c16ed1d06ef` confirms `onnx/files.json` exists (233 bytes); the model repository remains public, ungated and Apache-2.0. The demo revision `3638bcfb4a32ba0c0953e0fae7bfbfcb48b8c587` contains both pinned frontend ZIPs at repository root.
+- **Correction pushed to feature branch:** Gradle now requests and bundles `onnx/files.json` at the matching asset path, preserving expected size 233 and SHA-256. APK workflow now checks for that correct path.
+- **Result:** first hosted run FAILED at asset preparation; test/build task exited before tests could complete; APK verification and upload were skipped. A rerun after the correction is required. No APK download is ready yet.
