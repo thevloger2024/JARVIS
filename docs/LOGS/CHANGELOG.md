@@ -461,3 +461,10 @@ No Android application source, model weights, AI runtime, APK, permissions servi
 - The corrected asset-download build reached Android signing and exposed that the repository intentionally ignores `debug.keystore`, so the clean runner did not have the local debug keystore file required by the existing `debugConfig`.
 - Added a CI-only step that generates and validates a disposable debug keystore on the runner. The key is not committed, printed, or uploaded; the APK is explicitly debug-signed and not a production release.
 - New hosted build/test run required; APK upload remains pending until build and package gates pass.
+
+
+## 2026-12-27 — Robolectric API 36 CI runtime correction
+
+- GitHub Actions run `52072200067` on merged PR #39 completed with failure: all seven Robolectric test classes failed at `DefaultSdkProvider.java:170`; the workflow was running JDK 17 while Robolectric 4.16.1's Android API 36 test SDK requires Java 21.
+- Updated the Android debug APK workflow to use JDK 21 for the Gradle test/build process. The app's Java source/target compatibility remains Java 17.
+- Fresh hosted unit tests, APK verification and Actions artifact upload/download remain pending. This change does not claim a test pass or a downloadable APK.

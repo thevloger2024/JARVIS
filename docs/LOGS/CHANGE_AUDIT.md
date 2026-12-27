@@ -703,3 +703,14 @@
 - Left `app/build.gradle.kts` signing configuration unchanged. Added a CI-only `keytool` step to generate a disposable debug keystore with the existing alias/password expected by `debugConfig`, verify the key, and restrict file mode.
 - The keystore remains on the ephemeral runner and is not checked in or uploaded. Metadata now labels the artifact as per-run ephemeral debug-signed, not production.
 - A fresh hosted CI build/test and uploaded artifact are still required.
+
+
+## AUDIT-20261228 — Robolectric API 36 CI runtime correction
+
+- Timestamp: 2026-12-27T12:39:59+05:30 (Asia/Kolkata; connected runtime capture).
+- Repository: `thevloger2024/JARVIS`; isolated branch: `fix/robolectric-api36-java21-ci-2026-12-27`; base main commit: `98e40f9727fee0ebdd1c1c657999a4d29f35bcf3`.
+- Finding: merged-main workflow run `52072200067` failed at `:app:testDebugUnitTest`; seven Robolectric test classes reported `UnsupportedOperationException` at `DefaultSdkProvider.java:170`. The workflow configured JDK 17, while Robolectric 4.16.1's Android API 36 test SDK requires Java 21.
+- Change: set up JDK 21 in `.github/workflows/jarvis-android-debug-apk.yml`; keep app Java source/target compatibility at Java 17. Update build/release and test-tree guidance to match.
+- Verification before commit: current workflow and Gradle config inspected; current failed run/job logs and empty artifact list inspected. Corrective branch build/test has NOT RUN yet.
+- APK artifact: NOT AVAILABLE. Do not install or begin POCO testing until a successful CI artifact is uploaded and its contents/checksum are verified.
+- Safety: no main write, force-push, secret or signing key committed, no other MARK repository touched. PR review/owner approval remains required.
