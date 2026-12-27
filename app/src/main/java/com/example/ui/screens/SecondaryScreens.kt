@@ -353,7 +353,10 @@ fun RepoHistoryScreen(onBack: () -> Unit) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         StatusPill(label = phase, tone = BadgeTone.INFO, mono = true)
-                        StatusPill(label = if (i == 1) "JVM Active / Device Pending" else if (i == 0) "Verified" else "Planned", tone = if (i < 2) BadgeTone.READY else BadgeTone.PLANNED)
+                        StatusPill(
+                            label = if (i == 1) "Prototype 2 / Device Pending" else if (i == 0) "Contracts Tested / LLM Pending" else "Planned",
+                            tone = if (i == 0) BadgeTone.INFO else if (i == 1) BadgeTone.READY else BadgeTone.PLANNED
+                        )
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(name, style = MaterialTheme.typography.titleSmall)
@@ -427,6 +430,15 @@ fun VaultScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        val kmCheck = remember(context) { context.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager }
+                        if (!kmCheck.isDeviceSecure) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                "Security note: no device screen lock (PIN/pattern/biometric) is set. Set one in Android Settings for stronger protection.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.tertiary
+                            )
+                        }
                         state.vaultError?.let {
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)

@@ -110,7 +110,7 @@ fun HomeScreen(
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Text(
-                        text = "MARK 37 · ${state.languageChoice.nativeLabel}",
+                        text = "MARK 37 · Prototype 2 · ${state.languageChoice.nativeLabel}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

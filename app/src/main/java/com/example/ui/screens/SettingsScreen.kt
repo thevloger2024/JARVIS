@@ -54,7 +54,7 @@ fun SettingsScreen(
     val scope = rememberCoroutineScope()
     var showWipeConfirm by remember { mutableStateOf(false) }
 
-    SubScreenScaffold(title = "Settings / Help", subtitle = "MARK 37 · Phase 2 Offline Host", onBack = onBack) { padding ->
+    SubScreenScaffold(title = "Settings / Help", subtitle = "MARK 37 · Prototype 2 (v0.2.0-prototype2) · Offline Host", onBack = onBack) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),

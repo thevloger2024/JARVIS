@@ -493,3 +493,9 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 ## SESSION-2026-12-27-UPDATE-APK
 
 - Rebuilt `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` from the updated `app/build.gradle.kts` (`onnx/files.json`), regenerated `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk.sha256` (`183,617,800` bytes, SHA-256 `e1f70709ba0c5366da0c3c142e2b80a4fb14cf3da20785ad16540c4f349e5064`), updated `apk_metadata.json` and `VERIFICATION_REPORT.md`, removed duplicate `.github/workflows/jarvis-mithi-debug-apk.yml`, and synced docs/logs.
+
+## 2026-12-27 — Prototype 2 Implementation & Full Bug-Fix Pass
+
+- Recorded owner's Prototype 1 working voice feedback and built Prototype 2 (`versionCode = 2`, `versionName = "0.2.0-prototype2"`) strictly inside `thevloger2024/JARVIS`.
+- Fixed 7 concrete defect areas (`APP-001`–`APP-007`), wired Speech Rate/Pitch sliders, Auto-Speak toggle, Custom Speech Tester, Copy Reply, strictly on-device API 31+ mic input, new offline router commands, `scratchpads` export/restore, and `Prototype2RegressionTest.kt`.
+- Next step: verify Python suites, push feature branch, open PR, watch GitHub Actions Android APK build/upload to completion, and hand the user the download link for Prototype 2 testing.

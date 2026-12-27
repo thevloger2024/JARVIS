@@ -123,6 +123,7 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                         quietHoursEnabled = snap.quietHoursEnabled,
                         speechRate = snap.speechRate,
                         speechPitch = snap.speechPitch,
+                        autoSpeakReplies = snap.autoSpeakReplies,
                         sdCardUri = snap.sdCardUri,
                         sdCardFolderName = snap.sdCardFolderName,
                         deviceLabel = snap.deviceLabel,
@@ -193,6 +194,8 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
 
     fun clearBanner() = _state.update { it.copy(statusBanner = null) }
 
+    fun showBanner(message: String) = _state.update { it.copy(statusBanner = message) }
+
     fun completeOnboarding(language: LanguageChoice) {
         viewModelScope.launch {
             prefs.setLanguage(language)
@@ -250,6 +253,28 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
 
     fun setSpeechParams(rate: Float, pitch: Float) {
         viewModelScope.launch { prefs.setSpeechParams(rate, pitch) }
+    }
+
+    fun setAutoSpeakReplies(enabled: Boolean) {
+        viewModelScope.launch {
+            prefs.setAutoSpeakReplies(enabled)
+            db.appendAudit(
+                "ACT-VOICE-AUTO",
+                "Auto-speak replies ${if (enabled) "enabled" else "disabled"} (via ${voiceService.activeVoiceAssetId})",
+                "Low",
+                "SUCCESS"
+            )
+            _state.update {
+                it.copy(
+                    statusBanner = if (enabled) {
+                        "Auto-speak ON (Mithi Tiny Satvik · offline)"
+                    } else {
+                        "Auto-speak OFF"
+                    }
+                )
+            }
+            refreshDatabaseState()
+        }
     }
 
     fun speakText(text: String, voiceId: String = voiceService.activeVoiceAssetId) {
@@ -438,13 +463,18 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                 )
             )
 
+            val mithi = _state.value.mithiTelemetry
+            val asset = _state.value.asset007State
+            val voiceSummary = "Active testing voice: ${mithi.activeVoiceId} (${mithi.activeSpeaker}, ${mithi.loadState.label}). ASSET-007 slot: ${asset.status.label}."
             val response = brainBridge.process(
                 request = BrainRequest(text = trimmed, localeHint = _state.value.languageChoice.code),
                 audit = _state.value.deviceAudit,
                 powerMode = _state.value.powerMode,
                 agents = _state.value.agents,
                 packs = _state.value.languagePacks,
-                memories = _state.value.memories
+                memories = _state.value.memories,
+                tasks = _state.value.tasks,
+                voiceSummary = voiceSummary
             )
 
             when (val outcome = response.routerOutcome) {
@@ -483,6 +513,11 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             )
             markLocalMutation()
             refreshDatabaseState(preferredConvId = convId)
+            if (_state.value.autoSpeakReplies &&
+                response.status != com.example.core.bridge.BrainExecutionStatus.CANCELLED
+            ) {
+                speakText(response.replyText)
+            }
         }
     }
 
@@ -946,6 +981,8 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             voiceService.enrollmentManager.deleteProfile()
             localModelManager.unloadAndPurgeStagedCache()
             prefs.setSdCardFolder(null, null)
+            prefs.setAutoSpeakReplies(false)
+            prefs.setSpeechParams(1.0f, 1.0f)
             prefs.markSynced(null)
             _state.update {
                 it.copy(

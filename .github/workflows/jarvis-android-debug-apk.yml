@@ -218,11 +218,15 @@ jobs:
           print(json.dumps(metadata, indent=2, ensure_ascii=False))
           PY
 
+          APK_SHA="$(cut -d ' ' -f 1 "$OUT/$APK_NAME.sha256")"
+          APK_VER="$(grep -oE "versionName='[^']*'" "$OUT/apk-badging.txt" || echo "versionName=unknown")"
+          APK_CODE="$(grep -oE "versionCode='[^']*'" "$OUT/apk-badging.txt" || echo "versionCode=unknown")"
           {
             echo "### JARVIS debug APK verification"
             echo ""
-            echo "- APK: `$APK_NAME`"
-            echo "- SHA-256: `$(cut -d ' ' -f 1 "$OUT/$APK_NAME.sha256")`"
+            printf -- "- APK: \`%s\`\n" "$APK_NAME"
+            printf -- "- Version: \`%s\` / \`%s\`\n" "$APK_VER" "$APK_CODE"
+            printf -- "- SHA-256: \`%s\`\n" "$APK_SHA"
             echo "- Size: $(stat -c '%s' "$OUT/$APK_NAME") bytes"
             echo "- Mithi assets: verified present"
             echo "- Merged INTERNET / ACCESS_NETWORK_STATE permissions: absent"

@@ -24,6 +24,7 @@ data class PrefsSnapshot(
     val quietHoursEnabled: Boolean = false,
     val speechRate: Float = 1.0f,
     val speechPitch: Float = 1.0f,
+    val autoSpeakReplies: Boolean = false,
     val sdCardUri: String? = null,
     val sdCardFolderName: String? = null,
     val installationId: String = "",
@@ -43,6 +44,7 @@ class JarvisPreferences(private val context: Context) {
         val QUIET_HOURS = booleanPreferencesKey("quiet_hours")
         val SPEECH_RATE = floatPreferencesKey("speech_rate")
         val SPEECH_PITCH = floatPreferencesKey("speech_pitch")
+        val AUTO_SPEAK_REPLIES = booleanPreferencesKey("auto_speak_replies")
         val SD_CARD_URI = stringPreferencesKey("sd_card_uri")
         val SD_CARD_NAME = stringPreferencesKey("sd_card_name")
         val INSTALL_UUID = stringPreferencesKey("install_uuid")
@@ -67,6 +69,7 @@ class JarvisPreferences(private val context: Context) {
             quietHoursEnabled = p[Keys.QUIET_HOURS] ?: false,
             speechRate = p[Keys.SPEECH_RATE] ?: 1.0f,
             speechPitch = p[Keys.SPEECH_PITCH] ?: 1.0f,
+            autoSpeakReplies = p[Keys.AUTO_SPEAK_REPLIES] ?: false,
             sdCardUri = p[Keys.SD_CARD_URI],
             sdCardFolderName = p[Keys.SD_CARD_NAME],
             installationId = p[Keys.INSTALL_UUID] ?: "",
@@ -141,6 +144,12 @@ class JarvisPreferences(private val context: Context) {
         context.dataStore.edit {
             it[Keys.SPEECH_RATE] = rate.coerceIn(0.6f, 1.6f)
             it[Keys.SPEECH_PITCH] = pitch.coerceIn(0.7f, 1.4f)
+        }
+    }
+
+    suspend fun setAutoSpeakReplies(enabled: Boolean) {
+        context.dataStore.edit {
+            it[Keys.AUTO_SPEAK_REPLIES] = enabled
         }
     }
 

@@ -631,3 +631,9 @@ Scope: documentation/repository structure only, branch `docs/android-app-improve
   4. `/opt/android/sdk/build-tools/37.0.0/apksigner verify --verbose --print-certs` → **PASS** (v2 verified, cert SHA-256 `5107f1e09ca7429d84968c556b31a2cb5cadaf8cc45b268cda8dbc876b2ffff5`).
   5. `unzip -tq` & `unzip -l` → **PASS** (verified `assets/voice/mithi-tiny/onnx/files.json`, all 21 `assets/voice/*` files, and 4-ABI ORT `.so` libs).
 - **Still NOT RUN:** Remote GitHub Actions completion (`jarvis-android-debug-apk.yml`) and physical POCO M6 5G hardware/audio playback.
+
+## 2026-12-27 — Prototype 2 (`v0.2.0-prototype2`) Testing Record
+
+- **Owner Prototype 1 phone feedback:** Owner reported sending `"Hi"`, receiving text output, and hearing `Mithi Tiny (Satvik)` via the speaker button (qualitative note: realism is limited; exact device model, latency, RAM, thermal, and battery measurements remain pending).
+- **Prototype 2 automated verification:** Added `Prototype2RegressionTest.kt` (4 tests covering router prefix/validation fixes, new `tasks`/`time`/`voice status`/`version` commands, truthful `DIAG-KEYSTORE`/`DIAG-VOICE-MITHI` defaults, and `scratchpads` export/restore). Full Gradle `:app:testDebugUnitTest :app:assembleDebug` and APK verification/upload pending GitHub Actions run on `feat/prototype-2-bugfixes-and-upgrades-2026-12-27`.
+- **Prototype 2 physical device testing:** **NOT RUN** (awaits owner download of CI artifact `jarvis-mithi-tiny-satvik-debug-apk`).

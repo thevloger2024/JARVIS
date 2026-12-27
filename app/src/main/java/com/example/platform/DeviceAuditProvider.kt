@@ -67,13 +67,9 @@ class DeviceAuditProvider(private val context: Context) {
         }
 
         val dm = context.getSystemService(DisplayManager::class.java)
-        val display = dm?.getDisplay(Display.DEFAULT_DISPLAY)
         val metrics = context.resources.displayMetrics
-        val resolution = if (display != null) {
-            "${metrics.widthPixels} × ${metrics.heightPixels}"
-        } else {
-            "${metrics.widthPixels} × ${metrics.heightPixels}"
-        }
+        val resolution = "${metrics.widthPixels} × ${metrics.heightPixels}"
+        dm?.getDisplay(Display.DEFAULT_DISPLAY)
 
         return DeviceAudit(
             manufacturer = Build.MANUFACTURER.replaceFirstChar { it.uppercase() },
@@ -131,7 +127,7 @@ class DeviceAuditProvider(private val context: Context) {
             PermissionInfo(
                 key = "mic",
                 title = "Microphone (Voice Lab)",
-                purpose = "Optional push-to-talk speech test in Voice & Languages. Never runs in background.",
+                purpose = "Optional push-to-talk speech test in Voice & Languages and on-device voice input (API 31+). Never runs in background.",
                 androidPermission = Manifest.permission.RECORD_AUDIO,
                 isGranted = micGranted,
                 isSpecialAccess = false,
@@ -182,8 +178,8 @@ class DeviceAuditProvider(private val context: Context) {
         identityDetail: String = "Per-install UUID + Keystore EC identity active.",
         brainBridgeSummary: String = "Kotlin In-Process Offline Adapter · Chaquopy CANDIDATE/UNVERIFIED",
         stagedModelSummary: String = "0 models installed / verified (truthful baseline).",
-        mithiVoiceReady: Boolean = true,
-        mithiVoiceDetail: String = "Mithi Tiny v1 (Satvik · Apache-2.0) assets verified; ONNX Runtime loads on demand."
+        mithiVoiceReady: Boolean = false,
+        mithiVoiceDetail: String = "Mithi Tiny v1 (Satvik · Apache-2.0) assets not yet verified."
     ): List<DiagnosticCheck> {
         val ramStatus = when {
             audit.lowMemory -> "WARN"
@@ -195,6 +191,7 @@ class DeviceAuditProvider(private val context: Context) {
             context,
             Manifest.permission.INTERNET
         ) != PackageManager.PERMISSION_GRANTED
+        val keystoreAvailable = VaultCrypto.isKeystoreAvailable()
 
         return listOf(
             DiagnosticCheck(
@@ -249,8 +246,12 @@ class DeviceAuditProvider(private val context: Context) {
             DiagnosticCheck(
                 id = "DIAG-KEYSTORE",
                 component = "Android Keystore (Vault)",
-                status = if (VaultCrypto.isKeystoreAvailable()) "PASS" else "INFO",
-                detail = if (VaultCrypto.isKeystoreAvailable()) "AES-256-GCM hardware/OS keystore accessible." else "Software JVM keystore fallback or OS keystore unavailable.",
+                status = if (keystoreAvailable) "PASS" else "BLOCKED",
+                detail = if (keystoreAvailable) {
+                    "AES-256-GCM hardware/OS keystore accessible."
+                } else {
+                    "Android Keystore unavailable; Private Vault fails closed (no fallback key)."
+                },
                 actionHint = "Used strictly for Private Vault, ASSET-007, and Speaker Profile."
             ),
             DiagnosticCheck(

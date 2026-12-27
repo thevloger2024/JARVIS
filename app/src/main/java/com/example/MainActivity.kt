@@ -222,7 +222,9 @@ private fun JarvisMainShell(
                                     onNewConversation = { vm.startNewConversation() },
                                     onDeleteConversation = { vm.deleteConversation(it) },
                                     onSpeak = { vm.speakText(it) },
-                                    onStopSpeak = { vm.stopSpeaking() }
+                                    onStopSpeak = { vm.stopSpeaking() },
+                                    onToggleAutoSpeak = { vm.setAutoSpeakReplies(it) },
+                                    onNotify = { vm.showBanner(it) }
                                 )
                             }
                             composable("agents") {
@@ -303,7 +305,10 @@ private fun JarvisMainShell(
                                     onEnrollVoiceFromMic = { vm.enrollVoiceFromMic(it) },
                                     onDeleteVoiceProfile = { vm.deleteVoiceProfile() },
                                     onPlayMithiPreview = { vm.playMithiPreviewSample() },
-                                    onUnloadMithiModel = { vm.unloadMithiVoiceModel() }
+                                    onUnloadMithiModel = { vm.unloadMithiVoiceModel() },
+                                    onSetSpeechParams = { r, p -> vm.setSpeechParams(r, p) },
+                                    onSetAutoSpeak = { vm.setAutoSpeakReplies(it) },
+                                    onSpeakCustomText = { vm.speakText(it) }
                                 )
                             }
                             composable("power") {

@@ -89,9 +89,13 @@ fun MoreScreen(
         MoreEntry(
             route = "voice",
             title = "Voice & Languages",
-            subtitle = "Strict ASSET-007 voice contract, one-time encrypted enrollment & slots",
-            badge = if (state.asset007State.status.name == "IMPORTED_VERIFIED") "ASSET-007 Ready" else "ASSET-007 Blocked",
-            tone = if (state.asset007State.status.name == "IMPORTED_VERIFIED") BadgeTone.READY else BadgeTone.BLOCKED,
+            subtitle = "Mithi Tiny (Satvik) temporary TTS · ASSET-007 vault preserved",
+            badge = when {
+                state.asset007State.status.name == "IMPORTED_VERIFIED" -> "Satvik + 007"
+                state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null -> "Satvik Ready"
+                else -> "Voice Error"
+            },
+            tone = if (state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null) BadgeTone.READY else BadgeTone.BLOCKED,
             icon = Icons.Outlined.RecordVoiceOver
         ),
         MoreEntry(

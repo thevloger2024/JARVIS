@@ -53,3 +53,15 @@ The audit branch is based on main commit `3eef105a10a06646dc0298198cbd0804e54647
 - Impact: a development agent could generate the wrong project type, enable remote Firebase/Gemini integration, sync to main, or skip emulator/device and independent build tests.
 - Correction: add four dedicated Android plan/tree files and link them to permissions, background lifecycle, local AI/network, voice, power, architecture, testing, source control and release.
 - Status: FIX INCLUDED IN ALIGNMENT BRANCH; awaiting structural/link verification.
+
+## Prototype 2 Bug Fixes — 2026-12-27 (UTC)
+
+| Defect ID | Scope | Root Cause | Fix & Status |
+|---|---|---|---|
+| APP-001 | `VoiceService.kt` | `playWavAudioBlocking` used `MODE_STATIC` + `Thread.sleep(20L)`, silently returned on `AudioTrack.Builder()` failure, swallowed exceptions, and did not check `STATE_INITIALIZED` before `stop()`. | Switched to `MODE_STREAM` chunked writes, added `STATE_INITIALIZED` checks, and surfaced playback errors into `TtsState.engineInfo` + `VoiceScreen`. **FIXED IN BRANCH; CI verification pending.** |
+| APP-002 | `DeviceAuditProvider.kt` | `DIAG-KEYSTORE` still reported `"INFO"` / `"fallback"` after `VaultCrypto` became fail-closed; `mithiVoiceReady` defaulted to `true`; dead duplicate `display != null` branch. | Updated `DIAG-KEYSTORE` to `BLOCKED` without Keystore, defaulted `mithiVoiceReady = false`, removed duplicate branch. **FIXED IN BRANCH; unit test added.** |
+| APP-003 | `LocalIntentRouter.kt` | Case-sensitive `removePrefix` broke `"ADD TASK ..."`; blank `"remember   "` could save an empty memory note. | Replaced with safe index slicing, added empty-input guards, and added `tasks`, `time`/`date`, `voice status`, and `version` commands. **FIXED IN BRANCH; unit test added.** |
+| APP-004 | `MithiTinyVoiceBackend.kt` / `MithiAssetVerifier.kt` | Redundant ternary in `catch` block and full `readBytes()` allocation for LICENSE/NOTICE existence check. | Simplified `loadState` branch and switched to `stream.read() >= 0`. **FIXED IN BRANCH.** |
+| APP-005 | `VoiceScreen` / `JarvisPreferences` | Existing `speechRate` / `speechPitch` prefs and `setSpeechParams()` had no UI controls; no auto-speak option. | Added Rate/Pitch sliders, Reset Defaults, Custom Speech Tester, and persisted `autoSpeakReplies` toggle in both `VoiceScreen` and `AssistantScreen`. **FIXED IN BRANCH.** |
+| APP-006 | `MoreScreen.kt` / `RepoHistoryScreen` / `VaultScreen` | Stale `"ASSET-007 Blocked"`-only badge, hardcoded Phase 1 `"Verified"` badge, and no unlocked-device warning in Vault. | Updated badges honestly and added `isDeviceSecure` notice in `VaultScreen`. **FIXED IN BRANCH.** |
+| APP-007 | `JarvisDatabaseHelper.kt` | Dead no-op `action_id_fix()` helper and `scratchpads` omitted from non-vault JSON export/restore. | Removed helper and added `scratchpads` export/restore (Vault stays excluded). **FIXED IN BRANCH; unit test added.** |

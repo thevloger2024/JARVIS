@@ -32,6 +32,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -223,7 +225,10 @@ fun VoiceScreen(
     onEnrollVoiceFromMic: (Boolean) -> Unit,
     onDeleteVoiceProfile: () -> Unit,
     onPlayMithiPreview: () -> Unit = {},
-    onUnloadMithiModel: () -> Unit = {}
+    onUnloadMithiModel: () -> Unit = {},
+    onSetSpeechParams: (Float, Float) -> Unit = { _, _ -> },
+    onSetAutoSpeak: (Boolean) -> Unit = {},
+    onSpeakCustomText: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val asset = state.asset007State
@@ -231,6 +236,7 @@ fun VoiceScreen(
     val enroll = state.voiceEnrollmentState
     var showImportAssetDialog by remember { mutableStateOf(false) }
     var ownerKeyDraft by remember { mutableStateOf("") }
+    var customSpeechDraft by remember { mutableStateOf("Namaste! Main JARVIS Prototype 2 hoon. Sab offline chal raha hai.") }
     var enrollmentConsent by remember { mutableStateOf(enroll.consentGranted) }
     val micGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
@@ -288,6 +294,13 @@ fun VoiceScreen(
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.error
                         )
+                    } else if (state.ttsEngineInfo.startsWith("Audio") || state.ttsEngineInfo.contains("empty audio buffer")) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            "Playback Error: ${state.ttsEngineInfo}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     KeyValueRow("Voice ID / Speaker", "${mithi.activeVoiceId} · ${mithi.activeSpeaker}", monoValue = true)
@@ -342,6 +355,71 @@ fun VoiceScreen(
                         ) {
                             Text("Unload ONNX Sessions (Free RAM)")
                         }
+                    }
+                }
+            }
+
+            item {
+                GlassCard(contentPadding = 14.dp) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("Speech Tuning & Auto-Speak", style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                "Tune Satvik speed, pitch, and automatic reply playback.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = state.autoSpeakReplies,
+                            onCheckedChange = onSetAutoSpeak,
+                            modifier = Modifier.testTag("voice_auto_speak_switch")
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        String.format(Locale.US, "Speech Rate: %.2fx", state.speechRate),
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                    Slider(
+                        value = state.speechRate,
+                        onValueChange = { onSetSpeechParams(it, state.speechPitch) },
+                        valueRange = 0.7f..1.4f
+                    )
+                    Text(
+                        String.format(Locale.US, "Speech Pitch: %.2fx", state.speechPitch),
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                    Slider(
+                        value = state.speechPitch,
+                        onValueChange = { onSetSpeechParams(state.speechRate, it) },
+                        valueRange = 0.8f..1.25f
+                    )
+                    TextButton(
+                        onClick = { onSetSpeechParams(1.0f, 1.0f) },
+                        modifier = Modifier.align(Alignment.End)
+                    ) { Text("Reset Defaults (1.00x)") }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedTextField(
+                        value = customSpeechDraft,
+                        onValueChange = { customSpeechDraft = it },
+                        label = { Text("Custom EN / हिंदी / Hinglish test phrase") },
+                        maxLines = 3,
+                        modifier = Modifier.fillMaxWidth().testTag("voice_custom_text_input")
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Button(
+                        onClick = { if (customSpeechDraft.isNotBlank()) onSpeakCustomText(customSpeechDraft) },
+                        enabled = mithi.assetVerified && mithi.loadState != MithiModelLoadState.ERROR && customSpeechDraft.isNotBlank(),
+                        modifier = Modifier.fillMaxWidth().height(48.dp).testTag("voice_speak_custom_button")
+                    ) {
+                        Icon(Icons.AutoMirrored.Outlined.VolumeUp, null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.size(4.dp))
+                        Text("Speak Custom Text")
                     }
                 }
             }

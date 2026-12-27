@@ -45,38 +45,75 @@ object LocalIntentRouter {
         audit: DeviceAudit?,
         agents: List<AgentRecord>,
         packs: List<LanguagePack>,
-        memories: List<MemoryItem>
+        memories: List<MemoryItem>,
+        tasks: List<com.example.data.model.TaskRecord> = emptyList(),
+        voiceSummary: String = "Mithi Tiny v1 (Satvik · temporary testing default) active; ASSET-007 preserved separately."
     ): RouterOutcome {
         val input = rawInput.trim()
         val lower = input.lowercase(Locale.ROOT)
         val lang = detectLanguage(input)
 
-        // 1. Add task command
-        if (lower.startsWith("add task ") || lower.startsWith("task: ") || lower.startsWith("kaam: ")) {
-            val title = input.substringAfter(" ").let {
-                when {
-                    lower.startsWith("add task ") -> input.removePrefix("add task ").removePrefix("Add task ").trim()
-                    lower.startsWith("task:") -> input.substringAfter(":").trim()
-                    lower.startsWith("kaam:") -> input.substringAfter(":").trim()
-                    else -> it.trim()
-                }
-            }.ifBlank { "Untitled local task" }
-            val msg = when (lang) {
-                "Hindi / Devanagari" -> "नया task queue में जोड़ दिया गया: \"$title\" (Activity → Tasks में देखें)।"
-                "Hinglish" -> "Naya task queue mein add kar diya: \"$title\". Activity → Tasks tab mein manage kar sakte ho."
-                else -> "Added task to local queue: \"$title\". Manage it in Activity → Tasks."
+        // 1. Add task command (case-insensitive safe slicing)
+        if (lower.startsWith("add task ") || lower.startsWith("task:") || lower.startsWith("kaam:")) {
+            val rawTitle = when {
+                lower.startsWith("add task ") -> input.substring(9).trim()
+                lower.startsWith("task:") -> input.substring(5).trim()
+                lower.startsWith("kaam:") -> input.substring(5).trim()
+                else -> ""
             }
-            return RouterOutcome.CreateTask(title, msg, lang)
+            if (rawTitle.isBlank()) {
+                return RouterOutcome.Reply(
+                    text = if (lang == "Hinglish") "Task title khali hai. Example: add task Audit POCO storage" else "Task title is empty. Example: add task Audit POCO storage",
+                    agentBadge = "A-13 · Task Planner",
+                    languageDetected = lang,
+                    sourceNote = "Validation check"
+                )
+            }
+            val msg = when (lang) {
+                "Hindi / Devanagari" -> "नया task queue में जोड़ दिया गया: \"$rawTitle\" (Activity → Tasks में देखें)।"
+                "Hinglish" -> "Naya task queue mein add kar diya: \"$rawTitle\". Activity → Tasks tab mein manage kar sakte ho."
+                else -> "Added task to local queue: \"$rawTitle\". Manage it in Activity → Tasks."
+            }
+            return RouterOutcome.CreateTask(rawTitle, msg, lang)
         }
 
-        // 2. Save memory command
-        if (lower.startsWith("remember ") || lower.startsWith("yaad rakho ") || lower.startsWith("note: ")) {
+        // 1b. List tasks
+        if (lower in listOf("tasks", "list tasks", "show tasks", "my tasks", "kaam kya hai") ||
+            lower.contains("pending task")
+        ) {
+            if (tasks.isEmpty()) {
+                return RouterOutcome.Reply(
+                    text = "Local task queue is empty. Add one with: add task <title>",
+                    agentBadge = "A-13 · Task Planner",
+                    languageDetected = lang,
+                    sourceNote = "Local SQLite tasks (0 records)"
+                )
+            }
+            val snippet = tasks.take(8).joinToString("\n") { "• [${it.status.label}] ${it.title}" }
+            return RouterOutcome.Reply(
+                text = "Local tasks (${tasks.size} total):\n$snippet",
+                agentBadge = "A-13 · Task Planner",
+                languageDetected = lang,
+                sourceNote = "Local SQLite tasks"
+            )
+        }
+
+        // 2. Save memory command (refuse empty content)
+        if (lower.startsWith("remember ") || lower.startsWith("yaad rakho ") || lower.startsWith("note:")) {
             val content = when {
                 lower.startsWith("remember ") -> input.substring(9).trim()
                 lower.startsWith("yaad rakho ") -> input.substring(11).trim()
-                else -> input.substringAfter(":").trim()
+                else -> input.substring(5).trim()
             }
-            val title = content.take(40).ifBlank { "Local Note" }
+            if (content.isBlank()) {
+                return RouterOutcome.Reply(
+                    text = if (lang == "Hinglish") "Memory note khali nahi ho sakta. Example: remember Preferred script is Hinglish" else "Memory note cannot be empty. Example: remember Preferred script is Hinglish",
+                    agentBadge = "A-14 · Memory",
+                    languageDetected = lang,
+                    sourceNote = "Validation check"
+                )
+            }
+            val title = content.take(40)
             val msg = when (lang) {
                 "Hinglish" -> "Local memory mein save ho gaya: \"$title\". More → Memory & Knowledge se kabhi bhi edit ya delete kar sakte ho."
                 else -> "Saved to local memory: \"$title\". Edit or delete anytime in More → Memory & Knowledge."
@@ -120,6 +157,45 @@ object LocalIntentRouter {
                     languageDetected = lang
                 )
             }
+        }
+
+        // 4b. Voice & TTS status
+        if (lower in listOf("voice", "voice status", "speech", "tts", "awaz", "आवाज़", "आवाज")) {
+            return RouterOutcome.Reply(
+                text = "$voiceSummary\nOS TextToSpeech & cloud TTS remain disabled. Open More → Voice & Languages to tune rate/pitch or toggle auto-speak.",
+                agentBadge = "A-03 · Voice",
+                languageDetected = lang,
+                sourceNote = "Local voice contract (offline-only)"
+            )
+        }
+
+        // 4c. Version / Prototype info
+        if (lower in listOf("version", "about", "prototype", "ver")) {
+            return RouterOutcome.Reply(
+                text = "MARK 37 — JARVIS Prototype 2 (v0.2.0-prototype2, versionCode 2).\nOffline-only Kotlin + Jetpack Compose host with fail-closed Keystore Vault, MODE_STREAM Satvik audio, and speech tuning.",
+                agentBadge = "SUP-00 · Build Info",
+                languageDetected = lang,
+                sourceNote = "Build metadata"
+            )
+        }
+
+        // 4d. Local date & time
+        if (lower in listOf("time", "date", "samay", "tarikh", "time kya hai", "aaj ki date") ||
+            lower.contains("समय") || lower.contains("तारीख")
+        ) {
+            val fmt = java.text.SimpleDateFormat("EEE, dd MMM yyyy · HH:mm:ss", Locale.getDefault())
+            val formatted = fmt.format(java.util.Date())
+            val text = when (lang) {
+                "Hindi / Devanagari" -> "फ़ोन का स्थानीय समय और तारीख: $formatted"
+                "Hinglish" -> "Phone ka local time aur date: $formatted"
+                else -> "Current local device time & date: $formatted"
+            }
+            return RouterOutcome.Reply(
+                text = text,
+                agentBadge = "A-04 · Local Clock",
+                languageDetected = lang,
+                sourceNote = "Android system clock (offline)"
+            )
         }
 
         // 5. Device health / battery / RAM / storage
@@ -204,18 +280,18 @@ object LocalIntentRouter {
         // 9. Greeting / help
         if (lower in listOf("hi", "hello", "namaste", "help", "madad") || lower.contains("नमस्ते")) {
             return RouterOutcome.Reply(
-                text = "Namaste! Local deterministic commands available offline:\n• \"device status\" / \"battery kitni hai\"\n• \"125 * 8 + 40\" (safe calculator)\n• \"add task <title>\"\n• \"remember <note>\" / \"recall\"\n• \"pack Python\" (65-entry catalog)\n• \"power mode watch\"\n• \"list agents\"",
+                text = "Namaste! JARVIS Prototype 2 ke offline commands:\n• \"device status\" / \"battery kitni hai\"\n• \"time\" / \"date\" / \"samay\"\n• \"125 * 8 + 40\" (safe calculator)\n• \"add task <title>\" / \"tasks\"\n• \"remember <note>\" / \"recall\"\n• \"voice status\" / \"version\"\n• \"pack Python\" (65-entry catalog)\n• \"power mode watch\" / \"list agents\"",
                 agentBadge = "SUP-00 · Local Router",
                 languageDetected = lang,
-                sourceNote = "Offline baseline · No LLM installed"
+                sourceNote = "Offline Prototype 2 · No LLM installed"
             )
         }
 
         // 10. Honest offline fallback — never fake AI responses
         val honestReply = when (lang) {
-            "Hindi / Devanagari" -> "इस समय कोई local AI model install नहीं है और cloud fallback बंद है। इसलिए open-ended सवालों का AI जवाब अभी उपलब्ध नहीं है। आप \"device status\", \"add task ...\", \"remember ...\", \"pack Python\" या गणित जैसे \"45 * 12\" जैसे local commands चला सकते हैं।"
-            "Hinglish" -> "Abhi koi local AI model installed nahi hai aur cloud fallback strictly off hai, isliye main fake AI reply nahi dunga. Try karo: \"device status\", \"add task ...\", \"remember ...\", \"pack Kotlin\", ya math jaise \"18 * 24\"."
-            else -> "No local AI model is currently installed, and silent cloud fallback is strictly disabled. I cannot generate an AI answer to that yet.\n\nTry a real local command:\n• device status / battery / RAM\n• add task <title>\n• remember <note>\n• pack <language>\n• 18 * 24 + 10"
+            "Hindi / Devanagari" -> "इस समय कोई local AI model install नहीं है और cloud fallback बंद है। इसलिए open-ended सवालों का AI जवाब अभी उपलब्ध नहीं है। आप \"device status\", \"time\", \"add task ...\", \"tasks\", \"remember ...\", \"voice status\", \"pack Python\" या \"45 * 12\" जैसे local commands चला सकते हैं।"
+            "Hinglish" -> "Abhi koi local AI model installed nahi hai aur cloud fallback strictly off hai, isliye main fake AI reply nahi dunga. Try karo: \"device status\", \"time\", \"add task ...\", \"tasks\", \"remember ...\", \"voice status\", \"pack Kotlin\", ya math jaise \"18 * 24\"."
+            else -> "No local AI model is currently installed, and silent cloud fallback is strictly disabled. I cannot generate an AI answer to that yet.\n\nTry a real local command:\n• device status / battery / RAM\n• time / date / version / voice status\n• add task <title> / tasks\n• remember <note> / recall\n• pack <language>\n• 18 * 24 + 10"
         }
         return RouterOutcome.Reply(
             text = honestReply,

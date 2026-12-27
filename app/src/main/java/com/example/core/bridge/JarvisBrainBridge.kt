@@ -78,7 +78,9 @@ interface JarvisBrainBridge {
         powerMode: PowerMode,
         agents: List<AgentRecord>,
         packs: List<LanguagePack>,
-        memories: List<MemoryItem>
+        memories: List<MemoryItem>,
+        tasks: List<com.example.data.model.TaskRecord> = emptyList(),
+        voiceSummary: String = "Mithi Tiny v1 (Satvik · temporary testing default) active; ASSET-007 preserved separately."
     ): BrainResponse
 }
 
@@ -105,7 +107,9 @@ class KotlinOfflineBrainBridge : JarvisBrainBridge {
         powerMode: PowerMode,
         agents: List<AgentRecord>,
         packs: List<LanguagePack>,
-        memories: List<MemoryItem>
+        memories: List<MemoryItem>,
+        tasks: List<com.example.data.model.TaskRecord>,
+        voiceSummary: String
     ): BrainResponse = withContext(Dispatchers.Default) {
         yield()
         val raw = request.text
@@ -204,7 +208,9 @@ class KotlinOfflineBrainBridge : JarvisBrainBridge {
                 audit = audit,
                 agents = agents,
                 packs = packs,
-                memories = memories
+                memories = memories,
+                tasks = tasks,
+                voiceSummary = voiceSummary
             )
             val (replyText, badge, langDetected, sourceNote) = when (outcome) {
                 is RouterOutcome.Reply -> Quad(outcome.text, outcome.agentBadge, outcome.languageDetected, outcome.sourceNote)
