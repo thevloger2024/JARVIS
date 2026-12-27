@@ -9,6 +9,19 @@ import kotlinx.serialization.json.Json
  * `app/src/main/assets/voice/main-assistant/voice-profile.json`.
  */
 @Serializable
+data class TemporaryActiveVoiceJson(
+    val voiceAssetId: String = MainAssistantVoiceContract.ACTIVE_VOICE_ASSET_ID,
+    val speaker: String = MainAssistantVoiceContract.ACTIVE_VOICE_SPEAKER,
+    val displayName: String = MainAssistantVoiceContract.ACTIVE_VOICE_DISPLAY_NAME,
+    val modelRepository: String = MainAssistantVoiceContract.ACTIVE_MODEL_REPOSITORY,
+    val revision: String = MainAssistantVoiceContract.ACTIVE_MODEL_REVISION,
+    val license: String = MainAssistantVoiceContract.ACTIVE_VOICE_LICENSE,
+    val sampleRateHz: Int = 24_000,
+    val channels: Int = 1,
+    val overwritesAsset007: Boolean = false
+)
+
+@Serializable
 data class CentralVoiceProfileJson(
     val schemaVersion: Int = 1,
     val project: String = "MARK 37 — JARVIS",
@@ -18,19 +31,21 @@ data class CentralVoiceProfileJson(
     val displayName: String = MainAssistantVoiceContract.DISPLAY_NAME,
     val isDefaultMainAssistantVoice: Boolean = true,
     val fallbackAllowed: Boolean = false,
+    val temporaryActiveVoice: TemporaryActiveVoiceJson = TemporaryActiveVoiceJson(),
     val runtime: CentralVoiceRuntimeJson = CentralVoiceRuntimeJson()
 )
 
 @Serializable
 data class CentralVoiceRuntimeJson(
+    val activeVoiceAssetId: String = MainAssistantVoiceContract.ACTIVE_VOICE_ASSET_ID,
     val requiredVoiceAssetId: String = MainAssistantVoiceContract.REQUIRED_ASSET_ID,
     val requiredLanguages: List<String> = listOf("hi-IN", "en-IN", "Hinglish"),
     val localOnly: Boolean = true,
     val hostedTtsAllowed: Boolean = false,
     val systemTtsFallbackAllowed: Boolean = false,
     val alternateVoiceFallbackAllowed: Boolean = false,
-    val synthesisBackend: String = "NOT_INSTALLED",
-    val synthesisStatus: String = "BLOCKED_LOCAL_TTS_MODEL_AND_BACKEND_NOT_INSTALLED"
+    val synthesisBackend: String = "MITHI_TINY_ORT_ANDROID_1_32_0",
+    val synthesisStatus: String = "TEMPORARY_DEFAULT_ACTIVE_MITHI_TINY_SATVIK"
 )
 
 data class PreparedUtterance(
@@ -56,11 +71,17 @@ object CentralVoiceConfig {
         val parsed = runCatching { json.decodeFromString<CentralVoiceProfileJson>(raw) }
             .getOrElse { CentralVoiceProfileJson() }
 
-        // Never relax ASSET-007 exclusivity even if an override json attempts fallback
+        // Never allow OS/cloud/unapproved fallback or ASSET-007 overwrite even if an override json tries
         return parsed.copy(
             assetId = MainAssistantVoiceContract.REQUIRED_ASSET_ID,
             fallbackAllowed = false,
+            temporaryActiveVoice = parsed.temporaryActiveVoice.copy(
+                voiceAssetId = MainAssistantVoiceContract.ACTIVE_VOICE_ASSET_ID,
+                speaker = MainAssistantVoiceContract.ACTIVE_VOICE_SPEAKER,
+                overwritesAsset007 = false
+            ),
             runtime = parsed.runtime.copy(
+                activeVoiceAssetId = MainAssistantVoiceContract.ACTIVE_VOICE_ASSET_ID,
                 requiredVoiceAssetId = MainAssistantVoiceContract.REQUIRED_ASSET_ID,
                 localOnly = true,
                 hostedTtsAllowed = false,

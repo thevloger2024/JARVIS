@@ -133,3 +133,12 @@ These are not Google AI Studio prompts and do not change the ON HOLD decision un
 ## First local ASSET-007 TTS test
 
 The first desktop prototype is a Hindi-only local IndicF5 reference-conditioned inference path in voice-kit/python/. It includes Windows setup, pinned model download, private WAV preparation and a test runner. Model weights, reference audio, transcript, key and generated WAV stay outside Git. This uses a pretrained model and does not train a new JARVIS checkpoint. Actual voice similarity and Android playback remain unverified until the local test is run and reviewed. See the Voice Kit Windows test instructions in voice-kit/README.md.
+
+## Temporary Main Assistant Voice — Mithi Tiny v1 (Satvik) & Debug APK
+
+- **Owner-approved temporary voice:** `satvik` (`VOICE-ACTIVE-001` / `MITHI-TINY-SATVIK`) from `Oomni/mithi-tiny` @ immutable revision `b56ed156bbcbd059bc70985542c01c16ed1d06ef` (`Apache-2.0`, `24,000 Hz` mono) running 100% locally via `com.microsoft.onnxruntime:onnxruntime-android:1.32.0` CPU + native Kotlin EN/HI/Hinglish G2P (`app/src/main/java/com/example/voice/mithi/`).
+- **Offline & zero-telemetry guarantee:** Merged APK manifest contains **zero** `INTERNET` or `ACCESS_NETWORK_STATE` permissions (`TelemetryInitializer` removed via `tools:node="remove"`), zero Python/Chaquopy/WebView/GPL `espeak-ng`, and zero Android OS `TextToSpeech` or cloud fallback.
+- **Preserved `ASSET-007` isolation:** All `ASSET-007` vault, contract, profile, and scratch trainer (`voice-kit/asset007_tinytts/`) artifacts remain intact. Explicit `ASSET-007` synthesis stays `BLOCKED` unless an `ASSET-007` backend is supplied — never silently substituted by Satvik or `ASSET-008`/`ASSET-009`.
+- **Testable Debug APK:** [`releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk`](releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk) (`183,246,579` bytes, SHA-256 `a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53`; `35/35` `:app:testDebugUnitTest` PASS including real ORT 1.32.0 CPU synthesis on English, Hindi, and Hinglish).
+- **Remaining device boundary:** Physical POCO M6 5G installation, real `AudioTrack` speaker playback, and on-device RAM/thermal/battery measurements remain **NOT RUN** (no emulator/ADB/handset in build container).
+

@@ -139,3 +139,9 @@ The canonical owner register and coverage matrix on current main contain **81 un
 |---|---|---|---|---|
 | 2026-12-25T09:13:29Z | 2026-12-25 14:43:29 IST | ACT-GPT (connected GitHub identity `thevloger2024`) | Opened documentation-only PR #26 to reconcile the current G3 blocker report, PR #23–#25 merge chronology, current 81-requirement baseline and Chaquopy compatibility/ABI preflight. | [PR #26](https://github.com/thevloger2024/JARVIS/pull/26); branch `docs/g3-blocked-attempt-pr24-25-ledger-reconciliation-2026-12-25`; base `ff922de0f6fee19dbea53483e300b556b211d915`; opening head `c42bb22957920d90424fc209a755a7a6319d03d9`; 12 commits ahead / 0 behind; 12 documentation files. |
 | 2026-12-25T09:13:29Z | 2026-12-25 14:43:29 IST | ACT-GPT | Corrected the PR #26 description's repository-name typo before requesting review. | PR #26 body now correctly names `thevloger2024/JARVIS`; PR remains OPEN / NOT MERGED. |
+
+## Temporary Testing Voice Activity Entry — 2026-12-26
+
+| Date/time | Actor | Action / output | Evidence / attribution |
+|---|---|---|---|
+| 2026-12-26 (exact container wall-clock IST not pinned to remote GitHub PR) | Coding agent in AI Studio Build workspace (no `.git` directory) | Implemented temporary owner-approved Mithi Tiny v1 (`satvik` / `MITHI-TINY-SATVIK`) offline CPU ONNX Runtime `1.32.0` TTS integration (`app/src/main/java/com/example/voice/mithi/`), wired UI/diagnostics/`VoiceService` while preserving `ASSET-007` isolation, packaged `releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk`, and updated registries/logs. | `./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain` (`35/35 PASS` incl. ORT `1.32.0` EN/HI/Hinglish synthesis); `aapt2 dump permissions` (zero `INTERNET`/`ACCESS_NETWORK_STATE`); APK SHA-256 `a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53`. Physical POCO M6 5G hardware/audio playback remains `NOT RUN`. |

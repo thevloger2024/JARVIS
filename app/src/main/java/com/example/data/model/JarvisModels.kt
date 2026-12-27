@@ -9,6 +9,7 @@ import com.example.power.PowerGovernorAdvisory
 import com.example.security.DeviceIdentitySnapshot
 import com.example.voice.Asset007State
 import com.example.voice.VoiceEnrollmentState
+import com.example.voice.mithi.MithiEngineTelemetry
 import kotlinx.serialization.Serializable
 
 enum class LanguageChoice(val code: String, val label: String, val nativeLabel: String) {
@@ -282,7 +283,8 @@ data class JarvisUiState(
     val rateLimitMessage: String? = null,
     val ttsReady: Boolean = false,
     val ttsSpeaking: Boolean = false,
-    val ttsEngineInfo: String = "ASSET-007 only (Generic OS TTS & Cloud TTS disabled)",
+    val ttsEngineInfo: String = "Mithi Tiny v1 (Satvik · Temporary Testing Voice) · OS/Cloud TTS disabled",
+    val mithiTelemetry: MithiEngineTelemetry = MithiEngineTelemetry(),
     val asset007State: Asset007State = Asset007State(),
     val voiceEnrollmentState: VoiceEnrollmentState = VoiceEnrollmentState(),
     val voiceIntakeSlots: List<VoiceIntakeSlot> = emptyList(),

@@ -2,9 +2,10 @@
   "project": "MARK 37 — JARVIS",
   "artifactType": "APK",
   "variant": "debug",
-  "file": "releases/android/JARVIS-0.1.0-alpha-debug.apk",
-  "sha256": "5f3f144841c377756453e7f378fa24357e7a66affee6e9048cab0d833167d4d1",
-  "sizeBytes": 19720596,
+  "file": "releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk",
+  "sha256": "a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53",
+  "sizeBytes": 183246579,
+  "previousBaselineApk": "releases/android/JARVIS-0.1.0-alpha-debug.apk",
   "applicationId": "com.aistudio.jarvis.m37kvr",
   "namespace": "com.example",
   "versionCode": 1,
@@ -12,7 +13,19 @@
   "minSdk": 24,
   "targetSdk": 36,
   "signingConfig": "debugConfig (debug.keystore; NOT Play Store release key)",
+  "activeTemporaryVoice": {
+    "voiceAssetId": "MITHI-TINY-SATVIK",
+    "speaker": "satvik",
+    "modelRepository": "Oomni/mithi-tiny",
+    "revision": "b56ed156bbcbd059bc70985542c01c16ed1d06ef",
+    "license": "Apache-2.0",
+    "sampleRateHz": 24000,
+    "channels": 1,
+    "runtime": "com.microsoft.onnxruntime:onnxruntime-android:1.32.0 (CPU)",
+    "overwritesAsset007": false
+  },
   "buildCommand": "./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain",
-  "unitTestSuite": "30/30 PASS (:app:testDebugUnitTest, Robolectric SDK 36; contract/mocked voice backends)",
-  "notes": "Includes unified ASSET-007 VoiceService, CentralVoiceConfig, J37V1 AAD envelope support, and Phase 2 Compose UI. Live ASSET-007 neural TTS weights and ASSET-007.ogg.enc.b64 remain excluded per privacy policy."
+  "unitTestSuite": "35/35 PASS (:app:testDebugUnitTest, Robolectric SDK 36 + ONNX Runtime 1.32.0 JVM synthesis for EN/HI/Hinglish)",
+  "hardwareVerificationStatus": "NOT RUN (no physical POCO M6 5G or Android emulator/ADB in build container)",
+  "notes": "Includes verified Oomni/mithi-tiny (Satvik) ONNX weights, Apache-2.0 LICENSE and NOTICE.txt, Misaki EN dicts, and native Kotlin Hindi/Hinglish G2P. Merged manifest retains zero INTERNET or ACCESS_NETWORK_STATE permissions. ASSET-007 vault and source identity remain preserved separately."
 }

@@ -85,9 +85,12 @@ class CentralVoicePipelineTest {
     }
 
     @Test
-    fun `central voice config loads ASSET-007 profile with fallback disabled`() {
+    fun `central voice config loads ASSET-007 profile with temporary Mithi Satvik and fallback disabled`() {
         val profile = CentralVoiceConfig.loadProfile(context)
         assertEquals("ASSET-007", profile.assetId)
+        assertEquals("MITHI-TINY-SATVIK", profile.temporaryActiveVoice.voiceAssetId)
+        assertEquals("satvik", profile.temporaryActiveVoice.speaker)
+        assertFalse(profile.temporaryActiveVoice.overwritesAsset007)
         assertFalse(profile.fallbackAllowed)
         assertFalse(profile.runtime.systemTtsFallbackAllowed)
         assertFalse(profile.runtime.hostedTtsAllowed)

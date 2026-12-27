@@ -118,7 +118,7 @@ fun AssistantScreen(
                         IconButton(onClick = onStopSpeak) {
                             Icon(
                                 imageVector = Icons.Outlined.StopCircle,
-                                contentDescription = "Stop ASSET-007 playback",
+                                contentDescription = "Stop speech playback",
                                 tint = MaterialTheme.colorScheme.error
                             )
                         }
@@ -293,7 +293,7 @@ private fun MessageBubble(
                             ) {
                                 Icon(
                                     imageVector = if (ttsSpeaking) Icons.Outlined.StopCircle else Icons.AutoMirrored.Outlined.VolumeUp,
-                                    contentDescription = if (ttsSpeaking) "Stop ASSET-007 speech" else "Speak response with ASSET-007",
+                                    contentDescription = if (ttsSpeaking) "Stop speech" else "Speak response (Satvik)",
                                     modifier = Modifier.size(18.dp)
                                 )
                             }

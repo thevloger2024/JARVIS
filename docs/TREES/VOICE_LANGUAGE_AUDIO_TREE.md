@@ -69,3 +69,10 @@ AI response text is passed to `voice-kit/` through the shared provider contract.
 - Speaker/data gate: ASSET-007 only; source rows require local PCM16 WAV, SHA-256, phone IDs and aligned durations.
 - State: SOURCE IMPLEMENTED; 6 local unit tests passed and one synthetic-only single-step CPU smoke passed. No ASSET-007 checkpoint, audio render, voice similarity, offline end-to-end or Android/POCO test exists.
 - Missing: JARVIS Hindi G2P/phone vocabulary, real aligned private corpus and exact ASSET-007 reference transcript.
+
+## Temporary Android testing voice — Mithi Tiny v1 (Satvik, 2026-12-26)
+
+- **Native Kotlin + ORT 1.32.0 pipeline (`app/src/main/java/com/example/voice/mithi/`):** `MithiAssetVerifier` (runtime SHA-256 verification against `manifest.verified.json`), `MithiTextNormalizer`, `MithiEnglishG2p` (Misaki EN dicts + `en_tok.json`/`en_tags.json`), `MithiHindiG2p` (native Kotlin Devanagari + Hinglish rules; no `espeak-ng`), `MithiFrontend`, `MithiDepthHeads`, `MithiOrtEngine` (`word_encoder`, `reader`, `writer_mem`, `writer_kv`, `decoder` + `depth.bin` streaming decode), and `MithiTinyVoiceBackend`.
+- **Voice identity & lifecycle:** Default active voice in `VoiceService` is `MITHI-TINY-SATVIK` (`VOICE-ACTIVE-001`, `Oomni/mithi-tiny@b56ed156...`, `Apache-2.0`, `24,000 Hz` mono). `ASSET-007` remains isolated and `BLOCKED` on direct `ASSET-007` requests without an `ASSET-007` backend; Android OS `TextToSpeech`, cloud TTS, and `ASSET-008`/`ASSET-009` are rejected. Idle/power-restricted session unload is wired through `JarvisViewModel` and `VoiceModelsScreens`.
+- **Tests:** `:app:testDebugUnitTest` passed `35/35` (including ORT `1.32.0` CPU synthesis for EN/HI/Hinglish and chunking); physical handset speaker playback, ASR/VAD, and on-device thermal/battery profiling remain `NOT RUN`.
+

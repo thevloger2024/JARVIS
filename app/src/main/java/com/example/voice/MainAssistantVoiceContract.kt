@@ -14,6 +14,14 @@ object MainAssistantVoiceContract {
     const val SOURCE_CODEC = "Ogg/Opus"
     const val SOURCE_SAMPLE_RATE_HZ = 48_000
     const val SOURCE_CHANNELS = 1
+
+    const val ACTIVE_VOICE_ASSET_ID = "MITHI-TINY-SATVIK"
+    const val ACTIVE_VOICE_SPEAKER = "satvik"
+    const val ACTIVE_VOICE_DISPLAY_NAME = "Mithi Tiny v1 (Satvik · Temporary Testing Voice)"
+    const val ACTIVE_MODEL_REPOSITORY = "Oomni/mithi-tiny"
+    const val ACTIVE_MODEL_REVISION = "b56ed156bbcbd059bc70985542c01c16ed1d06ef"
+    const val ACTIVE_VOICE_LICENSE = "Apache-2.0"
+
     const val SYSTEM_TTS_FALLBACK_ALLOWED = false
     const val CLOUD_TTS_FALLBACK_ALLOWED = false
     const val ALTERNATE_VOICE_FALLBACK_ALLOWED = false

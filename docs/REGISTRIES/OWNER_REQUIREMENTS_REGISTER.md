@@ -102,3 +102,7 @@ Capture time: 2026-12-24T16:55:02+05:30 (Asia/Kolkata). Some original chat times
 
 
 | JREQ-082 | Build a JARVIS-owned Hindi-first compact TTS model from random initialization using the published sanoTTS-style phoneme → duration → acoustic → lightweight noise-conditioned neural decoder architecture, trained only for the owner-selected ASSET-007 voice. Preserve the fixed voice identity; do not import another speaker's weights/decoder or use system, Piper, alternate-asset or hosted fallback. Keep all private voice data and checkpoints outside Git. Expand to English/Hinglish only after separate data and quality gates. | Model source and ASSET-007-only manifest; Hindi G2P/aligner; private corpus provenance and checksums; scratch training evidence; unseen-text WER/CER; phoneme/prosody diagnostics; private A/B speaker-similarity sign-off; offline CPU/Android/POCO tests; license/SBOM and resource report |
+
+## Verification Note — Temporary Testing Release (2026-12-26)
+- Owner-approved temporary default testing voice `MITHI-TINY-SATVIK` (`Oomni/mithi-tiny@b56ed156`, `Apache-2.0`, ORT Android `1.32.0` CPU) implemented for `JREQ-016` / `JREQ-044` / `JREQ-072` / `JREQ-080` in `releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` (`35/35` JVM/Robolectric unit tests PASS). `JREQ-079` (`ASSET-007`) and `JREQ-082` remain separately preserved and isolated; POCO M6 5G hardware checks remain `NOT RUN`.
+

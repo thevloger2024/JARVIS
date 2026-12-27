@@ -74,11 +74,14 @@ class ComposePhase2UiTest {
     }
 
     @Test
-    fun voice_screen_enforces_strict_asset007_contract_and_consent_gate() {
+    fun voice_screen_displays_mithi_satvik_card_and_preserves_asset007_contract_and_consent_gate() {
         composeRule.setContent {
             JarvisTheme {
                 VoiceScreen(
-                    state = JarvisUiState(onboardingDone = true),
+                    state = JarvisUiState(
+                        onboardingDone = true,
+                        mithiTelemetry = com.example.voice.mithi.MithiEngineTelemetry(assetVerified = true)
+                    ),
                     onBack = {},
                     onSetLanguage = {},
                     onImportAsset007Uri = { _, _ -> },
@@ -87,11 +90,18 @@ class ComposePhase2UiTest {
                     onDeleteAsset007 = {},
                     onTestLiveSpeechContract = {},
                     onEnrollVoiceFromMic = {},
-                    onDeleteVoiceProfile = {}
+                    onDeleteVoiceProfile = {},
+                    onPlayMithiPreview = {},
+                    onUnloadMithiModel = {}
                 )
             }
         }
         composeRule.waitForIdle()
+        composeRule.onNodeWithText("Active Voice: Mithi Tiny v1 (Satvik)").assertIsDisplayed()
+        composeRule.onNodeWithTag("mithi_preview_button").assertIsDisplayed().assertIsEnabled()
+        composeRule.onNodeWithTag("mithi_stop_button").assertIsDisplayed()
+
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("import_asset007_button"))
         composeRule.onNodeWithText("Main Assistant Voice (ASSET-007)").assertIsDisplayed()
         composeRule.onNodeWithText("Strictly Disabled (No Fallback)").assertIsDisplayed()
         composeRule.onNodeWithTag("import_asset007_button").assertIsDisplayed()

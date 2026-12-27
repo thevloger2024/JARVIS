@@ -65,3 +65,14 @@ This does not change the application dependency graph. It is not a generated com
 | pytest | 9.0.2 observed; optional project test dependency >=8 | Test-only | No; exact package notice not audited in this change | Available in isolated task environment; not installed into Android/JARVIS app | TEST-ONLY |
 
 This is not a generated complete SBOM. No Android dependency, model weight, runtime binary or app package was added.
+
+## Temporary Testing APK Runtime & Model SBOM Entry — 2026-12-26
+
+| Component | Exact Version / Pin | Scope | License | Installed in APK | Status & Size Impact |
+|---|---|---|---|---|---|
+| `com.microsoft.onnxruntime:onnxruntime-android` | `1.32.0` | Direct Android runtime (CPU) | `MIT` | Yes (`lib/{arm64-v8a,armeabi-v7a,x86,x86_64}/{libonnxruntime.so,libonnxruntime4j_jni.so}`) | `IMPLEMENTED_TESTED_JVM` (`TelemetryInitializer` removed; zero `INTERNET`/`ACCESS_NETWORK_STATE`; 4-ABI universal packaging explains 183,246,579-byte APK size) |
+| `com.microsoft.onnxruntime:onnxruntime` | `1.32.0` | JVM test-only (`testImplementation`) | `MIT` | No (test classpath only) | `TEST_PASS` (`MithiTinyVoiceTest` real ORT CPU inference) |
+| `Oomni/mithi-tiny` (`satvik`) weights & configs | `b56ed156bbcbd059bc70985542c01c16ed1d06ef` | Bundled APK assets (`assets/voice/mithi-tiny/`) | `Apache-2.0` (`LICENSE` + `NOTICE.txt`) | Yes (~10.8 MB compressed / ~15.2 MB unpacked) | `VERIFIED_SHA256` (`prepareMithiTinyAssets` + `MithiAssetVerifier`) |
+| `Oomni/mithi-tiny-demo` Misaki EN dicts & tokenizer | `3638bcfb4a32ba0c0953e0fae7bfbfcb48b8c587` | Bundled APK assets (`assets/voice/mithi-tiny/frontend/`) | `Apache-2.0` | Yes (`us_gold.json`, `us_silver.json`, `vocab.json`, `en_tok.json`, `en_tags.json`) | `VERIFIED_SHA256` (zero Python/GPL `espeak-ng` bundled) |
+| Android Gradle / Kotlin / Compose / Coroutines / Robolectric | AGP `9.1.1`, Gradle `9.3.1`, Kotlin `2.2.10`, Compose BOM `2025.05.00`, Robolectric `4.16.1` | Build & UI toolchain (`gradle/libs.versions.toml`) | Apache-2.0 / EPL | Yes (app + unit tests) | `BUILT_AND_TESTED_JVM` (`35/35 PASS`; `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` packaged) |
+

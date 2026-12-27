@@ -437,3 +437,14 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Initial PR head at creation: `e89cbd22296cbcbb3719e6d857341b7447ce62da`; PR contains 12 documentation/README files only.
 - GitHub initially reported the PR as mergeable after computation. Combined commit statuses were empty; no CI PASS is claimed.
 - No merge or direct-main update was performed.
+
+## SESSION-2026-12-26-MITHI-TINY-SATVIK
+
+- **Date:** 2026-12-26 (build container; no `.git` directory / no Android emulator / no ADB / no POCO M6 5G).
+- **Task:** Temporary Main Assistant Voice Integration (`Mithi Tiny v1`, speaker `satvik`, `MITHI-TINY-SATVIK`, `Oomni/mithi-tiny@b56ed156bbcbd059bc70985542c01c16ed1d06ef`, `Apache-2.0`, `24,000 Hz` mono) using pure Kotlin + `onnxruntime-android:1.32.0` CPU, preserving all `ASSET-007` contracts, vault, scratch trainer (`voice-kit/asset007_tinytts/`), offline manifest, and Phase 2 screens.
+- **Outcomes:**
+  - Verified pinned HF model & Misaki demo archives by byte count and SHA-256 via Gradle `PrepareMithiAssetsTask`; stripped `.gz` issues cleanly for AGP `mergeDebugAssets`; bundled Apache-2.0 `LICENSE` & `NOTICE.txt` + `manifest.verified.json`.
+  - Built native Kotlin EN/HI/Hinglish frontend + ORT streaming decoder (`app/src/main/java/com/example/voice/mithi/`) with zero Python, zero GPL `espeak-ng`, zero `TelemetryInitializer`, and zero `INTERNET` / `ACCESS_NETWORK_STATE` permissions.
+  - Wired `VoiceService`, `JarvisViewModel`, `DeviceAuditProvider`, `JarvisCatalogSeed`, and Compose UI (`VoiceModelsScreens`, `HomeScreen`, `AssistantScreen`, `MainActivity`).
+  - Executed `./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain` (**35/35 PASS**) and packaged [`releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk`](../../releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk) (`183,246,579` bytes, SHA-256 `a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53`), keeping baseline `JARVIS-0.1.0-alpha-debug.apk` intact.
+- **Open / NOT RUN:** Physical POCO M6 5G APK installation, live speaker audio evaluation, RAM/thermal/battery benchmarks, Play release signing, `ASSET-007` synthesis, and Git branch/PR submission (`.git` absent).

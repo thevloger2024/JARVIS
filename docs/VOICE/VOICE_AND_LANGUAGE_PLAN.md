@@ -46,3 +46,10 @@ The first laptop test is a Hindi-only Python desktop path using the existing Ind
 ## Scratch single-speaker TTS architecture — 2026-12-26
 
 A new JARVIS-authored Hindi-first student architecture has been added under `voice-kit/asset007_tinytts/`, based on the published sanoTTS `heart` / `heart-nano` 100-mel + noise-fed temporal decoder family. It is initialized from random weights and locked to ASSET-007 in its dataset contract. The package currently accepts phoneme IDs; Hindi G2P, corpus alignment, real training, multilingual support and Android inference are not yet implemented or verified. The existing IndicF5 path is not the new student model; it remains a possible reference-conditioned teacher candidate only if separately approved and used exclusively with ASSET-007.
+
+## Temporary Android testing TTS — Mithi Tiny v1 (Satvik, 2026-12-26)
+
+- **Scope & Identity:** `Oomni/mithi-tiny` (`b56ed156bbcbd059bc70985542c01c16ed1d06ef`, `Apache-2.0`, `satvik` / `MITHI-TINY-SATVIK`, `24 kHz` mono) runs natively on Android CPU via `onnxruntime-android:1.32.0` (`app/src/main/java/com/example/voice/mithi/`) as the temporary testing default while `ASSET-007` remains preserved in its encrypted vault and scratch trainer.
+- **Multilingual Pipeline:** `MithiTextNormalizer` and `MithiFrontend` route Devanagari/Hindi, English (using Apache-2.0 Misaki lexicons + `en_tok.json`/`en_tags.json` from `Oomni/mithi-tiny-demo@3638bcfb`), and Roman/mixed Hinglish segments through native Kotlin `MithiEnglishG2p` and `MithiHindiG2p` without Python or GPL `espeak-ng`, keeping chunks within the 400-phoneme model budget and preserving cancellation/unloading under restricted power modes.
+- **Verification Scope:** Real ORT `1.32.0` CPU synthesis for English, Hindi, Hinglish, >400-phoneme chunking, and `VoiceService` `ASSET-007` isolation passed under `:app:testDebugUnitTest` (`35/35 PASS`). Physical POCO M6 5G audio playback, mic capture/ASR, and battery/thermal checks remain `NOT RUN`.
+

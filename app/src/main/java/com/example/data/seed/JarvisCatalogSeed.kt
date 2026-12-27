@@ -238,8 +238,19 @@ object JarvisCatalogSeed {
         )
     )
 
-    // Matches docs/REGISTRIES/AI_MODEL_REGISTRY.md verbatim — 0 installed/verified.
+    // Matches docs/REGISTRIES/AI_MODEL_REGISTRY.md — only VOICE-ACTIVE-001 is bundled/verified.
     val modelCandidates: List<ModelCandidate> = listOf(
+        ModelCandidate(
+            id = "VOICE-ACTIVE-001",
+            name = "Mithi Tiny v1 (Satvik · Temporary Testing Voice)",
+            role = "Offline Neural TTS (ONNX Runtime 1.32.0 CPU)",
+            version = "Oomni/mithi-tiny @ b56ed156",
+            sizeEstimate = "~9.9 MB weights (+ dictionaries)",
+            license = "Apache-2.0 (NOTICE bundled)",
+            status = "TEMPORARY_TESTING_VOICE_ACTIVE",
+            notes = "Temporary owner-approved Main Assistant voice (EN/HI/Hinglish, 24 kHz mono). Preserves ASSET-007 separately without substitution.",
+            suitableForPhone = true
+        ),
         ModelCandidate(
             id = "MODEL-CAND-001",
             name = "Shruti Hindi",

@@ -15,6 +15,9 @@ import com.example.voice.MainAssistantVoiceBackend
 import com.example.voice.MainAssistantVoiceContract
 import com.example.voice.VoiceEnrollmentManager
 import com.example.voice.VoiceEnrollmentState
+import com.example.voice.mithi.MithiContract
+import com.example.voice.mithi.MithiEngineTelemetry
+import com.example.voice.mithi.MithiTinyVoiceBackend
 import com.example.voice.sdk.ReusableVoiceKit
 import com.example.voice.sdk.VoiceAudio
 import com.example.voice.sdk.VoiceBackend
@@ -49,16 +52,17 @@ data class VoiceIntakeSlot(
 )
 
 /**
- * Centralized Main Assistant Speech Coordinator locked strictly to ASSET-007.
- * Supports injected [MainAssistantVoiceBackend] or [VoiceBackend] (via [ReusableVoiceKit]),
- * enforces offline-only & rights-verified checks, discards stale generation sequences on
- * interruption/supersession, acquires transient audio focus, and never falls back to
- * Android OS TextToSpeech, cloud TTS, or ASSET-008/009 substitutes.
+ * Centralized Main Assistant Speech Coordinator.
+ * - Temporary default testing voice: [MithiContract.VOICE_ASSET_ID] (`Oomni/mithi-tiny`, speaker `satvik`, Apache-2.0)
+ *   running offline on CPU via ONNX Runtime 1.32.0.
+ * - Preserves all `ASSET-007` owner reference vault & strict contract checks separately without substitution.
+ * - Never falls back to Android OS TextToSpeech, cloud TTS, or ASSET-008/009 substitutes.
  */
 class VoiceService(
     private val context: Context,
     private val backend: MainAssistantVoiceBackend? = null,
-    private val voiceKitBackend: VoiceBackend? = null
+    private val voiceKitBackend: VoiceBackend? = null,
+    useDefaultMithiBackend: Boolean = true
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val playbackMutex = Mutex()
@@ -74,10 +78,32 @@ class VoiceService(
     private val legacyBackendAccepted =
         backend?.voiceAssetId == MainAssistantVoiceContract.REQUIRED_ASSET_ID
 
-    private val voiceKit: ReusableVoiceKit? = voiceKitBackend?.let {
+    private val ownsMithiBackend =
+        backend == null && voiceKitBackend == null && useDefaultMithiBackend
+
+    private val resolvedVoiceKitBackend: VoiceBackend? = when {
+        voiceKitBackend != null -> voiceKitBackend
+        ownsMithiBackend -> MithiTinyVoiceBackend(context)
+        else -> null
+    }
+
+    private val mithiBackendInstance: MithiTinyVoiceBackend? =
+        resolvedVoiceKitBackend as? MithiTinyVoiceBackend
+
+    val mithiTelemetry: StateFlow<MithiEngineTelemetry>? =
+        mithiBackendInstance?.telemetry
+
+    val activeVoiceAssetId: String = when {
+        backend != null -> backend.voiceAssetId
+        resolvedVoiceKitBackend is MithiTinyVoiceBackend -> MithiContract.VOICE_ASSET_ID
+        resolvedVoiceKitBackend != null -> centralProfile.assetId
+        else -> centralProfile.assetId
+    }
+
+    private val voiceKit: ReusableVoiceKit? = resolvedVoiceKitBackend?.let {
         ReusableVoiceKit(
             backend = it,
-            voiceAssetId = centralProfile.assetId
+            voiceAssetId = activeVoiceAssetId
         )
     }
 
@@ -98,49 +124,64 @@ class VoiceService(
 
     val intakeSlots: List<VoiceIntakeSlot> = listOf(
         VoiceIntakeSlot(
+            slotId = MithiContract.VOICE_ASSET_ID,
+            role = "Temporary Default Main Assistant Voice (Satvik · Oomni/mithi-tiny)",
+            state = if (resolvedVoiceKitBackend is MithiTinyVoiceBackend && voiceKit?.status()?.ready == true) {
+                "TEMPORARY_DEFAULT_ACTIVE"
+            } else {
+                "VERIFY_ERROR_OR_INACTIVE"
+            },
+            licenseAndSourceStatus = "${MithiContract.LICENSE_ID} · ${MithiContract.MODEL_REPO}@${MithiContract.MODEL_REVISION.take(8)} · 24 kHz mono",
+            notes = "Offline ONNX Runtime 1.32.0 CPU synthesis (EN/HI/Hinglish). Temporary testing voice only; does NOT overwrite ASSET-007."
+        ),
+        VoiceIntakeSlot(
             slotId = "ASSET-007",
-            role = "Default Main Assistant Voice (Owner-selected · ${centralProfile.displayName})",
-            state = if (legacyBackendAccepted || voiceKit?.status()?.ready == true) {
+            role = "Owner Reference & Future Primary Voice (${centralProfile.displayName})",
+            state = if (legacyBackendAccepted || (activeVoiceAssetId == "ASSET-007" && voiceKit?.status()?.ready == true)) {
                 "LOCAL_BACKEND_ACTIVE"
             } else {
-                centralProfile.runtime.synthesisStatus
+                "REFERENCE_VAULT_PRESERVED / TTS_TRAINING_PENDING"
             },
-            licenseAndSourceStatus = "Private AES-256-GCM asset · speaker cloning rights pending explicit confirmation",
-            notes = "Exclusive default assistant voice (${centralProfile.runtime.requiredLanguages.joinToString(", ")}). OS & cloud TTS fallbacks permanently disabled."
+            licenseAndSourceStatus = "Private AES-256-GCM owner vault · scratch TTS training planned separately",
+            notes = "Preserved intact alongside temporary Satvik voice. OS & cloud TTS fallbacks permanently disabled."
         ),
         VoiceIntakeSlot(
             slotId = "ASSET-008",
             role = "Optional Multi-Speaker Candidate Slot",
             state = "PENDING_INTAKE / DISABLED_AS_FALLBACK",
             licenseAndSourceStatus = "License, source provenance & hardware fit pending owner review",
-            notes = "Separate slot only. Strictly blocked from substituting ASSET-007."
+            notes = "Separate slot only. Strictly blocked from substituting ASSET-007 or MITHI-TINY-SATVIK."
         ),
         VoiceIntakeSlot(
             slotId = "ASSET-009",
             role = "Optional Multi-Speaker Candidate Slot",
             state = "PENDING_INTAKE / DISABLED_AS_FALLBACK",
             licenseAndSourceStatus = "License, source provenance & hardware fit pending owner review",
-            notes = "Separate slot only. Strictly blocked from substituting ASSET-007."
+            notes = "Separate slot only. Strictly blocked from substituting ASSET-007 or MITHI-TINY-SATVIK."
         )
     )
 
     private fun computeInitialTtsState(): TtsState {
         if (voiceKit != null) {
             val st = voiceKit.status()
+            val fallbackLabel = if (activeVoiceAssetId == MithiContract.VOICE_ASSET_ID) {
+                if (st.ready) "Mithi Tiny v1 (Satvik · Apache-2.0) ONNX Runtime 1.32.0 ready."
+                else "Mithi Tiny v1 verification/load error."
+            } else {
+                if (st.ready) "ASSET-007 local synthesis backend ready."
+                else "ASSET-007 backend is not ready."
+            }
             return TtsState(
                 ready = st.ready,
                 speaking = false,
-                engineInfo = st.message.ifBlank {
-                    if (st.ready) "ASSET-007 local synthesis backend ready."
-                    else "ASSET-007 backend is not ready."
-                }
+                engineInfo = st.message.ifBlank { fallbackLabel }
             )
         }
         if (backend != null && !legacyBackendAccepted) {
             return TtsState(
                 ready = false,
                 speaking = false,
-                engineInfo = "Rejected TTS backend '${backend.voiceAssetId}': only ${centralProfile.assetId} may be the default Main Assistant voice."
+                engineInfo = "Rejected TTS backend '${backend.voiceAssetId}': only ${centralProfile.assetId} or ${MithiContract.VOICE_ASSET_ID} may be used."
             )
         }
         return TtsState(
@@ -156,13 +197,17 @@ class VoiceService(
      */
     fun requestSpeechSynthesis(
         text: String,
-        requestedVoiceId: String = centralProfile.assetId,
+        requestedVoiceId: String = activeVoiceAssetId,
         localeTag: String = "auto",
         rate: Float = CentralVoiceConfig.DEFAULT_RATE,
         pitch: Float = CentralVoiceConfig.DEFAULT_PITCH
     ): Result<Long> {
-        assetManager.assertAllowedVoiceId(requestedVoiceId).onFailure { err ->
-            return Result.failure(err)
+        val isAuthorizedVoice = requestedVoiceId == MainAssistantVoiceContract.REQUIRED_ASSET_ID ||
+            requestedVoiceId == MithiContract.VOICE_ASSET_ID
+        if (!isAuthorizedVoice) {
+            assetManager.assertAllowedVoiceId(requestedVoiceId).onFailure { err ->
+                return Result.failure(err)
+            }
         }
         if (text.isBlank()) {
             return Result.failure(IllegalArgumentException("Cannot synthesize empty response text."))
@@ -173,38 +218,58 @@ class VoiceService(
             return Result.failure(IllegalArgumentException("Prepared utterance contains no speakable text."))
         }
 
-        // Option A: Legacy MainAssistantVoiceBackend contract (PR #12)
-        if (backend != null) {
-            if (!legacyBackendAccepted) {
-                return Result.failure(
-                    IllegalStateException("Rejected non-ASSET-007 backend '${backend.voiceAssetId}'.")
-                )
+        // Strict isolation: never silently substitute Mithi Tiny Satvik when caller explicitly requests ASSET-007
+        if (requestedVoiceId == MainAssistantVoiceContract.REQUIRED_ASSET_ID) {
+            if (backend != null) {
+                if (!legacyBackendAccepted) {
+                    return Result.failure(
+                        IllegalStateException("Rejected non-ASSET-007 backend '${backend.voiceAssetId}'.")
+                    )
+                }
+                if (!backend.state.value.ready) {
+                    return Result.failure(
+                        IllegalStateException("BLOCKED: ${backend.state.value.engineInfo}")
+                    )
+                }
+                val seq = generationSeq.incrementAndGet()
+                backend.stop()
+                for (chunk in prepared.chunks) {
+                    if (generationSeq.get() != seq) break
+                    backend.speak(
+                        text = chunk,
+                        localeTag = prepared.languageTag,
+                        rate = prepared.rate,
+                        pitch = prepared.pitch
+                    )
+                }
+                return Result.success(seq)
             }
-            if (!backend.state.value.ready) {
-                return Result.failure(
-                    IllegalStateException("BLOCKED: ${backend.state.value.engineInfo}")
-                )
+
+            val kit = voiceKit
+            if (kit != null && activeVoiceAssetId == MainAssistantVoiceContract.REQUIRED_ASSET_ID) {
+                val status = kit.status()
+                if (!status.ready) {
+                    val msg = "BLOCKED: ${status.message.ifBlank { "ASSET-007 backend unavailable." }}"
+                    _localState.value = TtsState(ready = false, speaking = false, engineInfo = msg)
+                    return Result.failure(IllegalStateException(msg))
+                }
+                val seq = generationSeq.incrementAndGet()
+                launchVoiceKitUtterance(seq, kit, prepared)
+                return Result.success(seq)
             }
-            val seq = generationSeq.incrementAndGet()
-            backend.stop()
-            for (chunk in prepared.chunks) {
-                if (generationSeq.get() != seq) break
-                backend.speak(
-                    text = chunk,
-                    localeTag = prepared.languageTag,
-                    rate = prepared.rate,
-                    pitch = prepared.pitch
-                )
-            }
-            return Result.success(seq)
+
+            val blockedMsg =
+                "BLOCKED: ${asset007State.value.ttsSynthesisBlockedReason} " +
+                    "Temporary voice ${MithiContract.VOICE_ASSET_ID} will never substitute ASSET-007."
+            return Result.failure(IllegalStateException(blockedMsg))
         }
 
-        // Option B: ReusableVoiceKit local synthesis backend (WAV)
+        // Temporary Main Assistant voice: MITHI-TINY-SATVIK
         val kit = voiceKit
-        if (kit != null) {
+        if (kit != null && activeVoiceAssetId == MithiContract.VOICE_ASSET_ID) {
             val status = kit.status()
             if (!status.ready) {
-                val msg = "BLOCKED: ${status.message.ifBlank { "ASSET-007 backend unavailable." }}"
+                val msg = "BLOCKED: ${status.message.ifBlank { "Mithi Tiny v1 backend unavailable." }}"
                 _localState.value = TtsState(ready = false, speaking = false, engineInfo = msg)
                 return Result.failure(IllegalStateException(msg))
             }
@@ -213,10 +278,7 @@ class VoiceService(
             return Result.success(seq)
         }
 
-        // Fail-closed: no backend installed; never fall back to OS TextToSpeech or cloud
-        val blockedMsg =
-            "BLOCKED: ${asset007State.value.ttsSynthesisBlockedReason} " +
-                "Voice ${centralProfile.assetId} is exclusive and OS/cloud fallbacks are disabled."
+        val blockedMsg = "BLOCKED: Mithi Tiny v1 (${MithiContract.VOICE_ASSET_ID}) is not active in this VoiceService instance."
         _localState.value = TtsState(ready = false, speaking = false, engineInfo = blockedMsg)
         return Result.failure(IllegalStateException(blockedMsg))
     }
@@ -233,11 +295,17 @@ class VoiceService(
     ) {
         requestSpeechSynthesis(
             text = text,
-            requestedVoiceId = centralProfile.assetId,
+            requestedVoiceId = activeVoiceAssetId,
             localeTag = localeTag,
             rate = rate,
             pitch = pitch
         )
+    }
+
+    fun unloadActiveVoiceModel() {
+        stop()
+        mithiBackendInstance?.unloadModel()
+        _localState.value = computeInitialTtsState()
     }
 
     /**
@@ -251,7 +319,7 @@ class VoiceService(
         pitch: Float = CentralVoiceConfig.DEFAULT_PITCH
     ): Result<List<VoiceAudio>> {
         val kit = voiceKit ?: return Result.failure(
-            IllegalStateException("BLOCKED: No local ASSET-007 VoiceBackend is installed.")
+            IllegalStateException("BLOCKED: No local VoiceBackend is installed.")
         )
         val status = kit.status()
         if (!status.ready) {
@@ -298,7 +366,7 @@ class VoiceService(
                 _localState.value = TtsState(
                     ready = true,
                     speaking = true,
-                    engineInfo = "Speaking via ${centralProfile.assetId} (${prepared.languageTag})"
+                    engineInfo = "Speaking via $activeVoiceAssetId (${prepared.languageTag})"
                 )
                 val focusGranted = requestAssistantAudioFocus()
                 try {
@@ -319,18 +387,19 @@ class VoiceService(
                     _localState.value = TtsState(
                         ready = kit.status().ready,
                         speaking = false,
-                        engineInfo = "ASSET-007 synthesis interrupted/failed: ${t.message}"
+                        engineInfo = "$activeVoiceAssetId synthesis interrupted/failed: ${t.message}"
                     )
                 } finally {
                     if (focusGranted) abandonAssistantAudioFocus()
                     if (generationSeq.get() == seq) {
+                        val st = kit.status()
                         _localState.value = TtsState(
-                            ready = kit.status().ready,
+                            ready = st.ready,
                             speaking = false,
-                            engineInfo = if (kit.status().ready) {
-                                "ASSET-007 local synthesis backend ready."
+                            engineInfo = if (st.ready) {
+                                st.message.ifBlank { "$activeVoiceAssetId local synthesis backend ready." }
                             } else {
-                                kit.status().message
+                                st.message
                             }
                         )
                     }

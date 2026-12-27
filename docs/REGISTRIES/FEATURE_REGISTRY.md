@@ -116,3 +116,11 @@ No working terminal, remote Git sync, GitHub authentication or Android network p
 | Compact TTS architecture | Source foundation implemented: phoneme encoder, duration predictor, length regulator, 100-band acoustic/prosody predictor and noise-conditioned ConvNeXt/iSTFT decoder; random initialization; ASSET-007-only data gate | Private aligned corpus, Hindi G2P, real training and unseen-text quality |
 | TTS quality/identity | NOT VERIFIED; synthetic-fixture smoke only | Private A/B comparison against ASSET-007; phoneme-level fidelity, WER/CER and prosody audit |
 | Runtime/export | NOT IMPLEMENTED | INT8/CPU export, offline test, resource measurements and Android/POCO playback |
+
+## Temporary Main Assistant Testing Voice — Mithi Tiny v1 (Satvik, 2026-12-26)
+
+| Feature | Current state | Verification & limits |
+|---|---|---|
+| Native ORT 1.32.0 Mithi Tiny TTS (`MITHI-TINY-SATVIK`) | `IMPLEMENTED / TESTED_JVM` (`VoiceService.kt`, `MithiTinyVoiceBackend.kt`, `MithiOrtEngine.kt`, `VoiceModelsScreens.kt`, `HomeScreen.kt`, `AssistantScreen.kt`, `MainActivity.kt`) | Verified `35/35` `:app:testDebugUnitTest` including real ORT CPU WAV synthesis on English, Hindi, Hinglish, >400-phoneme chunking, unload/stop lifecycle, and zero `INTERNET` permission in `app-debug.apk`. Physical POCO M6 5G audio playback & RAM/thermal metrics `NOT RUN`. |
+| `ASSET-007` isolation during temporary release | `IMPLEMENTED / VERIFIED_JVM` | `MITHI-TINY-SATVIK` never masks `ASSET-007`; explicit `ASSET-007` calls fail closed (`BLOCKED`) without an `ASSET-007` backend (`VoiceService` unit test PASS). |
+

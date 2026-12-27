@@ -40,6 +40,8 @@ import com.example.recovery.DiagnosticsRecoveryManager
 import com.example.security.DeviceIdentityManager
 import com.example.security.UnlockRateLimiter
 import com.example.voice.Asset007VoiceManager
+import com.example.voice.mithi.MithiContract
+import com.example.voice.mithi.MithiEngineTelemetry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -72,7 +74,8 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             agents = JarvisCatalogSeed.agents,
             models = JarvisCatalogSeed.modelCandidates,
             voiceIntakeSlots = voiceService.intakeSlots,
-            brainHealth = brainBridge.health(0)
+            brainHealth = brainBridge.health(0),
+            mithiTelemetry = voiceService.mithiTelemetry?.value ?: MithiEngineTelemetry()
         )
     )
     val state: StateFlow<JarvisUiState> = _state.asStateFlow()
@@ -138,6 +141,14 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                         ttsSpeaking = tts.speaking,
                         ttsEngineInfo = tts.engineInfo
                     )
+                }
+            }
+        }
+
+        voiceService.mithiTelemetry?.let { telemetryFlow ->
+            viewModelScope.launch {
+                telemetryFlow.collect { telemetry ->
+                    _state.update { it.copy(mithiTelemetry = telemetry) }
                 }
             }
         }
@@ -219,8 +230,11 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch {
             prefs.setPowerMode(mode)
             val advisory = PowerGovernor.evaluate(mode, _state.value.deviceAudit)
-            if (!advisory.heavyOperationsPermitted && _state.value.stagedModel != null) {
-                localModelManager.unloadAndPurgeStagedCache()
+            if (!advisory.heavyOperationsPermitted) {
+                if (_state.value.stagedModel != null) {
+                    localModelManager.unloadAndPurgeStagedCache()
+                }
+                voiceService.unloadActiveVoiceModel()
             }
             db.appendAudit("ACT-POWER-001", "Power mode -> ${mode.title} (effective=${advisory.effectiveMode.title})", "Medium", "SUCCESS")
             _state.update {
@@ -238,7 +252,7 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { prefs.setSpeechParams(rate, pitch) }
     }
 
-    fun speakText(text: String, voiceId: String = Asset007VoiceManager.ASSET_ID) {
+    fun speakText(text: String, voiceId: String = voiceService.activeVoiceAssetId) {
         val snap = _state.value
         val outcome = voiceService.requestSpeechSynthesis(
             text = text,
@@ -248,8 +262,17 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             pitch = snap.speechPitch
         )
         outcome.onFailure { err ->
-            _state.update { it.copy(statusBanner = err.message ?: "Live ASSET-007 TTS blocked.") }
+            _state.update { it.copy(statusBanner = err.message ?: "Speech synthesis blocked.") }
         }
+    }
+
+    fun playMithiPreviewSample() {
+        speakText(MithiContract.REQUIRED_PREVIEW_SENTENCE, MithiContract.VOICE_ASSET_ID)
+    }
+
+    fun unloadMithiVoiceModel() {
+        voiceService.unloadActiveVoiceModel()
+        _state.update { it.copy(statusBanner = "Unloaded Satvik ONNX Runtime sessions from memory.") }
     }
 
     fun playAsset007Preview() {
@@ -580,6 +603,7 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                 "1 staged (${it.manifest.displayName}); contract-only (${it.actualBackend})"
             } ?: "${_state.value.registeredLocalModels.size} registered · 0 live GGUF/LiteRT-LM models running"
 
+            val mithi = _state.value.mithiTelemetry
             val checks = deviceProvider.runDiagnostics(
                 dbHealth = dbHealth,
                 packCount = _state.value.languagePacks.size,
@@ -590,7 +614,9 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                 identityHealthy = identity.keyState.isHealthy,
                 identityDetail = "${identity.keyState.label} · fp=${identity.publicKeyFingerprint.take(12)}…",
                 brainBridgeSummary = "${bh.runtimeKind.label} · ${bh.chaquopyStatus}",
-                stagedModelSummary = modelSummary
+                stagedModelSummary = modelSummary,
+                mithiVoiceReady = mithi.assetVerified && mithi.lastError == null,
+                mithiVoiceDetail = "${mithi.loadState.label} · ${mithi.statusDetail}"
             )
             _state.update {
                 it.copy(

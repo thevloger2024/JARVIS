@@ -28,15 +28,28 @@
     "deliveryState": "ENCRYPTED_FILE_SUPPLIED_SEPARATELY; PLACE_AT_EXPECTED_PATH_BEFORE_BUILD",
     "unlockKey": "OWNER_HELD_PRIVATE_FILE_ONLY; NEVER_COMMIT"
   },
+  "temporaryActiveVoice": {
+    "voiceAssetId": "MITHI-TINY-SATVIK",
+    "speaker": "satvik",
+    "displayName": "Mithi Tiny v1 (Satvik · Temporary Testing Voice)",
+    "modelRepository": "Oomni/mithi-tiny",
+    "revision": "b56ed156bbcbd059bc70985542c01c16ed1d06ef",
+    "license": "Apache-2.0",
+    "sampleRateHz": 24000,
+    "channels": 1,
+    "purpose": "Temporary owner-approved default Main Assistant TTS voice for testing release while ASSET-007 scratch training progresses",
+    "overwritesAsset007": false
+  },
   "runtime": {
+    "activeVoiceAssetId": "MITHI-TINY-SATVIK",
     "requiredVoiceAssetId": "ASSET-007",
     "requiredLanguages": ["hi-IN", "en-IN", "Hinglish"],
     "localOnly": true,
     "hostedTtsAllowed": false,
     "systemTtsFallbackAllowed": false,
     "alternateVoiceFallbackAllowed": false,
-    "synthesisBackend": "NOT_INSTALLED",
-    "synthesisStatus": "BLOCKED_LOCAL_TTS_MODEL_AND_BACKEND_NOT_INSTALLED"
+    "synthesisBackend": "MITHI_TINY_ORT_ANDROID_1_32_0",
+    "synthesisStatus": "TEMPORARY_DEFAULT_ACTIVE_MITHI_TINY_SATVIK"
   },
   "rightsAndConsent": {
     "ownerSelection": "EXPLICITLY_SELECTED_BY_OWNER_FOR_MAIN_ASSISTANT",

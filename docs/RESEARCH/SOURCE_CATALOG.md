@@ -231,3 +231,12 @@ Connected Hugging Face model metadata inspected 2026-12-25: revision fb652a96e50
 | SRC-096 | https://github.com/Ampixa/sanoTTS/blob/master/docs/distillation-recipe.md | Distilling a compact TTS from a Piper teacher — Ampixa | Recipe on repository default branch at review time; commit not pinned | Recipe text inspected; documents 192-dim Piper latent route, teacher-initialized decoder, per-student corpus sizing and evaluation methodology; no code/model/data copied |
 
 Use: clean-room architecture reference only. JARVIS selected the published 100-band mel + noise-fed ConvNeXt/iSTFT family for its own random-initialized ASSET-007 student and explicitly rejected transplanting a decoder learned from another speaker. Source implementation, GPL training/G2P code, pretrained weights, voice assets and datasets were not imported.
+
+## Temporary Main Assistant Testing Voice sources — 2026-12-26
+
+| ID | Exact URL | Title/publisher | Date/version observed | Evidence |
+|---|---|---|---|---|
+| SRC-097 | https://huggingface.co/Oomni/mithi-tiny/tree/b56ed156bbcbd059bc70985542c01c16ed1d06ef | Oomni/mithi-tiny model repository | Immutable revision `b56ed156bbcbd059bc70985542c01c16ed1d06ef` (`Apache-2.0`) | Inspected, downloaded, size-verified, and SHA-256-verified at Gradle build time (`prepareMithiTinyAssets`); bundled in `releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` |
+| SRC-098 | https://huggingface.co/spaces/Oomni/mithi-tiny-demo/tree/3638bcfb4a32ba0c0953e0fae7bfbfcb48b8c587 | Oomni/mithi-tiny-demo frontend lexicons & tokenizer rules | Immutable revision `3638bcfb4a32ba0c0953e0fae7bfbfcb48b8c587` (`Apache-2.0`) | Inspected, downloaded, SHA-256-verified (`mithi_en.zip`, `mithi_py.zip`), and extracted `us_gold.json`, `us_silver.json`, `vocab.json`, `en_tok.json`, `en_tags.json` into APK assets; zero Python/GPL code imported |
+| SRC-099 | https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.32.0/ | Microsoft ONNX Runtime Android & JVM (`1.32.0`) | `1.32.0` (`MIT`) | Resolved via Gradle Maven Central; `onnxruntime:1.32.0` executed real CPU inference in `MithiTinyVoiceTest` (`35/35` PASS); `TelemetryInitializer` and `INTERNET`/`ACCESS_NETWORK_STATE` permissions verified absent from merged APK |
+

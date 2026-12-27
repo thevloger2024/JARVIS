@@ -139,3 +139,9 @@ The canonical owner register and this crosswalk now contain **81 unique requirem
 ## Requirement count correction — 2026-12-26T15:57:27+05:30
 
 The current canonical owner register and coverage crosswalk contain **82 unique requirements (JREQ-001–JREQ-082)**. JREQ-082 records the owner's request for a compact, scratch-initialized ASSET-007 TTS model. The new source foundation is not a trained model and does not change the READY/production model count.
+
+## Temporary Testing Voice Coverage Note — 2026-12-26
+
+- **JREQ-016 / JREQ-044 / JREQ-072 / JREQ-079 / JREQ-080:** `VOICE-ACTIVE-001` (`MITHI-TINY-SATVIK`, `Oomni/mithi-tiny@b56ed156`, `Apache-2.0`, ORT Android `1.32.0` CPU, native Kotlin EN/HI/Hinglish G2P) is integrated as the owner-approved **temporary testing default voice** in `releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` (`183,246,579` bytes, SHA-256 `a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53`; `35/35` `:app:testDebugUnitTest` PASS).
+- **Truth boundary:** `ASSET-007` synthesis and cloning remain separately preserved and **BLOCKED** pending private audio/unlock key or trained weights; Satvik never substitutes for explicit `ASSET-007` synthesis calls. Physical POCO M6 5G audio playback, mic ASR, RAM/thermal/battery measurements, and Play release signing remain **NOT RUN**.
+

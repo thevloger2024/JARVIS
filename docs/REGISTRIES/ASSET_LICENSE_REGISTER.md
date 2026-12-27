@@ -46,3 +46,12 @@ The official model repository metadata inspected 2026-12-25 reported 1,405,840,3
 | ASSET-013 | Private ASSET-007-only aligned speech corpus (audio, exact text, phoneme IDs, frame durations, source manifest and held-out splits) | Owner recordings and/or separately approved ASSET-007-conditioned local teacher output | Explicit speaker permission for intended use; source provenance; ASSET-007 speaker check; audio/transcript/phone/alignment hashes; train/validation/test separation; retention/deletion controls | NOT CREATED; PRIVATE DATA REQUIRED |
 
 Do not commit the corpus, private recordings, sensitive transcripts, speaker embeddings or model checkpoints. The currently available 36.6-second voice reference is not this corpus and is not by itself sufficient for general TTS training.
+
+## Temporary Testing Voice & Packaged Debug APK — 2026-12-26
+
+| Asset ID | Asset | Origin / Immutable Pin | License / Integrity | Current state |
+|---|---|---|---|---|
+| ASSET-TEMP-MITHI-SATVIK | `Oomni/mithi-tiny` (`satvik`, `MITHI-TINY-SATVIK`) ONNX weights, `depth.bin`, `voices.json`, `config.json`, `chars.json`, `mithi.json`, `depth.json` | HuggingFace `Oomni/mithi-tiny` @ `b56ed156bbcbd059bc70985542c01c16ed1d06ef` | `Apache-2.0` (`LICENSE` + `NOTICE.txt` bundled in APK); all upstream & unpacked SHA-256 digests verified by `prepareMithiTinyAssets` and `MithiAssetVerifier` | `ACTIVE_TEMPORARY_TESTING_VOICE` inside debug APK; does not overwrite `ASSET-007` (`ASSET-008`/`ASSET-009` remain `PENDING_SOURCE_ID`) |
+| ASSET-TEMP-MITHI-FRONTEND | `us_gold.json`, `us_silver.json`, `vocab.json`, `en_tok.json`, `en_tags.json` | HuggingFace Space `Oomni/mithi-tiny-demo` @ `3638bcfb4a32ba0c0953e0fae7bfbfcb48b8c587` (`mithi_en.zip` SHA-256 `a3d205b8...`, `mithi_py.zip` SHA-256 `31372ac7...`) | `Apache-2.0` (Misaki EN dicts & tokenizer rules); paired with native Kotlin `MithiHindiG2p.kt` (zero GPL `espeak-ng`) | `BUNDLED_IN_DEBUG_APK` |
+| ASSET-011-DEBUG-MITHI | `releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` | JARVIS Gradle `:app:assembleDebug` (`applicationId = com.aistudio.jarvis.m37kvr`, `debugConfig` signing) | `183,246,579` bytes; SHA-256 `a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53` (sidecar `.sha256` + `apk_metadata.json`); Play release key remains uncreated | `PACKAGED_DEBUG_APK_TESTED_JVM_35_OF_35`; hardware install/playback `NOT_RUN` |
+

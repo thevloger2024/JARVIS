@@ -181,7 +181,9 @@ class DeviceAuditProvider(private val context: Context) {
         identityHealthy: Boolean = true,
         identityDetail: String = "Per-install UUID + Keystore EC identity active.",
         brainBridgeSummary: String = "Kotlin In-Process Offline Adapter · Chaquopy CANDIDATE/UNVERIFIED",
-        stagedModelSummary: String = "0 models installed / verified (truthful baseline)."
+        stagedModelSummary: String = "0 models installed / verified (truthful baseline).",
+        mithiVoiceReady: Boolean = true,
+        mithiVoiceDetail: String = "Mithi Tiny v1 (Satvik · Apache-2.0) assets verified; ONNX Runtime loads on demand."
     ): List<DiagnosticCheck> {
         val ramStatus = when {
             audit.lowMemory -> "WARN"
@@ -224,11 +226,18 @@ class DeviceAuditProvider(private val context: Context) {
                 actionHint = "Typed bridge active off main thread."
             ),
             DiagnosticCheck(
+                id = "DIAG-VOICE-MITHI",
+                component = "Temporary Voice (MITHI-TINY-SATVIK)",
+                status = if (mithiVoiceReady) "PASS" else "BLOCKED",
+                detail = mithiVoiceDetail,
+                actionHint = "Offline Apache-2.0 ONNX Runtime 1.32.0 CPU synthesis (EN/HI/Hinglish). Test in Voice & Languages."
+            ),
+            DiagnosticCheck(
                 id = "DIAG-VOICE-007",
-                component = "Main Assistant Voice (ASSET-007)",
+                component = "Owner Voice Vault (ASSET-007)",
                 status = if (asset007Ready) "PASS" else "BLOCKED",
                 detail = asset007Detail,
-                actionHint = "Import owner ASSET-007.ogg.enc.b64 in Voice & Languages. Generic OS TTS & cloud TTS are strictly disabled."
+                actionHint = "Preserved separately from Satvik. Import owner ASSET-007.ogg.enc.b64 in Voice & Languages."
             ),
             DiagnosticCheck(
                 id = "DIAG-PACKS",

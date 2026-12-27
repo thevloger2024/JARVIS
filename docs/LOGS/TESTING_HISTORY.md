@@ -561,3 +561,19 @@ Scope: documentation/repository structure only, branch `docs/android-app-improve
 - Compare against base: PASS; exactly eight files changed, all README/documentation Markdown; no app source, Gradle, manifest, dependencies, model or asset paths changed.
 - Cross-reference presence: PASS; README, `docs/INDEX.md`, Android tree, system tree index, architecture, master plan and JREQ-065 coverage row all link/reference the new blueprint.
 - Android Gradle build, lint, JVM/Robolectric/Compose tests, instrumentation, emulator, POCO M6 5G/physical-device, Vault security, release signing, battery/thermal and ASSET-007 audio tests: NOT RUN. Documentation validation is not an Android app test pass.
+
+## MITHI-TINY-SATVIK-2026-12-26 — PASS (Debug APK & Real ORT 1.32.0 CPU Synthesis JVM/Robolectric Suite; Physical Handset NOT RUN)
+
+- **Environment:** Linux build container, JDK 17, Gradle 9.3.1, AGP 9.1.1, Kotlin 2.2.10, Robolectric SDK 36, Microsoft ONNX Runtime `1.32.0` CPU (`onnxruntime:1.32.0` JVM / `onnxruntime-android:1.32.0` APK). No `.git`, no Android emulator, no ADB, no physical POCO M6 5G.
+- **Commands & Results:**
+  1. `./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain` → **BUILD SUCCESSFUL (44s)**; **35/35 PASS** (0 failures, 0 errors, 0 skipped):
+     - `CentralVoicePipelineTest`: 5 PASS (`0.274s`)
+     - `ComposePhase2UiTest`: 4 PASS (`5.014s`)
+     - `IdentityAndSecurityTest`: 8 PASS (`0.878s`)
+     - `MithiTinyVoiceTest`: 5 PASS (`30.832s` — real ORT `1.32.0` CPU WAV synthesis for English, Devanagari Hindi, Hinglish `"Hello! Main JARVIS hoon. Namaste! Main aapki sahayata ke liye taiyaar hoon."`, >400-phoneme multi-chunk splitting, `stop()`/`unloadModel()`/error telemetry, and `VoiceService` strict `ASSET-007` fail-closed isolation)
+     - `ModelStagingAndBridgeTest`: 3 PASS (`0.176s`)
+     - `SdCardArchiveAndApkTest`: 6 PASS (`0.682s`)
+     - `VoiceAsset007AndEnrollmentTest`: 4 PASS (`0.458s`)
+  2. `aapt2 dump permissions app/build/outputs/apk/debug/app-debug.apk` → **PASS**: Only `android.permission.RECORD_AUDIO`, `android.permission.POST_NOTIFICATIONS`, and `com.aistudio.jarvis.m37kvr.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; **zero `INTERNET` or `ACCESS_NETWORK_STATE` permissions**.
+  3. `unzip -l releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk` & `sha256sum` → **PASS**: Confirmed `183,246,579` bytes, SHA-256 `a1953733ecf3e3f8bc4194721db188666f5db8ff046d43016ad4650738e8cc53`, all `assets/voice/mithi-tiny/*` files (`LICENSE`, `NOTICE.txt`, `manifest.verified.json`, `onnx/*.onnx`, `onnx/depth.bin`, `frontend/*.json`), `assets/voice/main-assistant/*`, and 4 ABI native library pairs (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` `libonnxruntime.so` + `libonnxruntime4j_jni.so`).
+- **NOT RUN / BLOCKED:** Physical POCO M6 5G APK installation, live `AudioTrack` speaker output, human speech-quality listening check, on-device RAM/CPU/thermal/battery measurements, `ASSET-007` voice synthesis/cloning, and Git branch/PR verification (`.git` absent).

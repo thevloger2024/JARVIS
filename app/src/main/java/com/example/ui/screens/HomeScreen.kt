@@ -2,6 +2,8 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -61,6 +63,7 @@ import com.example.ui.components.SectionHeader
 import com.example.ui.components.StatusPill
 import java.util.Locale
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HomeScreen(
     state: JarvisUiState,
@@ -150,11 +153,19 @@ fun HomeScreen(
                     )
                 }
                 Spacer(modifier = Modifier.height(8.dp))
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
+                    StatusPill(
+                        label = if (state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null) {
+                            "Satvik Voice"
+                        } else {
+                            "Voice Error"
+                        },
+                        tone = if (state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null) BadgeTone.READY else BadgeTone.BLOCKED
+                    )
                     StatusPill(
                         label = if (state.asset007State.status.name == "IMPORTED_VERIFIED") "ASSET-007 Ready" else "ASSET-007 Missing",
                         tone = if (state.asset007State.status.name == "IMPORTED_VERIFIED") BadgeTone.READY else BadgeTone.BLOCKED
@@ -369,7 +380,7 @@ fun HomeScreen(
                     )
                     ShortcutCard(
                         title = "Voice Lab",
-                        subtitle = if (state.asset007State.status.name == "IMPORTED_VERIFIED") "ASSET-007 Ready" else "ASSET-007 Blocked",
+                        subtitle = if (state.mithiTelemetry.assetVerified) "Satvik · Mithi Tiny" else "Voice Blocked",
                         icon = Icons.Outlined.RecordVoiceOver,
                         onClick = { onOpenRoute("voice") },
                         modifier = Modifier.weight(1f).testTag("shortcut_voice")

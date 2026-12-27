@@ -48,3 +48,10 @@ TOOL-017 PR #17 verification addendum (2026-12-25): CI run `51750341580` passed 
 | ID | Candidate | Purpose | Version pinned? | Evidence | Status |
 |---|---|---|---|---|---|
 | TOOL-019 | PyTorch + NumPy (+ pytest for tests) | Offline research/training and CPU model tests for `voice-kit/asset007_tinytts`; not an Android runtime | Project constraints: torch>=2.2, numpy>=1.24, pytest>=8. Task sandbox observed torch 2.10.0+cpu, NumPy 2.3.5, pytest 9.0.2 | Local six-test suite and one synthetic-only training smoke; exact transitive license/SBOM/security review remains open | SANDBOX-ONLY; NOT APPROVED AS APP DEPENDENCY |
+
+## TOOL-020 — Microsoft ONNX Runtime (`1.32.0`) — 2026-12-26
+
+| ID | Dependency | Purpose | Version Pinned | Privacy / Manifest / Size Impact | Status |
+|---|---|---|---|---|---|
+| TOOL-020 | `com.microsoft.onnxruntime:onnxruntime-android:1.32.0` (app) & `com.microsoft.onnxruntime:onnxruntime:1.32.0` (JVM test) | Offline CPU execution of Mithi Tiny v1 ONNX graphs (`word_encoder`, `reader`, `writer_mem`, `writer_kv`, `decoder`) | Yes (`gradle/libs.versions.toml`: `onnxruntime = "1.32.0"`) | `MIT` license; `ai.onnxruntime.TelemetryInitializer` stripped via `tools:node="remove"`; `INTERNET` / `ACCESS_NETWORK_STATE` absent from merged APK (`aapt2 dump permissions` verified); 4 ABI `.so` pairs add ~150 MB uncompressed native libs to universal debug APK (`183,246,579` bytes total). Zero telemetry/network access. | `APPROVED_FOR_TESTING_RELEASE` (`35/35` JVM/Robolectric tests PASS; POCO M6 5G RAM/latency profiling `NOT RUN`) |
+

@@ -45,3 +45,8 @@ The backend source is ready for the first local Hindi inference test, but **no A
 ## First local test boundary
 
 The first desktop path uses the pinned official AI4Bharat IndicF5 model revision fb652a96e508091045890dae5bb99fe511facbcf. It is a Python 3.10 local prototype, Hindi-only, CPU-first, with model download separated from offline inference. English/Hinglish, model fine-tuning, Android integration and physical device playback remain pending. See the Voice Kit Windows testing guide at ../../voice-kit/README.md.
+
+## Temporary Android testing provider — Mithi Tiny v1 (Satvik, 2026-12-26)
+
+For the Android debug testing APK (`releases/android/JARVIS-MITHI-TINY-SATVIK-DEBUG.apk`), `MithiTinyVoiceBackend` implements the Kotlin `VoiceBackend` contract (`voiceAssetId = "MITHI-TINY-SATVIK"`, `speaker = "satvik"`, `Oomni/mithi-tiny@b56ed156...`, `Apache-2.0`, `24,000 Hz` mono, ONNX Runtime Android `1.32.0` CPU, zero network permissions). `ReusableVoiceKit` and `VoiceService` enforce strict identity pinning: requests targeting `ASSET-007` fail closed (`BLOCKED`) unless an authentic `ASSET-007` backend is attached, and `MITHI-TINY-SATVIK` never masks `ASSET-007`.
+

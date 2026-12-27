@@ -69,6 +69,7 @@ import com.example.ui.screens.VaultScreen
 import com.example.ui.screens.VoiceScreen
 import com.example.ui.theme.JarvisTheme
 import com.example.ui.theme.LocalGlassTokens
+import com.example.voice.Asset007VoiceManager
 
 private data class TopTab(
     val route: String,
@@ -298,9 +299,11 @@ private fun JarvisMainShell(
                                     onPlayAsset007Sample = { vm.playAsset007Preview() },
                                     onStopSpeak = { vm.stopSpeaking() },
                                     onDeleteAsset007 = { vm.deleteAsset007() },
-                                    onTestLiveSpeechContract = { vm.speakText(it) },
+                                    onTestLiveSpeechContract = { vm.speakText(it, Asset007VoiceManager.ASSET_ID) },
                                     onEnrollVoiceFromMic = { vm.enrollVoiceFromMic(it) },
-                                    onDeleteVoiceProfile = { vm.deleteVoiceProfile() }
+                                    onDeleteVoiceProfile = { vm.deleteVoiceProfile() },
+                                    onPlayMithiPreview = { vm.playMithiPreviewSample() },
+                                    onUnloadMithiModel = { vm.unloadMithiVoiceModel() }
                                 )
                             }
                             composable("power") {

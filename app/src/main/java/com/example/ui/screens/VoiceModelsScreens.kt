@@ -55,6 +55,9 @@ import com.example.ui.components.KeyValueRow
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.StatusPill
 import com.example.ui.components.SubScreenScaffold
+import com.example.voice.mithi.MithiContract
+import com.example.voice.mithi.MithiModelLoadState
+import java.util.Locale
 
 @Composable
 fun ModelsScreen(
@@ -218,10 +221,13 @@ fun VoiceScreen(
     onDeleteAsset007: () -> Unit,
     onTestLiveSpeechContract: (String) -> Unit,
     onEnrollVoiceFromMic: (Boolean) -> Unit,
-    onDeleteVoiceProfile: () -> Unit
+    onDeleteVoiceProfile: () -> Unit,
+    onPlayMithiPreview: () -> Unit = {},
+    onUnloadMithiModel: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val asset = state.asset007State
+    val mithi = state.mithiTelemetry
     val enroll = state.voiceEnrollmentState
     var showImportAssetDialog by remember { mutableStateOf(false) }
     var ownerKeyDraft by remember { mutableStateOf("") }
@@ -245,7 +251,7 @@ fun VoiceScreen(
 
     SubScreenScaffold(
         title = "Voice & Languages",
-        subtitle = "Strict ASSET-007 contract & one-time encrypted voice profile",
+        subtitle = "Mithi Tiny (Satvik) temporary voice · ASSET-007 vault preserved",
         onBack = onBack
     ) { padding ->
         LazyColumn(
@@ -254,7 +260,94 @@ fun VoiceScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
+                val mithiTone = when (mithi.loadState) {
+                    MithiModelLoadState.READY, MithiModelLoadState.SPEAKING -> BadgeTone.READY
+                    MithiModelLoadState.LOADING, MithiModelLoadState.UNLOADED ->
+                        if (mithi.assetVerified) BadgeTone.INFO else BadgeTone.BLOCKED
+                    MithiModelLoadState.ERROR -> BadgeTone.BLOCKED
+                }
                 GlassCard(elevated = true, contentPadding = 14.dp) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            "Active Voice: Mithi Tiny v1 (Satvik)",
+                            style = MaterialTheme.typography.titleSmall,
+                            modifier = Modifier.weight(1f)
+                        )
+                        StatusPill(label = mithi.loadState.label, tone = mithiTone)
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(mithi.statusDetail, style = MaterialTheme.typography.bodySmall)
+                    if (!mithi.lastError.isNullOrBlank()) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            "Error: ${mithi.lastError}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    KeyValueRow("Voice ID / Speaker", "${mithi.activeVoiceId} · ${mithi.activeSpeaker}", monoValue = true)
+                    KeyValueRow("Model & Revision", "${MithiContract.MODEL_REPO}@${MithiContract.MODEL_REVISION.take(8)}", monoValue = true)
+                    KeyValueRow("License / Audio", "${mithi.licenseId} · 24 kHz mono WAV")
+                    KeyValueRow("Inference Engine", mithi.runtimeEngine)
+                    KeyValueRow("Languages", "EN · हिंदी · Hinglish")
+                    if (mithi.compressedBundleBytes > 0L) {
+                        KeyValueRow(
+                            "Bundle / Unpacked",
+                            String.format(
+                                Locale.US,
+                                "%.1f MB compressed / %.1f MB unpacked",
+                                mithi.compressedBundleBytes / (1024.0 * 1024.0),
+                                mithi.extractedStorageBytes / (1024.0 * 1024.0)
+                            ),
+                            monoValue = true
+                        )
+                    }
+                    if (mithi.lastLatencyMs != null && mithi.lastSampleCount != null) {
+                        KeyValueRow(
+                            "Last Synthesis",
+                            "${mithi.lastLatencyMs} ms · ${mithi.lastSampleCount} samples (${mithi.lastLanguageTag ?: "auto"})",
+                            monoValue = true
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = onPlayMithiPreview,
+                            enabled = mithi.assetVerified && mithi.loadState != MithiModelLoadState.ERROR,
+                            modifier = Modifier.weight(1f).height(48.dp).testTag("mithi_preview_button")
+                        ) {
+                            Icon(Icons.AutoMirrored.Outlined.VolumeUp, null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.size(4.dp))
+                            Text("Speak Preview")
+                        }
+                        OutlinedButton(
+                            onClick = onStopSpeak,
+                            modifier = Modifier.height(48.dp).testTag("mithi_stop_button")
+                        ) {
+                            Icon(Icons.Outlined.StopCircle, null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.size(4.dp))
+                            Text("Stop")
+                        }
+                    }
+                    if (mithi.loadState == MithiModelLoadState.READY || mithi.loadState == MithiModelLoadState.SPEAKING) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        OutlinedButton(
+                            onClick = onUnloadMithiModel,
+                            modifier = Modifier.fillMaxWidth().height(48.dp).testTag("mithi_unload_button")
+                        ) {
+                            Text("Unload ONNX Sessions (Free RAM)")
+                        }
+                    }
+                }
+            }
+
+            item {
+                GlassCard(contentPadding = 14.dp) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
