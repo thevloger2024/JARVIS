@@ -89,13 +89,28 @@ fun MoreScreen(
         MoreEntry(
             route = "voice",
             title = "Voice & Languages",
-            subtitle = "Mithi Tiny (${state.mithiSpeaker.displayName} · ${state.mithiSpeaker.genderLabel}) · ASSET-007 preserved",
-            badge = when {
-                state.asset007State.status.name == "IMPORTED_VERIFIED" -> "${state.mithiSpeaker.displayName} + 007"
-                state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null -> "${state.mithiSpeaker.displayName} Ready"
-                else -> "Voice Error"
+            subtitle = if (state.mithiVoiceEngine.id == "edge") {
+                "Mithi v1 Edge (${state.mithiEdgeSpeaker.displayName} · 10 voices) · ASSET-007 preserved"
+            } else {
+                "Mithi Tiny (${state.mithiSpeaker.displayName} · ${state.mithiSpeaker.genderLabel}) · ASSET-007 preserved"
             },
-            tone = if (state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null) BadgeTone.READY else BadgeTone.BLOCKED,
+            badge = run {
+                val activeName = if (state.mithiVoiceEngine.id == "edge") state.mithiEdgeSpeaker.displayName else state.mithiSpeaker.displayName
+                val ok = if (state.mithiVoiceEngine.id == "edge") {
+                    state.mithiEdgeTelemetry.assetVerified && state.mithiEdgeTelemetry.lastError == null
+                } else {
+                    state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null
+                }
+                when {
+                    state.asset007State.status.name == "IMPORTED_VERIFIED" -> "$activeName + 007"
+                    ok -> "$activeName Ready"
+                    else -> "Voice Error"
+                }
+            },
+            tone = if (
+                (state.mithiVoiceEngine.id == "edge" && state.mithiEdgeTelemetry.assetVerified && state.mithiEdgeTelemetry.lastError == null) ||
+                (state.mithiVoiceEngine.id != "edge" && state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null)
+            ) BadgeTone.READY else BadgeTone.BLOCKED,
             icon = Icons.Outlined.RecordVoiceOver
         ),
         MoreEntry(

@@ -77,7 +77,7 @@ class MithiFrontend(private val context: Context) {
     }
 
     private val wordCharLookup: Map<Char, Long> by lazy {
-        val chars = meta.wordEncoder.chars
+        val chars = meta.wordEncoder?.chars.orEmpty()
         val map = HashMap<Char, Long>(chars.size * 2)
         for (i in chars.indices) {
             val s = chars[i]
@@ -175,22 +175,26 @@ class MithiFrontend(private val context: Context) {
         val tokWord = computeTokenWords(ids)
         val hasWordMask = BooleanArray(ids.size) { idx -> tokWord[idx] >= 0 }
 
-        // Encode word characters for word_encoder.onnx [1, W, C]
+        // Encode word characters for word_encoder.onnx [1, W, C] when wordEncoder metadata is present
+        val weMeta = meta.wordEncoder
         val wCount = words.size
         val encodedWords = ArrayList<LongArray>(wCount)
         var maxChars = 1
+        val weMaxChars = weMeta?.maxChars ?: 24
+        val weUnk = (weMeta?.unk ?: 1).toLong()
+        val wePad = (weMeta?.pad ?: 0).toLong()
         for (w in words) {
             val nfc = Normalizer.normalize(w, Normalizer.Form.NFC)
-            val len = minOf(nfc.length, meta.wordEncoder.maxChars)
+            val len = minOf(nfc.length, weMaxChars)
             val arr = if (len == 0) {
-                longArrayOf(meta.wordEncoder.unk.toLong())
+                longArrayOf(weUnk)
             } else {
-                LongArray(len) { j -> wordCharLookup[nfc[j]] ?: meta.wordEncoder.unk.toLong() }
+                LongArray(len) { j -> wordCharLookup[nfc[j]] ?: weUnk }
             }
             if (arr.size > maxChars) maxChars = arr.size
             encodedWords.add(arr)
         }
-        val flatWordChars = LongArray(wCount * maxChars) { meta.wordEncoder.pad.toLong() }
+        val flatWordChars = LongArray(wCount * maxChars) { wePad }
         for (wIdx in encodedWords.indices) {
             val row = encodedWords[wIdx]
             for (cIdx in row.indices) {

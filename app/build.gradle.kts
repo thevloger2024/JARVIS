@@ -212,10 +212,142 @@ abstract class PrepareMithiAssetsTask : DefaultTask() {
     }
 }
 
+abstract class PrepareMithiEdgeAssetsTask : DefaultTask() {
+    @get:OutputDirectory
+    abstract val outputAssetsDir: DirectoryProperty
+
+    @get:Internal
+    abstract val downloadCacheDir: DirectoryProperty
+
+    @TaskAction
+    fun prepare() {
+        val modelRev = "7daa03162a35644293950c8db367d9690e9552ee"
+        val demoRev = "dcdf741ae787846167245e7b6e78cc39735f689f"
+        val hfModelBase = "https://huggingface.co/Oomni/mithi-v1-edge/resolve/$modelRev"
+
+        val pinnedArtifacts = listOf(
+            PinnedMithiArtifact("$hfModelBase/LICENSE", "LICENSE", "LICENSE", 11357L, "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"),
+            PinnedMithiArtifact("$hfModelBase/config.json", "config.json", "config.json", 3787L, "7454ea366ab9e58a5d671a64f063df28657206199c493fc8c90c5d662ab90dcf"),
+            PinnedMithiArtifact("$hfModelBase/onnx/mithi.json", "onnx/mithi.json", "onnx/mithi.json", 832L, "912c4e690a6c85e68ac2ccc934e282e7162a373ee765707f6618cd39dd76f276"),
+            PinnedMithiArtifact("$hfModelBase/onnx/voices.json", "onnx/voices.json", "onnx/voices.json", 26751L, "9511b76a336483848a0ea1964c8d02610f685805b3b0edf27eac398690812c08"),
+            PinnedMithiArtifact("$hfModelBase/onnx/depth.json", "onnx/depth.json", "onnx/depth.json", 8616L, "c60daf21acbe9c3ba2f6fa6288d1aa763eaf82354e6dcec79a4a0f21afbee4ca"),
+            PinnedMithiArtifact("$hfModelBase/onnx/bert.onnx.gz", "onnx/bert.onnx.gz", "onnx/bert.onnx.gz", 10513200L, "163c4b569cfa1c28bcd04a6a1f97a03906292c2f1d7781936b4b9334f7d9f35c"),
+            PinnedMithiArtifact("$hfModelBase/onnx/reader.onnx.gz", "onnx/reader.onnx.gz", "onnx/reader.onnx.gz", 2474726L, "27d8b298d8cf781d1b408bcd92a124819d41b07be5d1b1aed7a730b8a022035a"),
+            PinnedMithiArtifact("$hfModelBase/onnx/writer_mem.onnx.gz", "onnx/writer_mem.onnx.gz", "onnx/writer_mem.onnx.gz", 384181L, "f293561b49c6fac73cdf08e83397fc4d6b00a8a05b1d84104a7dac00f8c5416d"),
+            PinnedMithiArtifact("$hfModelBase/onnx/writer_kv.onnx.gz", "onnx/writer_kv.onnx.gz", "onnx/writer_kv.onnx.gz", 2824544L, "224023d18da48907ab1198b827798de31d442da1a8e1d05db78c012a0fe6cb8f"),
+            PinnedMithiArtifact("$hfModelBase/onnx/decoder.onnx.gz", "onnx/decoder.onnx.gz", "onnx/decoder.onnx.gz", 17829547L, "d6639c04b9a9c960d5b8af1158987bf3899d08ab99614b65ec7db81496e8d7b8"),
+            PinnedMithiArtifact("$hfModelBase/onnx/depth.bin.gz", "onnx/depth.bin.gz", "onnx/depth.bin.gz", 1032156L, "64553d52166a79379f9f09f34f6536277bef0bbe9cf72607f7c699ce92a19a66"),
+            PinnedMithiArtifact("$hfModelBase/onnx/spiece.model.gz", "onnx/spiece.model.gz", "onnx/spiece.model.gz", 2238533L, "9c56eb78e7e3e7a1a6e9158b201538adc01b8805ed8441b1abfe2943daa95081"),
+            PinnedMithiArtifact("$hfModelBase/onnx/old2new.npy.gz", "onnx/old2new.npy.gz", "onnx/old2new.npy.gz", 247546L, "6f4f5b925eecd742de74571f608ff9a3390c89cae0af30aa378190b04d317855")
+        )
+
+        fun sha256(bytes: ByteArray): String =
+            MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+
+        val cacheDir = downloadCacheDir.get().asFile.apply { mkdirs() }
+        val assetRoot = File(outputAssetsDir.get().asFile, "voice/mithi-v1-edge").apply {
+            deleteRecursively()
+            mkdirs()
+        }
+        val verifiedRecords = mutableListOf<String>()
+
+        for (art in pinnedArtifacts) {
+            val cached = File(cacheDir, art.cacheRelPath)
+            cached.parentFile?.mkdirs()
+            val bytes = if (cached.exists()) {
+                val existing = cached.readBytes()
+                if (existing.size.toLong() == art.expectedSize && sha256(existing) == art.expectedSha256) {
+                    existing
+                } else {
+                    null
+                }
+            } else null
+
+            val verifiedBytes = bytes ?: run {
+                val conn = URI(art.url).toURL().openConnection()
+                conn.connectTimeout = 30_000
+                conn.readTimeout = 90_000
+                val downloaded = conn.getInputStream().use { it.readBytes() }
+                check(downloaded.size.toLong() == art.expectedSize) {
+                    "Edge size mismatch for ${art.url}: expected ${art.expectedSize}, got ${downloaded.size}"
+                }
+                val actualSha = sha256(downloaded)
+                check(actualSha == art.expectedSha256) {
+                    "Edge SHA-256 mismatch for ${art.url}: expected ${art.expectedSha256}, got $actualSha"
+                }
+                cached.writeBytes(downloaded)
+                downloaded
+            }
+
+            // Store .gz binaries compressed in APK assets; extract lazily on first Edge use.
+            val target = File(assetRoot, art.assetRelPath)
+            target.parentFile?.mkdirs()
+            target.writeBytes(verifiedBytes)
+            verifiedRecords.add(
+                """{"assetPath":"voice/mithi-v1-edge/${art.assetRelPath}","sizeBytes":${verifiedBytes.size},"sha256":"${art.expectedSha256}"}"""
+            )
+        }
+
+        File(assetRoot, "NOTICE.txt").writeText(
+            """
+            |MARK 37 JARVIS — Mithi v1 Edge Optional Upgraded Hindi/English Voice Notices
+            |
+            |1. Oomni/mithi-v1-edge (47.6M parameters, 10 voices: 5F + 5M, 24 kHz mono)
+            |   - Repository: https://huggingface.co/Oomni/mithi-v1-edge
+            |   - Immutable Revision: $modelRev
+            |   - License: Apache License 2.0 (see bundled LICENSE)
+            |   - Built on Maya2-native (Apache-2.0), Kokoro-82M (Apache-2.0), indic-bert (MIT).
+            |   - Zero GPL espeak-ng binary bundled; uses JARVIS native Kotlin G2P + pure-Kotlin SentencePieceUnigram.
+            |
+            |2. Demo reference revision: https://huggingface.co/spaces/Oomni/mithi-v1-edge-demo/tree/$demoRev (Apache-2.0)
+            """.trimMargin() + "\n",
+            Charsets.UTF_8
+        )
+
+        File(assetRoot, "manifest.verified.json").writeText(
+            """
+            |{
+            |  "modelRepository": "Oomni/mithi-v1-edge",
+            |  "revision": "$modelRev",
+            |  "demoRepository": "Oomni/mithi-v1-edge-demo",
+            |  "demoRevision": "$demoRev",
+            |  "license": "Apache-2.0",
+            |  "defaultSpeaker": "ahana",
+            |  "defaultVoiceAssetId": "MITHI-EDGE-AHANA",
+            |  "sampleRateHz": 24000,
+            |  "channels": 1,
+            |  "runtime": "onnxruntime-android:1.32.0 (CPU · IndicBERT 47.6M)",
+            |  "fallbackAllowed": false,
+            |  "unpackedVerification": {
+            |    "bert.onnx": {"sizeBytes": 12247666, "sha256": "5b62cd0b3a2d211e6d5a47e8febca67c008fdf0bebeb2b99e7ac42de9a232085"},
+            |    "reader.onnx": {"sizeBytes": 2731825, "sha256": "74b3faf4d586660462c4474cbb6ff578ea1ee07b42e57f14c3b00677c8405f7f"},
+            |    "writer_mem.onnx": {"sizeBytes": 414079, "sha256": "66631946cd858df2f10133b32bdc43e8591a20e0b9c5b7e773f246f3d1248cd9"},
+            |    "writer_kv.onnx": {"sizeBytes": 3123826, "sha256": "b6381fee1ba6b6239c5662cca14931a59ec78702435248ecc3938b4f3a2db613"},
+            |    "decoder.onnx": {"sizeBytes": 20046176, "sha256": "a32d9722bfc590b0f59f7f2d32eb9efb07293e517de8ca0474d809339ef01b0e"},
+            |    "depth.bin": {"sizeBytes": 1120708, "sha256": "6032e9f7c04a56c6a034384ed2d19fc9ca728c43967016c311a8ad70ce2113bf"},
+            |    "spiece.model": {"sizeBytes": 5646064, "sha256": "3a1173c2b6e144a02c001e289a05b5dbefddf247c50d4dcf42633158b2968fcb"},
+            |    "old2new.npy": {"sizeBytes": 1600128, "sha256": "5aafbba764e27ff63fad04dbb5a297cc00fb01cb63b29a0efcd4a532a8d3aa54"}
+            |  },
+            |  "assets": [
+            |    ${verifiedRecords.joinToString(",\n    ")}
+            |  ]
+            |}
+            """.trimMargin() + "\n",
+            Charsets.UTF_8
+        )
+    }
+}
+
 val prepareMithiTinyAssets = tasks.register<PrepareMithiAssetsTask>("prepareMithiTinyAssets") {
     group = "verification"
     description = "Downloads and verifies pinned Oomni/mithi-tiny (b56ed156) & Misaki EN assets with Apache-2.0 notices."
     downloadCacheDir.set(layout.buildDirectory.dir("mithi-download-cache"))
+}
+
+val prepareMithiEdgeAssets = tasks.register<PrepareMithiEdgeAssetsTask>("prepareMithiEdgeAssets") {
+    group = "verification"
+    description = "Downloads and verifies pinned Oomni/mithi-v1-edge (7daa0316, 10 voices, 35.8 MB .gz) with Apache-2.0 notices."
+    downloadCacheDir.set(layout.buildDirectory.dir("mithi-edge-download-cache"))
 }
 
 android {
@@ -226,8 +358,8 @@ android {
         applicationId = "com.aistudio.jarvis.m37kvr"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3.0-prototype3"
+        versionCode = 4
+        versionName = "0.4.0-prototype4"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -285,6 +417,10 @@ androidComponents {
         variant.sources.assets?.addGeneratedSourceDirectory(
             prepareMithiTinyAssets,
             PrepareMithiAssetsTask::outputAssetsDir
+        )
+        variant.sources.assets?.addGeneratedSourceDirectory(
+            prepareMithiEdgeAssets,
+            PrepareMithiEdgeAssetsTask::outputAssetsDir
         )
     }
 }

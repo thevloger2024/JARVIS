@@ -744,3 +744,10 @@
   - Mind & Engine: `EngineMindPrimitives.kt`, `EngineCoordinator.kt`, `MindEnginePipeline.kt`.
   - App & UI: `JarvisModels.kt`, `JarvisViewModel.kt`, `MainActivity.kt`, `VoiceModelsScreens.kt`, `MoreScreen.kt`, `HomeScreen.kt`, `AssistantScreen.kt`, `DeviceAuditProvider.kt`, `app/build.gradle.kts`.
   - Tests & Docs: `Prototype3VoiceAndEngineTest.kt`, `docs/VOICE/NATIVE_ANDROID_FREE_HINDI_VOICE_INTEGRATION_GUIDE.md`, `docs/RESEARCH/SOURCE_CATALOG.md`, `README.md`, and append-only logs.
+
+## 2026-12-27 — Prototype 4 Change Audit (`v0.4.0-prototype4`)
+
+- **Requirement IDs:** `JREQ-004`, `JREQ-005`, `JREQ-018`, `JREQ-019`, `JREQ-042`, `JREQ-069`, `JREQ-070`, `JREQ-077`, `JREQ-078`, `JREQ-079`, `JREQ-080`.
+- **Source IDs:** `SRC-097`, `SRC-098`, `SRC-099`, `SRC-100` (`Oomni/mithi-v1-edge` @ `7daa0316`), `SRC-101` (`Oomni/mithi-v1-edge-demo` @ `dcdf741a`).
+- **Scope:** Strictly `thevloger2024/JARVIS`. Zero model weights committed to Git (fetched & SHA-256 verified at Gradle build time). Zero GPL `espeak-ng` bundled. Zero `INTERNET`/`ACCESS_NETWORK_STATE` permissions added. `ASSET-007` preserved untouched.
+- **Files added/modified:** `app/src/main/java/com/example/voice/mithi/edge/{SentencePieceUnigram,MithiEdgeContract,MithiEdgeAssetVerifier,MithiEdgeOrtEngine,MithiEdgeVoiceBackend}.kt`, `MithiDepthHeads.kt`, `MithiFrontend.kt`, `VoiceService.kt`, `JarvisPreferences.kt`, `JarvisModels.kt`, `JarvisViewModel.kt`, `MainActivity.kt`, `VoiceModelsScreens.kt`, `HomeScreen.kt`, `MoreScreen.kt`, `app/build.gradle.kts`, `MithiV1EdgeVoiceTest.kt`, and append-only logs.

@@ -66,7 +66,7 @@ data class MithiMetaJson(
     @SerialName("E_LO") val eLo: Float = -6.0f,
     @SerialName("E_STEP") val eStep: Float = 0.25f,
     @SerialName("K_PITCH") val kPitch: Int = 5,
-    @SerialName("word_encoder") val wordEncoder: WordEncoderMeta,
+    @SerialName("word_encoder") val wordEncoder: WordEncoderMeta? = null,
     @SerialName("word_dim") val wordDim: Int = 192
 )
 

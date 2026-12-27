@@ -516,3 +516,18 @@ No Android application source, model weights, AI runtime, APK, permissions servi
   - Created `docs/VOICE/NATIVE_ANDROID_FREE_HINDI_VOICE_INTEGRATION_GUIDE.md` with explicit `SRC-053` notice (Google AI Studio remains ON HOLD), live comparison table, and verified SHA-256 table for upgrading to 47.6M-param `Oomni/mithi-v1-edge` (10 Hindi voices, `SRC-100`/`SRC-101`).
 - **Tests:** Added `app/src/test/java/com/example/Prototype3VoiceAndEngineTest.kt` (real ORT dual-voice Satvik vs Charvi Hindi synthesis, `VoiceService` authorization, UTF-8 Devanagari split decoding, template trimming, tool-call parsing, coordinator gates, and pipeline fallback).
 - **Build:** Bumped `app/build.gradle.kts` to `versionCode = 3`, `versionName = "0.3.0-prototype3"`.
+
+## 2026-12-27 — Prototype 4 (`v0.4.0-prototype4`, `versionCode = 4`): Integrated `Oomni/mithi-v1-edge` (47.6M · 10 Hindi/English Voices)
+
+- Branch: `feat/prototype-4-mithi-v1-edge-10-voices-2026-12-27` (stacked on Prototype 3 `db26148`; note PR #43 merged into PR #42's branch after PR #42 merged into `main`, so PR #44 targets `main` directly to bring Prototype 3 + Prototype 4 together onto `main`).
+- **Real `Oomni/mithi-v1-edge` (`7daa0316`, Apache-2.0, 47.6M params, zero GPL `espeak-ng`) Integration:**
+  - Added pure-Kotlin `SentencePieceUnigram.kt` (varint protobuf parser, darts-clone UTF-8 precompiled char map normalizer, float32 Viterbi, `indicBertPreprocess`, and NumPy `.npy` reader).
+  - Added `MithiEdgeContract.kt` (`MithiVoiceEngine.TINY` vs `EDGE`, all 10 voices: 5 Female `Ahana`/`Vaidehi`/`Malini`/`Jahnavi`/`Charvi` + 5 Male `Satvik`/`Anirban`/`Nakul`/`Vasant`/`Siddhant`).
+  - Added `MithiEdgeAssetVerifier.kt` (verifies compressed SHA-256 + lazy `.gz` extraction + unpacked SHA-256 into `noBackupFilesDir`).
+  - Added `MithiEdgeOrtEngine.kt` (`bert.onnx` `D=768` mean-pooling + `reader.onnx` + `writer_mem.onnx` + `writer_kv.onnx` + reused `MithiProsodyDecoder` + `decoder.onnx` + reused `MithiFrontend` G2P).
+  - Added `MithiEdgeVoiceBackend.kt` and Gradle `prepareMithiEdgeAssets` task (stores 35.81 MB `.gz` compressed assets verified by immutable SHA-256; zero weights committed to Git).
+- **Single-Engine RAM Protection & UI:**
+  - Wired `MithiVoiceEngine` & `MithiEdgeSpeaker` into `JarvisPreferences`, `VoiceService` (switching `TINY` ↔ `EDGE` immediately unloads the other engine's ONNX sessions), `JarvisModels`, `JarvisViewModel`, `MainActivity`, `VoiceScreen` (Engine selector chips + dynamic 2/10 speaker chips), `HomeScreen`, and `MoreScreen`.
+  - `ASSET-007` remains strictly isolated (zero substitution, zero OS/cloud TTS fallback).
+- **Tests:** Added `MithiV1EdgeVoiceTest.kt` (verifies all 13 compressed & 8 unpacked SHA-256s, real `spiece.model` + `old2new.npy` Hindi/EN encoding, real ORT 24 kHz mono Hindi/Hinglish WAV synthesis for `Ahana`, `Anirban`, and `Vaidehi`, engine switching, and `ASSET-007` isolation).
+- **Build:** Bumped `app/build.gradle.kts` to `versionCode = 4`, `versionName = "0.4.0-prototype4"`.

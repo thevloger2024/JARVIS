@@ -13,6 +13,9 @@ import com.example.voice.VoiceEnrollmentState
 import com.example.voice.mithi.MithiEngineTelemetry
 import com.example.voice.mithi.MithiProsodyPreset
 import com.example.voice.mithi.MithiSpeakerProfile
+import com.example.voice.mithi.edge.MithiEdgeSpeaker
+import com.example.voice.mithi.edge.MithiEdgeTelemetry
+import com.example.voice.mithi.edge.MithiVoiceEngine
 import kotlinx.serialization.Serializable
 
 enum class LanguageChoice(val code: String, val label: String, val nativeLabel: String) {
@@ -257,6 +260,8 @@ data class JarvisUiState(
     val autoSpeakReplies: Boolean = false,
     val mithiSpeaker: MithiSpeakerProfile = MithiSpeakerProfile.SATVIK,
     val mithiProsodyPreset: MithiProsodyPreset = MithiProsodyPreset.BALANCED,
+    val mithiVoiceEngine: MithiVoiceEngine = MithiVoiceEngine.TINY,
+    val mithiEdgeSpeaker: MithiEdgeSpeaker = MithiEdgeSpeaker.AHANA,
     val sdCardUri: String? = null,
     val sdCardFolderName: String? = null,
     val deviceLabel: String = "",
@@ -290,8 +295,9 @@ data class JarvisUiState(
     val rateLimitMessage: String? = null,
     val ttsReady: Boolean = false,
     val ttsSpeaking: Boolean = false,
-    val ttsEngineInfo: String = "Mithi Tiny v1 (Satvik / Charvi · Temporary Testing Voices) · OS/Cloud TTS disabled",
+    val ttsEngineInfo: String = "Mithi Tiny v1 (Satvik / Charvi) & Mithi v1 Edge (10 Voices) · OS/Cloud TTS disabled",
     val mithiTelemetry: MithiEngineTelemetry = MithiEngineTelemetry(),
+    val mithiEdgeTelemetry: MithiEdgeTelemetry = MithiEdgeTelemetry(),
     val asset007State: Asset007State = Asset007State(),
     val voiceEnrollmentState: VoiceEnrollmentState = VoiceEnrollmentState(),
     val voiceIntakeSlots: List<VoiceIntakeSlot> = emptyList(),

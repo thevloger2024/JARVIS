@@ -507,3 +507,10 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Implemented `EngineMindPrimitives.kt`, `EngineCoordinator.kt`, and `MindEnginePipeline.kt` aligned 1-to-1 with `brain/jarvis_brain/engine/` and wired them into `JarvisViewModel`, `ModelsScreen`, and `DIAG-BRAIN`.
 - Created tool-neutral `docs/VOICE/NATIVE_ANDROID_FREE_HINDI_VOICE_INTEGRATION_GUIDE.md` honoring `SRC-053` (Google AI Studio ON HOLD).
 - Next step: run local Python test suites + static forbidden-pattern scan, push branch, open Draft PR #43, watch GitHub Actions Android CI to completion, and bookmark the Prototype 3 APK download link.
+
+## 2026-12-27 — Prototype 4: Full `Oomni/mithi-v1-edge` (47.6M · 10 Voices) Integration
+
+- Verified PR #42 (`e603448`) merged into `main` and PR #43 (`4c9ec39`) merged into PR #42's branch; branched Prototype 4 from `db26148` and will target `main` directly in PR #44 so `main` receives both Prototype 3 and Prototype 4.
+- Computed exact unpacked sizes & SHA-256 hashes for all 8 `Oomni/mithi-v1-edge` `.gz` binaries (`35.81 MB` compressed / `44.76 MB` unpacked total).
+- Implemented pure-Kotlin `SentencePieceUnigram.kt`, `MithiEdgeContract.kt`, `MithiEdgeAssetVerifier.kt`, `MithiEdgeOrtEngine.kt`, `MithiEdgeVoiceBackend.kt`, Gradle `prepareMithiEdgeAssets`, and UI engine/10-voice selector chips.
+- Next step: run static safety scan + commit + push + open PR #44 targeting `main` + watch Android CI + bookmark Prototype 4 APK download link.

@@ -1,7 +1,7 @@
 # Native Android Free Hindi Voice Integration Guide (Tool-Neutral)
 
 **Date:** 2026-12-27  
-**Status:** Active Guide (Prototype 3 shipped dual `satvik` + `charvi` inside `Oomni/mithi-tiny`; `Oomni/mithi-v1-edge` is pinned as the verified next-tier upgrade candidate)  
+**Status:** Active Guide (Prototype 4 integrates `Oomni/mithi-v1-edge` 47.6M · 10 voices alongside `Oomni/mithi-tiny` 13.2M · 2 voices; CI & physical device verification tracked in `docs/LOGS/TESTING_HISTORY.md`)  
 **Scope:** Strictly `thevloger2024/JARVIS` (MARK 37). Offline-only native Android (Kotlin + Jetpack Compose + ONNX Runtime CPU).  
 **Related Requirements:** `JREQ-004`, `JREQ-005`, `JREQ-018`, `JREQ-019`, `JREQ-042`, `JREQ-067`, `JREQ-069`, `JREQ-070`, `JREQ-077`, `JREQ-078`, `JREQ-079`, `JREQ-080`.
 
@@ -18,7 +18,7 @@ Every voice integration PR in `thevloger2024/JARVIS` MUST satisfy all of the fol
 
 1. **Offline-only baseline:** Never declare `android.permission.INTERNET`, `ACCESS_NETWORK_STATE`, hosted AI APIs, Firebase, or cloud TTS/ASR.
 2. **No OS or unapproved fallback:** Never fall back to `android.speech.tts.TextToSpeech`, cloud endpoints, or `ASSET-008` / `ASSET-009`.
-3. **Preserve `ASSET-007` strictly:** Third-party open-source voices MUST live in separate temporary/selectable IDs (e.g., `MITHI-TINY-SATVIK`, `MITHI-TINY-CHARVI`, `MITHI-V1-EDGE-*`). They must NEVER overwrite or silently substitute `ASSET-007`.
+3. **Preserve `ASSET-007` strictly:** Third-party open-source voices MUST live in separate temporary/selectable IDs (e.g., `MITHI-TINY-SATVIK`, `MITHI-TINY-CHARVI`, `MITHI-EDGE-*`). They must NEVER overwrite or silently substitute `ASSET-007`.
 4. **No GPL `espeak-ng` bundled:** Use the native Kotlin Hindi/Hinglish G2P frontend (`MithiHindiG2p.kt`) + Apache-2.0 Misaki English dictionaries (`MithiEnglishG2p.kt`).
 5. **No model weights in Git:** Never commit `.onnx`, `.onnx.gz`, `.bin`, `.safetensors`, `.model`, or private audio into Git. Fetch at build time using immutable Hugging Face commit SHAs, exact byte lengths, and SHA-256 verification.
 6. **Single-repo isolation:** Never inspect, copy, or import code, voices, or assets from any other MARK repository (`AGENTS.md` Rule 1).
@@ -31,24 +31,27 @@ All values below were inspected directly from Hugging Face API / model repositor
 
 | Model | License | Params | Compressed ONNX Size | Voices (Hindi + English) | Current JARVIS State | Notes |
 | --- | --- | ---: | ---: | --- | --- | --- |
-| **`Oomni/mithi-tiny`** (`b56ed156`) | Apache-2.0 | 13.2 M | ~9.9 MB | **2:** `satvik` (M), **`charvi` (F)** | **ACTIVE (Prototype 3)** | Already bundled in APK; zero extra MB to enable `charvi` (Female) alongside `satvik` (Male); pure Kotlin G2P, no GPL `espeak-ng`. |
-| **`Oomni/mithi-v1-edge`** (`7daa0316`) | Apache-2.0 | **47.6 M** | **38.90 MB** (`onnx/`) | **10:** 5M (`satvik`, `anirban`, `nakul`, `vasant`, `siddhant`) + 5F (`charvi`, `ahana`, `vaidehi`, `malini`, `jahnavi`) | **CANDIDATE (Pinned Recipe Below)** | ~3.6× larger than `mithi-tiny`, higher Hindi naturalness, 24 kHz mono, **identical `vocab.json` (1,146 bytes)**! Requires pure-Kotlin `SentencePieceUnigram` (`spiece.model`) + `bert.onnx` (`D=768`) + `old2new.npy`. |
+| **`Oomni/mithi-tiny`** (`b56ed156`) | Apache-2.0 | 13.2 M | ~9.9 MB | **2:** `satvik` (M), **`charvi` (F)** | **ACTIVE DEFAULT (Prototype 3 & 4)** | Lowest RAM & fastest latency; pure Kotlin G2P, no GPL `espeak-ng`. |
+| **`Oomni/mithi-v1-edge`** (`7daa0316`) | Apache-2.0 | **47.6 M** | **35.81 MiB** (`37,544,433` bytes `.gz` excl. `writer_step.onnx.gz`) | **10:** 5F (`ahana`, `vaidehi`, `malini`, `jahnavi`, `charvi`) + 5M (`satvik`, `anirban`, `nakul`, `vasant`, `siddhant`) | **IMPLEMENTED (Prototype 4 · Selectable)** | ~3.6× larger than `mithi-tiny`, higher Hindi naturalness, 24 kHz mono, **identical `vocab.json` (1,146 bytes)**. Uses pure-Kotlin `SentencePieceUnigram` (`spiece.model`) + `bert.onnx` (`D=768`) + `old2new.npy` + lazy `.gz` extraction into `noBackupFilesDir`. |
 | `Oomni/mithi-v2-flash` (`1fc0dd68`) | Apache-2.0 | 99.1 M | Not yet exported (`safetensors` ~199 MB bf16) | 10 (5M + 5F) | RESEARCH ONLY | No `onnx/` directory yet; too heavy for 4 GB RAM target (`POCO M6 5G`). |
 | `rhasspy/piper-voices` (`hi_IN`) | MIT weights | Small VITS | ~60 MB/voice | Pratham, Priyamvada, Rohan | NOT SELECTED | Relies on GPL `espeak-ng` phonemizer. Avoid unless GPL-free G2P wrapper is separately cleared. |
 | **`ASSET-007`** (Owner Voice) | Private Vault | TBD | Encrypted owner sample | Owner custom voice | **PRESERVED / TTS TRAINING PENDING** | Separate AES-256-GCM vault slot; never substituted. |
 
 ---
 
-## 3. What Prototype 3 Already Shipped (Active Today)
+## 3. What Prototype 3 & Prototype 4 Shipped
 
-Without adding a single extra MB to the APK, Prototype 3 (`v0.3.0-prototype3`, `versionCode = 3`) unlocked:
-
-- **Dual offline speakers inside `Oomni/mithi-tiny`:**
-  - `satvik` (Male · `MITHI-TINY-SATVIK`)
-  - **`charvi` (Female · `MITHI-TINY-CHARVI`)** — previously unused inside `onnx/voices.json`!
+### Prototype 3 (`v0.3.0-prototype3`, `versionCode = 3`)
+- **Dual offline speakers inside `Oomni/mithi-tiny`:** `satvik` (Male · `MITHI-TINY-SATVIK`) and `charvi` (Female · `MITHI-TINY-CHARVI`).
 - **Prosody Style Presets** (`MithiProsodyPreset`): `Crisp` (`writerTemp = 0.35`), `Balanced` (`0.70`), `Expressive` (`0.92`) alongside Rate (`0.70x–1.40x`) and Pitch (`0.80x–1.25x`).
 - **Hindi Devanagari Preview** button in `Voice & Languages` + persisted speaker/prosody selection in `JarvisPreferences` (DataStore).
-- **Strict `ASSET-007` isolation** maintained across `VoiceService.requestSpeechSynthesis(...)` and verified by `MithiTinyVoiceTest` + `Prototype3VoiceAndEngineTest`.
+
+### Prototype 4 (`v0.4.0-prototype4`, `versionCode = 4`)
+- **Selectable `Oomni/mithi-v1-edge` (`7daa0316`) offline engine** alongside `Oomni/mithi-tiny` (`Tiny (13M)` ↔ `Edge (47.6M)`), with **single-engine-in-RAM unloading** whenever switching engines.
+- **All 10 Hindi/English/Hinglish voices** (`MITHI-EDGE-*`): Female (`Ahana` default, `Vaidehi`, `Malini`, `Jahnavi`, `Charvi`) + Male (`Satvik`, `Anirban`, `Nakul`, `Vasant`, `Siddhant`).
+- **Pure-Kotlin `SentencePieceUnigram.kt`** (Apache-2.0 port of `mithi_tts/spm_unigram.py`, zero native C++ dep), **`MithiEdgeAssetVerifier.kt`** (compressed + unpacked SHA-256 checks into `noBackupFilesDir`), **`MithiEdgeOrtEngine.kt`** (`bert.onnx` `D=768` + `reader` + `writer_mem` + `writer_kv` + `decoder` reusing `MithiFrontend` & `MithiProsodyDecoder`), and **`MithiEdgeVoiceBackend.kt`**.
+- **Strict `ASSET-007` isolation** maintained across `VoiceService.requestSpeechSynthesis(...)` and covered by `MithiV1EdgeVoiceTest`, `MithiTinyVoiceTest`, and `Prototype3VoiceAndEngineTest`.
+- **Default engine remains `Tiny (13M)` (`Satvik`)** until physical `POCO M6 5G` RAM/thermal/audio benchmarking clears promoting `Edge (47.6M)` as default.
 
 ---
 

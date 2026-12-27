@@ -46,6 +46,9 @@ import com.example.voice.mithi.MithiContract
 import com.example.voice.mithi.MithiEngineTelemetry
 import com.example.voice.mithi.MithiProsodyPreset
 import com.example.voice.mithi.MithiSpeakerProfile
+import com.example.voice.mithi.edge.MithiEdgeSpeaker
+import com.example.voice.mithi.edge.MithiEdgeTelemetry
+import com.example.voice.mithi.edge.MithiVoiceEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -82,7 +85,8 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             voiceIntakeSlots = voiceService.intakeSlots,
             brainHealth = brainBridge.health(0),
             engineSnapshot = engineCoordinator.snapshot.value,
-            mithiTelemetry = voiceService.mithiTelemetry?.value ?: MithiEngineTelemetry()
+            mithiTelemetry = voiceService.mithiTelemetry?.value ?: MithiEngineTelemetry(),
+            mithiEdgeTelemetry = voiceService.mithiEdgeTelemetry?.value ?: MithiEdgeTelemetry()
         )
     )
     val state: StateFlow<JarvisUiState> = _state.asStateFlow()
@@ -124,8 +128,12 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                 val audit = _state.value.deviceAudit
                 val speaker = MithiSpeakerProfile.fromId(snap.mithiSpeakerId)
                 val prosody = MithiProsodyPreset.fromId(snap.mithiProsodyPresetId)
+                val vEngine = MithiVoiceEngine.fromId(snap.mithiVoiceEngineId)
+                val edgeSpeaker = MithiEdgeSpeaker.fromId(snap.mithiEdgeSpeakerId)
                 voiceService.setMithiSpeaker(speaker)
+                voiceService.setMithiEdgeSpeaker(edgeSpeaker)
                 voiceService.setMithiProsodyPreset(prosody)
+                voiceService.setVoiceEngine(vEngine)
                 _state.update {
                     it.copy(
                         onboardingDone = snap.onboardingDone,
@@ -138,6 +146,8 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                         autoSpeakReplies = snap.autoSpeakReplies,
                         mithiSpeaker = speaker,
                         mithiProsodyPreset = prosody,
+                        mithiVoiceEngine = vEngine,
+                        mithiEdgeSpeaker = edgeSpeaker,
                         sdCardUri = snap.sdCardUri,
                         sdCardFolderName = snap.sdCardFolderName,
                         deviceLabel = snap.deviceLabel,
@@ -170,6 +180,14 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             viewModelScope.launch {
                 telemetryFlow.collect { telemetry ->
                     _state.update { it.copy(mithiTelemetry = telemetry) }
+                }
+            }
+        }
+
+        voiceService.mithiEdgeTelemetry?.let { edgeFlow ->
+            viewModelScope.launch {
+                edgeFlow.collect { telemetry ->
+                    _state.update { it.copy(mithiEdgeTelemetry = telemetry) }
                 }
             }
         }
@@ -276,6 +294,36 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { prefs.setSpeechParams(rate, pitch) }
     }
 
+    fun setMithiVoiceEngine(engine: MithiVoiceEngine) {
+        viewModelScope.launch {
+            prefs.setMithiVoiceEngineId(engine.id)
+            voiceService.setVoiceEngine(engine)
+            db.appendAudit("ACT-VOICE-ENG", "Switched offline TTS engine to ${engine.displayName}", "Low", "SUCCESS")
+            _state.update {
+                it.copy(
+                    mithiVoiceEngine = engine,
+                    statusBanner = "Voice engine: ${engine.displayName}"
+                )
+            }
+            refreshDatabaseState()
+        }
+    }
+
+    fun setMithiEdgeSpeaker(speaker: MithiEdgeSpeaker) {
+        viewModelScope.launch {
+            prefs.setMithiEdgeSpeakerId(speaker.id)
+            voiceService.setMithiEdgeSpeaker(speaker)
+            db.appendAudit("ACT-VOICE-SPK", "Mithi v1 Edge speaker switched to ${speaker.displayName} (${speaker.genderLabel})", "Low", "SUCCESS")
+            _state.update {
+                it.copy(
+                    mithiEdgeSpeaker = speaker,
+                    statusBanner = "Edge voice: ${speaker.displayName} (${speaker.genderLabel} · 47.6M offline)"
+                )
+            }
+            refreshDatabaseState()
+        }
+    }
+
     fun setMithiSpeaker(speaker: MithiSpeakerProfile) {
         viewModelScope.launch {
             prefs.setMithiSpeakerId(speaker.id)
@@ -324,17 +372,22 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
     fun setAutoSpeakReplies(enabled: Boolean) {
         viewModelScope.launch {
             prefs.setAutoSpeakReplies(enabled)
-            val spk = _state.value.mithiSpeaker
+            val snap = _state.value
+            val activeLabel = if (snap.mithiVoiceEngine == MithiVoiceEngine.EDGE) {
+                "Edge ${snap.mithiEdgeSpeaker.displayName}"
+            } else {
+                "Tiny ${snap.mithiSpeaker.displayName}"
+            }
             db.appendAudit(
                 "ACT-VOICE-AUTO",
-                "Auto-speak replies ${if (enabled) "enabled" else "disabled"} (via ${spk.voiceAssetId})",
+                "Auto-speak replies ${if (enabled) "enabled" else "disabled"} (via ${voiceService.activeDisplayVoiceId()})",
                 "Low",
                 "SUCCESS"
             )
             _state.update {
                 it.copy(
                     statusBanner = if (enabled) {
-                        "Auto-speak ON (Mithi Tiny ${spk.displayName} · offline)"
+                        "Auto-speak ON ($activeLabel · offline)"
                     } else {
                         "Auto-speak OFF"
                     }
@@ -344,7 +397,7 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun speakText(text: String, voiceId: String = _state.value.mithiSpeaker.voiceAssetId) {
+    fun speakText(text: String, voiceId: String = voiceService.activeDisplayVoiceId()) {
         val snap = _state.value
         val outcome = voiceService.requestSpeechSynthesis(
             text = text,
@@ -359,14 +412,14 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun playMithiPreviewSample() {
-        speakText(MithiContract.REQUIRED_PREVIEW_SENTENCE, _state.value.mithiSpeaker.voiceAssetId)
+        speakText(MithiContract.REQUIRED_PREVIEW_SENTENCE, voiceService.activeDisplayVoiceId())
     }
 
     fun playMithiHindiPreviewSample() {
         val snap = _state.value
         val outcome = voiceService.requestSpeechSynthesis(
             text = MithiContract.REQUIRED_PREVIEW_SENTENCE_HINDI,
-            requestedVoiceId = snap.mithiSpeaker.voiceAssetId,
+            requestedVoiceId = voiceService.activeDisplayVoiceId(),
             localeTag = "hi-IN",
             rate = snap.speechRate,
             pitch = snap.speechPitch
@@ -378,7 +431,7 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
 
     fun unloadMithiVoiceModel() {
         voiceService.unloadActiveVoiceModel()
-        _state.update { it.copy(statusBanner = "Unloaded Mithi Tiny ONNX Runtime sessions from memory.") }
+        _state.update { it.copy(statusBanner = "Unloaded ONNX Runtime voice sessions from memory.") }
     }
 
     fun playAsset007Preview() {
@@ -545,9 +598,15 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             )
 
             val mithi = _state.value.mithiTelemetry
+            val edge = _state.value.mithiEdgeTelemetry
             val asset = _state.value.asset007State
-            val spk = _state.value.mithiSpeaker
-            val voiceSummary = "Active testing voice: ${spk.voiceAssetId} (${spk.displayName} · ${spk.genderLabel}, ${mithi.loadState.label}). ASSET-007 slot: ${asset.status.label}."
+            val voiceSummary = if (_state.value.mithiVoiceEngine == MithiVoiceEngine.EDGE) {
+                val es = _state.value.mithiEdgeSpeaker
+                "Active engine: Mithi v1 Edge 47.6M · ${es.voiceAssetId} (${es.displayName} · ${es.genderLabel}, loaded=${edge.loaded}). ASSET-007 slot: ${asset.status.label}."
+            } else {
+                val spk = _state.value.mithiSpeaker
+                "Active engine: Mithi Tiny 13.2M · ${spk.voiceAssetId} (${spk.displayName} · ${spk.genderLabel}, ${mithi.loadState.label}). ASSET-007 slot: ${asset.status.label}."
+            }
             val pipelineOutcome = mindPipeline.processTurn(
                 userText = trimmed,
                 history = _state.value.messages,
@@ -724,6 +783,8 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             } ?: "${_state.value.registeredLocalModels.size} registered · 0 live GGUF/LiteRT-LM models running"
 
             val mithi = _state.value.mithiTelemetry
+            val edge = _state.value.mithiEdgeTelemetry
+            val isEdge = _state.value.mithiVoiceEngine == MithiVoiceEngine.EDGE
             val eng = engineCoordinator.snapshot.value
             val checks = deviceProvider.runDiagnostics(
                 dbHealth = dbHealth,
@@ -736,8 +797,12 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                 identityDetail = "${identity.keyState.label} · fp=${identity.publicKeyFingerprint.take(12)}…",
                 brainBridgeSummary = "${bh.runtimeKind.label} · Engine=${eng.lifecycle.label} (${eng.activeTemplateId}) · ${bh.chaquopyStatus}",
                 stagedModelSummary = modelSummary,
-                mithiVoiceReady = mithi.assetVerified && mithi.lastError == null,
-                mithiVoiceDetail = "${mithi.loadState.label} · ${mithi.activeSpeaker} · ${mithi.statusDetail}"
+                mithiVoiceReady = if (isEdge) (edge.assetVerified && edge.lastError == null) else (mithi.assetVerified && mithi.lastError == null),
+                mithiVoiceDetail = if (isEdge) {
+                    "Edge 47.6M · ${edge.activeSpeaker.displayName} · ${edge.statusDetail}"
+                } else {
+                    "${mithi.loadState.label} · ${mithi.activeSpeaker} · ${mithi.statusDetail}"
+                }
             )
             _state.update {
                 it.copy(
@@ -1072,6 +1137,8 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             prefs.setSpeechParams(1.0f, 1.0f)
             prefs.setMithiSpeakerId(MithiSpeakerProfile.SATVIK.id)
             prefs.setMithiProsodyPresetId(MithiProsodyPreset.BALANCED.id)
+            prefs.setMithiVoiceEngineId(MithiVoiceEngine.TINY.id)
+            prefs.setMithiEdgeSpeakerId(MithiEdgeSpeaker.AHANA.id)
             prefs.markSynced(null)
             _state.update {
                 it.copy(

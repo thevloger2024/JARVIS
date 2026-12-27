@@ -17,9 +17,15 @@ import com.example.voice.VoiceEnrollmentManager
 import com.example.voice.VoiceEnrollmentState
 import com.example.voice.mithi.MithiContract
 import com.example.voice.mithi.MithiEngineTelemetry
+import com.example.voice.mithi.MithiFrontend
 import com.example.voice.mithi.MithiProsodyPreset
 import com.example.voice.mithi.MithiSpeakerProfile
 import com.example.voice.mithi.MithiTinyVoiceBackend
+import com.example.voice.mithi.edge.MithiEdgeContract
+import com.example.voice.mithi.edge.MithiEdgeSpeaker
+import com.example.voice.mithi.edge.MithiEdgeTelemetry
+import com.example.voice.mithi.edge.MithiEdgeVoiceBackend
+import com.example.voice.mithi.edge.MithiVoiceEngine
 import com.example.voice.sdk.ReusableVoiceKit
 import com.example.voice.sdk.VoiceAudio
 import com.example.voice.sdk.VoiceBackend
@@ -83,6 +89,8 @@ class VoiceService(
     private val ownsMithiBackend =
         backend == null && voiceKitBackend == null && useDefaultMithiBackend
 
+    private val sharedFrontend: MithiFrontend? = if (ownsMithiBackend) MithiFrontend(context) else null
+
     private val resolvedVoiceKitBackend: VoiceBackend? = when {
         voiceKitBackend != null -> voiceKitBackend
         ownsMithiBackend -> MithiTinyVoiceBackend(context)
@@ -92,8 +100,27 @@ class VoiceService(
     private val mithiBackendInstance: MithiTinyVoiceBackend? =
         resolvedVoiceKitBackend as? MithiTinyVoiceBackend
 
+    private val mithiEdgeBackend: MithiEdgeVoiceBackend? = if (ownsMithiBackend && sharedFrontend != null) {
+        MithiEdgeVoiceBackend(context = context, sharedFrontend = sharedFrontend)
+    } else {
+        null
+    }
+
+    private val edgeVoiceKit: ReusableVoiceKit? = mithiEdgeBackend?.let {
+        ReusableVoiceKit(
+            backend = it,
+            voiceAssetId = MithiEdgeContract.DEFAULT_VOICE_ASSET_ID
+        )
+    }
+
+    @Volatile
+    private var selectedVoiceEngine: MithiVoiceEngine = MithiVoiceEngine.TINY
+
     val mithiTelemetry: StateFlow<MithiEngineTelemetry>? =
         mithiBackendInstance?.telemetry
+
+    val mithiEdgeTelemetry: StateFlow<MithiEdgeTelemetry>? =
+        mithiEdgeBackend?.telemetry
 
     val activeVoiceAssetId: String = when {
         backend != null -> backend.voiceAssetId
@@ -124,27 +151,71 @@ class VoiceService(
     private val audioManager: AudioManager?
         get() = context.getSystemService(AudioManager::class.java)
 
+    fun setVoiceEngine(engine: MithiVoiceEngine) {
+        if (selectedVoiceEngine == engine) return
+        stop()
+        // Power & RAM protection: never keep both Tiny and Edge ONNX sessions resident simultaneously.
+        if (engine == MithiVoiceEngine.EDGE) {
+            mithiBackendInstance?.unloadModel()
+        } else {
+            mithiEdgeBackend?.unloadModel()
+        }
+        selectedVoiceEngine = engine
+        if (!legacyBackendAccepted) {
+            _localState.value = computeInitialTtsState()
+        }
+    }
+
+    fun getVoiceEngine(): MithiVoiceEngine = selectedVoiceEngine
+
     fun setMithiSpeaker(speaker: MithiSpeakerProfile) {
         mithiBackendInstance?.setSpeaker(speaker)
-        if (!legacyBackendAccepted && activeVoiceAssetId in MithiContract.AUTHORIZED_VOICE_IDS) {
+        if (!legacyBackendAccepted && selectedVoiceEngine == MithiVoiceEngine.TINY) {
+            _localState.value = computeInitialTtsState()
+        }
+    }
+
+    fun setMithiEdgeSpeaker(speaker: MithiEdgeSpeaker) {
+        mithiEdgeBackend?.setSpeaker(speaker)
+        if (!legacyBackendAccepted && selectedVoiceEngine == MithiVoiceEngine.EDGE) {
             _localState.value = computeInitialTtsState()
         }
     }
 
     fun setMithiProsodyPreset(preset: MithiProsodyPreset) {
         mithiBackendInstance?.setProsodyPreset(preset)
+        mithiEdgeBackend?.setProsodyPreset(preset)
     }
 
     fun getMithiSpeaker(): MithiSpeakerProfile =
         mithiBackendInstance?.getSelectedSpeaker() ?: MithiSpeakerProfile.SATVIK
 
+    fun getMithiEdgeSpeaker(): MithiEdgeSpeaker =
+        mithiEdgeBackend?.getSelectedSpeaker() ?: MithiEdgeSpeaker.AHANA
+
     fun getMithiProsodyPreset(): MithiProsodyPreset =
         mithiBackendInstance?.getSelectedProsodyPreset() ?: MithiProsodyPreset.BALANCED
 
+    fun activeDisplayVoiceId(): String = when (selectedVoiceEngine) {
+        MithiVoiceEngine.EDGE -> getMithiEdgeSpeaker().voiceAssetId
+        MithiVoiceEngine.TINY -> getMithiSpeaker().voiceAssetId
+    }
+
     val intakeSlots: List<VoiceIntakeSlot> = listOf(
         VoiceIntakeSlot(
+            slotId = MithiEdgeContract.DEFAULT_VOICE_ASSET_ID,
+            role = "Upgraded Multi-Voice Engine (Mithi v1 Edge · 47.6M · 10 Voices: 5F + 5M)",
+            state = if (edgeVoiceKit?.status()?.ready == true) {
+                "EDGE_10_VOICE_READY"
+            } else {
+                "VERIFY_ERROR_OR_INACTIVE"
+            },
+            licenseAndSourceStatus = "${MithiEdgeContract.LICENSE_ID} · ${MithiEdgeContract.MODEL_REPO}@${MithiEdgeContract.MODEL_REVISION.take(8)} · 35.8 MB .gz",
+            notes = "IndicBERT + pure-Kotlin SentencePieceUnigram + 10 voices (Ahana, Vaidehi, Malini, Jahnavi, Charvi, Satvik, Anirban, Nakul, Vasant, Siddhant). Never overwrites ASSET-007."
+        ),
+        VoiceIntakeSlot(
             slotId = MithiContract.VOICE_ASSET_ID,
-            role = "Temporary Default Main Assistant Voice (Satvik · Male · Oomni/mithi-tiny)",
+            role = "Lightweight Testing Voice (Satvik · Male · Oomni/mithi-tiny)",
             state = if (resolvedVoiceKitBackend is MithiTinyVoiceBackend && voiceKit?.status()?.ready == true) {
                 "TEMPORARY_DEFAULT_ACTIVE"
             } else {
@@ -173,29 +244,41 @@ class VoiceService(
                 "REFERENCE_VAULT_PRESERVED / TTS_TRAINING_PENDING"
             },
             licenseAndSourceStatus = "Private AES-256-GCM owner vault · scratch TTS training planned separately",
-            notes = "Preserved intact alongside temporary Satvik/Charvi voices. OS & cloud TTS fallbacks permanently disabled."
+            notes = "Preserved intact alongside Mithi Tiny & Mithi v1 Edge voices. OS & cloud TTS fallbacks permanently disabled."
         ),
         VoiceIntakeSlot(
             slotId = "ASSET-008",
             role = "Optional Multi-Speaker Candidate Slot",
             state = "PENDING_INTAKE / DISABLED_AS_FALLBACK",
             licenseAndSourceStatus = "License, source provenance & hardware fit pending owner review",
-            notes = "Separate slot only. Strictly blocked from substituting ASSET-007 or MITHI-TINY voices."
+            notes = "Separate slot only. Strictly blocked from substituting ASSET-007 or Mithi voices."
         ),
         VoiceIntakeSlot(
             slotId = "ASSET-009",
             role = "Optional Multi-Speaker Candidate Slot",
             state = "PENDING_INTAKE / DISABLED_AS_FALLBACK",
             licenseAndSourceStatus = "License, source provenance & hardware fit pending owner review",
-            notes = "Separate slot only. Strictly blocked from substituting ASSET-007 or MITHI-TINY voices."
+            notes = "Separate slot only. Strictly blocked from substituting ASSET-007 or Mithi voices."
         )
     )
 
     private fun computeInitialTtsState(): TtsState {
+        if (selectedVoiceEngine == MithiVoiceEngine.EDGE && edgeVoiceKit != null) {
+            val st = edgeVoiceKit.status()
+            val spk = getMithiEdgeSpeaker()
+            return TtsState(
+                ready = st.ready,
+                speaking = false,
+                engineInfo = st.message.ifBlank {
+                    if (st.ready) "Mithi v1 Edge 47.6M (${spk.displayName} · ${spk.genderLabel}) ready."
+                    else "Mithi v1 Edge verification/load error."
+                }
+            )
+        }
         if (voiceKit != null) {
             val st = voiceKit.status()
             val fallbackLabel = if (activeVoiceAssetId == MithiContract.VOICE_ASSET_ID) {
-                if (st.ready) "Mithi Tiny v1 (Satvik · Apache-2.0) ONNX Runtime 1.32.0 ready."
+                if (st.ready) "Mithi Tiny v1 (${getMithiSpeaker().displayName} · Apache-2.0) ONNX Runtime 1.32.0 ready."
                 else "Mithi Tiny v1 verification/load error."
             } else {
                 if (st.ready) "ASSET-007 local synthesis backend ready."
@@ -211,7 +294,7 @@ class VoiceService(
             return TtsState(
                 ready = false,
                 speaking = false,
-                engineInfo = "Rejected TTS backend '${backend.voiceAssetId}': only ${centralProfile.assetId} or ${MithiContract.VOICE_ASSET_ID} may be used."
+                engineInfo = "Rejected TTS backend '${backend.voiceAssetId}': only ${centralProfile.assetId}, Mithi Tiny, or Mithi v1 Edge may be used."
             )
         }
         return TtsState(
@@ -233,7 +316,8 @@ class VoiceService(
         pitch: Float = CentralVoiceConfig.DEFAULT_PITCH
     ): Result<Long> {
         val isAuthorizedVoice = requestedVoiceId == MainAssistantVoiceContract.REQUIRED_ASSET_ID ||
-            requestedVoiceId in MithiContract.AUTHORIZED_VOICE_IDS
+            requestedVoiceId in MithiContract.AUTHORIZED_VOICE_IDS ||
+            requestedVoiceId in MithiEdgeContract.AUTHORIZED_VOICE_IDS
         if (!isAuthorizedVoice) {
             assetManager.assertAllowedVoiceId(requestedVoiceId).onFailure { err ->
                 return Result.failure(err)
@@ -294,6 +378,36 @@ class VoiceService(
             return Result.failure(IllegalStateException(blockedMsg))
         }
 
+        // Upgraded 10-voice engine: MITHI-EDGE-* (Oomni/mithi-v1-edge, 47.6M IndicBERT)
+        if (requestedVoiceId in MithiEdgeContract.AUTHORIZED_VOICE_IDS) {
+            val eKit = edgeVoiceKit
+            if (eKit == null) {
+                val blockedMsg = "BLOCKED: Mithi v1 Edge backend is not enabled in this VoiceService instance."
+                _localState.value = TtsState(ready = false, speaking = false, engineInfo = blockedMsg)
+                return Result.failure(IllegalStateException(blockedMsg))
+            }
+            val status = eKit.status()
+            if (!status.ready) {
+                val msg = "BLOCKED: ${status.message.ifBlank { "Mithi v1 Edge backend unavailable." }}"
+                _localState.value = TtsState(ready = false, speaking = false, engineInfo = msg)
+                return Result.failure(IllegalStateException(msg))
+            }
+            if (selectedVoiceEngine != MithiVoiceEngine.EDGE) {
+                mithiBackendInstance?.unloadModel()
+                selectedVoiceEngine = MithiVoiceEngine.EDGE
+            }
+            val requestedEdgeProfile = MithiEdgeSpeaker.fromVoiceAssetId(requestedVoiceId) ?: getMithiEdgeSpeaker()
+            val seq = generationSeq.incrementAndGet()
+            launchVoiceKitUtterance(
+                seq = seq,
+                kit = eKit,
+                prepared = prepared,
+                speakerId = requestedEdgeProfile.id,
+                writerTemp = getMithiProsodyPreset().writerTemp
+            )
+            return Result.success(seq)
+        }
+
         // Temporary Main Assistant voice: MITHI-TINY-SATVIK or MITHI-TINY-CHARVI
         val kit = voiceKit
         if (kit != null && activeVoiceAssetId in MithiContract.AUTHORIZED_VOICE_IDS) {
@@ -302,6 +416,10 @@ class VoiceService(
                 val msg = "BLOCKED: ${status.message.ifBlank { "Mithi Tiny v1 backend unavailable." }}"
                 _localState.value = TtsState(ready = false, speaking = false, engineInfo = msg)
                 return Result.failure(IllegalStateException(msg))
+            }
+            if (selectedVoiceEngine != MithiVoiceEngine.TINY) {
+                mithiEdgeBackend?.unloadModel()
+                selectedVoiceEngine = MithiVoiceEngine.TINY
             }
             val requestedProfile = MithiSpeakerProfile.fromVoiceAssetId(requestedVoiceId) ?: getMithiSpeaker()
             val seq = generationSeq.incrementAndGet()
@@ -332,7 +450,7 @@ class VoiceService(
     ) {
         requestSpeechSynthesis(
             text = text,
-            requestedVoiceId = activeVoiceAssetId,
+            requestedVoiceId = activeDisplayVoiceId(),
             localeTag = localeTag,
             rate = rate,
             pitch = pitch
@@ -342,6 +460,7 @@ class VoiceService(
     fun unloadActiveVoiceModel() {
         stop()
         mithiBackendInstance?.unloadModel()
+        mithiEdgeBackend?.unloadModel()
         _localState.value = computeInitialTtsState()
     }
 
@@ -357,7 +476,11 @@ class VoiceService(
         speakerId: String? = null,
         writerTemp: Float? = null
     ): Result<List<VoiceAudio>> {
-        val kit = voiceKit ?: return Result.failure(
+        val kit = if (selectedVoiceEngine == MithiVoiceEngine.EDGE && edgeVoiceKit != null) {
+            edgeVoiceKit
+        } else {
+            voiceKit
+        } ?: return Result.failure(
             IllegalStateException("BLOCKED: No local VoiceBackend is installed.")
         )
         val status = kit.status()
@@ -368,6 +491,7 @@ class VoiceService(
         if (prepared.chunks.isEmpty()) {
             return Result.failure(IllegalArgumentException("Empty response cannot be synthesized."))
         }
+        val defaultSpeaker = if (kit === edgeVoiceKit) getMithiEdgeSpeaker().id else getMithiSpeaker().id
         val seq = generationSeq.incrementAndGet()
         val outputs = mutableListOf<VoiceAudio>()
         return runCatching {
@@ -381,7 +505,7 @@ class VoiceService(
                         languageTag = prepared.languageTag,
                         rate = prepared.rate,
                         pitch = prepared.pitch,
-                        speakerId = speakerId ?: getMithiSpeaker().id,
+                        speakerId = speakerId ?: defaultSpeaker,
                         writerTemp = writerTemp ?: getMithiProsodyPreset().writerTemp
                     )
                 )
@@ -406,7 +530,11 @@ class VoiceService(
         activeSpeechJob = scope.launch {
             playbackMutex.withLock {
                 if (generationSeq.get() != seq) return@withLock
-                val labelVoice = speakerId?.let { MithiSpeakerProfile.fromId(it).voiceAssetId } ?: activeVoiceAssetId
+                val labelVoice = when {
+                    speakerId != null && kit === edgeVoiceKit -> MithiEdgeSpeaker.fromId(speakerId).voiceAssetId
+                    speakerId != null -> MithiSpeakerProfile.fromId(speakerId).voiceAssetId
+                    else -> activeDisplayVoiceId()
+                }
                 _localState.value = TtsState(
                     ready = true,
                     speaking = true,
@@ -672,6 +800,7 @@ class VoiceService(
         assetManager.stopPlayback()
         if (legacyBackendAccepted) backend?.stop()
         voiceKit?.stop()
+        edgeVoiceKit?.stop()
         if (_localState.value.speaking) {
             _localState.value = _localState.value.copy(speaking = false)
         }
@@ -681,6 +810,7 @@ class VoiceService(
         stop()
         if (legacyBackendAccepted) backend?.shutdown()
         voiceKit?.close()
+        edgeVoiceKit?.close()
         scope.cancel()
     }
 }

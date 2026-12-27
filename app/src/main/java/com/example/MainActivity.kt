@@ -312,6 +312,8 @@ private fun JarvisMainShell(
                                     onSetSpeechParams = { r, p -> vm.setSpeechParams(r, p) },
                                     onSetAutoSpeak = { vm.setAutoSpeakReplies(it) },
                                     onSelectMithiSpeaker = { vm.setMithiSpeaker(it) },
+                                    onSelectVoiceEngine = { vm.setMithiVoiceEngine(it) },
+                                    onSelectMithiEdgeSpeaker = { vm.setMithiEdgeSpeaker(it) },
                                     onSelectMithiProsody = { vm.setMithiProsodyPreset(it) },
                                     onSpeakCustomText = { vm.speakText(it) }
                                 )
