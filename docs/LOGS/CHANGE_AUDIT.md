@@ -696,3 +696,10 @@
 - The exact pinned upstream repository tree confirms the file path is `onnx/files.json`; its reported size remains 233 bytes.
 - Updated `app/build.gradle.kts` to fetch/cache/package the file as `onnx/files.json` without changing revision or size/hash pins; added the corrected path to the APK workflow asset gate.
 - The first CI failure is retained as an explicit failed record; the next exact-branch workflow run must prove the fix before marking CI/download ready.
+
+### CI signing failure root cause and corrective workflow change — 2026-12-27
+
+- Hosted run `52068319267` passed through Mithi asset preparation and then failed at Android signing validation because root-level `debug.keystore` is missing on clean runners; repository `.gitignore` intentionally excludes `*.keystore`.
+- Left `app/build.gradle.kts` signing configuration unchanged. Added a CI-only `keytool` step to generate a disposable debug keystore with the existing alias/password expected by `debugConfig`, verify the key, and restrict file mode.
+- The keystore remains on the ephemeral runner and is not checked in or uploaded. Metadata now labels the artifact as per-run ephemeral debug-signed, not production.
+- A fresh hosted CI build/test and uploaded artifact are still required.
