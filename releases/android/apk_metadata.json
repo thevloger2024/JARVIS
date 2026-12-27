@@ -25,7 +25,7 @@
     "overwritesAsset007": false
   },
   "buildCommand": "./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug --console=plain",
-  "unitTestSuite": "35/35 PASS (:app:testDebugUnitTest, Robolectric SDK 36 + ONNX Runtime 1.32.0 JVM synthesis for EN/HI/Hinglish)",
+  "unitTestSuite": "RECORDED LOCAL RESULT: 35/35 PASS; this branch must rerun the suite in GitHub Actions before an APK download is offered",
   "hardwareVerificationStatus": "NOT RUN (physical POCO M6 5G speaker, RAM, thermal and battery tests remain pending)",
   "artifactStatus": "PENDING_GITHUB_ACTIONS_BUILD",
   "downloadWorkflow": ".github/workflows/jarvis-android-debug-apk.yml",
