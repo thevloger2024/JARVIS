@@ -1,0 +1,47 @@
+name: JARVIS Python Brain & Toolchain Tests
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "brain/**"
+      - "toolchains/python/**"
+      - ".github/workflows/jarvis-brain-tests.yml"
+  pull_request:
+    paths:
+      - "brain/**"
+      - "toolchains/python/**"
+      - ".github/workflows/jarvis-brain-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  brain-and-toolchain-tests:
+    name: Run offline Python brain & probe tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout JARVIS
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python sources
+        run: python -m compileall -q brain/jarvis_brain brain/tests toolchains/python/src toolchains/python/tests
+
+      - name: Run Python brain unit/contract/security tests
+        env:
+          PYTHONPATH: brain
+        run: python -m unittest discover -s brain/tests -t brain -v
+
+      - name: Run Python runtime probe contract test
+        env:
+          PYTHONPATH: toolchains/python/src/main/python
+        run: python -m unittest discover -s toolchains/python/tests -v

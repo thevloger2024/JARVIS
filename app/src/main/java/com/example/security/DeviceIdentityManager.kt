@@ -17,7 +17,7 @@ import java.security.spec.ECGenParameterSpec
 enum class IdentityKeyState(val label: String, val isHealthy: Boolean) {
     ANDROID_KEYSTORE_EC("Android Keystore EC P-256", true),
     KEYSTORE_INVALIDATED_NEEDS_RESTORE("Keystore Key Invalidated — Restore Needed", false),
-    SOFTWARE_EPHEMERAL_FALLBACK("Keystore Unavailable (Non-Exportable Software Key)", true)
+    SOFTWARE_EPHEMERAL_FALLBACK("Keystore Unavailable (Software Fallback — Not Hardware-Protected)", false)
 }
 
 @Serializable

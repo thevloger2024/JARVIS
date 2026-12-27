@@ -604,6 +604,15 @@ Scope: documentation/repository structure only, branch `docs/android-app-improve
 - **Correction:** workflow now generates a temporary CI-only debug keystore using the expected alias/password, verifies it with `keytool`, sets restrictive file permissions, and leaves it only on the disposable runner. No signing key is committed or included in the artifact.
 - **Next gate:** fresh push/PR Actions run must complete tests, APK assembly, merged permission/assets checks and artifact upload. No download is ready yet.
 
+## 2026-12-27 — Repository audit & branch fix verification
+
+- **Local Python tests executed on `main` @ `98e40f9` (Python 3.12.16):**
+  - `PYTHONPATH=brain python3 -m unittest discover -s brain/tests -t brain -v`: **153 ran — 152 PASS, 1 SKIPPED (`test_p1_t26`: requires Android host main thread), 0 FAIL**.
+  - `PYTHONPATH=toolchains/python/src/main/python python3 -m unittest discover -s toolchains/python/tests -v`: **1/1 PASS**.
+  - `PYTHONPATH=voice-kit/python python3 -m unittest discover -s voice-kit/python/tests -v`: **28/28 PASS**.
+  - `voice-kit/asset007_tinytts/tests`: **BLOCKED locally** (`numpy` and `torch` not installed in container).
+- **Pre-fix GitHub Actions baseline (`main` run `52072200067`):** **FAIL** — `:app:testDebugUnitTest` failed all 7/7 Robolectric test classes with `java.lang.UnsupportedOperationException at DefaultSdkProvider.java:170` under JDK 17.
+- **Post-fix verification:** GitHub Actions run on branch `fix/ci-jdk21-vault-fail-closed-and-release-signing-2026-12-27` pending push; physical POCO M6 5G testing remains **NOT RUN**.
 
 ## JARVIS-ANDROID-DEBUG-APK-CI — ROBOLECTRIC API 36 JDK CORRECTION — 2026-12-27
 

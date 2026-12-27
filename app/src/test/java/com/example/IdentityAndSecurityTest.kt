@@ -110,7 +110,7 @@ class IdentityAndSecurityTest {
         assertEquals(id1, identity.installationUuid)
         assertEquals("Test Handset", identity.friendlyLabel)
         assertTrue(identity.publicKeyFingerprint.length == 64)
-        assertTrue(identity.keyState.isHealthy)
+        assertEquals(identity.keystoreHardwareBacked, identity.keyState.isHealthy)
 
         prefs.setDeviceLabel("POCO M6 Dev")
         assertEquals("POCO M6 Dev", prefs.flow.first().deviceLabel)
@@ -139,7 +139,8 @@ class IdentityAndSecurityTest {
 
     @Test
     fun `p2_t05 vault crypto keeps secrets out of plain export and diagnostics redacts tokens`() = runBlocking {
-        val vault = VaultCrypto(context)
+        val testKey = javax.crypto.KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
+        val vault = VaultCrypto(context, keyProvider = { testKey })
         vault.wipeVault()
         val secretNote = VaultNote("V1", "Recovery Code", "otp=987654 sk_live_SECRETTOKEN99", 100L)
         assertTrue(vault.saveNotes(listOf(secretNote)).isSuccess)
@@ -165,6 +166,22 @@ class IdentityAndSecurityTest {
         assertFalse(redacted.contains("secret_jwt"))
         assertFalse(redacted.contains("mySecretPassword"))
         assertTrue(redacted.contains("[REDACTED]"))
+    }
+
+    @Test
+    fun `p2_t05b vault crypto fails closed when Android Keystore is unavailable`() = runBlocking {
+        if (!VaultCrypto.isKeystoreAvailable()) {
+            val defaultVault = VaultCrypto(context)
+            defaultVault.wipeVault()
+            val saveResult = defaultVault.saveNotes(
+                listOf(VaultNote("V-FAIL", "Blocked Note", "must-not-write", 100L))
+            )
+            assertTrue("Vault must fail closed without AndroidKeyStore", saveResult.isFailure)
+            assertFalse(
+                "No encrypted file should be written using a fallback key",
+                File(context.filesDir, "vault_encrypted.enc").exists()
+            )
+        }
     }
 
     @Test

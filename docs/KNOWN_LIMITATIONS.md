@@ -17,3 +17,8 @@
 13. No local code-capable AI model, language server, parser, compiler/interpreter, formatter, linter, debugger or code-execution sandbox has been approved or installed.
 14. Code-writing and coding-experience features remain PLANNED; no language mastery or coding task success is claimed.
 15. A-07 cannot promise support for every language/version/framework. Capability is scoped and evidence-backed per pack, dialect and toolchain.
+
+## Status correction — 2026-12-27 (UTC)
+- Supersedes the bootstrap wording in items 7 and 11 above: native Android app source (`app/`) and pure-Python contract tests (`brain/tests/`, `voice-kit/python/tests/`, `toolchains/python/tests/`) now exist. Temporary local Mithi Tiny v1 (`satvik`) TTS integration exists in source; no local LLM model weights, permanent `ASSET-007` synthesis backend, or code-execution sandbox are installed/verified.
+- Physical POCO M6 5G installation, playback, RAM, thermal, and battery tests remain **NOT RUN**.
+- Release signing is intentionally unassigned until an owner-controlled release keystore is configured.
