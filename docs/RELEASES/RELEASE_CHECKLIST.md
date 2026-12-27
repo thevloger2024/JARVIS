@@ -1,5 +1,5 @@
 # Release Checklist
-Status: NOT RELEASE-READY; there is no Android application or release artifact.
+Status: PARTIAL — native Android application source and a temporary debug-APK CI delivery workflow exist. A fresh successful CI artifact is required before owner download. Final/production release remains NOT RELEASE-READY.
 
 ## Before a release candidate
 - [ ] Requirements and all tree files reviewed; owner screen-by-screen UI approval recorded.
@@ -16,7 +16,7 @@ Status: NOT RELEASE-READY; there is no Android application or release artifact.
 - [ ] Rollback path and recovery report tested.
 - [ ] Owner explicitly approves release and distribution channel.
 
-Do not create a release, APK, tag or production deployment before the gates are met.
+Do not publish a production release, tag or deployment before the final gates are met. The owner-approved temporary debug/testing APK may be built and shared only through the reviewed CI workflow; it is not a production release.
 
 
 ## Google AI Studio source and Android app checks
@@ -30,6 +30,15 @@ Do not create a release, APK, tag or production deployment before the gates are 
 - [ ] AI Studio emulator evidence is separated from actual target-device evidence.
 - [ ] Signing keys and Play publishing credentials remain outside Git; no public release without owner approval.
 
+
+## Temporary debug/testing APK delivery — CI gate
+- [ ] `jarvis-android-debug-apk.yml` completes successfully on the exact reviewed branch commit.
+- [ ] `:app:testDebugUnitTest` passes; the build step assembles the same tested debug variant.
+- [ ] Merged APK manifest has no `INTERNET` or `ACCESS_NETWORK_STATE` permission.
+- [ ] Mithi ONNX/frontend assets and the expected ONNX Runtime ABI libraries are present in the APK.
+- [ ] The CI artifact includes the APK, generated SHA-256 sidecar, actual build metadata and permission report.
+- [ ] Owner downloads the artifact and verifies the SHA-256 before installing; physical POCO M6 5G speaker/resource checks begin only after download.
+- [ ] The artifact is explicitly debug-signed and is not a Play Store/production release.
 
 ## SD-card APK and portable archive release checks — PLANNED (2026-12-25)
 
