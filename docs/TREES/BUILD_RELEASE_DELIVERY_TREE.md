@@ -96,7 +96,7 @@ Rules:
 - Executes `:app:testDebugUnitTest` and `:app:assembleDebug`; a failed test/build prevents artifact upload.
 - Verifies merged APK permissions (no `INTERNET` or `ACCESS_NETWORK_STATE`), Mithi model/frontend assets, ONNX Runtime native ABI libraries, APK package/version, size and SHA-256.
 - Uploads `JARVIS-MITHI-TINY-SATVIK-DEBUG.apk`, checksum, generated metadata and verification reports as `jarvis-mithi-tiny-satvik-debug-apk` for 30 days.
-- Debug signing only. This is a temporary owner-approved testing build, not a production release or Play Store publication. Physical POCO M6 5G verification remains an owner test after download.
+- Debug signing only. CI generates a temporary per-run debug keystore on the runner; the key is not committed or uploaded. A later CI APK may need the previous debug test install removed because the signing certificate changes. This is a temporary owner-approved testing build, not a production release or Play Store publication. Physical POCO M6 5G verification remains an owner test after download.
 
 ## SD-card and portable APK delivery — PLANNED (2026-12-25)
 
