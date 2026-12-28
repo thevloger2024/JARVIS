@@ -650,3 +650,18 @@ Scope: documentation/repository structure only, branch `docs/android-app-improve
 
 - **New automated test file:** `app/src/test/java/com/example/MithiV1EdgeVoiceTest.kt` (3 end-to-end tests covering 13-file compressed / 8-file unpacked SHA-256 extraction, real `spiece.model` + `old2new.npy` Hindi/English encoding, real ONNX Runtime 1.32.0 CPU synthesis for `Ahana` [F], `Anirban` [M], and `Vaidehi` [F], `VoiceService` `TINY` ↔ `EDGE` single-engine switching, and strict `ASSET-007` isolation).
 - **Execution status:** GitHub Actions Android CI run pending push on `feat/prototype-4-mithi-v1-edge-10-voices-2026-12-27`. Physical POCO M6 5G RAM/latency/audio listening test: **NOT RUN** (awaits owner download of Prototype 4 APK).
+
+
+## 2026-12-28T15:55:25+05:30 — Local Verification + PR #44 CI Check
+
+- **PR #44 CI `52161402845` (before `.gzbin` fix):** Gradle cache `restore-keys` eliminated HTTP 429; `prepareMithiEdgeAssets` PASS; `compileDebugKotlin` PASS; `46/49` tests PASS; 3 failures all `FileNotFoundException` in `MithiV1EdgeVoiceTest` caused by AAPT2 stripping `.gz` extension.
+- **PR #44 CI `52274836222` (after `.gzbin` fix `746168f`):** Running on GitHub Actions; Voice Kit CI `52274836291` **PASS** (13s).
+- **Local Python test suites (2026-12-28):**
+  - `PYTHONPATH=brain python3 -m unittest discover -s brain/tests -t brain -q` → **152 PASS, 1 SKIP, 0 FAIL** (`1.644s`).
+  - `PYTHONPATH=toolchains/python/src/main/python python3 -m unittest discover -s toolchains/python/tests -q` → **1/1 PASS** (`0.003s`).
+  - `PYTHONPATH=voice-kit/python python3 -m unittest discover -s voice-kit/python/tests -q` → **28/28 PASS** (`0.022s`).
+  - `python3 -m unittest discover -s training/tests -q` → **3/3 PASS** (`0.004s`).
+  - Total local Python: **184 PASS, 1 SKIP, 0 FAIL**.
+- **Static forbidden-pattern scan (`app/src/main/`):** PASS (zero real `INTERNET`/`ACCESS_NETWORK_STATE`/cloud/OS `TextToSpeech` usages; manifest uses `tools:node="remove"`).
+- **Notebook JSON validity check:** `training/llm/jarvis_persona_sft_colab.ipynb` and `training/voice/asset007_tinytts_colab.ipynb` **VALID JSON**.
+- **Pending:** Final Android CI verification after committing Milestones B–E; physical `POCO M6 5G` hardware/audio/thermal tests remain **NOT RUN**.

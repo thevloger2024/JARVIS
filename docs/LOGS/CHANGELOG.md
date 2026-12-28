@@ -531,3 +531,13 @@ No Android application source, model weights, AI runtime, APK, permissions servi
   - `ASSET-007` remains strictly isolated (zero substitution, zero OS/cloud TTS fallback).
 - **Tests:** Added `MithiV1EdgeVoiceTest.kt` (verifies all 13 compressed & 8 unpacked SHA-256s, real `spiece.model` + `old2new.npy` Hindi/EN encoding, real ORT 24 kHz mono Hindi/Hinglish WAV synthesis for `Ahana`, `Anirban`, and `Vaidehi`, engine switching, and `ASSET-007` isolation).
 - **Build:** Bumped `app/build.gradle.kts` to `versionCode = 4`, `versionName = "0.4.0-prototype4"`.
+
+
+## 2026-12-28T15:55:25+05:30 — Prototype 4 Complete Roadmap (Milestones A–E)
+
+- **Milestone A (CI & Asset Packaging Fix, `746168f`):** Renamed packaged `Oomni/mithi-v1-edge` binaries from `.gz` to `.gzbin` with `androidResources { noCompress += listOf("gzbin") }` so AAPT2 never strips `.gz` inside APK AssetManager; switched CI Gradle cache to `actions/cache@v4` with `restore-keys: setup-java-Linux-x64-gradle-` (eliminated Maven Central HTTP 429); updated stale `"Prototype 2"` strings in `LocalIntentRouter.kt` to `BuildConfig.VERSION_NAME`.
+- **Milestone B (Safe Inbuilt Phone Functions, zero `INTERNET` permission):** Added `DeviceActionDispatcher.kt` + `RouterOutcome.LaunchAction` wired in `JarvisBrainBridge.kt` & `JarvisViewModel.kt` supporting explicit OS handoffs for camera/video (`MediaStore`), browser web search (`ACTION_VIEW`), timers/alarms (`AlarmClock`), system settings, offline unit conversion, and local SQLite memory/task keyword search (preceding web search).
+- **Milestone C (Local Mind Engine JNI Driver):** Added `NativeLlamaEngine.kt` (matching `native/llama_cpp_poc/src/llama_poc_jni.cpp` exports), `LlamaCppInferenceEngine.kt` (safe `UnsatisfiedLinkError` fallback to `MODEL_UNAVAILABLE`, unit-testable `LlamaNativeOps`), and `RecommendedModelCatalog.kt` (`Qwen3-0.6B` Q4_0 / Q8_0 / custom Colab GGUF), wired into `EngineCoordinator` in `JarvisViewModel.kt`.
+- **Milestone D (Offline STT Upgrade Spec):** Added `docs/VOICE/OFFLINE_STT_SHRUTI_PLAN.md` documenting current `EXTRA_PREFER_OFFLINE` behavior and `Shruti Hindi` (`MODEL-CAND-001`) / `sherpa-onnx` evaluation gates.
+- **Milestone E (Colab / Kaggle Offline Training Pack):** Added `training/` (`README.md`, `datasets/SCHEMA_AND_SOURCES.md`, `llm/owner_profile.sample.json`, `llm/prepare_dataset.py` with secret-leak blocking, `llm/export_manifest.py` with SHA-256 export, `llm/jarvis_persona_sft_colab.ipynb`, `voice/asset007_tinytts_colab.ipynb`, `tests/test_training_tools.py`) and updated `.gitignore` to ignore `*.private.json`, `training/**/work/`, and `*.gzbin`.
+- **Tests Added:** `DeviceActionAndRouterTest.kt`, `LlamaEngineContractTest.kt`, `training/tests/test_training_tools.py`.

@@ -1,0 +1,12 @@
+{
+  "_warning": "TEMPLATE ONLY. Copy to Google Drive as owner_profile.private.json and NEVER commit private data to Git.",
+  "preferred_name": "Boss",
+  "preferred_languages": ["Hinglish", "Hindi", "English"],
+  "reply_style": "concise, respectful, calm, practical — never over-promise or fake offline status",
+  "timezone": "Asia/Kolkata",
+  "device_target": "POCO M6 5G (4 GB RAM, Android)",
+  "custom_facts": [
+    "Owner prefers Hindi/Hinglish explanations for coding and Android setup.",
+    "JARVIS must stay strictly offline-first with zero cloud fallback."
+  ]
+}

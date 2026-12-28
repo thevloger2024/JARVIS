@@ -69,7 +69,7 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
     private val vaultCrypto = VaultCrypto(application)
     private val voiceService = VoiceService(application)
     private val brainBridge: JarvisBrainBridge = KotlinOfflineBrainBridge()
-    private val engineCoordinator = EngineCoordinator()
+    private val engineCoordinator = EngineCoordinator(engine = com.example.engine.LlamaCppInferenceEngine())
     private val mindPipeline = MindEnginePipeline(coordinator = engineCoordinator, bridge = brainBridge)
     private val identityManager = DeviceIdentityManager(application)
     private val sdArchiveManager = SdCardArchiveManager(application)
@@ -639,6 +639,14 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                 is RouterOutcome.SetPowerMode -> {
                     prefs.setPowerMode(outcome.mode)
                     db.appendAudit("ACT-POWER-001", "Power mode set to ${outcome.mode.title}", "Medium", "SUCCESS")
+                }
+                is RouterOutcome.LaunchAction -> {
+                    val launched = com.example.platform.DeviceActionDispatcher.launch(getApplication(), outcome.action)
+                    val auditStatus = if (launched.launched) "SUCCESS" else "BLOCKED"
+                    db.appendAudit("ACT-DEVICE-001", "${launched.intentAction}: ${launched.message}", "Low", auditStatus)
+                    if (!launched.launched) {
+                        toast(launched.message)
+                    }
                 }
                 else -> db.appendAudit("ACT-BRAIN-001", "Brain Bridge [${response.status.name}] -> ${response.agentBadge}", "Low", "SUCCESS")
             }

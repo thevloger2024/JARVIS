@@ -217,6 +217,7 @@ class KotlinOfflineBrainBridge : JarvisBrainBridge {
                 is RouterOutcome.CreateTask -> Quad(outcome.replyText, "A-13 · Task Planner", outcome.languageDetected, "Queued in local SQLite")
                 is RouterOutcome.SaveMemory -> Quad(outcome.replyText, "A-14 · Memory", outcome.languageDetected, "Saved in local SQLite")
                 is RouterOutcome.SetPowerMode -> Quad(outcome.replyText, "A-17 · Power", outcome.languageDetected, "Updated local Power Governor")
+                is RouterOutcome.LaunchAction -> Quad(outcome.replyText, outcome.agentBadge, outcome.languageDetected, outcome.sourceNote)
             }
             val finalStatus = if (request.requireModel || sourceNote.contains("0 models", ignoreCase = true)) {
                 BrainExecutionStatus.MODEL_UNAVAILABLE

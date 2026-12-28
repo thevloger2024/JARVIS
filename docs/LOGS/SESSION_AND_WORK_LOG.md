@@ -514,3 +514,14 @@ Append-only. Timestamps are Asia/Kolkata (+05:30); historical message times that
 - Computed exact unpacked sizes & SHA-256 hashes for all 8 `Oomni/mithi-v1-edge` `.gz` binaries (`35.81 MB` compressed / `44.76 MB` unpacked total).
 - Implemented pure-Kotlin `SentencePieceUnigram.kt`, `MithiEdgeContract.kt`, `MithiEdgeAssetVerifier.kt`, `MithiEdgeOrtEngine.kt`, `MithiEdgeVoiceBackend.kt`, Gradle `prepareMithiEdgeAssets`, and UI engine/10-voice selector chips.
 - Next step: run static safety scan + commit + push + open PR #44 targeting `main` + watch Android CI + bookmark Prototype 4 APK download link.
+
+
+## 2026-12-28T15:55:25+05:30 — Plan Approved & Milestones A–E Implemented
+
+- Owner approved `implementation_plan.md`.
+- Implemented Milestone A (`.gzbin` + `noCompress` + dynamic version strings, pushed `746168f`, CI `52274836222` running).
+- Implemented Milestone B (`DeviceActionDispatcher.kt`, expanded `LocalIntentRouter.kt` with camera/video/web-search-handoff/timer/alarm/settings/local-search/unit-converter, `DeviceActionAndRouterTest.kt`).
+- Implemented Milestone C (`NativeLlamaEngine.kt`, `LlamaCppInferenceEngine.kt`, `RecommendedModelCatalog.kt`, wired into `JarvisViewModel.kt`, `LlamaEngineContractTest.kt`).
+- Implemented Milestone D (`docs/VOICE/OFFLINE_STT_SHRUTI_PLAN.md`).
+- Implemented Milestone E (`training/` Colab/Kaggle LLM + `ASSET-007` notebooks, `prepare_dataset.py`, `export_manifest.py`, `owner_profile.sample.json`, `SCHEMA_AND_SOURCES.md`, `test_training_tools.py`, `.gitignore` updates).
+- Waiting for CI `52274836222` result before pushing final consolidated Milestones B–E commit and verifying green APK artifact.

@@ -33,6 +33,14 @@ sealed class RouterOutcome {
         val replyText: String,
         val languageDetected: String
     ) : RouterOutcome()
+
+    data class LaunchAction(
+        val action: DeviceActionRequest,
+        val replyText: String,
+        val agentBadge: String,
+        val languageDetected: String,
+        val sourceNote: String
+    ) : RouterOutcome()
 }
 
 /**
@@ -206,9 +214,12 @@ object LocalIntentRouter {
         }
 
         // 5. Device health / battery / RAM / storage
-        if (lower.contains("battery") || lower.contains("device") || lower.contains("ram") ||
-            lower.contains("storage") || lower.contains("phone status") || lower.contains("kitni hai") ||
-            lower.contains("फोन") || lower.contains("बैटरी")
+        if (!lower.startsWith("search ") && !lower.startsWith("google ") && !lower.startsWith("research ") &&
+            !lower.startsWith("find memory ") && !lower.startsWith("search memory ") &&
+            !lower.contains("battery settings") && !lower.contains("battery saver settings") &&
+            (lower.contains("battery") || lower.contains("device") || lower.contains("ram") ||
+                lower.contains("storage") || lower.contains("phone status") || lower.contains("kitni hai") ||
+                lower.contains("फोन") || lower.contains("बैटरी"))
         ) {
             if (audit != null) {
                 val text = buildString {
@@ -284,10 +295,159 @@ object LocalIntentRouter {
             }
         }
 
+        // 8a. Safe Camera / Video launch intent (A-11 — explicit OS handoff, zero silent capture)
+        if (lower.contains("open camera") || lower.contains("launch camera") ||
+            lower.contains("camera kholo") || lower.contains("camera open") ||
+            lower.contains("take photo") || lower.contains("photo lo") ||
+            lower.contains("कैमरा खोल") || lower.contains("फोटो ले") ||
+            lower.contains("record video") || lower.contains("video record")
+        ) {
+            val isVideo = lower.contains("video")
+            val reply = when (lang) {
+                "Hindi / Devanagari" -> if (isVideo) "Android वीडियो कैमरा खोला जा रहा है (बिना किसी background recording के)।" else "Android कैमरा खोला जा रहा है (zero silent capture)।"
+                "Hinglish" -> if (isVideo) "Android video camera open kar raha hoon (no silent recording)." else "Android camera open kar raha hoon (safe OS handoff)."
+                else -> if (isVideo) "Opening Android video camera via explicit OS handoff." else "Opening Android camera via explicit OS handoff."
+            }
+            return RouterOutcome.LaunchAction(
+                action = DeviceActionRequest.OpenCamera(videoMode = isVideo),
+                replyText = reply,
+                agentBadge = "A-11 · Camera Handoff",
+                languageDetected = lang,
+                sourceNote = "Android MediaStore Intent (offline-safe)"
+            )
+        }
+
+        // 8b. Local keyword search across saved memories & tasks (must precede web search!)
+        val findKw = extractPrefix(input, lower, listOf("find memory ", "search memory ", "find note ", "dhoondo "))
+        if (findKw != null && findKw.isNotBlank()) {
+            val kw = findKw.lowercase(Locale.ROOT)
+            val memHits = memories.filter { it.title.lowercase(Locale.ROOT).contains(kw) || it.content.lowercase(Locale.ROOT).contains(kw) }.take(5)
+            val taskHits = tasks.filter { it.title.lowercase(Locale.ROOT).contains(kw) }.take(5)
+            if (memHits.isEmpty() && taskHits.isEmpty()) {
+                return RouterOutcome.Reply(
+                    text = "No local memory or task matched \"$findKw\".",
+                    agentBadge = "A-14 · Local Search",
+                    languageDetected = lang,
+                    sourceNote = "Local SQLite search (0 matches)"
+                )
+            }
+            val lines = buildString {
+                if (memHits.isNotEmpty()) {
+                    appendLine("Memories:")
+                    memHits.forEach { appendLine("• ${it.title}: ${it.content}") }
+                }
+                if (taskHits.isNotEmpty()) {
+                    appendLine("Tasks:")
+                    taskHits.forEach { appendLine("• [${it.status.label}] ${it.title}") }
+                }
+            }.trim()
+            return RouterOutcome.Reply(
+                text = lines,
+                agentBadge = "A-14 · Local Search",
+                languageDetected = lang,
+                sourceNote = "Local SQLite search (${memHits.size + taskHits.size} matches)"
+            )
+        }
+
+        // 8c. Explicit browser Web Search handoff (A-01 Mobius — keeps JARVIS APK at ZERO INTERNET permission!)
+        val searchQuery = extractPrefix(
+            input,
+            lower,
+            listOf("search ", "google ", "research ", "internet par search karo ", "search karo ", "web search ", "खोजो ", "सर्च करो ")
+        )
+        if (searchQuery != null) {
+            if (searchQuery.isBlank()) {
+                return RouterOutcome.Reply(
+                    text = if (lang == "Hinglish") "Kya search karna hai? Example: search Kotlin coroutines" else "Please provide a search query. Example: search Kotlin coroutines",
+                    agentBadge = "A-01 · Mobius",
+                    languageDetected = lang,
+                    sourceNote = "Validation check"
+                )
+            }
+            val reply = when (lang) {
+                "Hindi / Devanagari" -> "ब्राउज़र में \"$searchQuery\" खोजा जा रहा है (JARVIS APK में INTERNET permission नहीं है)।"
+                "Hinglish" -> "Browser mein \"$searchQuery\" search open kar raha hoon (JARVIS APK strictly offline rehta hai)."
+                else -> "Opening browser search for \"$searchQuery\" via OS handoff (JARVIS APK stays at zero INTERNET permission)."
+            }
+            return RouterOutcome.LaunchAction(
+                action = DeviceActionRequest.WebSearch(searchQuery),
+                replyText = reply,
+                agentBadge = "A-01 · Mobius (Handoff)",
+                languageDetected = lang,
+                sourceNote = "Browser ACTION_VIEW handoff (zero APK network)"
+            )
+        }
+
+        // 8d. Timers & Alarms (A-06 — AlarmClock OS handoff)
+        val timerSeconds = parseTimerSeconds(lower)
+        if (timerSeconds != null) {
+            val reply = when (lang) {
+                "Hinglish" -> "${timerSeconds}s ka timer Android Clock mein set kar raha hoon."
+                else -> "Opening Android Clock to set a ${timerSeconds}s timer."
+            }
+            return RouterOutcome.LaunchAction(
+                action = DeviceActionRequest.SetTimer(seconds = timerSeconds),
+                replyText = reply,
+                agentBadge = "A-06 · Timer",
+                languageDetected = lang,
+                sourceNote = "Android AlarmClock Intent"
+            )
+        }
+        val alarmHm = parseAlarmTime(lower)
+        if (alarmHm != null) {
+            val (hr, min) = alarmHm
+            val formatted = "%02d:%02d".format(hr, min)
+            return RouterOutcome.LaunchAction(
+                action = DeviceActionRequest.SetAlarm(hour = hr, minute = min),
+                replyText = if (lang == "Hinglish") "$formatted ka alarm Android Clock mein open kar raha hoon." else "Opening Android Clock to set an alarm for $formatted.",
+                agentBadge = "A-06 · Alarm",
+                languageDetected = lang,
+                sourceNote = "Android AlarmClock Intent"
+            )
+        }
+
+        // 8e. System Settings handoff
+        val settingsTarget = when {
+            lower in listOf("open wifi", "wifi settings", "wifi kholo") -> SettingsSection.WIFI
+            lower in listOf("open bluetooth", "bluetooth settings", "bluetooth kholo") -> SettingsSection.BLUETOOTH
+            lower in listOf("battery settings", "battery saver settings") -> SettingsSection.BATTERY
+            lower in listOf("display settings", "screen settings") -> SettingsSection.DISPLAY
+            lower in listOf("open settings", "settings kholo", "settings") -> SettingsSection.GENERAL
+            else -> null
+        }
+        if (settingsTarget != null) {
+            return RouterOutcome.LaunchAction(
+                action = DeviceActionRequest.OpenSettings(settingsTarget),
+                replyText = "Opening ${settingsTarget.label} via Android OS.",
+                agentBadge = "A-04 · Settings",
+                languageDetected = lang,
+                sourceNote = "Android Settings Intent"
+            )
+        }
+
+        // 8f. Offline unit converter (A-02)
+        val converted = tryUnitConvert(lower)
+        if (converted != null) {
+            return RouterOutcome.Reply(
+                text = converted,
+                agentBadge = "A-02 · Unit Converter",
+                languageDetected = lang,
+                sourceNote = "Deterministic offline converter"
+            )
+        }
+
         // 9. Greeting / help
         if (lower in listOf("hi", "hello", "namaste", "help", "madad") || lower.contains("नमस्ते")) {
             return RouterOutcome.Reply(
-                text = "Namaste! JARVIS (${com.example.BuildConfig.VERSION_NAME}) ke offline commands:\n• \"device status\" / \"battery kitni hai\"\n• \"time\" / \"date\" / \"samay\"\n• \"125 * 8 + 40\" (safe calculator)\n• \"add task <title>\" / \"tasks\"\n• \"remember <note>\" / \"recall\"\n• \"voice status\" / \"version\"\n• \"pack Python\" (65-entry catalog)\n• \"power mode watch\" / \"list agents\"",
+                text = "Namaste! JARVIS (${com.example.BuildConfig.VERSION_NAME}) ke offline commands:\n" +
+                    "• \"open camera\" / \"camera kholo\" / \"record video\"\n" +
+                    "• \"search <query>\" (safe browser handoff)\n" +
+                    "• \"timer 5 min\" / \"alarm 07:30\"\n" +
+                    "• \"convert 5 km to m\" / \"100 c to f\" / \"125 * 8 + 40\"\n" +
+                    "• \"device status\" / \"battery kitni hai\" / \"time\"\n" +
+                    "• \"add task <title>\" / \"tasks\" / \"remember <note>\" / \"find memory <kw>\"\n" +
+                    "• \"voice status\" / \"version\" / \"pack Python\" / \"list agents\"\n" +
+                    "• \"open wifi\" / \"open bluetooth\" / \"open settings\"",
                 agentBadge = "SUP-00 · Local Router",
                 languageDetected = lang,
                 sourceNote = "Offline ${com.example.BuildConfig.VERSION_NAME} · No LLM installed"
@@ -296,9 +456,9 @@ object LocalIntentRouter {
 
         // 10. Honest offline fallback — never fake AI responses
         val honestReply = when (lang) {
-            "Hindi / Devanagari" -> "इस समय कोई local AI model install नहीं है और cloud fallback बंद है। इसलिए open-ended सवालों का AI जवाब अभी उपलब्ध नहीं है। आप \"device status\", \"time\", \"add task ...\", \"tasks\", \"remember ...\", \"voice status\", \"pack Python\" या \"45 * 12\" जैसे local commands चला सकते हैं।"
-            "Hinglish" -> "Abhi koi local AI model installed nahi hai aur cloud fallback strictly off hai, isliye main fake AI reply nahi dunga. Try karo: \"device status\", \"time\", \"add task ...\", \"tasks\", \"remember ...\", \"voice status\", \"pack Kotlin\", ya math jaise \"18 * 24\"."
-            else -> "No local AI model is currently installed, and silent cloud fallback is strictly disabled. I cannot generate an AI answer to that yet.\n\nTry a real local command:\n• device status / battery / RAM\n• time / date / version / voice status\n• add task <title> / tasks\n• remember <note> / recall\n• pack <language>\n• 18 * 24 + 10"
+            "Hindi / Devanagari" -> "इस समय कोई local AI model load नहीं है और cloud fallback बंद है। आप \"camera kholo\", \"search ...\", \"timer 5 min\", \"alarm 07:30\", \"device status\", \"time\", \"add task ...\", \"remember ...\", \"convert 5 km to m\", \"pack Python\" या \"45 * 12\" जैसे local commands चला सकते हैं।"
+            "Hinglish" -> "Abhi koi local AI model loaded nahi hai aur cloud fallback strictly off hai, isliye main fake AI reply nahi dunga. Try karo: \"camera kholo\", \"search ...\", \"timer 5 min\", \"device status\", \"add task ...\", \"remember ...\", \"convert 5 km to m\", \"pack Kotlin\", ya \"18 * 24\"."
+            else -> "No local AI model is currently loaded, and silent cloud fallback is strictly disabled.\n\nTry a real local command or safe OS handoff:\n• open camera / record video\n• search <query> (browser handoff)\n• timer 5 min / alarm 07:30\n• convert 5 km to m / 18 * 24\n• device status / time / voice status / version\n• add task <title> / remember <note> / find memory <kw>"
         }
         return RouterOutcome.Reply(
             text = honestReply,
@@ -306,6 +466,68 @@ object LocalIntentRouter {
             languageDetected = lang,
             sourceNote = "0 models installed · Cloud fallback prohibited"
         )
+    }
+
+    private fun extractPrefix(original: String, lower: String, prefixes: List<String>): String? {
+        for (p in prefixes) {
+            if (lower == p.trim()) return ""
+            if (lower.startsWith(p)) return original.substring(p.length).trim()
+        }
+        return null
+    }
+
+    private fun parseTimerSeconds(lower: String): Int? {
+        if (!lower.contains("timer")) return null
+        val match = Regex("(\\d+)\\s*(sec|secs|second|seconds|s|min|mins|minute|minutes|m|hr|hrs|hour|hours|h)\\b").find(lower)
+            ?: return null
+        val value = match.groupValues[1].toIntOrNull() ?: return null
+        val unit = match.groupValues[2]
+        val seconds = when {
+            unit.startsWith("h") -> value * 3600
+            unit.startsWith("m") -> value * 60
+            else -> value
+        }
+        return seconds.takeIf { it in 1..86_400 }
+    }
+
+    private fun parseAlarmTime(lower: String): Pair<Int, Int>? {
+        if (!lower.contains("alarm")) return null
+        val match = Regex("(\\d{1,2}):(\\d{2})(\\s*(am|pm))?").find(lower) ?: return null
+        var hour = match.groupValues[1].toIntOrNull() ?: return null
+        val min = match.groupValues[2].toIntOrNull() ?: return null
+        val ampm = match.groupValues[4]
+        if (min !in 0..59) return null
+        if (ampm == "pm" && hour in 1..11) hour += 12
+        if (ampm == "am" && hour == 12) hour = 0
+        if (hour !in 0..23) return null
+        return hour to min
+    }
+
+    private fun tryUnitConvert(lower: String): String? {
+        val m = Regex("(?:convert\\s+)?(-?\\d+(?:\\.\\d+)?)\\s*(km|m|cm|kg|g|lb|c|f|mb|gb|tb)\\s+(?:to|in|mein)\\s+(km|m|cm|kg|g|lb|c|f|mb|gb|tb)\\b").find(lower)
+            ?: return null
+        val v = m.groupValues[1].toDoubleOrNull() ?: return null
+        val from = m.groupValues[2]
+        val to = m.groupValues[3]
+        val res: Double = when ("$from->$to") {
+            "km->m" -> v * 1000.0
+            "m->km" -> v / 1000.0
+            "m->cm" -> v * 100.0
+            "cm->m" -> v / 100.0
+            "kg->g" -> v * 1000.0
+            "g->kg" -> v / 1000.0
+            "kg->lb" -> v * 2.20462262
+            "lb->kg" -> v / 2.20462262
+            "c->f" -> (v * 9.0 / 5.0) + 32.0
+            "f->c" -> (v - 32.0) * 5.0 / 9.0
+            "mb->gb" -> v / 1024.0
+            "gb->mb" -> v * 1024.0
+            "gb->tb" -> v / 1024.0
+            "tb->gb" -> v * 1024.0
+            else -> return null
+        }
+        val formatted = String.format(Locale.US, "%.4f", res).trimEnd('0').trimEnd('.')
+        return "$v ${from.uppercase(Locale.US)} = $formatted ${to.uppercase(Locale.US)}"
     }
 
     fun detectLanguage(text: String): String {
