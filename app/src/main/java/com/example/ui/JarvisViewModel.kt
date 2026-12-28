@@ -645,7 +645,7 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
                     val auditStatus = if (launched.launched) "SUCCESS" else "BLOCKED"
                     db.appendAudit("ACT-DEVICE-001", "${launched.intentAction}: ${launched.message}", "Low", auditStatus)
                     if (!launched.launched) {
-                        toast(launched.message)
+                        addLocalAlert("Action Unavailable", launched.message, "Device")
                     }
                 }
                 else -> db.appendAudit("ACT-BRAIN-001", "Brain Bridge [${response.status.name}] -> ${response.agentBadge}", "Low", "SUCCESS")
