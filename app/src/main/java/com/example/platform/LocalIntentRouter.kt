@@ -179,7 +179,7 @@ object LocalIntentRouter {
         // 4c. Version / Prototype info
         if (lower in listOf("version", "about", "prototype", "ver")) {
             return RouterOutcome.Reply(
-                text = "MARK 37 — JARVIS Prototype 2 (v0.2.0-prototype2, versionCode 2).\nOffline-only Kotlin + Jetpack Compose host with fail-closed Keystore Vault, MODE_STREAM Satvik audio, and speech tuning.",
+                text = "MARK 37 — JARVIS (${com.example.BuildConfig.VERSION_NAME}, versionCode ${com.example.BuildConfig.VERSION_CODE}).\nOffline-only Kotlin + Jetpack Compose host with fail-closed Keystore Vault, Mithi Tiny (2 voices) + Mithi v1 Edge (10 voices), and Kotlin Mind/Engine pipeline.",
                 agentBadge = "SUP-00 · Build Info",
                 languageDetected = lang,
                 sourceNote = "Build metadata"
@@ -287,10 +287,10 @@ object LocalIntentRouter {
         // 9. Greeting / help
         if (lower in listOf("hi", "hello", "namaste", "help", "madad") || lower.contains("नमस्ते")) {
             return RouterOutcome.Reply(
-                text = "Namaste! JARVIS Prototype 2 ke offline commands:\n• \"device status\" / \"battery kitni hai\"\n• \"time\" / \"date\" / \"samay\"\n• \"125 * 8 + 40\" (safe calculator)\n• \"add task <title>\" / \"tasks\"\n• \"remember <note>\" / \"recall\"\n• \"voice status\" / \"version\"\n• \"pack Python\" (65-entry catalog)\n• \"power mode watch\" / \"list agents\"",
+                text = "Namaste! JARVIS (${com.example.BuildConfig.VERSION_NAME}) ke offline commands:\n• \"device status\" / \"battery kitni hai\"\n• \"time\" / \"date\" / \"samay\"\n• \"125 * 8 + 40\" (safe calculator)\n• \"add task <title>\" / \"tasks\"\n• \"remember <note>\" / \"recall\"\n• \"voice status\" / \"version\"\n• \"pack Python\" (65-entry catalog)\n• \"power mode watch\" / \"list agents\"",
                 agentBadge = "SUP-00 · Local Router",
                 languageDetected = lang,
-                sourceNote = "Offline Prototype 2 · No LLM installed"
+                sourceNote = "Offline ${com.example.BuildConfig.VERSION_NAME} · No LLM installed"
             )
         }
 

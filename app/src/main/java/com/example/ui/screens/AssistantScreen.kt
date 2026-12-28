@@ -453,7 +453,7 @@ private fun MessageBubble(
                             ) {
                                 Icon(
                                     imageVector = if (ttsSpeaking) Icons.Outlined.StopCircle else Icons.AutoMirrored.Outlined.VolumeUp,
-                                    contentDescription = if (ttsSpeaking) "Stop speech" else "Speak response (Satvik)",
+                                    contentDescription = if (ttsSpeaking) "Stop speech" else "Speak response (Mithi Tiny)",
                                     modifier = Modifier.size(18.dp)
                                 )
                             }

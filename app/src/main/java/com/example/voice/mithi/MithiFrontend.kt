@@ -38,15 +38,29 @@ class MithiFrontend(private val context: Context) {
         json.decodeFromString<MithiMetaJson>(raw)
     }
 
-    val satvikStyleVector: FloatArray by lazy {
+    private val styleVectorsBySpeaker: Map<String, FloatArray> by lazy {
         val raw = context.assets.open("${MithiContract.ASSET_BASE_DIR}/onnx/voices.json")
             .bufferedReader(Charsets.UTF_8).use { it.readText() }
         val root = json.parseToJsonElement(raw).jsonObject
-        val arr = root[MithiContract.SPEAKER_NAME]
-            ?: error("Missing speaker '${MithiContract.SPEAKER_NAME}' in voices.json")
-        val list = kotlinx.serialization.json.Json.decodeFromString<List<Float>>(arr.toString())
-        FloatArray(128) { idx -> list[idx] }
+        val out = LinkedHashMap<String, FloatArray>(root.size)
+        for ((speaker, value) in root) {
+            val list = kotlinx.serialization.json.Json.decodeFromString<List<Float>>(value.toString())
+            require(list.size >= 128) { "Speaker '$speaker' style vector must have >= 128 floats, got ${list.size}" }
+            out[speaker.lowercase(Locale.US)] = FloatArray(128) { idx -> list[idx] }
+        }
+        out
     }
+
+    fun availableSpeakers(): Set<String> = styleVectorsBySpeaker.keys
+
+    fun styleVectorFor(speakerName: String): FloatArray {
+        val key = speakerName.lowercase(Locale.US)
+        return styleVectorsBySpeaker[key]
+            ?: error("Missing speaker '$speakerName' in voices.json (available: ${styleVectorsBySpeaker.keys.sorted()})")
+    }
+
+    val satvikStyleVector: FloatArray
+        get() = styleVectorFor(MithiContract.SPEAKER_NAME)
 
     val vocab: Map<Char, Int> by lazy {
         val raw = context.assets.open("${MithiContract.ASSET_BASE_DIR}/frontend/vocab.json")
@@ -63,7 +77,7 @@ class MithiFrontend(private val context: Context) {
     }
 
     private val wordCharLookup: Map<Char, Long> by lazy {
-        val chars = meta.wordEncoder.chars
+        val chars = meta.wordEncoder?.chars.orEmpty()
         val map = HashMap<Char, Long>(chars.size * 2)
         for (i in chars.indices) {
             val s = chars[i]
@@ -161,22 +175,26 @@ class MithiFrontend(private val context: Context) {
         val tokWord = computeTokenWords(ids)
         val hasWordMask = BooleanArray(ids.size) { idx -> tokWord[idx] >= 0 }
 
-        // Encode word characters for word_encoder.onnx [1, W, C]
+        // Encode word characters for word_encoder.onnx [1, W, C] when wordEncoder metadata is present
+        val weMeta = meta.wordEncoder
         val wCount = words.size
         val encodedWords = ArrayList<LongArray>(wCount)
         var maxChars = 1
+        val weMaxChars = weMeta?.maxChars ?: 24
+        val weUnk = (weMeta?.unk ?: 1).toLong()
+        val wePad = (weMeta?.pad ?: 0).toLong()
         for (w in words) {
             val nfc = Normalizer.normalize(w, Normalizer.Form.NFC)
-            val len = minOf(nfc.length, meta.wordEncoder.maxChars)
+            val len = minOf(nfc.length, weMaxChars)
             val arr = if (len == 0) {
-                longArrayOf(meta.wordEncoder.unk.toLong())
+                longArrayOf(weUnk)
             } else {
-                LongArray(len) { j -> wordCharLookup[nfc[j]] ?: meta.wordEncoder.unk.toLong() }
+                LongArray(len) { j -> wordCharLookup[nfc[j]] ?: weUnk }
             }
             if (arr.size > maxChars) maxChars = arr.size
             encodedWords.add(arr)
         }
-        val flatWordChars = LongArray(wCount * maxChars) { meta.wordEncoder.pad.toLong() }
+        val flatWordChars = LongArray(wCount * maxChars) { wePad }
         for (wIdx in encodedWords.indices) {
             val row = encodedWords[wIdx]
             for (cIdx in row.indices) {

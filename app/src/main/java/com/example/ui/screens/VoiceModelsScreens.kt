@@ -51,6 +51,8 @@ import androidx.core.content.ContextCompat
 import com.example.ai.models.LocalModelManifest
 import com.example.data.model.JarvisUiState
 import com.example.data.model.LanguageChoice
+import com.example.engine.ChatTemplateFormatter
+import com.example.engine.EngineLifecycleState
 import com.example.ui.components.BadgeTone
 import com.example.ui.components.GlassCard
 import com.example.ui.components.KeyValueRow
@@ -59,15 +61,25 @@ import com.example.ui.components.StatusPill
 import com.example.ui.components.SubScreenScaffold
 import com.example.voice.mithi.MithiContract
 import com.example.voice.mithi.MithiModelLoadState
+import com.example.voice.mithi.MithiProsodyPreset
+import com.example.voice.mithi.MithiSpeakerProfile
+import com.example.voice.mithi.edge.MithiEdgeContract
+import com.example.voice.mithi.edge.MithiEdgeSpeaker
+import com.example.voice.mithi.edge.MithiVoiceEngine
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import java.util.Locale
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ModelsScreen(
     state: JarvisUiState,
     onBack: () -> Unit,
     onImportModelManifest: (String, Uri) -> Unit,
     onStageModel: (LocalModelManifest, Uri) -> Unit,
-    onUnloadStagedModel: () -> Unit
+    onUnloadStagedModel: () -> Unit,
+    onSetEngineTemplate: (String) -> Unit = {},
+    onUnloadEngine: () -> Unit = {}
 ) {
     var showImportDialog by remember { mutableStateOf(false) }
     var manifestJsonDraft by remember { mutableStateOf("") }
@@ -89,7 +101,7 @@ fun ModelsScreen(
 
     SubScreenScaffold(
         title = "Models & AI Engine",
-        subtitle = "Brain Bridge · Local staging · 0 cloud fallback",
+        subtitle = "Mind & Engine Pipeline · Local staging · 0 cloud fallback",
         onBack = onBack
     ) { padding ->
         LazyColumn(
@@ -98,8 +110,60 @@ fun ModelsScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             item {
-                val bh = state.brainHealth
+                val eng = state.engineSnapshot
+                val engTone = when (eng.lifecycle) {
+                    EngineLifecycleState.READY, EngineLifecycleState.GENERATING -> BadgeTone.READY
+                    EngineLifecycleState.ERROR -> BadgeTone.BLOCKED
+                    else -> BadgeTone.INFO
+                }
                 GlassCard(elevated = true, contentPadding = 14.dp) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("Mind & Engine Lifecycle", style = MaterialTheme.typography.titleSmall)
+                        StatusPill(label = eng.lifecycle.label, tone = engTone)
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(eng.statusDetail, style = MaterialTheme.typography.bodySmall)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    KeyValueRow("Runtime Driver", eng.runtimeName, monoValue = true)
+                    KeyValueRow("Compute Backend", eng.actualBackend.name, monoValue = true)
+                    KeyValueRow("Loaded Model", eng.loadedModelId ?: "None (deterministic router active)")
+                    if (eng.lastLatencyMs != null) {
+                        KeyValueRow("Last Generation", "${eng.lastLatencyMs} ms (dropped ${eng.lastDroppedHistory} turns)", monoValue = true)
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text("Chat Template (G4 Contract)", style = MaterialTheme.typography.labelMedium)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        ChatTemplateFormatter.SUPPORTED_TEMPLATES.sorted().forEach { tmpl ->
+                            FilterChip(
+                                selected = eng.activeTemplateId == tmpl,
+                                onClick = { onSetEngineTemplate(tmpl) },
+                                label = { Text(tmpl) },
+                                modifier = Modifier.testTag("engine_template_$tmpl")
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedButton(
+                        onClick = onUnloadEngine,
+                        enabled = eng.lifecycle != EngineLifecycleState.UNLOADED,
+                        modifier = Modifier.fillMaxWidth().height(48.dp).testTag("engine_unload_button")
+                    ) {
+                        Text("Unload Local Engine")
+                    }
+                }
+            }
+
+            item {
+                val bh = state.brainHealth
+                GlassCard(contentPadding = 14.dp) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -212,6 +276,7 @@ fun ModelsScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun VoiceScreen(
     state: JarvisUiState,
@@ -225,18 +290,48 @@ fun VoiceScreen(
     onEnrollVoiceFromMic: (Boolean) -> Unit,
     onDeleteVoiceProfile: () -> Unit,
     onPlayMithiPreview: () -> Unit = {},
+    onPlayMithiHindiPreview: () -> Unit = {},
     onUnloadMithiModel: () -> Unit = {},
     onSetSpeechParams: (Float, Float) -> Unit = { _, _ -> },
     onSetAutoSpeak: (Boolean) -> Unit = {},
+    onSelectMithiSpeaker: (MithiSpeakerProfile) -> Unit = {},
+    onSelectVoiceEngine: (MithiVoiceEngine) -> Unit = {},
+    onSelectMithiEdgeSpeaker: (MithiEdgeSpeaker) -> Unit = {},
+    onSelectMithiProsody: (MithiProsodyPreset) -> Unit = {},
     onSpeakCustomText: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val asset = state.asset007State
     val mithi = state.mithiTelemetry
+    val edge = state.mithiEdgeTelemetry
+    val activeEngine = state.mithiVoiceEngine
+    val isEdge = activeEngine == MithiVoiceEngine.EDGE
+    val activeSpeaker = state.mithiSpeaker
+    val activeEdgeSpeaker = state.mithiEdgeSpeaker
+    val activeProsody = state.mithiProsodyPreset
+    val activeSpeakerName = if (isEdge) activeEdgeSpeaker.displayName else activeSpeaker.displayName
+    val activeSpeakerId = if (isEdge) activeEdgeSpeaker.id else activeSpeaker.id
+    val activeVoiceId = if (isEdge) activeEdgeSpeaker.voiceAssetId else activeSpeaker.voiceAssetId
+    val activeSummary = if (isEdge) activeEdgeSpeaker.summary else activeSpeaker.summary
+    val activeVerified = if (isEdge) edge.assetVerified else mithi.assetVerified
+    val activeError = if (isEdge) edge.lastError else mithi.lastError
+    val activeLoaded = if (isEdge) edge.loaded else (mithi.loadState == MithiModelLoadState.READY || mithi.loadState == MithiModelLoadState.SPEAKING)
+    val activeStatusDetail = if (isEdge) edge.statusDetail else mithi.statusDetail
+    val activeBadgeLabel = if (isEdge) {
+        when {
+            edge.speaking -> "Synthesizing…"
+            edge.loaded -> "Edge 47.6M Ready"
+            edge.lastError != null -> "Edge Error"
+            edge.assetVerified -> "Edge Ready (Lazy)"
+            else -> "Assets Missing"
+        }
+    } else {
+        mithi.loadState.label
+    }
     val enroll = state.voiceEnrollmentState
     var showImportAssetDialog by remember { mutableStateOf(false) }
     var ownerKeyDraft by remember { mutableStateOf("") }
-    var customSpeechDraft by remember { mutableStateOf("Namaste! Main JARVIS Prototype 2 hoon. Sab offline chal raha hai.") }
+    var customSpeechDraft by remember { mutableStateOf("नमस्ते! मैं JARVIS Prototype 4 हूँ। सभी सिस्टम ऑफ़लाइन चल रहे हैं।") }
     var enrollmentConsent by remember { mutableStateOf(enroll.consentGranted) }
     val micGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
@@ -257,7 +352,11 @@ fun VoiceScreen(
 
     SubScreenScaffold(
         title = "Voice & Languages",
-        subtitle = "Mithi Tiny (Satvik) temporary voice · ASSET-007 vault preserved",
+        subtitle = if (isEdge) {
+            "Mithi v1 Edge 47.6M (${activeEdgeSpeaker.displayName}) · ASSET-007 preserved"
+        } else {
+            "Mithi Tiny (${activeSpeaker.displayName} · ${activeSpeaker.genderLabel}) · ASSET-007 preserved"
+        },
         onBack = onBack
     ) { padding ->
         LazyColumn(
@@ -266,11 +365,10 @@ fun VoiceScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
-                val mithiTone = when (mithi.loadState) {
-                    MithiModelLoadState.READY, MithiModelLoadState.SPEAKING -> BadgeTone.READY
-                    MithiModelLoadState.LOADING, MithiModelLoadState.UNLOADED ->
-                        if (mithi.assetVerified) BadgeTone.INFO else BadgeTone.BLOCKED
-                    MithiModelLoadState.ERROR -> BadgeTone.BLOCKED
+                val mithiTone = when {
+                    activeError != null || !activeVerified -> BadgeTone.BLOCKED
+                    activeLoaded -> BadgeTone.READY
+                    else -> BadgeTone.INFO
                 }
                 GlassCard(elevated = true, contentPadding = 14.dp) {
                     Row(
@@ -279,18 +377,89 @@ fun VoiceScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            "Active Voice: Mithi Tiny v1 (Satvik)",
+                            if (isEdge) {
+                                "Active Voice: Mithi v1 Edge (${activeEdgeSpeaker.displayName})"
+                            } else {
+                                "Active Voice: Mithi Tiny v1 (${activeSpeaker.displayName})"
+                            },
                             style = MaterialTheme.typography.titleSmall,
                             modifier = Modifier.weight(1f)
                         )
-                        StatusPill(label = mithi.loadState.label, tone = mithiTone)
+                        StatusPill(label = activeBadgeLabel, tone = mithiTone)
                     }
                     Spacer(modifier = Modifier.height(6.dp))
-                    Text(mithi.statusDetail, style = MaterialTheme.typography.bodySmall)
-                    if (!mithi.lastError.isNullOrBlank()) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        MithiVoiceEngine.entries.forEach { eng ->
+                            FilterChip(
+                                selected = activeEngine == eng,
+                                onClick = { onSelectVoiceEngine(eng) },
+                                label = { Text(eng.shortLabel) },
+                                modifier = Modifier.testTag("mithi_engine_${eng.id}")
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = onPlayMithiPreview,
+                            enabled = activeVerified && activeError == null,
+                            modifier = Modifier.weight(1f).height(48.dp).testTag("mithi_preview_button")
+                        ) {
+                            Icon(Icons.AutoMirrored.Outlined.VolumeUp, null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.size(4.dp))
+                            Text("Preview")
+                        }
+                        OutlinedButton(
+                            onClick = onPlayMithiHindiPreview,
+                            enabled = activeVerified && activeError == null,
+                            modifier = Modifier.weight(1f).height(48.dp).testTag("mithi_hindi_preview_button")
+                        ) {
+                            Text("हिंदी Sample")
+                        }
+                        OutlinedButton(
+                            onClick = onStopSpeak,
+                            modifier = Modifier.height(48.dp).testTag("mithi_stop_button")
+                        ) {
+                            Icon(Icons.Outlined.StopCircle, null, modifier = Modifier.size(18.dp))
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        if (isEdge) "Select Edge Voice (10 · 5F + 5M)" else "Select Tiny Voice (2 · 0 extra MB)",
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        if (isEdge) {
+                            MithiEdgeContract.SUPPORTED_SPEAKERS.forEach { spk ->
+                                FilterChip(
+                                    selected = activeEdgeSpeaker == spk,
+                                    onClick = { onSelectMithiEdgeSpeaker(spk) },
+                                    label = { Text("${spk.displayName} (${spk.genderLabel.first()})") },
+                                    modifier = Modifier.testTag("mithi_edge_speaker_${spk.id}")
+                                )
+                            }
+                        } else {
+                            MithiContract.SUPPORTED_SPEAKERS.forEach { spk ->
+                                FilterChip(
+                                    selected = activeSpeaker == spk,
+                                    onClick = { onSelectMithiSpeaker(spk) },
+                                    label = { Text("${spk.displayName} (${spk.genderLabel})") },
+                                    modifier = Modifier.testTag("mithi_speaker_${spk.id}")
+                                )
+                            }
+                        }
+                    }
+                    Text(activeSummary, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(activeStatusDetail, style = MaterialTheme.typography.bodySmall)
+                    if (!activeError.isNullOrBlank()) {
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            "Error: ${mithi.lastError}",
+                            "Error: $activeError",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.error
                         )
@@ -303,51 +472,44 @@ fun VoiceScreen(
                         )
                     }
                     Spacer(modifier = Modifier.height(6.dp))
-                    KeyValueRow("Voice ID / Speaker", "${mithi.activeVoiceId} · ${mithi.activeSpeaker}", monoValue = true)
-                    KeyValueRow("Model & Revision", "${MithiContract.MODEL_REPO}@${MithiContract.MODEL_REVISION.take(8)}", monoValue = true)
-                    KeyValueRow("License / Audio", "${mithi.licenseId} · 24 kHz mono WAV")
-                    KeyValueRow("Inference Engine", mithi.runtimeEngine)
+                    KeyValueRow("Voice ID / Speaker", "$activeVoiceId · $activeSpeakerId", monoValue = true)
+                    KeyValueRow(
+                        "Model & Revision",
+                        if (isEdge) "${MithiEdgeContract.MODEL_REPO}@${MithiEdgeContract.MODEL_REVISION.take(8)}"
+                        else "${MithiContract.MODEL_REPO}@${MithiContract.MODEL_REVISION.take(8)}",
+                        monoValue = true
+                    )
+                    KeyValueRow("License / Audio", "Apache-2.0 · 24 kHz mono WAV")
+                    KeyValueRow(
+                        "Inference Engine",
+                        if (isEdge) MithiEdgeContract.RUNTIME_ENGINE_LABEL else mithi.runtimeEngine
+                    )
                     KeyValueRow("Languages", "EN · हिंदी · Hinglish")
-                    if (mithi.compressedBundleBytes > 0L) {
+                    val compBytes = if (isEdge) edge.compressedBundleBytes else mithi.compressedBundleBytes
+                    val extBytes = if (isEdge) edge.extractedStorageBytes else mithi.extractedStorageBytes
+                    if (compBytes > 0L) {
                         KeyValueRow(
                             "Bundle / Unpacked",
                             String.format(
                                 Locale.US,
                                 "%.1f MB compressed / %.1f MB unpacked",
-                                mithi.compressedBundleBytes / (1024.0 * 1024.0),
-                                mithi.extractedStorageBytes / (1024.0 * 1024.0)
+                                compBytes / (1024.0 * 1024.0),
+                                extBytes / (1024.0 * 1024.0)
                             ),
                             monoValue = true
                         )
                     }
-                    if (mithi.lastLatencyMs != null && mithi.lastSampleCount != null) {
+                    val lastLat = if (isEdge) edge.lastLatencyMs else mithi.lastLatencyMs
+                    val lastSamp = if (isEdge) edge.lastSampleCount else mithi.lastSampleCount
+                    val lastLang = if (isEdge) edge.lastLanguageTag else mithi.lastLanguageTag
+                    if (lastLat != null && lastSamp != null) {
                         KeyValueRow(
                             "Last Synthesis",
-                            "${mithi.lastLatencyMs} ms · ${mithi.lastSampleCount} samples (${mithi.lastLanguageTag ?: "auto"})",
+                            "$lastLat ms · $lastSamp samples (${lastLang ?: "auto"})",
                             monoValue = true
                         )
                     }
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(
-                            onClick = onPlayMithiPreview,
-                            enabled = mithi.assetVerified && mithi.loadState != MithiModelLoadState.ERROR,
-                            modifier = Modifier.weight(1f).height(48.dp).testTag("mithi_preview_button")
-                        ) {
-                            Icon(Icons.AutoMirrored.Outlined.VolumeUp, null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.size(4.dp))
-                            Text("Speak Preview")
-                        }
-                        OutlinedButton(
-                            onClick = onStopSpeak,
-                            modifier = Modifier.height(48.dp).testTag("mithi_stop_button")
-                        ) {
-                            Icon(Icons.Outlined.StopCircle, null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.size(4.dp))
-                            Text("Stop")
-                        }
-                    }
-                    if (mithi.loadState == MithiModelLoadState.READY || mithi.loadState == MithiModelLoadState.SPEAKING) {
+                    if (activeLoaded) {
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
                             onClick = onUnloadMithiModel,
@@ -369,7 +531,7 @@ fun VoiceScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text("Speech Tuning & Auto-Speak", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                "Tune Satvik speed, pitch, and automatic reply playback.",
+                                "Tune $activeSpeakerName speed, pitch, prosody style, and automatic replies.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -380,6 +542,27 @@ fun VoiceScreen(
                             modifier = Modifier.testTag("voice_auto_speak_switch")
                         )
                     }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text("Prosody Style (Intonation Variation)", style = MaterialTheme.typography.labelMedium)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        MithiProsodyPreset.entries.forEach { preset ->
+                            FilterChip(
+                                selected = activeProsody == preset,
+                                onClick = { onSelectMithiProsody(preset) },
+                                label = { Text(preset.label) },
+                                modifier = Modifier.testTag("mithi_prosody_${preset.id}")
+                            )
+                        }
+                    }
+                    Text(
+                        activeProsody.description,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         String.format(Locale.US, "Speech Rate: %.2fx", state.speechRate),
@@ -400,9 +583,12 @@ fun VoiceScreen(
                         valueRange = 0.8f..1.25f
                     )
                     TextButton(
-                        onClick = { onSetSpeechParams(1.0f, 1.0f) },
+                        onClick = {
+                            onSetSpeechParams(1.0f, 1.0f)
+                            onSelectMithiProsody(MithiProsodyPreset.BALANCED)
+                        },
                         modifier = Modifier.align(Alignment.End)
-                    ) { Text("Reset Defaults (1.00x)") }
+                    ) { Text("Reset Defaults (1.00x · Balanced)") }
                     Spacer(modifier = Modifier.height(6.dp))
                     OutlinedTextField(
                         value = customSpeechDraft,
@@ -414,12 +600,12 @@ fun VoiceScreen(
                     Spacer(modifier = Modifier.height(8.dp))
                     Button(
                         onClick = { if (customSpeechDraft.isNotBlank()) onSpeakCustomText(customSpeechDraft) },
-                        enabled = mithi.assetVerified && mithi.loadState != MithiModelLoadState.ERROR && customSpeechDraft.isNotBlank(),
+                        enabled = activeVerified && activeError == null && customSpeechDraft.isNotBlank(),
                         modifier = Modifier.fillMaxWidth().height(48.dp).testTag("voice_speak_custom_button")
                     ) {
                         Icon(Icons.AutoMirrored.Outlined.VolumeUp, null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.size(4.dp))
-                        Text("Speak Custom Text")
+                        Text("Speak Custom Text ($activeSpeakerName)")
                     }
                 }
             }

@@ -53,6 +53,7 @@ JARVIS is an independent Android-first personal AI project. This repository reta
 - [Android permission matrix](docs/ANDROID/PERMISSION_MATRIX.md)
 - [Android lifecycle/background plan](docs/ANDROID/ANDROID_LIFECYCLE_AND_BACKGROUND_PLAN.md)
 - [Android app improvement architecture and AI-agent instructions](docs/ANDROID/ANDROID_APP_IMPROVEMENT_ARCHITECTURE_AND_AGENT_INSTRUCTIONS.md)
+- [Native Android Free Hindi Voice Integration Guide (Tool-Neutral, SRC-053 compliant)](docs/VOICE/NATIVE_ANDROID_FREE_HINDI_VOICE_INTEGRATION_GUIDE.md)
 
 ## Coding Studio, runtimes and language bundles
 

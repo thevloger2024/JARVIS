@@ -158,13 +158,19 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
+                    val voiceOk = if (state.mithiVoiceEngine.id == "edge") {
+                        state.mithiEdgeTelemetry.assetVerified && state.mithiEdgeTelemetry.lastError == null
+                    } else {
+                        state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null
+                    }
+                    val activeVoiceLabel = if (state.mithiVoiceEngine.id == "edge") {
+                        "Edge · ${state.mithiEdgeSpeaker.displayName}"
+                    } else {
+                        "${state.mithiSpeaker.displayName} Voice"
+                    }
                     StatusPill(
-                        label = if (state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null) {
-                            "Satvik Voice"
-                        } else {
-                            "Voice Error"
-                        },
-                        tone = if (state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null) BadgeTone.READY else BadgeTone.BLOCKED
+                        label = if (voiceOk) activeVoiceLabel else "Voice Error",
+                        tone = if (voiceOk) BadgeTone.READY else BadgeTone.BLOCKED
                     )
                     StatusPill(
                         label = if (state.asset007State.status.name == "IMPORTED_VERIFIED") "ASSET-007 Ready" else "ASSET-007 Missing",
@@ -380,7 +386,7 @@ fun HomeScreen(
                     )
                     ShortcutCard(
                         title = "Voice Lab",
-                        subtitle = if (state.mithiTelemetry.assetVerified) "Satvik · Mithi Tiny" else "Voice Blocked",
+                        subtitle = if (state.mithiTelemetry.assetVerified) "${state.mithiSpeaker.displayName} · Mithi Tiny" else "Voice Blocked",
                         icon = Icons.Outlined.RecordVoiceOver,
                         onClick = { onOpenRoute("voice") },
                         modifier = Modifier.weight(1f).testTag("shortcut_voice")

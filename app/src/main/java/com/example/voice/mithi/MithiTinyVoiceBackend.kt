@@ -27,8 +27,38 @@ class MithiTinyVoiceBackend(
     private val engine = MithiOrtEngine(context, frontend, verifier)
     private val cancelled = AtomicBoolean(false)
 
+    @Volatile
+    private var selectedSpeaker: MithiSpeakerProfile = MithiSpeakerProfile.SATVIK
+
+    @Volatile
+    private var selectedProsodyPreset: MithiProsodyPreset = MithiProsodyPreset.BALANCED
+
     private val _telemetry = MutableStateFlow(buildInitialTelemetry())
     val telemetry: StateFlow<MithiEngineTelemetry> = _telemetry.asStateFlow()
+
+    fun getSelectedSpeaker(): MithiSpeakerProfile = selectedSpeaker
+    fun getSelectedProsodyPreset(): MithiProsodyPreset = selectedProsodyPreset
+
+    fun setSpeaker(speaker: MithiSpeakerProfile) {
+        selectedSpeaker = speaker
+        _telemetry.value = _telemetry.value.copy(
+            activeSpeaker = speaker.id,
+            activeVoiceId = speaker.voiceAssetId,
+            statusDetail = if (engine.isLoaded()) {
+                "Switched to ${speaker.displayName} (${speaker.genderLabel}) · 24 kHz mono ready."
+            } else {
+                "Selected ${speaker.displayName} (${speaker.genderLabel}) · ORT loads on demand."
+            }
+        )
+    }
+
+    fun setProsodyPreset(preset: MithiProsodyPreset) {
+        selectedProsodyPreset = preset
+        _telemetry.value = _telemetry.value.copy(
+            activeProsodyPreset = preset,
+            statusDetail = "Prosody preset: ${preset.label} (temp=${preset.writerTemp})."
+        )
+    }
 
     private fun buildInitialTelemetry(): MithiEngineTelemetry {
         val inspect = verifier.inspectAssetBundleSummary()
@@ -40,17 +70,21 @@ class MithiTinyVoiceBackend(
                     verifiedAssetCount = manifest.assets.size,
                     compressedBundleBytes = manifest.assets.sumOf { it.sizeBytes },
                     extractedStorageBytes = manifest.unpackedVerification.values.sumOf { it.sizeBytes },
-                    activeSpeaker = manifest.selectedSpeaker,
-                    activeVoiceId = manifest.voiceAssetId,
+                    activeSpeaker = selectedSpeaker.id,
+                    activeVoiceId = selectedSpeaker.voiceAssetId,
+                    activeProsodyPreset = selectedProsodyPreset,
                     licenseId = manifest.license,
                     runtimeEngine = MithiContract.RUNTIME_ENGINE_LABEL,
-                    statusDetail = "Verified Apache-2.0 bundle (${manifest.assets.size} files); ORT loads lazily on first speech."
+                    statusDetail = "Verified Apache-2.0 bundle (${manifest.assets.size} files · Satvik & Charvi); ORT loads lazily on first speech."
                 )
             },
             onFailure = { err ->
                 MithiEngineTelemetry(
                     loadState = MithiModelLoadState.ERROR,
                     assetVerified = false,
+                    activeSpeaker = selectedSpeaker.id,
+                    activeVoiceId = selectedSpeaker.voiceAssetId,
+                    activeProsodyPreset = selectedProsodyPreset,
                     statusDetail = "Mithi Tiny assets missing or failed verification.",
                     lastError = err.message
                 )
@@ -61,13 +95,14 @@ class MithiTinyVoiceBackend(
     override fun status(): VoiceProviderStatus {
         val current = _telemetry.value
         val ok = current.assetVerified && current.loadState != MithiModelLoadState.ERROR
+        val spk = selectedSpeaker
         return VoiceProviderStatus(
             ready = ok,
             voiceAssetId = MithiContract.VOICE_ASSET_ID,
             offlineOnly = true,
             rightsVerified = current.assetVerified,
             message = if (ok) {
-                "Mithi Tiny v1 (Satvik · Apache-2.0) local ONNX ready."
+                "Mithi Tiny v1 (${spk.displayName} · ${spk.genderLabel} · Apache-2.0) local ONNX ready."
             } else {
                 current.lastError ?: current.statusDetail
             }
@@ -80,13 +115,17 @@ class MithiTinyVoiceBackend(
             statusDetail = "Verifying SHA-256 & loading 5 ONNX Runtime 1.32.0 sessions…"
         )
         val ws = engine.ensureLoaded()
+        val spk = selectedSpeaker
         _telemetry.value = _telemetry.value.copy(
             loadState = MithiModelLoadState.READY,
             assetVerified = true,
             verifiedAssetCount = ws.manifest.assets.size,
             compressedBundleBytes = ws.compressedBundleBytes,
             extractedStorageBytes = ws.extractedStorageBytes,
-            statusDetail = "Loaded 5 ONNX sessions + depth.bin (Satvik · 24 kHz mono).",
+            activeSpeaker = spk.id,
+            activeVoiceId = spk.voiceAssetId,
+            activeProsodyPreset = selectedProsodyPreset,
+            statusDetail = "Loaded 5 ONNX sessions + depth.bin (${spk.displayName} · ${spk.genderLabel} · 24 kHz mono).",
             lastError = null
         )
         ws
@@ -105,10 +144,14 @@ class MithiTinyVoiceBackend(
             if (!engine.isLoaded()) {
                 warmup().getOrThrow()
             }
+            val activeSpeaker = MithiSpeakerProfile.fromId(request.speakerId ?: selectedSpeaker.id)
+            val activeTemp = (request.writerTemp ?: selectedProsodyPreset.writerTemp).coerceIn(0.0f, 1.2f)
             _telemetry.value = _telemetry.value.copy(
                 loadState = MithiModelLoadState.SPEAKING,
+                activeSpeaker = activeSpeaker.id,
+                activeVoiceId = activeSpeaker.voiceAssetId,
                 lastLanguageTag = request.languageTag,
-                statusDetail = "Synthesizing (${request.languageTag}) via Satvik ONNX…",
+                statusDetail = "Synthesizing (${request.languageTag}) via ${activeSpeaker.displayName} (${activeSpeaker.genderLabel}) ONNX…",
                 lastError = null
             )
 
@@ -129,7 +172,9 @@ class MithiTinyVoiceBackend(
                     piece = piece,
                     rate = request.rate,
                     pitch = request.pitch,
-                    cancelled = cancelled
+                    cancelled = cancelled,
+                    speakerName = activeSpeaker.id,
+                    writerTempOverride = activeTemp
                 )
                 totalLatencyMs += result.latencyMs
                 totalSamples += result.sampleCount
@@ -143,10 +188,12 @@ class MithiTinyVoiceBackend(
 
             _telemetry.value = _telemetry.value.copy(
                 loadState = MithiModelLoadState.READY,
+                activeSpeaker = activeSpeaker.id,
+                activeVoiceId = activeSpeaker.voiceAssetId,
                 lastLatencyMs = totalLatencyMs,
                 lastSampleCount = totalSamples,
                 lastLanguageTag = request.languageTag,
-                statusDetail = "Synthesized $totalSamples samples (${totalLatencyMs} ms) · 24 kHz mono.",
+                statusDetail = "Synthesized $totalSamples samples (${totalLatencyMs} ms) via ${activeSpeaker.displayName} · 24 kHz mono.",
                 lastError = null
             )
 

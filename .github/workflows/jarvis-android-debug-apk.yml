@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: jarvis-android-debug-apk-${{ github.ref }}
+  group: jarvis-android-debug-apk-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -48,7 +48,24 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-          cache: gradle
+
+      - name: Cache Gradle & Robolectric artifacts (reuse main cache)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: setup-java-Linux-x64-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: |
+            setup-java-Linux-x64-gradle-
+
+      - name: Cache Robolectric Maven SDK artifacts
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: robolectric-m2-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: |
+            robolectric-m2-${{ runner.os }}-
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
@@ -92,10 +109,26 @@ jobs:
         run: |
           set -euo pipefail
           ./gradlew --version
-          ./gradlew --no-daemon --stacktrace \
-            :app:testDebugUnitTest \
-            :app:assembleDebug \
-            --console=plain
+          BUILD_LOG="$RUNNER_TEMP/gradle-build.log"
+          for attempt in 1 2 3; do
+            set +e
+            ./gradlew --no-daemon --stacktrace --max-workers=2 \
+              :app:testDebugUnitTest \
+              :app:assembleDebug \
+              --console=plain 2>&1 | tee "$BUILD_LOG"
+            rc=${PIPESTATUS[0]}
+            set -e
+            if [ "$rc" -eq 0 ]; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ] && grep -Eq "status code 429|Too Many Requests|MavenArtifactFetcher" "$BUILD_LOG"; then
+              wait_s=$((attempt * 25))
+              echo "::warning::Transient Maven rate-limit (429) on attempt $attempt; retrying in ${wait_s}s..."
+              sleep "$wait_s"
+            else
+              exit "$rc"
+            fi
+          done
 
       - name: Verify APK contents, offline permissions and integrity
         id: package
@@ -135,7 +168,22 @@ jobs:
             "assets/voice/mithi-tiny/frontend/us_silver.json" \
             "assets/voice/mithi-tiny/frontend/vocab.json" \
             "assets/voice/mithi-tiny/frontend/en_tok.json" \
-            "assets/voice/mithi-tiny/frontend/en_tags.json"; do
+            "assets/voice/mithi-tiny/frontend/en_tags.json" \
+            "assets/voice/mithi-v1-edge/manifest.verified.json" \
+            "assets/voice/mithi-v1-edge/LICENSE" \
+            "assets/voice/mithi-v1-edge/NOTICE.txt" \
+            "assets/voice/mithi-v1-edge/config.json" \
+            "assets/voice/mithi-v1-edge/onnx/mithi.json" \
+            "assets/voice/mithi-v1-edge/onnx/voices.json" \
+            "assets/voice/mithi-v1-edge/onnx/depth.json" \
+            "assets/voice/mithi-v1-edge/onnx/bert.onnx.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/reader.onnx.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/writer_mem.onnx.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/writer_kv.onnx.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/decoder.onnx.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/depth.bin.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/spiece.model.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/old2new.npy.gzbin"; do
             grep -Fxq "$required" "$OUT/apk-file-list.txt" || {
               echo "::error::Required Mithi asset missing from APK: $required"
               exit 1
@@ -192,10 +240,21 @@ jobs:
               "activeTemporaryVoice": {
                   "voiceAssetId": "MITHI-TINY-SATVIK",
                   "speaker": "satvik",
+                  "speakers": ["satvik", "charvi"],
                   "modelRepository": "Oomni/mithi-tiny",
                   "revision": "b56ed156bbcbd059bc70985542c01c16ed1d06ef",
                   "license": "Apache-2.0",
                   "runtime": "onnxruntime-android:1.32.0 (CPU)",
+                  "overwritesAsset007": False,
+              },
+              "optionalUpgradedVoice": {
+                  "defaultVoiceAssetId": "MITHI-EDGE-AHANA",
+                  "defaultSpeaker": "ahana",
+                  "speakers": ["ahana", "vaidehi", "malini", "jahnavi", "charvi", "satvik", "anirban", "nakul", "vasant", "siddhant"],
+                  "modelRepository": "Oomni/mithi-v1-edge",
+                  "revision": "7daa03162a35644293950c8db367d9690e9552ee",
+                  "license": "Apache-2.0",
+                  "runtime": "onnxruntime-android:1.32.0 (CPU · IndicBERT 47.6M)",
                   "overwritesAsset007": False,
               },
               "buildCommit": os.environ.get("GITHUB_SHA"),

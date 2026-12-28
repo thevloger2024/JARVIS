@@ -289,7 +289,9 @@ private fun JarvisMainShell(
                                     onBack = { navController.popBackStack() },
                                     onImportModelManifest = { jsonStr, uri -> vm.importLocalModelManifest(jsonStr, uri) },
                                     onStageModel = { manifest, uri -> vm.stageRegisteredModel(manifest, uri) },
-                                    onUnloadStagedModel = { vm.unloadStagedModel() }
+                                    onUnloadStagedModel = { vm.unloadStagedModel() },
+                                    onSetEngineTemplate = { vm.setEngineTemplate(it) },
+                                    onUnloadEngine = { vm.unloadEngine() }
                                 )
                             }
                             composable("voice") {
@@ -305,9 +307,14 @@ private fun JarvisMainShell(
                                     onEnrollVoiceFromMic = { vm.enrollVoiceFromMic(it) },
                                     onDeleteVoiceProfile = { vm.deleteVoiceProfile() },
                                     onPlayMithiPreview = { vm.playMithiPreviewSample() },
+                                    onPlayMithiHindiPreview = { vm.playMithiHindiPreviewSample() },
                                     onUnloadMithiModel = { vm.unloadMithiVoiceModel() },
                                     onSetSpeechParams = { r, p -> vm.setSpeechParams(r, p) },
                                     onSetAutoSpeak = { vm.setAutoSpeakReplies(it) },
+                                    onSelectMithiSpeaker = { vm.setMithiSpeaker(it) },
+                                    onSelectVoiceEngine = { vm.setMithiVoiceEngine(it) },
+                                    onSelectMithiEdgeSpeaker = { vm.setMithiEdgeSpeaker(it) },
+                                    onSelectMithiProsody = { vm.setMithiProsodyPreset(it) },
                                     onSpeakCustomText = { vm.speakText(it) }
                                 )
                             }

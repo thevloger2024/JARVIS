@@ -101,7 +101,7 @@ class Prototype2RegressionTest {
             packs = emptyList(),
             memories = emptyList()
         )
-        assertTrue(versionResp.replyText.contains("0.2.0-prototype2"))
+        assertTrue(versionResp.replyText.contains(com.example.BuildConfig.VERSION_NAME))
 
         val timeResp = bridge.process(
             request = BrainRequest(text = "samay"),

@@ -25,6 +25,10 @@ data class PrefsSnapshot(
     val speechRate: Float = 1.0f,
     val speechPitch: Float = 1.0f,
     val autoSpeakReplies: Boolean = false,
+    val mithiSpeakerId: String = "satvik",
+    val mithiProsodyPresetId: String = "BALANCED",
+    val mithiVoiceEngineId: String = "tiny",
+    val mithiEdgeSpeakerId: String = "ahana",
     val sdCardUri: String? = null,
     val sdCardFolderName: String? = null,
     val installationId: String = "",
@@ -45,6 +49,10 @@ class JarvisPreferences(private val context: Context) {
         val SPEECH_RATE = floatPreferencesKey("speech_rate")
         val SPEECH_PITCH = floatPreferencesKey("speech_pitch")
         val AUTO_SPEAK_REPLIES = booleanPreferencesKey("auto_speak_replies")
+        val MITHI_SPEAKER_ID = stringPreferencesKey("mithi_speaker_id")
+        val MITHI_PROSODY_PRESET = stringPreferencesKey("mithi_prosody_preset")
+        val MITHI_VOICE_ENGINE_ID = stringPreferencesKey("mithi_voice_engine_id")
+        val MITHI_EDGE_SPEAKER_ID = stringPreferencesKey("mithi_edge_speaker_id")
         val SD_CARD_URI = stringPreferencesKey("sd_card_uri")
         val SD_CARD_NAME = stringPreferencesKey("sd_card_name")
         val INSTALL_UUID = stringPreferencesKey("install_uuid")
@@ -70,6 +78,10 @@ class JarvisPreferences(private val context: Context) {
             speechRate = p[Keys.SPEECH_RATE] ?: 1.0f,
             speechPitch = p[Keys.SPEECH_PITCH] ?: 1.0f,
             autoSpeakReplies = p[Keys.AUTO_SPEAK_REPLIES] ?: false,
+            mithiSpeakerId = p[Keys.MITHI_SPEAKER_ID] ?: "satvik",
+            mithiProsodyPresetId = p[Keys.MITHI_PROSODY_PRESET] ?: "BALANCED",
+            mithiVoiceEngineId = p[Keys.MITHI_VOICE_ENGINE_ID] ?: "tiny",
+            mithiEdgeSpeakerId = p[Keys.MITHI_EDGE_SPEAKER_ID] ?: "ahana",
             sdCardUri = p[Keys.SD_CARD_URI],
             sdCardFolderName = p[Keys.SD_CARD_NAME],
             installationId = p[Keys.INSTALL_UUID] ?: "",
@@ -150,6 +162,30 @@ class JarvisPreferences(private val context: Context) {
     suspend fun setAutoSpeakReplies(enabled: Boolean) {
         context.dataStore.edit {
             it[Keys.AUTO_SPEAK_REPLIES] = enabled
+        }
+    }
+
+    suspend fun setMithiSpeakerId(speakerId: String) {
+        context.dataStore.edit {
+            it[Keys.MITHI_SPEAKER_ID] = speakerId.trim().lowercase()
+        }
+    }
+
+    suspend fun setMithiProsodyPresetId(presetId: String) {
+        context.dataStore.edit {
+            it[Keys.MITHI_PROSODY_PRESET] = presetId.trim().uppercase()
+        }
+    }
+
+    suspend fun setMithiVoiceEngineId(engineId: String) {
+        context.dataStore.edit {
+            it[Keys.MITHI_VOICE_ENGINE_ID] = engineId.trim().lowercase()
+        }
+    }
+
+    suspend fun setMithiEdgeSpeakerId(speakerId: String) {
+        context.dataStore.edit {
+            it[Keys.MITHI_EDGE_SPEAKER_ID] = speakerId.trim().lowercase()
         }
     }
 

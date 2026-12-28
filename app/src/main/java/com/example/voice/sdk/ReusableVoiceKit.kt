@@ -8,7 +8,9 @@ data class VoiceSynthesisRequest(
     val languageTag: String = "auto",
     val rate: Float = 1.0f,
     val pitch: Float = 1.0f,
-    val outputMimeType: String = "audio/wav"
+    val outputMimeType: String = "audio/wav",
+    val speakerId: String? = null,
+    val writerTemp: Float? = null
 )
 data class VoiceAudio(
     val bytes: ByteArray,

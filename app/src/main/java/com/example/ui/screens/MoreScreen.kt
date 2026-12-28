@@ -82,20 +82,35 @@ fun MoreScreen(
             route = "models",
             title = "Models & AI Engine",
             subtitle = "Brain Bridge, SAF manifest verifier, local staging & candidates",
-            badge = if (state.stagedModel != null) "1 Staged" else "${state.registeredLocalModels.size} verified",
+            badge = "${state.engineSnapshot.lifecycle.label} · ${state.registeredLocalModels.size} reg",
             tone = if (state.stagedModel != null) BadgeTone.INFO else BadgeTone.PLANNED,
             icon = Icons.Outlined.Memory
         ),
         MoreEntry(
             route = "voice",
             title = "Voice & Languages",
-            subtitle = "Mithi Tiny (Satvik) temporary TTS · ASSET-007 vault preserved",
-            badge = when {
-                state.asset007State.status.name == "IMPORTED_VERIFIED" -> "Satvik + 007"
-                state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null -> "Satvik Ready"
-                else -> "Voice Error"
+            subtitle = if (state.mithiVoiceEngine.id == "edge") {
+                "Mithi v1 Edge (${state.mithiEdgeSpeaker.displayName} · 10 voices) · ASSET-007 preserved"
+            } else {
+                "Mithi Tiny (${state.mithiSpeaker.displayName} · ${state.mithiSpeaker.genderLabel}) · ASSET-007 preserved"
             },
-            tone = if (state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null) BadgeTone.READY else BadgeTone.BLOCKED,
+            badge = run {
+                val activeName = if (state.mithiVoiceEngine.id == "edge") state.mithiEdgeSpeaker.displayName else state.mithiSpeaker.displayName
+                val ok = if (state.mithiVoiceEngine.id == "edge") {
+                    state.mithiEdgeTelemetry.assetVerified && state.mithiEdgeTelemetry.lastError == null
+                } else {
+                    state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null
+                }
+                when {
+                    state.asset007State.status.name == "IMPORTED_VERIFIED" -> "$activeName + 007"
+                    ok -> "$activeName Ready"
+                    else -> "Voice Error"
+                }
+            },
+            tone = if (
+                (state.mithiVoiceEngine.id == "edge" && state.mithiEdgeTelemetry.assetVerified && state.mithiEdgeTelemetry.lastError == null) ||
+                (state.mithiVoiceEngine.id != "edge" && state.mithiTelemetry.assetVerified && state.mithiTelemetry.lastError == null)
+            ) BadgeTone.READY else BadgeTone.BLOCKED,
             icon = Icons.Outlined.RecordVoiceOver
         ),
         MoreEntry(
