@@ -99,14 +99,14 @@ class MithiEdgeAssetVerifier(
         workspaceBase.mkdirs()
 
         val targets = listOf(
-            "bert.onnx" to "$baseAssetDir/onnx/bert.onnx.gz",
-            "reader.onnx" to "$baseAssetDir/onnx/reader.onnx.gz",
-            "writer_mem.onnx" to "$baseAssetDir/onnx/writer_mem.onnx.gz",
-            "writer_kv.onnx" to "$baseAssetDir/onnx/writer_kv.onnx.gz",
-            "decoder.onnx" to "$baseAssetDir/onnx/decoder.onnx.gz",
-            "depth.bin" to "$baseAssetDir/onnx/depth.bin.gz",
-            "spiece.model" to "$baseAssetDir/onnx/spiece.model.gz",
-            "old2new.npy" to "$baseAssetDir/onnx/old2new.npy.gz"
+            "bert.onnx" to "$baseAssetDir/onnx/bert.onnx.gzbin",
+            "reader.onnx" to "$baseAssetDir/onnx/reader.onnx.gzbin",
+            "writer_mem.onnx" to "$baseAssetDir/onnx/writer_mem.onnx.gzbin",
+            "writer_kv.onnx" to "$baseAssetDir/onnx/writer_kv.onnx.gzbin",
+            "decoder.onnx" to "$baseAssetDir/onnx/decoder.onnx.gzbin",
+            "depth.bin" to "$baseAssetDir/onnx/depth.bin.gzbin",
+            "spiece.model" to "$baseAssetDir/onnx/spiece.model.gzbin",
+            "old2new.npy" to "$baseAssetDir/onnx/old2new.npy.gzbin"
         )
 
         var totalExtracted = 0L

@@ -176,14 +176,14 @@ jobs:
             "assets/voice/mithi-v1-edge/onnx/mithi.json" \
             "assets/voice/mithi-v1-edge/onnx/voices.json" \
             "assets/voice/mithi-v1-edge/onnx/depth.json" \
-            "assets/voice/mithi-v1-edge/onnx/bert.onnx.gz" \
-            "assets/voice/mithi-v1-edge/onnx/reader.onnx.gz" \
-            "assets/voice/mithi-v1-edge/onnx/writer_mem.onnx.gz" \
-            "assets/voice/mithi-v1-edge/onnx/writer_kv.onnx.gz" \
-            "assets/voice/mithi-v1-edge/onnx/decoder.onnx.gz" \
-            "assets/voice/mithi-v1-edge/onnx/depth.bin.gz" \
-            "assets/voice/mithi-v1-edge/onnx/spiece.model.gz" \
-            "assets/voice/mithi-v1-edge/onnx/old2new.npy.gz"; do
+            "assets/voice/mithi-v1-edge/onnx/bert.onnx.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/reader.onnx.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/writer_mem.onnx.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/writer_kv.onnx.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/decoder.onnx.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/depth.bin.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/spiece.model.gzbin" \
+            "assets/voice/mithi-v1-edge/onnx/old2new.npy.gzbin"; do
             grep -Fxq "$required" "$OUT/apk-file-list.txt" || {
               echo "::error::Required Mithi asset missing from APK: $required"
               exit 1
